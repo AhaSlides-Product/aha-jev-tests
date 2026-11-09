@@ -32,6 +32,7 @@ test("each convention break is reported with its reason", () => {
     ["ready must-fail still holding the TODO", (e) => { e[1].scenario.goal += " TODO"; }, /still contains a TODO/],
     ["goal without the cleanup mark", (e) => { e[0].scenario.goal = e[0].scenario.goal.replace("JEVT-7-MC1", "X"); }, /never mentions the mark/],
     ["tab url with an uncaptured value", (e) => { e[0].scenario.tabs = { audience: { who: "x", open: "https://audience.dev.ahaslide.com/{code}" } }; }, /nothing captures 'code'/],
+    ["step url with an uncaptured value", (e) => { e[0].scenario.steps = [{ do: "go", expect: "ok", open: "https://audience.dev.ahaslide.com/{code}" }]; }, /nothing captures 'code'/],
     ["file in the wrong folder", (e) => { e[0].file = "cases/stpancras-presenter-app/pr-8/MC-1.json"; }, /should live under/],
   ];
   for (const [label, edit, reason] of cases) {
