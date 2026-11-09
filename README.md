@@ -51,7 +51,8 @@ GitHub Actions. Runs happen on a fleet box and their summary goes on the PR.
 ## How to add the cases of a product PR
 
 ```bash
-# 1. Convert the analysis comment into draft cases (needs gh auth; --comment-file reads a saved body instead)
+# 1. Convert the analysis comment into draft cases (needs gh auth; only a marker posted by ahaslides-ai is read,
+#    case ids must be MC-<number>; --comment-file reads a saved body instead)
 npm run convert -- --repo stpancras-presenter-app --pr 5600
 
 # 2. Refine each draft against the product PR (see CONVENTIONS.md):

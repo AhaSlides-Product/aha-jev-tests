@@ -26,6 +26,7 @@ test("a refined ready pair passes", () => {
 test("each convention break is reported with its reason", () => {
   const cases = [
     ["production start url", (e) => { e[0].scenario.url = "https://presenter.ahaslides.com/apps/home"; }, /schema: \/url must match pattern/],
+    ["production step open url", (e) => { e[0].scenario.steps = [{ do: "go", expect: "ok", open: "https://presenter.ahaslides.com/apps/home" }]; }, /schema: \/steps\/0\/open must match pattern/],
     ["ready case without its must-fail", (e) => e.splice(1, 1), /needs a ready must-fail copy/],
     ["must-fail identical to the case", (e) => { e[1].scenario.goal = e[0].scenario.goal; }, /cannot fail/],
     ["ready must-fail still holding the TODO", (e) => { e[1].scenario.goal += " TODO"; }, /still contains a TODO/],

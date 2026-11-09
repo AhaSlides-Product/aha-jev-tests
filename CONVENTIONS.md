@@ -47,7 +47,7 @@ check proves nothing and the case is `untrustworthy`.
 
 ## Safety (lint)
 
-- Start and tab URLs are staging only: `presenter.dev.ahaslide.com` and `audience.dev.ahaslide.com`.
+- Start, tab and step `open` URLs are staging only: `presenter.dev.ahaslide.com` and `audience.dev.ahaslide.com`.
   The `ahaslides-staging` login is the shared agent account; it must never touch production.
 - The driver never clicks Delete, Pay, Purchase, Checkout, Publish or Unsubscribe unless a step asks for
   it. A case that needs a real payment, an emailed code or a physical device stays `skipped` with the

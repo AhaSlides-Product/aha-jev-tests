@@ -36,3 +36,9 @@ test("converter output validates with drafts flagged as warnings only", () => {
   assert.deepEqual(problems.filter((p) => p.level === "error"), []);
   assert.equal(problems.filter((p) => p.message.startsWith("draft")).length, 2);
 });
+
+test("a case id that is not MC-<number> is refused before any path is built", () => {
+  for (const id of ["../../../../.github/workflows/x", "MC-1/../../x", undefined]) {
+    assert.throws(() => convertCases([{ ...automatable, id }], context), /bad case id/, String(id));
+  }
+});

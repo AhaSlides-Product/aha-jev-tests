@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { caseOutcome, readTrace } from "../lib/run.mjs";
+import { caseOutcome, readTrace, runScenario } from "../lib/run.mjs";
 
 test("a case counts as passed only when its must-fail copy fails", () => {
   const table = [
@@ -36,4 +36,12 @@ test("the reported screenshot is the failing step's, or the last step's on a pas
 
 test("a run that left no trace is an error, not a pass", () => {
   assert.equal(readTrace(mkdtempSync(join(tmpdir(), "jev-empty-"))).verdict, "error");
+});
+
+test("a driver that is missing or crashes before writing a trace is an error, never the previous run's pass", () => {
+  for (const driver of ["/nonexistent/jev-driver", "/bin/false"]) {
+    const dir = mkdtempSync(join(tmpdir(), "jev-stale-"));
+    writeFileSync(join(dir, "trace.json"), JSON.stringify({ verdict: "pass", steps: [{ verdict: "pass", do: "a", actions: [] }] }));
+    assert.equal(runScenario("scenario.json", dir, { driver }).verdict, "error", driver);
+  }
 });

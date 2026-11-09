@@ -70,7 +70,9 @@
             "type": "string"
           },
           "open": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",
+            "description": "Page this step navigates to first. Staging hosts only, like url and tabs.*.open."
           },
           "assert": {
             "type": "string"

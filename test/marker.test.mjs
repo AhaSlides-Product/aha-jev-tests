@@ -19,7 +19,13 @@ test("the analysed head sha is read from the rta marker", () => {
   assert.equal(parseAnalysisSha("none"), null);
 });
 
-test("the newest comment carrying a marker is the analysis, even when a later one is chatter", () => {
-  const comments = [{ body: marker('[{"id":"MC-1"}]') }, { body: marker('[{"id":"MC-2"}]') }, { body: "LGTM" }];
-  assert.equal(latestAnalysisComment(comments), comments[1]);
+test("the analysis is the newest marker from the analysis author; chatter and other commenters' markers are ignored", () => {
+  const comments = [
+    { author: "ahaslides-ai", body: marker('[{"id":"MC-1"}]') },
+    { author: "ahaslides-ai", body: marker('[{"id":"MC-2"}]') },
+    { author: "ahaslides-ai", body: "LGTM" },
+    { author: "someone-else", body: marker('[{"id":"MC-3"}]') },
+  ];
+  assert.equal(latestAnalysisComment(comments, "ahaslides-ai"), comments[1]);
+  assert.equal(latestAnalysisComment(comments.slice(3), "ahaslides-ai"), null);
 });

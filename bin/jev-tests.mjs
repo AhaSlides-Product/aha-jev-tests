@@ -8,6 +8,7 @@ import { caseOutcome, runScenario, writeSummary } from "../lib/run.mjs";
 import { lintCaseSet } from "../lib/validate.mjs";
 
 const ORG = "AhaSlides-Product";
+const ANALYSIS_AUTHOR = "ahaslides-ai";
 const USAGE = `usage:
   jev-tests convert --repo <stpancras-presenter-app|stpancras-audience-app> --pr <N> [--comment-file <file>] [--force]
   jev-tests validate [<dir|file>...]            (default: cases)
@@ -31,15 +32,15 @@ function loadEntries(paths) {
 }
 
 function prComments(repo, pr) {
-  const out = execFileSync("gh", ["api", "--paginate", `repos/${ORG}/${repo}/issues/${pr}/comments`, "--jq", ".[] | {body}"], { encoding: "utf8" });
+  const out = execFileSync("gh", ["api", "--paginate", `repos/${ORG}/${repo}/issues/${pr}/comments`, "--jq", ".[] | {author: .user.login, body}"], { encoding: "utf8" });
   return out.split("\n").filter(Boolean).map((line) => JSON.parse(line));
 }
 
 function analysisBody(args, repo, pr) {
   const file = option(args, "--comment-file");
   if (file) return readFileSync(file, "utf8");
-  const comment = latestAnalysisComment(prComments(repo, pr));
-  if (!comment) throw new Error(`no fleet-manual-cases marker on ${repo}#${pr}`);
+  const comment = latestAnalysisComment(prComments(repo, pr), ANALYSIS_AUTHOR);
+  if (!comment) throw new Error(`no fleet-manual-cases marker from ${ANALYSIS_AUTHOR} on ${repo}#${pr}`);
   return comment.body;
 }
 
