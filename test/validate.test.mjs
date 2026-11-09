@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { convertCases } from "../lib/convert.mjs";
+import { lintCaseSet } from "../lib/validate.mjs";
+
+const manualCase = {
+  id: "MC-1", priority: "critical", feature: "Poll", title: "t", preconditions: "Logged-in presenter",
+  steps: ["Open home"], expected: "the home page shows", needs_human: false, needs_human_reason: null,
+};
+
+function readyPair(edit = () => {}) {
+  const entries = convertCases([manualCase], { repo: "stpancras-presenter-app", pr: 7, sha: null }).map(({ path, scenario }) => ({ file: path, scenario }));
+  entries[0].scenario.meta.status = "ready";
+  entries[1].scenario.meta.status = "ready";
+  entries[1].scenario.goal = entries[1].scenario.goal.replace(/TODO.*$/, "the home page is blank.");
+  edit(entries);
+  return entries;
+}
+
+const errors = (entries) => lintCaseSet(entries).filter((p) => p.level === "error").map((p) => p.message);
+
+test("a refined ready pair passes", () => {
+  assert.deepEqual(errors(readyPair()), []);
+});
+
+test("each convention break is reported with its reason", () => {
+  const cases = [
+    ["production start url", (e) => { e[0].scenario.url = "https://presenter.ahaslides.com/apps/home"; }, /schema: \/url must match pattern/],
+    ["ready case without its must-fail", (e) => e.splice(1, 1), /needs a ready must-fail copy/],
+    ["must-fail identical to the case", (e) => { e[1].scenario.goal = e[0].scenario.goal; }, /cannot fail/],
+    ["ready must-fail still holding the TODO", (e) => { e[1].scenario.goal += " TODO"; }, /still contains a TODO/],
+    ["goal without the cleanup mark", (e) => { e[0].scenario.goal = e[0].scenario.goal.replace("JEVT-7-MC1", "X"); }, /never mentions the mark/],
+    ["tab url with an uncaptured value", (e) => { e[0].scenario.tabs = { audience: { who: "x", open: "https://audience.dev.ahaslide.com/{code}" } }; }, /nothing captures 'code'/],
+    ["file in the wrong folder", (e) => { e[0].file = "cases/stpancras-presenter-app/pr-8/MC-1.json"; }, /should live under/],
+  ];
+  for (const [label, edit, reason] of cases) {
+    const found = errors(readyPair(edit));
+    assert.ok(found.some((m) => reason.test(m)), `${label}: got ${JSON.stringify(found)}`);
+  }
+});
