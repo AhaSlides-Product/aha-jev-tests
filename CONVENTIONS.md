@@ -40,10 +40,22 @@ goal or rerun; never report it as a product failure.
 
 ## Must-fail copies (lint)
 
-Every ready case has a `<id>.must-fail.json` twin: the same flow (`url`, `auth`, `tabs` identical) with a
+Every ready case has a `<case>.must-fail.json` twin: the same flow (`url`, `auth`, `tabs` identical) with a
 deliberately wrong expectation (and a wrong `assert` when the case has one). It **must FAIL**. A case is
 only reported `pass` when the case passes and its must-fail copy fails; a passing must-fail means the
 check proves nothing and the case is `untrustworthy`.
+
+Run both after you write or change a case. A daily or regression run may use `run --cases-only`, which
+skips the twins and reports `pass-unchecked`: a case verdict only, valid while the case and its twin
+are unchanged since their last full run.
+
+## Where a case lives (lint)
+
+- `cases/<repo>/<feature slug>/<case slug>.json`: the folder must be the slug of `meta.feature`, the
+  file name must be `<name>.json`, and only a must-fail copy's name ends in `.must-fail`.
+- `meta.history[0]` is the origin (`meta.pr`, `meta.sha`, `meta.case_id`), no PR appears twice, and the
+  `mark` is `JEVT-<origin pr>-MC<origin n>`.
+- Moving a case to another feature: change `meta.feature` and move both files; `history` keeps the PRs.
 
 ## Safety (lint)
 
@@ -91,5 +103,8 @@ After a run, delete what it created:
 ```bash
 MARK=JEVT-<pr> "$FLEET_DIR/bin/jev-browser/cleanup-staging.sh" <ISO start time> --delete
 ```
+
+`<pr>` is each case's origin PR (`meta.pr`), not the PR you ran it for; for a run over several origins
+use `MARK=JEVT-`.
 
 Rerun until it prints `matched 0`.

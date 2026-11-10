@@ -12,7 +12,8 @@
   "properties": {
     "name": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9._-]+$"
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.must-fail)?$",
+      "description": "The case slug (from the manual case's title), plus '.must-fail' on the must-fail copy. Matches the file name."
     },
     "auth": {
       "enum": [
@@ -141,7 +142,9 @@
         "pr",
         "case_id",
         "mark",
-        "title"
+        "feature",
+        "title",
+        "history"
       ],
       "additionalProperties": false,
       "properties": {
@@ -166,33 +169,41 @@
         },
         "pr": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 1,
+          "description": "The origin PR: the first one whose analysis produced this case."
         },
         "sha": {
           "type": [
             "string",
             "null"
           ],
-          "pattern": "^[0-9a-f]{7,40}$"
+          "pattern": "^[0-9a-f]{7,40}$",
+          "description": "The head sha the origin PR's analysis read."
         },
         "case_id": {
           "type": "string",
-          "pattern": "^MC-[0-9]+$"
+          "pattern": "^MC-[0-9]+$",
+          "description": "The case's id in the origin PR's analysis."
         },
         "mark": {
           "type": "string",
-          "pattern": "^JEVT-[0-9]+-MC[0-9]+$"
+          "pattern": "^JEVT-[0-9]+-MC[0-9]+$",
+          "description": "Cleanup mark, tied to the origin PR: JEVT-<pr>-MC<n>."
         },
         "priority": {
           "type": "string",
           "description": "As the analysis wrote it (critical, normal; older comments also use high, medium)."
         },
         "feature": {
-          "type": "string"
+          "type": "string",
+          "minLength": 1,
+          "description": "As the analysis wrote it; its slug is the case's folder.",
+          "pattern": "[A-Za-z0-9]"
         },
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "pattern": "[A-Za-z0-9]"
         },
         "expected": {
           "type": [
@@ -204,9 +215,44 @@
           "type": "string",
           "minLength": 1
         },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Every PR whose analysis produced this case, origin first. A later PR with the same feature and title is appended here instead of getting a new file.",
+          "items": {
+            "type": "object",
+            "required": [
+              "pr",
+              "sha",
+              "case_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pr": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{7,40}$"
+              },
+              "case_id": {
+                "type": "string",
+                "pattern": "^MC-[0-9]+$"
+              },
+              "redrafted": {
+                "const": true,
+                "description": "convert --force rewrote the goal from this PR's case."
+              }
+            }
+          }
+        },
         "source_case": {
           "type": "object",
-          "description": "The manual case exactly as the regression analysis emitted it."
+          "description": "The manual case the goal was last drafted from, exactly as the analysis emitted it: the origin's, unless a later convert --force redrafted it."
         }
       }
     }

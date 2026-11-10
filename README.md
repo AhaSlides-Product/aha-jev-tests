@@ -21,21 +21,46 @@ reads like the manual case it came from, and a reviewer can check it against the
 
 ## Layout
 
+Cases are filed by **feature**, so every case for one part of the product sits in one folder whatever
+PR it came from:
+
 ```
-cases/<product-repo>/pr-<N>/
-  MC-1.json              the case (a Jev goal scenario + a `meta` block)
-  MC-1.must-fail.json    the same flow with a wrong expectation: must FAIL, or the check proves nothing
-  MC-3.json              a needs_human case, kept as `status: skipped` with the reason
+cases/<product-repo>/<feature>/
+  <case>.json              the case (a Jev goal scenario + a `meta` block)
+  <case>.must-fail.json    the same flow with a wrong expectation: must FAIL, or the check proves nothing
 schema/scenario.schema.json   JSON Schema for a case file
 lib/                          marker parsing, conversion, lint rules, run summary
-bin/jev-tests.mjs             the CLI: convert, validate, run
+bin/jev-tests.mjs             the CLI: convert, validate, list, run
 test/                         unit tests for the toolchain (node:test)
 CONVENTIONS.md                how to write a good Jev case (read before adding one)
 ```
 
+`<feature>` is the kebab-case slug of the manual case's `feature`, `<case>` the slug of its `title`
+(both cut at a word boundary at 60 characters; a different title that slugs the same gets `-2`). A
+needs_human case is kept as `<case>.json` with `status: skipped` and the reason.
+
 A case file is a valid Jev scenario as it stands: the driver ignores `meta`, which records where the
-case came from (`repo`, `pr`, analysed `sha`, `case_id`, the original `source_case`), its `status`
-(`draft`, `ready`, `skipped`) and its cleanup `mark` (`JEVT-<pr>-MC<n>`).
+case came from and its `status` (`draft`, `ready`, `skipped`):
+
+| field | holds |
+|---|---|
+| `repo`, `pr`, `sha`, `case_id` | the **origin**: the first PR whose analysis produced the case, its analysed head and its `MC-<n>` id |
+| `history` | every PR whose analysis produced this case, `{pr, sha, case_id}`, origin first |
+| `mark` | the cleanup mark `JEVT-<pr>-MC<n>`, always the origin's, so cleanup never depends on later PRs |
+| `source_case` | the manual case the goal was last drafted from, as the analysis emitted it |
+
+## Tracing a case back to its PR
+
+```bash
+npm run list -- --pr 6800      # every case PR 6800 produced or touched, with its file
+```
+
+When a later PR's analysis has a case with the same `feature` and `title` as an existing one,
+`convert` does not write a second file: it appends `{pr, sha, case_id}` to the existing case's
+`meta.history` (case and must-fail copy) and leaves the refined goal alone. Re-converting a PR that is
+already in the history changes nothing. `--force` redrafts the existing case from the new PR's analysis
+(back to `draft`, origin and mark kept, the history entry gets `redrafted: true`); refine and mark it
+`ready` again before it runs.
 
 ## Requirements
 
@@ -62,13 +87,24 @@ npm run convert -- --repo stpancras-presenter-app --pr 5600
 npm run validate
 
 # 3. Run them on staging (one pooled browser for the whole batch)
-fleet-browser run -- npm run jev -- cases/stpancras-presenter-app/pr-5600 --out results
+fleet-browser run -- npm run jev -- --pr 5600 --out results
 
 # 4. Clean up what the run created
 MARK=JEVT-5600 "$FLEET_DIR/bin/jev-browser/cleanup-staging.sh" <ISO start time> --delete
 ```
 
-`run` writes `results/summary.md` and `results/summary.json`, one row per case:
+`run` takes folders or files (default `cases`) and `--pr <N>` keeps only the cases that PR produced.
+
+**Daily and regression runs: `--cases-only`.** The must-fail copy proves a check can fail; that is
+needed when a case is written or changed, not on every run. `--cases-only` runs each case alone and
+reports a pass as `pass-unchecked`. Run without it after adding or editing a case.
+
+```bash
+fleet-browser run -- npm run jev -- --cases-only --out results     # every ready case, no must-fail copies
+```
+
+`run` writes `results/summary.md` and `results/summary.json`, one row per case, with its origin
+(`repo#pr MC-n`):
 
 | outcome | meaning |
 |---|---|
@@ -76,6 +112,7 @@ MARK=JEVT-5600 "$FLEET_DIR/bin/jev-browser/cleanup-staging.sh" <ISO start time> 
 | `fail` | the case failed: read its screenshot before calling it a product bug |
 | `untrustworthy` | the must-fail copy passed too, so the check proves nothing: tighten it |
 | `unconfirmed` | the case passed but the must-fail copy gave no verdict |
+| `pass-unchecked` | `--cases-only`: the case passed; its must-fail copy was not run, so this is the case verdict only |
 | `no-verdict` | the driver could not finish a step (`needs-claude`) or crashed: fix the goal or rerun |
 | `draft` / `skipped` | not run (not refined yet / needs a human) |
 

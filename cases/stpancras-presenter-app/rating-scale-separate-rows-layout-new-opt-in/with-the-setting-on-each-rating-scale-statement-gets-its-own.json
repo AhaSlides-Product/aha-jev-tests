@@ -1,5 +1,5 @@
 {
-  "name": "MC-1",
+  "name": "with-the-setting-on-each-rating-scale-statement-gets-its-own",
   "auth": "ahaslides-staging",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
   "load_ms": 6000,
@@ -24,6 +24,13 @@
     "feature": "Rating scale separate-rows layout (new, opt-in)",
     "title": "With the setting on, each Rating scale statement gets its own row with its own chart and average",
     "expected": "The editor preview and the presenting screen each show 3 statement rows, every row with its own canvas chart and average badge, and a footer with the low and high labels; turning the setting off restores one shared chart canvas",
+    "history": [
+      {
+        "pr": 6800,
+        "sha": "1dab8a40f7075a0158bd5490400bb0ead1bb991f",
+        "case_id": "MC-1"
+      }
+    ],
     "source_case": {
       "id": "MC-1",
       "priority": "normal",

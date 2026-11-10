@@ -1,5 +1,5 @@
 {
-  "name": "MC-2.must-fail",
+  "name": "votes-cast-while-results-are-hidden-show-their-real-counts.must-fail",
   "auth": "ahaslides-staging",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
   "load_ms": 6000,
@@ -33,7 +33,14 @@
     "feature": "Rating scale separate-rows layout (new, opt-in)",
     "title": "Votes cast while results are hidden show their real counts once results are revealed with the setting on",
     "expected": "Every row's average badge shows the rating just submitted, not 0, and its chart is drawn",
-    "skip_reason": "Hide results needs a paid plan (plan benefit interactivePresentation.hideResults); the driver only logs in as the Free agent account, so step 12 cannot run (POC run 2026-11-09 failed there). Set to ready once the driver has a Pro login."
+    "skip_reason": "Hide results needs a paid plan (plan benefit interactivePresentation.hideResults); the driver only logs in as the Free agent account, so step 12 cannot run (POC run 2026-11-09 failed there). Set to ready once the driver has a Pro login.",
+    "history": [
+      {
+        "pr": 6800,
+        "sha": "1dab8a40f7075a0158bd5490400bb0ead1bb991f",
+        "case_id": "MC-2"
+      }
+    ]
   },
   "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const shown = all(document, '[data-testid=scale-statement-rows-average]').filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.textContent.trim()); return shown.length === 0;"
 }

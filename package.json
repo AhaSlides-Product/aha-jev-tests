@@ -8,6 +8,7 @@
   "scripts": {
     "convert": "node bin/jev-tests.mjs convert",
     "validate": "node bin/jev-tests.mjs validate",
+    "list": "node bin/jev-tests.mjs list",
     "jev": "node bin/jev-tests.mjs run",
     "test": "node --test test/*.test.mjs"
   },

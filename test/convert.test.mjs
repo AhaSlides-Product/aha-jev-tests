@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { convertCases } from "../lib/convert.mjs";
+import { fromPr } from "../lib/run.mjs";
 import { lintCaseSet } from "../lib/validate.mjs";
 
 const context = { repo: "stpancras-presenter-app", pr: 1234, sha: "abc1234" };
@@ -14,9 +15,9 @@ const human = { ...automatable, id: "MC-2", expected: null, needs_human: true, n
 test("a needs_human case is kept as a skipped file with its reason, not dropped", () => {
   const files = convertCases([automatable, human], context);
   assert.deepEqual(files.map((f) => f.path), [
-    "cases/stpancras-presenter-app/pr-1234/MC-1.json",
-    "cases/stpancras-presenter-app/pr-1234/MC-1.must-fail.json",
-    "cases/stpancras-presenter-app/pr-1234/MC-2.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count.must-fail.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count-2.json",
   ]);
   assert.equal(files[2].scenario.meta.status, "skipped");
   assert.equal(files[2].scenario.meta.skip_reason, "requires a real card charge");
@@ -41,4 +42,33 @@ test("a case id that is not MC-<number> is refused before any path is built", ()
   for (const id of ["../../../../.github/workflows/x", "MC-1/../../x", undefined]) {
     assert.throws(() => convertCases([{ ...automatable, id }], context), /bad case id/, String(id));
   }
+});
+
+const asEntries = (files) => files.map(({ path, scenario }) => ({ file: path, scenario }));
+const later = { repo: "stpancras-presenter-app", pr: 1300, sha: "def5678" };
+
+test("a later PR with the same feature and title is linked into the existing case, not duplicated", () => {
+  const existing = asEntries(convertCases([automatable], context));
+  existing[0].scenario.goal = "refined by hand";
+  const files = convertCases([{ ...automatable, id: "MC-4" }], later, existing);
+  assert.deepEqual(files.map((f) => [f.path, f.action]), existing.map((e) => [e.file, "link"]));
+  const { scenario } = files[0];
+  assert.equal(scenario.goal, "refined by hand");
+  assert.deepEqual(scenario.meta.history, [{ pr: 1234, sha: "abc1234", case_id: "MC-1" }, { pr: 1300, sha: "def5678", case_id: "MC-4" }]);
+  assert.equal(scenario.meta.mark, "JEVT-1234-MC1");
+  assert.deepEqual(fromPr(asEntries(files), 1300).map((e) => e.file), existing.map((e) => e.file));
+  assert.deepEqual(convertCases([{ ...automatable, id: "MC-4" }], later, asEntries(files)).map((f) => f.action), ["keep"]);
+});
+
+test("--force redrafts a linked case from the new PR but keeps its origin and cleanup mark", () => {
+  const existing = asEntries(convertCases([automatable], context));
+  const [redraft] = convertCases([{ ...automatable, id: "MC-4", expected: "the presenter shows 2 votes" }], later, existing, { force: true });
+  assert.equal(redraft.action, "redraft");
+  assert.equal(redraft.path, existing[0].file);
+  assert.match(redraft.scenario.goal, /'JEVT-1234-MC1'.*shows 2 votes\.$/);
+  assert.deepEqual(redraft.scenario.meta.history.at(-1), { pr: 1300, sha: "def5678", case_id: "MC-4", redrafted: true });
+});
+
+test("a feature with nothing to name a folder by is refused before any path is built", () => {
+  assert.throws(() => convertCases([{ ...automatable, feature: "../.." }], context), /feature "..\/.." has no letters or digits/);
 });

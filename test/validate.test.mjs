@@ -33,7 +33,10 @@ test("each convention break is reported with its reason", () => {
     ["goal without the cleanup mark", (e) => { e[0].scenario.goal = e[0].scenario.goal.replace("JEVT-7-MC1", "X"); }, /never mentions the mark/],
     ["tab url with an uncaptured value", (e) => { e[0].scenario.tabs = { audience: { who: "x", open: "https://audience.dev.ahaslide.com/{code}" } }; }, /nothing captures 'code'/],
     ["step url with an uncaptured value", (e) => { e[0].scenario.steps = [{ do: "go", expect: "ok", open: "https://audience.dev.ahaslide.com/{code}" }]; }, /nothing captures 'code'/],
-    ["file in the wrong folder", (e) => { e[0].file = "cases/stpancras-presenter-app/pr-8/MC-1.json"; }, /should live under/],
+    ["file in the wrong folder", (e) => { e[0].file = "cases/stpancras-presenter-app/pr-8/t.json"; }, /should live under cases\/stpancras-presenter-app\/poll\//],
+    ["file named apart from its scenario", (e) => { e[0].file = e[0].file.replace("/t.json", "/MC-1.json"); }, /file name should be 't.json'/],
+    ["history that does not start at the origin", (e) => { e[0].scenario.meta.history[0].pr = 8; }, /history\[0\] must be the origin/],
+    ["mark moved off the origin PR", (e) => { e[0].scenario.meta.mark = "JEVT-8-MC1"; }, /mark should be 'JEVT-7-MC1'/],
   ];
   for (const [label, edit, reason] of cases) {
     const found = errors(readyPair(edit));

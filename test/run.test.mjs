@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { caseOutcome, readTrace, runScenario } from "../lib/run.mjs";
+import { caseOutcome, casesOnlyOutcome, readTrace, runScenario } from "../lib/run.mjs";
 
 test("a case counts as passed only when its must-fail copy fails", () => {
   const table = [
@@ -17,6 +17,10 @@ test("a case counts as passed only when its must-fail copy fails", () => {
   for (const [caseVerdict, mustFailVerdict, outcome] of table) {
     assert.equal(caseOutcome({ verdict: caseVerdict }, mustFailVerdict && { verdict: mustFailVerdict }), outcome, `${caseVerdict}/${mustFailVerdict}`);
   }
+});
+
+test("a cases-only pass never claims the must-fail verdict", () => {
+  assert.deepEqual(["pass", "fail", "needs-claude"].map((verdict) => casesOnlyOutcome({ verdict })), ["pass-unchecked", "fail", "no-verdict"]);
 });
 
 test("the reported screenshot is the failing step's, or the last step's on a pass", () => {
