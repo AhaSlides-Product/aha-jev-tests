@@ -1,5 +1,5 @@
 {
-  "name": "with-the-setting-on-each-rating-scale-statement-gets-its-own",
+  "name": "separate-rows-on",
   "auth": "ahaslides-staging",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
   "load_ms": 6000,
@@ -13,6 +13,8 @@
   ],
   "goal": "Start on this Account settings page. Scroll to 'Advanced settings'; in its Presenting group, turn on the switch 'Rating scale results in separate rows' (if it is already on, leave it on). Then go to the home page (the AhaSlides logo or 'Home' in the left menu) and click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Rating scale' slide. Type 'JEVT-6800-MC1 Rate the workshop' as its question. Give it exactly 3 statements: 'Content', 'Pace' and 'Speaker' (fill the statement boxes the slide already has and click the add-statement control for any missing one). Then check that the large slide preview in the editor shows the 3 statements as 3 separate rows, one per statement, each row with its own chart.",
   "meta": {
+    "area": "rating scale",
+    "short_name": "separate rows on",
     "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",

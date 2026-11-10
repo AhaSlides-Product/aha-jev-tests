@@ -1,5 +1,5 @@
 {
-  "name": "votes-cast-while-results-are-hidden-show-their-real-counts",
+  "name": "hidden-results-real-counts",
   "auth": "ahaslides-staging",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
   "load_ms": 6000,
@@ -22,6 +22,8 @@
   },
   "goal": "Start on this Account settings page. Scroll to 'Advanced settings'; in its Presenting group, turn on the switch 'Rating scale results in separate rows' (if it is already on, leave it on). Then go to the home page (the AhaSlides logo or 'Home' in the left menu) and click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Rating scale' slide. Type 'JEVT-6800-MC2 Rate the workshop' as its question. Give it exactly 3 statements: 'Content', 'Pace' and 'Speaker' (fill the statement boxes the slide already has and click the add-statement control for any missing one). In the slide's settings panel tick 'Show the average line for all statements'. Click 'Present' to start presenting. On the presenting screen click 'Hide results' so the results are hidden. On the audience tab, join the presentation (the join page sometimes asks for a name: then type 'Jev tester' and click 'Join now'; other times it opens straight on the slide), give every one of the 3 statements a rating of 4 and submit. Back on the main tab, click 'Show results'. Then check that the presenting screen shows the 3 statements in separate rows and the average under the rows reads 4.0.",
   "meta": {
+    "area": "rating scale",
+    "short_name": "hidden results real counts",
     "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",

@@ -13,7 +13,7 @@
     "name": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.must-fail)?$",
-      "description": "The case slug (from the manual case's title), plus '.must-fail' on the must-fail copy. Matches the file name."
+      "description": "The slug of meta.short_name, plus '.must-fail' on the must-fail copy. Matches the file name."
     },
     "auth": {
       "enum": [
@@ -142,6 +142,8 @@
         "pr",
         "case_id",
         "mark",
+        "area",
+        "short_name",
         "feature",
         "title",
         "purpose",
@@ -149,6 +151,16 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "area": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9]",
+          "description": "The product area in 1 or 2 words (for example 'rating scale'); its slug is the case's folder, at most 30 characters. convert drafts it from feature."
+        },
+        "short_name": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9]",
+          "description": "The case in 2 to 4 words; its slug is the file name, at most 30 characters. convert drafts it from the first words of title; refine it with the goal. The full wording stays in title and purpose."
+        },
         "status": {
           "enum": [
             "draft",
@@ -198,7 +210,7 @@
         "feature": {
           "type": "string",
           "minLength": 1,
-          "description": "As the analysis wrote it; its slug is the case's folder.",
+          "description": "As the analysis wrote it; convert links a later PR's case into this one by feature and title.",
           "pattern": "[A-Za-z0-9]"
         },
         "title": {

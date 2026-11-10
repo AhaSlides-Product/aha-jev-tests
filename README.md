@@ -21,23 +21,33 @@ reads like the manual case it came from, and a reviewer can check it against the
 
 ## Layout
 
-Cases are filed by **feature**, so every case for one part of the product sits in one folder whatever
-PR it came from:
+Cases are filed by **product area**, so every case for one part of the product sits in one folder
+whatever PR it came from:
 
 ```
-cases/<product-repo>/<feature>/
+cases/<product-repo>/<area>/
   <case>.json              the case (a Jev goal scenario + a `meta` block)
   <case>.must-fail.json    the same flow with a wrong expectation: must FAIL, or the check proves nothing
 schema/scenario.schema.json   JSON Schema for a case file
 lib/                          marker parsing, conversion, lint rules, run summary
 bin/jev-tests.mjs             the CLI: convert, validate, list, run
+jev-tests.config.json         run settings for the whole repo (parallel)
+schema/config.schema.json     JSON Schema for jev-tests.config.json
 test/                         unit tests for the toolchain (node:test)
 CONVENTIONS.md                how to write a good Jev case (read before adding one)
 ```
 
-`<feature>` is the kebab-case slug of the manual case's `feature`, `<case>` the slug of its `title`
-(both cut at a word boundary at 60 characters; a different title that slugs the same gets `-2`). A
-needs_human case is kept as `<case>.json` with `status: skipped` and the reason.
+Names are short so a path reads at a glance (`cases/stpancras-presenter-app/rating-scale/separate-rows-on.json`):
+
+- `<area>` is the slug of `meta.area`: the product area in 1 or 2 words (`rating scale`).
+- `<case>` is the slug of `meta.short_name`: the case in 2 to 4 words (`separate rows on`).
+- Both are at most 30 characters; `validate` refuses a longer one, a wrong word count, or a folder or
+  file that does not match them.
+- `convert` drafts both: the area from the first 2 words of `feature`, the short name from the first
+  words of `title`, cut at a word boundary to 30 characters (a short name already taken gets ` 2`).
+  Refine them with the goal. The full `feature`, `title` and `purpose` stay in `meta`.
+
+A needs_human case is kept as `<case>.json` with `status: skipped` and the reason.
 
 A case file is a valid Jev scenario as it stands: the driver ignores `meta`, which records where the
 case came from and its `status` (`draft`, `ready`, `skipped`):
@@ -47,6 +57,8 @@ case came from and its `status` (`draft`, `ready`, `skipped`):
 | `repo`, `pr`, `sha`, `case_id` | the **origin**: the first PR whose analysis produced the case, its analysed head and its `MC-<n>` id |
 | `history` | every PR whose analysis produced this case, `{pr, sha, case_id}`, origin first |
 | `mark` | the cleanup mark `JEVT-<pr>-MC<n>`, always the origin's, so cleanup never depends on later PRs |
+| `area`, `short_name` | the folder and file name, in words (see above) |
+| `feature`, `title` | as the analysis wrote them; `convert` links a later PR's case by these, wherever the file now lives |
 | `purpose` | one sentence on why the case exists (the risk or behaviour it guards, not its steps), right under `title`; `list` and the run summary show it under the title |
 | `source_case` | the manual case the goal was last drafted from, as the analysis emitted it |
 
@@ -56,19 +68,23 @@ case came from and its `status` (`draft`, `ready`, `skipped`):
 npm run list -- --pr 6800      # every case PR 6800 produced or touched: its file, then its title and purpose
 ```
 
-When a later PR's analysis has a case with the same `feature` and `title` as an existing one,
-`convert` does not write a second file: it appends `{pr, sha, case_id}` to the existing case's
+When a later PR's analysis has a case with the same `feature` and `title` as an existing one (in
+any area folder, so a refined area or short name does not break the link), `convert` does not write a
+second file: it appends `{pr, sha, case_id}` to the existing case's
 `meta.history` (case and must-fail copy) and leaves the refined goal alone. Re-converting a PR that is
 already in the history changes nothing. `--force` redrafts the existing case from the new PR's analysis
-(back to `draft`, origin and mark kept, the history entry gets `redrafted: true`); refine and mark it
-`ready` again before it runs.
+(back to `draft`, origin, mark, area and short name kept, the history entry gets `redrafted: true`);
+refine and mark it `ready` again before it runs. A redraft that becomes `skipped` deletes the old
+must-fail copy, and `validate` refuses a must-fail copy whose case is missing or has another status.
 
 ## Requirements
 
 - Node 20 or newer, then `npm ci`.
 - To **run** cases: a fleet box (fleet-dispatcher checked out, `FLEET_DIR` set) with the Jev and staging
-  login keys in SSM, and the `claude` CLI for the planner. `fleet-browser` gives a pooled headless Chrome.
-  `JEV_DRIVER` overrides the driver path (default `$FLEET_DIR/bin/fleet-jev-browser.sh`).
+  login keys in SSM, and the `claude` CLI for the planner. `run` leases a pooled headless Chrome per
+  case run itself (see Parallel runs). `JEV_DRIVER` overrides the driver path (default
+  `$FLEET_DIR/bin/fleet-jev-browser.sh`), `JEV_BROWSER_LEASE` the leasing command (default
+  `$FLEET_DIR/bin/fleet-browser.sh`).
 
 CI (`.github/workflows/validate.yml`) runs the unit tests and `validate` on every PR. It does **not**
 run cases against staging: the Jev driver, its keys and the staging login live on fleet boxes, not in
@@ -88,22 +104,49 @@ npm run convert -- --repo stpancras-presenter-app --pr 5600
 #    - set meta.status to "ready" on both files
 npm run validate
 
-# 3. Run them on staging (one pooled browser for the whole batch)
-fleet-browser run -- npm run jev -- --pr 5600 --out results
+# 3. Run them on staging (parallelism from jev-tests.config.json, a pooled browser per case run)
+npm run jev -- --pr 5600 --out results
 
 # 4. Clean up what the run created
 MARK=JEVT-5600 "$FLEET_DIR/bin/jev-browser/cleanup-staging.sh" <ISO start time> --delete
 ```
 
 `run` takes folders or files (default `cases`) and `--pr <N>` keeps only the cases that PR produced.
+A `--pr` that is not a number, or a selection with no case in it, exits 1 (`run: no cases selected`)
+instead of writing an empty summary.
 
 **Daily and regression runs: `--cases-only`.** The must-fail copy proves a check can fail; that is
 needed when a case is written or changed, not on every run. `--cases-only` runs each case alone and
 reports a pass as `pass-unchecked`. Run without it after adding or editing a case.
 
 ```bash
-fleet-browser run -- npm run jev -- --cases-only --out results     # every ready case, no must-fail copies
+npm run jev -- --cases-only --out results     # every ready case, no must-fail copies
 ```
+
+## Parallel runs
+
+Parallelism is one setting for the whole repo, in `jev-tests.config.json` at the root:
+
+```json
+{
+  "parallel": 3
+}
+```
+
+`parallel` (an integer from 1 to 8, default 3 when the file is absent; `validate` checks it) is how many
+area folders run at once:
+
+- Cases in **different** area folders run at the same time, up to `parallel`.
+- Cases inside **one** folder run one after another, each case straight before its must-fail copy:
+  they often change the same account setting on the one shared staging login.
+- Every case run gets its own pooled browser: `run` wraps each driver call in `fleet-browser run --`,
+  so at most `parallel` browsers are leased at once and each is released when its run ends. With
+  `parallel` 1 inside an outer `fleet-browser run -- npm run jev`, the outer browser is used instead.
+- Each run's driver output goes to `<run dir>/driver.log`; the console prints one `done` line per case
+  as it finishes, then the summary in file order (never completion order).
+
+`--parallel <N>` overrides the setting for one run only (for example `--parallel 1` while debugging a
+case); change the config file to change the normal behaviour.
 
 `run` writes `results/summary.md` and `results/summary.json`, one row per case, with its origin
 (`repo#pr MC-n`) and its purpose under the title:
@@ -150,5 +193,8 @@ MC-2 stays in the repo as `skipped` with that reason, so it is not silently drop
   second login; such cases are `skipped` with that reason.
 - **No teardown.** A case that changes an account-wide setting leaves it changed; restore it after the
   run (see CONVENTIONS.md, Shared account state).
+- **First run on a new box.** `fleet-jev-browser.sh` installs its node modules on first use; several
+  parallel runs starting on a box that never ran it can race that install. Run one case with
+  `--parallel 1` first on a fresh box.
 - **No file upload, no keyboard shortcuts.** The driver clicks, types, scrolls and reloads. A case that
   uploads a file or presses a hotkey stays `skipped`.

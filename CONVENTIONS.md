@@ -58,11 +58,21 @@ are unchanged since their last full run.
 
 ## Where a case lives (lint)
 
-- `cases/<repo>/<feature slug>/<case slug>.json`: the folder must be the slug of `meta.feature`, the
-  file name must be `<name>.json`, and only a must-fail copy's name ends in `.must-fail`.
+- `cases/<repo>/<area slug>/<short name slug>.json`: the folder must be the slug of `meta.area`, the
+  `name` and file name the slug of `meta.short_name` (`<name>.json`), and only a must-fail copy's name
+  ends in `.must-fail`.
+- `meta.area` is the product area in 1 or 2 words, `meta.short_name` the case in 2 to 4 words, each at
+  most 30 characters as a slug. Name what the case checks (`separate rows on`), not its steps; the full
+  wording stays in `title` and `purpose`. `convert` drafts both; refine them with the goal.
+- A must-fail copy sits beside its case with the same status; one whose case is missing or has
+  another status is refused.
 - `meta.history[0]` is the origin (`meta.pr`, `meta.sha`, `meta.case_id`), no PR appears twice, and the
   `mark` is `JEVT-<origin pr>-MC<origin n>`.
-- Moving a case to another feature: change `meta.feature` and move both files; `history` keeps the PRs.
+- Moving a case to another area or renaming it: change `meta.area` or `meta.short_name` and move both
+  files (and their `name`); `history` keeps the PRs, and `convert` still links later PRs by `feature`
+  and `title`.
+- Cases in one area folder run in order; different folders run in parallel (README, Parallel runs).
+  Put cases that touch the same account setting in the same area.
 
 ## Safety (lint)
 

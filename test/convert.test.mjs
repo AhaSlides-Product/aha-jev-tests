@@ -4,6 +4,8 @@ import { convertCases } from "../lib/convert.mjs";
 import { fromPr } from "../lib/run.mjs";
 import { lintCaseSet } from "../lib/validate.mjs";
 
+const errorsOf = (entries) => lintCaseSet(entries).filter((p) => p.level === "error");
+
 const context = { repo: "stpancras-presenter-app", pr: 1234, sha: "abc1234" };
 const automatable = {
   id: "MC-1", priority: "critical", feature: "Poll", title: "Voting updates the presenter count",
@@ -15,9 +17,9 @@ const human = { ...automatable, id: "MC-2", expected: null, needs_human: true, n
 test("a needs_human case is kept as a skipped file with its reason, not dropped", () => {
   const files = convertCases([automatable, human], context);
   assert.deepEqual(files.map((f) => f.path), [
-    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count.json",
-    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count.must-fail.json",
-    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter-count-2.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-presenter.must-fail.json",
+    "cases/stpancras-presenter-app/poll/voting-updates-the-2.json",
   ]);
   assert.equal(files[2].scenario.meta.status, "skipped");
   assert.equal(files[2].scenario.meta.skip_reason, "requires a real card charge");
@@ -79,4 +81,36 @@ test("--force redrafts a linked case from the new PR but keeps its origin and cl
 
 test("a feature with nothing to name a folder by is refused before any path is built", () => {
   assert.throws(() => convertCases([{ ...automatable, feature: "../.." }], context), /feature "..\/.." has no letters or digits/);
+});
+
+test("convert drafts a 1-2 word area folder and a 2-4 word file name of at most 30 characters, cut at a word boundary", () => {
+  const long = { ...automatable, feature: "Rating scale separate-rows layout (new, opt-in)", title: "With the setting on, each Rating scale statement gets its own row" };
+  const [caseFile] = convertCases([long, { ...long, id: "MC-2", title: "Present" }], context);
+  assert.equal(caseFile.path, "cases/stpancras-presenter-app/rating-scale/with-the-setting-on.json");
+  assert.deepEqual([caseFile.scenario.meta.area, caseFile.scenario.meta.short_name], ["rating scale", "with the setting on"]);
+  assert.equal(caseFile.scenario.meta.title, long.title);
+  const oneWord = convertCases([{ ...long, title: "Present" }], context)[0];
+  assert.equal(oneWord.path, "cases/stpancras-presenter-app/rating-scale/present-check.json");
+});
+
+test("a later PR still links by feature and title after the area and short name were refined and the files moved", () => {
+  const existing = asEntries(convertCases([automatable], context));
+  for (const e of existing) {
+    Object.assign(e.scenario.meta, { area: "voting", short_name: "presenter count" });
+    e.scenario.name = e.scenario.name.replace("voting-updates-the-presenter", "presenter-count");
+    e.file = e.file.replace("poll/voting-updates-the-presenter", "voting/presenter-count");
+  }
+  const files = convertCases([{ ...automatable, id: "MC-4" }], later, existing);
+  assert.deepEqual(files.map((f) => [f.path, f.action]), [
+    ["cases/stpancras-presenter-app/voting/presenter-count.json", "link"],
+    ["cases/stpancras-presenter-app/voting/presenter-count.must-fail.json", "link"],
+  ]);
+});
+
+test("a --force redraft to skipped removes the old must-fail copy, so no stale ready twin is left", () => {
+  const existing = asEntries(convertCases([automatable], context));
+  const files = convertCases([{ ...human, id: "MC-4" }], later, existing, { force: true });
+  assert.deepEqual(files.map((f) => [f.path, f.action]), [[existing[0].file, "redraft"], [existing[1].file, "remove"]]);
+  const left = asEntries(files.filter((f) => f.action !== "remove"));
+  assert.deepEqual(errorsOf(left), []);
 });

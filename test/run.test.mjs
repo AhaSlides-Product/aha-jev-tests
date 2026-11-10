@@ -42,10 +42,10 @@ test("a run that left no trace is an error, not a pass", () => {
   assert.equal(readTrace(mkdtempSync(join(tmpdir(), "jev-empty-"))).verdict, "error");
 });
 
-test("a driver that is missing or crashes before writing a trace is an error, never the previous run's pass", () => {
+test("a driver that is missing or crashes before writing a trace is an error, never the previous run's pass", async () => {
   for (const driver of ["/nonexistent/jev-driver", "/bin/false"]) {
     const dir = mkdtempSync(join(tmpdir(), "jev-stale-"));
     writeFileSync(join(dir, "trace.json"), JSON.stringify({ verdict: "pass", steps: [{ verdict: "pass", do: "a", actions: [] }] }));
-    assert.equal(runScenario("scenario.json", dir, { driver }).verdict, "error", driver);
+    assert.equal((await runScenario("scenario.json", dir, { driver })).verdict, "error", driver);
   }
 });
