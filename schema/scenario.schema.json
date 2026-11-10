@@ -1,0 +1,321 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/AhaSlides-Product/aha-jev-tests/schema/scenario.schema.json",
+  "title": "Jev scenario with aha-jev-tests metadata",
+  "description": "A Jev browser driver goal scenario (fleet-dispatcher bin/jev-browser/jev-browser.mjs). The driver ignores the `meta` block; aha-jev-tests uses it to trace a scenario back to the manual case it automates.",
+  "type": "object",
+  "required": [
+    "name",
+    "meta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.must-fail)?$",
+      "description": "The slug of meta.short_name, plus '.must-fail' on the must-fail copy. Matches the file name."
+    },
+    "auth": {
+      "enum": [
+        "ahaslides-staging"
+      ],
+      "description": "Login the driver sets before the first page load. Omit for an anonymous start."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",
+      "description": "Start page. Staging hosts only: the shared agent account must never touch production."
+    },
+    "load_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000
+    },
+    "settle_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "capture": {
+      "type": "object",
+      "description": "Values read off the page text by regex (first group), used as {key} in a tab's open URL.",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 40,
+      "description": "Plain-language goal. The planner turns it into steps; the last sentence is the one observable outcome to check."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "do": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tab": {
+            "type": "string"
+          },
+          "open": {
+            "type": "string",
+            "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",
+            "description": "Page this step navigates to first. Staging hosts only, like url and tabs.*.open."
+          },
+          "assert": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tabs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "who",
+          "open"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "who": {
+            "type": "string",
+            "minLength": 1
+          },
+          "open": {
+            "type": "string",
+            "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/"
+          }
+        }
+      }
+    },
+    "assert": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Page JavaScript returning true; replaces the model check on the final step."
+    },
+    "dismiss": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "status",
+        "kind",
+        "repo",
+        "pr",
+        "case_id",
+        "mark",
+        "area",
+        "short_name",
+        "feature",
+        "title",
+        "purpose",
+        "history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9]",
+          "description": "The product area in 1 or 2 words (for example 'rating scale'); its slug is the case's folder, at most 30 characters. convert drafts it from feature."
+        },
+        "short_name": {
+          "type": "string",
+          "pattern": "[A-Za-z0-9]",
+          "description": "The case in 2 to 4 words; its slug is the file name, at most 30 characters. convert drafts it from the first words of title; refine it with the goal. The full wording stays in title and purpose."
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "ready",
+            "skipped"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "case",
+            "must-fail"
+          ]
+        },
+        "repo": {
+          "enum": [
+            "stpancras-presenter-app",
+            "stpancras-audience-app"
+          ]
+        },
+        "pr": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The origin PR: the first one whose analysis produced this case."
+        },
+        "sha": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{7,40}$",
+          "description": "The head sha the origin PR's analysis read."
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^MC-[0-9]+$",
+          "description": "The case's id in the origin PR's analysis."
+        },
+        "mark": {
+          "type": "string",
+          "pattern": "^JEVT-[0-9]+-MC[0-9]+$",
+          "description": "Cleanup mark, tied to the origin PR: JEVT-<pr>-MC<n>."
+        },
+        "priority": {
+          "type": "string",
+          "description": "As the analysis wrote it (critical, normal; older comments also use high, medium)."
+        },
+        "feature": {
+          "type": "string",
+          "minLength": 1,
+          "description": "As the analysis wrote it; convert links a later PR's case into this one by feature and title.",
+          "pattern": "[A-Za-z0-9]"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[A-Za-z0-9]"
+        },
+        "purpose": {
+          "type": "string",
+          "pattern": "[A-Za-z]",
+          "description": "One sentence on why the case exists: the risk or behaviour it guards, not its steps. Shown under the title in list and the run summary. convert drafts a TODO; a ready case needs a real one."
+        },
+        "expected": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skip_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Every PR whose analysis produced this case, origin first. A later PR with the same feature and title is appended here instead of getting a new file.",
+          "items": {
+            "type": "object",
+            "required": [
+              "pr",
+              "sha",
+              "case_id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pr": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9a-f]{7,40}$"
+              },
+              "case_id": {
+                "type": "string",
+                "pattern": "^MC-[0-9]+$"
+              },
+              "redrafted": {
+                "const": true,
+                "description": "convert --force rewrote the goal from this PR's case."
+              }
+            }
+          }
+        },
+        "source_case": {
+          "type": "object",
+          "description": "The manual case the goal was last drafted from, exactly as the analysis emitted it: the origin's, unless a later convert --force redrafted it."
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "skipped"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "meta": {
+            "type": "object",
+            "required": [
+              "skip_reason"
+            ]
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "url"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "goal"
+            ]
+          },
+          {
+            "required": [
+              "steps"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

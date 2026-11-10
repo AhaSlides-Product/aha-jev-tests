@@ -1,0 +1,58 @@
+{
+  "name": "separate-rows-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this Account settings page. Scroll to 'Advanced settings'; in its Presenting group, turn on the switch 'Rating scale results in separate rows' (if it is already on, leave it on). Then go to the home page (the AhaSlides logo or 'Home' in the left menu) and click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Rating scale' slide. Type 'JEVT-6800-MC1 Rate the workshop' as its question. Give it exactly 3 statements: 'Content', 'Pace' and 'Speaker' (fill the statement boxes the slide already has and click the add-statement control for any missing one). Then check that the large slide preview in the editor shows the 3 statements as 3 separate rows, one per statement, each row with its own chart.",
+  "meta": {
+    "area": "rating scale",
+    "short_name": "separate rows on",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6800,
+    "sha": "1dab8a40f7075a0158bd5490400bb0ead1bb991f",
+    "case_id": "MC-1",
+    "mark": "JEVT-6800-MC1",
+    "priority": "normal",
+    "feature": "Rating scale separate-rows layout (new, opt-in)",
+    "title": "With the setting on, each Rating scale statement gets its own row with its own chart and average",
+    "purpose": "Proves the new opt-in layout really appears: with 'Rating scale results in separate rows' on, each statement gets its own row and chart instead of all statements sharing one chart.",
+    "expected": "The editor preview and the presenting screen each show 3 statement rows, every row with its own canvas chart and average badge, and a footer with the low and high labels; turning the setting off restores one shared chart canvas",
+    "history": [
+      {
+        "pr": 6800,
+        "sha": "1dab8a40f7075a0158bd5490400bb0ead1bb991f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Rating scale separate-rows layout (new, opt-in)",
+      "title": "With the setting on, each Rating scale statement gets its own row with its own chart and average",
+      "preconditions": "Any account on staging, a presentation with a Rating scale slide of 3 statements that already has audience votes",
+      "steps": [
+        "In the presenter app open My Profile > Advanced settings > Presenting",
+        "Turn on Rating scale results in separate rows",
+        "Open the presentation in the editor and select the Rating scale slide",
+        "Start presenting"
+      ],
+      "expected": "The editor preview and the presenting screen each show 3 statement rows, every row with its own canvas chart and average badge, and a footer with the low and high labels; turning the setting off restores one shared chart canvas",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const blocks = all(document, '[data-testid=scale-statement-rows]').filter((b) => b.getBoundingClientRect().width > 300); const labels = (b) => [...b.querySelectorAll('[data-testid=scale-statement-row]')].map((r) => r.textContent.trim()); return blocks.some((b) => { const l = labels(b); return l.length === 3 && ['Content', 'Pace', 'Speaker'].every((s) => l.includes(s)) && [...b.querySelectorAll('[data-testid=scale-statement-row] canvas')].length === 3; });"
+}
