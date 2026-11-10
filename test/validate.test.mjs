@@ -13,6 +13,7 @@ function readyPair(edit = () => {}) {
   entries[0].scenario.meta.status = "ready";
   entries[1].scenario.meta.status = "ready";
   entries[1].scenario.goal = entries[1].scenario.goal.replace(/TODO.*$/, "the home page is blank.");
+  for (const { scenario } of entries) scenario.meta.purpose = "Guards the home page loading.";
   edit(entries);
   return entries;
 }
@@ -30,6 +31,8 @@ test("each convention break is reported with its reason", () => {
     ["ready case without its must-fail", (e) => e.splice(1, 1), /needs a ready must-fail copy/],
     ["must-fail identical to the case", (e) => { e[1].scenario.goal = e[0].scenario.goal; }, /cannot fail/],
     ["ready must-fail still holding the TODO", (e) => { e[1].scenario.goal += " TODO"; }, /still contains a TODO/],
+    ["ready case still holding the TODO purpose", (e) => { e[0].scenario.meta.purpose = "TODO: say why"; }, /still has the TODO purpose/],
+    ["must-fail guarding a different purpose", (e) => { e[1].scenario.meta.purpose = "Something else."; }, /different meta\.purpose/],
     ["goal without the cleanup mark", (e) => { e[0].scenario.goal = e[0].scenario.goal.replace("JEVT-7-MC1", "X"); }, /never mentions the mark/],
     ["tab url with an uncaptured value", (e) => { e[0].scenario.tabs = { audience: { who: "x", open: "https://audience.dev.ahaslide.com/{code}" } }; }, /nothing captures 'code'/],
     ["step url with an uncaptured value", (e) => { e[0].scenario.steps = [{ do: "go", expect: "ok", open: "https://audience.dev.ahaslide.com/{code}" }]; }, /nothing captures 'code'/],

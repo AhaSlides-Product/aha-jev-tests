@@ -31,6 +31,14 @@ test("a converted case runs the case's steps under its cleanup mark and wires th
   assert.equal(scenario.tabs.audience.open, "https://audience.dev.ahaslide.com/{join}");
 });
 
+test("convert drafts a TODO purpose right under the title, the same on the case and its must-fail copy", () => {
+  const [caseFile, mustFail] = convertCases([automatable], context);
+  const keys = Object.keys(caseFile.scenario.meta);
+  assert.equal(keys[keys.indexOf("title") + 1], "purpose");
+  assert.match(caseFile.scenario.meta.purpose, /^TODO: .*the analysis expects: "the presenter shows 1 vote"$/);
+  assert.equal(mustFail.scenario.meta.purpose, caseFile.scenario.meta.purpose);
+});
+
 test("converter output validates with drafts flagged as warnings only", () => {
   const entries = convertCases([automatable, human], context).map(({ path, scenario }) => ({ file: path, scenario }));
   const problems = lintCaseSet(entries);

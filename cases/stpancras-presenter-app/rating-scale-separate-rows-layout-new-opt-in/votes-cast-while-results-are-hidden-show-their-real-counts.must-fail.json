@@ -32,6 +32,7 @@
     "priority": "normal",
     "feature": "Rating scale separate-rows layout (new, opt-in)",
     "title": "Votes cast while results are hidden show their real counts once results are revealed with the setting on",
+    "purpose": "Guards against lost votes in the separate-rows layout: ratings given while results are hidden must show their real averages once results are revealed, never 0 or an empty chart.",
     "expected": "Every row's average badge shows the rating just submitted, not 0, and its chart is drawn",
     "skip_reason": "Hide results needs a paid plan (plan benefit interactivePresentation.hideResults); the driver only logs in as the Free agent account, so step 12 cannot run (POC run 2026-11-09 failed there). Set to ready once the driver has a Pro login.",
     "history": [

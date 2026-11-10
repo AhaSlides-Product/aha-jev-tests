@@ -20,6 +20,7 @@ function caseRepo(dir) {
   ];
   for (const { path, scenario } of files) {
     scenario.meta.status = "ready";
+    scenario.meta.purpose = `Guards the ${scenario.meta.feature} count.`;
     scenario.goal = scenario.goal.replace(/TODO.*$/, "the home page is blank.");
     mkdirSync(join(dir, dirname(path)), { recursive: true });
     writeFileSync(join(dir, path), JSON.stringify(scenario));
@@ -38,7 +39,7 @@ function runCli(args) {
   const dir = caseRepo(mkdtempSync(join(tmpdir(), "jev-cli-")));
   spawnSync("node", [CLI, "run", ...args, "--out", join(dir, "out")], { cwd: dir, env: { ...process.env, JEV_DRIVER: passingDriver(dir) } });
   const ready = JSON.parse(readFileSync(join(dir, "out", "summary.json"), "utf8")).filter((r) => r.case_run);
-  return { ready, calls: readFileSync(join(dir, "calls"), "utf8").trim().split("\n") };
+  return { ready, markdown: readFileSync(join(dir, "out", "summary.md"), "utf8"), calls: readFileSync(join(dir, "calls"), "utf8").trim().split("\n") };
 }
 
 test("run --cases-only skips must-fail copies and reports pass-unchecked; the default still runs both", () => {
@@ -50,8 +51,14 @@ test("run --cases-only skips must-fail copies and reports pass-unchecked; the de
   assert.equal(both.calls.length, 2);
 });
 
+test("the run summary shows each case's purpose under its title", () => {
+  const { ready, markdown } = runCli(["--cases-only", "cases/stpancras-presenter-app/poll"]);
+  assert.equal(ready[0].purpose, "Guards the Poll count.");
+  assert.match(markdown, /\| Voting updates the count<br>Guards the Poll count\. \| pass-unchecked \|/);
+});
+
 test("list --pr names every case that PR produced and no other", () => {
   const cwd = caseRepo(mkdtempSync(join(tmpdir(), "jev-cli-")));
   const out = execFileSync("node", [CLI, "list", "--pr", "8"], { cwd, encoding: "utf8" });
-  assert.match(out, /^ready {4}cases\/stpancras-presenter-app\/quiz\/voting-updates-the-count\.json  \(stpancras-presenter-app #8 MC-1\)\nlist: 1 case\(s\)\n$/);
+  assert.match(out, /^ready {4}cases\/stpancras-presenter-app\/quiz\/voting-updates-the-count\.json  \(stpancras-presenter-app #8 MC-1\)\n {9}Voting updates the count\n {9}purpose: Guards the Quiz count\.\nlist: 1 case\(s\)\n$/);
 });

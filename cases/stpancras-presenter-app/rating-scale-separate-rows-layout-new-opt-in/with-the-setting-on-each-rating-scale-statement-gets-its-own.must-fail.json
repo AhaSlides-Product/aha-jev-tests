@@ -23,6 +23,7 @@
     "priority": "normal",
     "feature": "Rating scale separate-rows layout (new, opt-in)",
     "title": "With the setting on, each Rating scale statement gets its own row with its own chart and average",
+    "purpose": "Proves the new opt-in layout really appears: with 'Rating scale results in separate rows' on, each statement gets its own row and chart instead of all statements sharing one chart.",
     "expected": "The editor preview and the presenting screen each show 3 statement rows, every row with its own canvas chart and average badge, and a footer with the low and high labels; turning the setting off restores one shared chart canvas",
     "history": [
       {

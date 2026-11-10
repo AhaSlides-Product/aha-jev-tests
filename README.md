@@ -47,12 +47,13 @@ case came from and its `status` (`draft`, `ready`, `skipped`):
 | `repo`, `pr`, `sha`, `case_id` | the **origin**: the first PR whose analysis produced the case, its analysed head and its `MC-<n>` id |
 | `history` | every PR whose analysis produced this case, `{pr, sha, case_id}`, origin first |
 | `mark` | the cleanup mark `JEVT-<pr>-MC<n>`, always the origin's, so cleanup never depends on later PRs |
+| `purpose` | one sentence on why the case exists (the risk or behaviour it guards, not its steps), right under `title`; `list` and the run summary show it under the title |
 | `source_case` | the manual case the goal was last drafted from, as the analysis emitted it |
 
 ## Tracing a case back to its PR
 
 ```bash
-npm run list -- --pr 6800      # every case PR 6800 produced or touched, with its file
+npm run list -- --pr 6800      # every case PR 6800 produced or touched: its file, then its title and purpose
 ```
 
 When a later PR's analysis has a case with the same `feature` and `title` as an existing one,
@@ -83,6 +84,7 @@ npm run convert -- --repo stpancras-presenter-app --pr 5600
 # 2. Refine each draft against the product PR (see CONVENTIONS.md):
 #    - make the goal concrete and the final check observable; add an `assert` when the DOM shows it
 #    - replace the must-fail TODO with a wrong expectation (and a wrong assert)
+#    - replace the TODO meta.purpose with one sentence on why the case exists (same on both files)
 #    - set meta.status to "ready" on both files
 npm run validate
 
@@ -104,7 +106,7 @@ fleet-browser run -- npm run jev -- --cases-only --out results     # every ready
 ```
 
 `run` writes `results/summary.md` and `results/summary.json`, one row per case, with its origin
-(`repo#pr MC-n`):
+(`repo#pr MC-n`) and its purpose under the title:
 
 | outcome | meaning |
 |---|---|

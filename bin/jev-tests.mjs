@@ -87,9 +87,14 @@ function prList(meta) {
   return meta.history.map((h) => `#${h.pr} ${h.case_id}`).join(", ");
 }
 
+function listEntry(file, meta) {
+  const indent = " ".repeat(9);
+  return `${meta.status.padEnd(8)} ${file}  (${meta.repo} ${prList(meta)})\n${indent}${meta.title}\n${indent}purpose: ${meta.purpose}`;
+}
+
 function list(args) {
   const cases = selectEntries(args).filter((e) => e.scenario.meta.kind === "case");
-  for (const { file, scenario } of cases) console.log(`${scenario.meta.status.padEnd(8)} ${file}  (${scenario.meta.repo} ${prList(scenario.meta)})`);
+  for (const { file, scenario } of cases) console.log(listEntry(file, scenario.meta));
   console.log(`list: ${cases.length} case(s)`);
   return 0;
 }
@@ -112,7 +117,7 @@ function runPair(entry, mustFail, dir, { mode, casesOnly }) {
 
 function caseRow(entry, mustFail, outRoot, options) {
   const { meta } = entry.scenario;
-  const row = { case: `${basename(dirname(entry.file))}/${entry.scenario.name}`, origin: `${meta.repo}#${meta.pr} ${meta.case_id}`, prs: meta.history.map((h) => h.pr), title: meta.title, file: entry.file };
+  const row = { case: `${basename(dirname(entry.file))}/${entry.scenario.name}`, origin: `${meta.repo}#${meta.pr} ${meta.case_id}`, prs: meta.history.map((h) => h.pr), title: meta.title, purpose: meta.purpose, file: entry.file };
   if (meta.status !== "ready") return { ...row, outcome: meta.status, reason: meta.skip_reason ?? "draft, not run" };
   return { ...row, ...runPair(entry, mustFail, join(outRoot, meta.repo, basename(dirname(entry.file))), options) };
 }

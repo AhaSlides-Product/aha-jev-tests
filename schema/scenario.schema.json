@@ -144,6 +144,7 @@
         "mark",
         "feature",
         "title",
+        "purpose",
         "history"
       ],
       "additionalProperties": false,
@@ -204,6 +205,11 @@
           "type": "string",
           "minLength": 1,
           "pattern": "[A-Za-z0-9]"
+        },
+        "purpose": {
+          "type": "string",
+          "pattern": "[A-Za-z]",
+          "description": "One sentence on why the case exists: the risk or behaviour it guards, not its steps. Shown under the title in list and the run summary. convert drafts a TODO; a ready case needs a real one."
         },
         "expected": {
           "type": [

@@ -19,6 +19,13 @@ The verdict is `pass`, `fail` or `needs-claude`. `needs-claude` is **not** a res
 finish (the goal did not match the page, or a click timed out). Read that step in `trace.json`, fix the
 goal or rerun; never report it as a product failure.
 
+## Writing a purpose (lint)
+
+`meta.purpose` sits right under `meta.title`: one sentence on **why** the case exists, the risk or
+behaviour it guards, in plain words ("Guards against lost votes when results are revealed"), never
+its steps. `convert` drafts a TODO; a `ready` case with the TODO is refused, and the must-fail copy
+carries the same purpose as its case.
+
 ## Writing a goal
 
 - **One observable outcome per case.** The goal ends with exactly one `Then check that ...` sentence: a
