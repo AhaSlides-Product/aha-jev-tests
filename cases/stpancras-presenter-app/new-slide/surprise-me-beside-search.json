@@ -1,0 +1,44 @@
+{
+  "name": "surprise-me-beside-search",
+  "meta": {
+    "area": "new slide",
+    "short_name": "surprise me beside search",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6865,
+    "sha": "69a035a568f1e62919043dfc416c6e9c7623e054",
+    "case_id": "MC-1",
+    "mark": "JEVT-6865-MC1",
+    "priority": "critical",
+    "feature": "New slide picker",
+    "title": "Surprise me sits beside picker search",
+    "purpose": "Guards where the one-slide action sits in the full-screen picker.",
+    "expected": "Surprise me button shows next to the search field, not in the right-panel dropdown",
+    "history": [
+      {
+        "pr": 6865,
+        "sha": "69a035a568f1e62919043dfc416c6e9c7623e054",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Superseded: PR 6881 renamed Surprise me to Pick for me and moved it inside the search field; that placement is covered by pick-for/pick-for-me-inside.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "New slide picker",
+      "title": "Surprise me sits beside picker search",
+      "preconditions": "PRE-291-generate-one-slide-cta ON for the tester, wide window",
+      "steps": [
+        "Open a presentation",
+        "Click New slide"
+      ],
+      "expected": "Surprise me button shows next to the search field, not in the right-panel dropdown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The flag is OFF in every environment, so it needs the flag turned on for the tester first"
+    }
+  }
+}

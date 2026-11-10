@@ -1,0 +1,45 @@
+{
+  "name": "search-reaches-members",
+  "meta": {
+    "area": "team page",
+    "short_name": "search reaches members",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6871,
+    "sha": "4d39829d5fbb6c1f730da2d3dcd06560019e4428",
+    "case_id": "MC-3",
+    "mark": "JEVT-6871-MC3",
+    "priority": "critical",
+    "feature": "Team page embed (Members tab)",
+    "title": "Setting reaches the Team page",
+    "purpose": "Guards that the Member search setting reaches the Team page embed: the search box shows above the Members list when on and goes when off, without a reload.",
+    "expected": "Search box appears above the Members list when on and is gone when off, without a reload after a policy change",
+    "history": [
+      {
+        "pr": 6871,
+        "sha": "4d39829d5fbb6c1f730da2d3dcd06560019e4428",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Team page embed (Members tab)",
+      "title": "Setting reaches the Team page",
+      "preconditions": "Owner on a team, aha-team-management PR #104 live",
+      "steps": [
+        "Turn the switch on (or set the team policy to Always on)",
+        "Open the Team page, Members tab",
+        "Turn the switch off"
+      ],
+      "expected": "Search box appears above the Members list when on and is gone when off, without a reload after a policy change",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team owner on a paid team with the aha-team-management embed; the staging login is a Free account"
+  }
+}

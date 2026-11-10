@@ -1,0 +1,44 @@
+{
+  "name": "create-tile-returns",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "create tile returns",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6873,
+    "sha": "8994fa531c9f5dee7d67d53f548ae7993f2b5583",
+    "case_id": "MC-3",
+    "mark": "JEVT-6873-MC3",
+    "priority": "high",
+    "feature": "Brand kit create tile",
+    "title": "Create tile returns once a theme exists",
+    "purpose": "Guards the inline create tile: once a brand theme exists the Brand kit tab must list it with the create tile and no empty state.",
+    "expected": "The brand theme is listed with the inline create tile and the empty state is not shown",
+    "history": [
+      {
+        "pr": 6873,
+        "sha": "8994fa531c9f5dee7d67d53f548ae7993f2b5583",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "high",
+      "feature": "Brand kit create tile",
+      "title": "Create tile returns once a theme exists",
+      "preconditions": "Brand kit enabled, one brand theme just created, editor reloaded",
+      "steps": [
+        "Open Design > Themes",
+        "Open the Brand kit tab"
+      ],
+      "expected": "The brand theme is listed with the inline create tile and the empty state is not shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a saved brand theme, which changes the shared staging account for good (no teardown, no delete) and would break the zero-theme precondition of the empty-state cases"
+  }
+}

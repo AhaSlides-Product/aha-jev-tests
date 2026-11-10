@@ -1,0 +1,57 @@
+{
+  "name": "pick-for-me-inside",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-291-generate-one-slide-cta:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6881-MC1 Pick for me' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open yet, click 'New slide' to open it. Then check that the action 'Pick for me' (sparkle icon plus label) sits inside the right end of the 'Search slide types' field.",
+  "meta": {
+    "area": "pick for",
+    "short_name": "pick for me inside",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6881,
+    "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
+    "case_id": "MC-1",
+    "mark": "JEVT-6881-MC1",
+    "priority": "critical",
+    "feature": "Pick for me action",
+    "title": "Pick for me inside the search field",
+    "purpose": "Guards the new Pick for me action sitting inside the slide type search field instead of beside it, so typed text and the clear button are not covered.",
+    "expected": "Tertiary sparkle action with label sits inside the field; click creates a slide and closes the picker",
+    "history": [
+      {
+        "pr": 6881,
+        "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pick for me action",
+      "title": "Pick for me inside the search field",
+      "preconditions": "Staging, ?unleashOverride=PRE-291-generate-one-slide-cta:treatment, an open presentation",
+      "steps": [
+        "Open the full-screen slide type picker",
+        "Look at the right end of the Search slide types field",
+        "Click Pick for me"
+      ],
+      "expected": "Tertiary sparkle action with label sits inside the field; click creates a slide and closes the picker",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const inputs = all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return inputs.some((i) => { const host = i.getRootNode().host || i; const hr = host.getBoundingClientRect(); return all(document, '[data-testid=slide-type-search-surprise-me-button]').some((b) => { const r = b.getBoundingClientRect(); return vis(b) && b.textContent.trim() === 'Pick for me' && r.left >= hr.left && r.right <= hr.right && r.top >= hr.top && r.bottom <= hr.bottom; }); });"
+}

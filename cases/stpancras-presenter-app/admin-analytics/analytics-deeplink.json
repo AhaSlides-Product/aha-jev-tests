@@ -1,0 +1,44 @@
+{
+  "name": "analytics-deeplink",
+  "meta": {
+    "area": "admin analytics",
+    "short_name": "analytics deeplink",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6905,
+    "sha": "eae2dff7a70e22710dd5b33bb907d35470474188",
+    "case_id": "MC-2",
+    "mark": "JEVT-6905-MC2",
+    "priority": "medium",
+    "feature": "Admin analytics page",
+    "title": "Team analytics deeplink and member fallback",
+    "purpose": "Guards the Get your team analytics deeplink: the owner gets the request box, a plain member gets the page with no box.",
+    "expected": "Owner sees the Get your team analytics box; member sees the page load with no box",
+    "history": [
+      {
+        "pr": 6905,
+        "sha": "eae2dff7a70e22710dd5b33bb907d35470474188",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "medium",
+      "feature": "Admin analytics page",
+      "title": "Team analytics deeplink and member fallback",
+      "preconditions": "Paid team owner and a plain member; flag on; team without Streamlit analytics",
+      "steps": [
+        "Open the Admin analytics URL with ?open=team-analytics as the owner",
+        "Repeat as the member"
+      ],
+      "expected": "Owner sees the Get your team analytics box; member sees the page load with no box",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a paid team owner and a second plain-member login; the staging login is a Free account and the driver keeps one login"
+  }
+}

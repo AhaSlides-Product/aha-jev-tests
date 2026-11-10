@@ -1,0 +1,45 @@
+{
+  "name": "default-palette",
+  "meta": {
+    "area": "create theme",
+    "short_name": "default palette",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6894,
+    "sha": "8686b0427f84c635251b2a13ae515f4e5b00af91",
+    "case_id": "MC-1",
+    "mark": "JEVT-6894-MC1",
+    "priority": "critical",
+    "feature": "Create theme default palette",
+    "title": "Creating a theme from a brand kit with no colours pre-selects an official palette in Visualisation colours",
+    "purpose": "Guards the new-theme default: a theme made from a Brand kit with no colours must pre-select an official palette in Visualisation colours, not an empty select.",
+    "expected": "the Visualisation colours select shows a palette name, not an empty value",
+    "history": [
+      {
+        "pr": 6894,
+        "sha": "8686b0427f84c635251b2a13ae515f4e5b00af91",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Create theme default palette",
+      "title": "Creating a theme from a brand kit with no colours pre-selects an official palette in Visualisation colours",
+      "preconditions": "Pro account, Brand kit with no colours saved, PR sandbox opened with ?unleashOverride=release-brand-kit:on,PRO45-24-release-theme-panel-tabs:on",
+      "steps": [
+        "Open a presentation in the editor and open the Theme panel",
+        "Open the Brand tab and click Create theme",
+        "Open the Visualisation colours select"
+      ],
+      "expected": "the Visualisation colours select shows a palette name, not an empty value",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Pro account (Brand kit editing is paid; the staging login is a Free account) with a Brand kit that has no colours saved"
+  }
+}

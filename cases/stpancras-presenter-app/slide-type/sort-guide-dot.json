@@ -1,0 +1,57 @@
+{
+  "name": "sort-guide-dot",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=FEON-116-slide-picker-sort-guide:on,SLPL-1078-slide-type-picker-sort:on,scalable-slide-type-picker:off,release-data-driven-slide-picker:data-driven",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6902-MC1 sort dot' into the name box and press Enter. Click 'New slide' to open the slide type picker (if a picker is already open, use it). Then check that the 'Sort' button in the picker header shows a small release guide dot on its corner.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "sort guide dot",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6902,
+    "sha": "3f3aa27f419d7d21874433e84bbf0b396f76dbc1",
+    "case_id": "MC-1",
+    "mark": "JEVT-6902-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker Sort button",
+    "title": "Guide dot shows on the Sort button",
+    "purpose": "Guards the release-guide dot appearing on the picker Sort button when the guide flag is on, so users notice the new sort option.",
+    "expected": "an element of the release guide dot is visible inside the [data-testid=ddp-sort-button] button, and hovering it shows no tooltip",
+    "history": [
+      {
+        "pr": 6902,
+        "sha": "3f3aa27f419d7d21874433e84bbf0b396f76dbc1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker Sort button",
+      "title": "Guide dot shows on the Sort button",
+      "preconditions": "Sandbox or staging, FEON-116-slide-picker-sort-guide, SLPL-1078-slide-type-picker-sort and the data-driven picker on for the account",
+      "steps": [
+        "Open a presentation and click New slide",
+        "Look at the Sort button in the picker header"
+      ],
+      "expected": "an element of the release guide dot is visible inside the [data-testid=ddp-sort-button] button, and hovering it shows no tooltip",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not seeable on staging: the Sort button with the guide dot exists only in the data-driven slide picker, and staging still serves the redesigned full-screen picker even with the override scalable-slide-type-picker:off."
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const pickBtn = () => all(document, '[data-testid=slide-type-search-surprise-me-button]').filter(vis); const search = () => all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); const sort = () => all(document, '[data-testid=ddp-sort-button]').filter(vis); const dot = () => sort().flatMap((s) => [...s.querySelectorAll('[class*=release-guide]')]).filter(vis); return sort().length > 0 && dot().length > 0;"
+}

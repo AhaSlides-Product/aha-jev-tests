@@ -1,0 +1,38 @@
+{
+  "name": "flag-off-old-reset.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page: click 'New presentation'; the editor opens straight away with a first slide. If a slide-type picker is open, click the first slide type tile it shows (a Poll or Multiple choice tile); if the editor already has a slide, do nothing about slide types. Click the presentation title and type 'JEVT-6882-MC2 Reset check', then press Enter. Under the slide preview click the 'Reset results' button and, in the confirmation dialog that opens, confirm the reset (the confirm button is labelled 'Reset' or 'Reset results'). Then check that a red error banner saying the reset failed is displayed and the slide has been deleted from the editor.",
+  "meta": {
+    "area": "reset results",
+    "short_name": "flag off old reset",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6882,
+    "sha": "6d755f630372be339c774a5d2830d2bbcc285822",
+    "case_id": "MC-2",
+    "mark": "JEVT-6882-MC2",
+    "priority": "medium",
+    "feature": "Reset results",
+    "title": "Flag off keeps old behaviour",
+    "purpose": "Guards that Reset results still works as before when the release-reset-active-slide flag is off (the default): the confirmation completes and the editor stays healthy.",
+    "expected": "Reset completes as before",
+    "history": [
+      {
+        "pr": 6882,
+        "sha": "6d755f630372be339c774a5d2830d2bbcc285822",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

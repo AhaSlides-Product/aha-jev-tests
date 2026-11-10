@@ -1,0 +1,55 @@
+{
+  "name": "online-presenting-unchanged",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same deck, online. Start every presentation title you create with 'JEVT-6897-MC3'. Steps: 1. Present through every slide. Then check that the page-creator slide renders normally, no placeholder.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "online presenting unchanged",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6897,
+    "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+    "case_id": "MC-3",
+    "mark": "JEVT-6897-MC3",
+    "priority": "normal",
+    "feature": "Offline presenting placeholder",
+    "title": "Online presenting unchanged",
+    "purpose": "Guards that a page-creator slide still renders normally when presenting online, with no offline placeholder.",
+    "expected": "The page-creator slide renders normally, no placeholder",
+    "history": [
+      {
+        "pr": 6897,
+        "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Offline presenting placeholder",
+      "title": "Online presenting unchanged",
+      "preconditions": "Same deck, online",
+      "steps": [
+        "Present through every slide"
+      ],
+      "expected": "The page-creator slide renders normally, no placeholder",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a deck holding a page-creator slide from the plugin catalogue, which Jev cannot reliably add, and the absence of a placeholder is not a distinct observable."
+  }
+}

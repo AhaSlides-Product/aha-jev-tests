@@ -1,0 +1,56 @@
+{
+  "name": "sandbox-deploy-still-works",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: This PR's sandbox run. Start every presentation title you create with 'JEVT-1171-MC1'. Steps: 1. Open the sandbox run. 2. Check the deploy and comment jobs. Then check that both jobs green, sandbox comment posted with a working link.",
+  "meta": {
+    "area": "pr sandbox",
+    "short_name": "sandbox deploy still works",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1171,
+    "sha": "00fbf904e60c6299dc9012f592ab6b7babaa409d",
+    "case_id": "MC-1",
+    "mark": "JEVT-1171-MC1",
+    "priority": "medium",
+    "feature": "PR sandbox deploy and PR comment",
+    "title": "Sandbox deploy still works",
+    "purpose": "Guards the PR sandbox deploy and its PR comment so reviewers keep a working preview link.",
+    "expected": "Both jobs green, sandbox comment posted with a working link",
+    "history": [
+      {
+        "pr": 1171,
+        "sha": "00fbf904e60c6299dc9012f592ab6b7babaa409d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "medium",
+      "feature": "PR sandbox deploy and PR comment",
+      "title": "Sandbox deploy still works",
+      "preconditions": "This PR's sandbox run",
+      "steps": [
+        "Open the sandbox run",
+        "Check the deploy and comment jobs"
+      ],
+      "expected": "Both jobs green, sandbox comment posted with a working link",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A CI workflow run and a GitHub PR comment; there is no staging UI Jev can observe."
+  }
+}

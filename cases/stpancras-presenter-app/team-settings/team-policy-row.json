@@ -1,0 +1,44 @@
+{
+  "name": "team-policy-row",
+  "meta": {
+    "area": "team settings",
+    "short_name": "team policy row",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6871,
+    "sha": "4d39829d5fbb6c1f730da2d3dcd06560019e4428",
+    "case_id": "MC-2",
+    "mark": "JEVT-6871-MC2",
+    "priority": "high",
+    "feature": "Team settings > Advanced settings",
+    "title": "Team policy row",
+    "purpose": "Guards the new team policy row for Member search on the Team page: five policies, default Member choice.",
+    "expected": "Same row with the five team policies, default \"Member choice\"",
+    "history": [
+      {
+        "pr": 6871,
+        "sha": "4d39829d5fbb6c1f730da2d3dcd06560019e4428",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Team settings > Advanced settings",
+      "title": "Team policy row",
+      "preconditions": "Team owner or admin on a paid team",
+      "steps": [
+        "Open Team settings",
+        "Open Advanced settings"
+      ],
+      "expected": "Same row with the five team policies, default \"Member choice\"",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team owner or admin on a paid team; the staging login is a Free account without team policies"
+  }
+}

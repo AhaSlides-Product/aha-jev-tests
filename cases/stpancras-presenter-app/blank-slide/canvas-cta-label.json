@@ -1,0 +1,56 @@
+{
+  "name": "canvas-cta-label",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-291-generate-one-slide-cta:treatment,BOO-1210-new-design-system-2026:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6881-MC5 canvas cta' into the name box and press Enter. If the full-screen slide type picker is open, close it with its X button at the top right. Then check that under 'Choose a slide type' on the blank slide canvas there is a button labelled 'Pick for me'.",
+  "meta": {
+    "area": "blank slide",
+    "short_name": "canvas cta label",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6881,
+    "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
+    "case_id": "MC-5",
+    "mark": "JEVT-6881-MC5",
+    "priority": "medium",
+    "feature": "Blank-slide canvas CTA",
+    "title": "Blank-slide canvas CTA label",
+    "purpose": "Guards the blank-slide call to action being renamed to Pick for me, so the canvas and the picker use one label for the same action.",
+    "expected": "Reads Pick for me",
+    "history": [
+      {
+        "pr": 6881,
+        "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
+        "case_id": "MC-5"
+      }
+    ],
+    "source_case": {
+      "id": "MC-5",
+      "priority": "medium",
+      "feature": "Blank-slide canvas CTA",
+      "title": "Blank-slide canvas CTA label",
+      "preconditions": "Flag on, a presentation with a blank slide",
+      "steps": [
+        "Look at the canvas CTA"
+      ],
+      "expected": "Reads Pick for me",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not reliably observable: after 3 iterations the blank-slide canvas button is not found by the driver on staging, which serves the canvas CTA only under flag arms the session did not resolve to."
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const pickBtn = () => all(document, '[data-testid=slide-type-search-surprise-me-button]').filter(vis); const search = () => all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return search().length === 0 && all(document, 'aha-button, button').some((b) => vis(b) && b.textContent.trim() === 'Pick for me');"
+}

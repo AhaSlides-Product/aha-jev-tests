@@ -1,0 +1,57 @@
+{
+  "name": "native-slides-unaffected",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same deck. Start every presentation title you create with 'JEVT-6897-MC2'. Steps: 1. While offline, move to a poll slide. 2. Move to a quiz slide. 3. Move to a content slide. Then check that native slides render normally, no placeholder.",
+  "meta": {
+    "area": "native slide",
+    "short_name": "native slides unaffected",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6897,
+    "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+    "case_id": "MC-2",
+    "mark": "JEVT-6897-MC2",
+    "priority": "high",
+    "feature": "Native slide types while offline",
+    "title": "Native slides unaffected offline",
+    "purpose": "Guards that native slide types such as polls and quizzes still render normally when presenting offline.",
+    "expected": "Native slides render normally, no placeholder",
+    "history": [
+      {
+        "pr": 6897,
+        "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Native slide types while offline",
+      "title": "Native slides unaffected offline",
+      "preconditions": "Same deck",
+      "steps": [
+        "While offline, move to a poll slide",
+        "Move to a quiz slide",
+        "Move to a content slide"
+      ],
+      "expected": "Native slides render normally, no placeholder",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser to go offline mid-presentation and an offline-presenting account setting; the driver cannot toggle the network."
+  }
+}

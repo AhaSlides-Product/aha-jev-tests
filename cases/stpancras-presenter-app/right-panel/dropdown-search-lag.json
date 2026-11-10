@@ -1,0 +1,46 @@
+{
+  "name": "dropdown-search-lag",
+  "meta": {
+    "area": "right panel",
+    "short_name": "dropdown search lag",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6899,
+    "sha": "571ced4e4cd99fd9393a52bd10c3d8f1ef75e7c1",
+    "case_id": "MC-1",
+    "mark": "JEVT-6899-MC1",
+    "priority": "critical",
+    "feature": "Right-panel slide type dropdown search",
+    "title": "Search no longer lags while typing",
+    "purpose": "Guards the slide type dropdown search not lagging while the user types.",
+    "expected": "Typed letters appear instantly; list filters about 250 ms after the last key; clear empties the box and shows the full list again",
+    "history": [
+      {
+        "pr": 6899,
+        "sha": "571ced4e4cd99fd9393a52bd10c3d8f1ef75e7c1",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs human: input lag is a perceived-responsiveness judgement that the DOM cannot confirm.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Right-panel slide type dropdown search",
+      "title": "Search no longer lags while typing",
+      "preconditions": "Presenter account on the PR sandbox with the V2 dropdown on; a presentation open in the editor",
+      "steps": [
+        "Select a slide and open the right panel",
+        "Open the slide type dropdown",
+        "Type \"quiz\" quickly, then pause",
+        "Clear the box with the x button"
+      ],
+      "expected": "Typed letters appear instantly; list filters about 250 ms after the last key; clear empties the box and shows the full list again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Input lag is a perceived-responsiveness judgement that the DOM cannot confirm"
+    }
+  }
+}

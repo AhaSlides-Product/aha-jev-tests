@@ -1,0 +1,65 @@
+{
+  "name": "vote-ping-failure-hidden",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: MC-1 setup, with vote-ping blocked in DevTools. Start every presentation title you create with 'JEVT-6895-MC3'. Steps: 1. Rate a slide type. 2. Watch the UI. Then check that vote still saves, no error toast; the failure is reported to Sentry only.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "vote ping failure hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6895,
+    "sha": "08443f75c1a7f2013e21bec8889a14436fcfaadb",
+    "case_id": "MC-3",
+    "mark": "JEVT-6895-MC3",
+    "priority": "medium",
+    "feature": "Slide type rating vote (community forum)",
+    "title": "Ping failure is invisible to the presenter",
+    "purpose": "Guards a failed community vote ping staying invisible to the presenter while the vote still saves.",
+    "expected": "Vote still saves, no error toast; the failure is reported to Sentry only",
+    "history": [
+      {
+        "pr": 6895,
+        "sha": "08443f75c1a7f2013e21bec8889a14436fcfaadb",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "medium",
+      "feature": "Slide type rating vote (community forum)",
+      "title": "Ping failure is invisible to the presenter",
+      "preconditions": "MC-1 setup, with vote-ping blocked in DevTools",
+      "steps": [
+        "Rate a slide type",
+        "Watch the UI"
+      ],
+      "expected": "Vote still saves, no error toast; the failure is reported to Sentry only",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not observable: it needs the vote-ping request blocked in DevTools and the failure is reported to Sentry only, neither of which the Jev driver can do or read."
+  }
+}

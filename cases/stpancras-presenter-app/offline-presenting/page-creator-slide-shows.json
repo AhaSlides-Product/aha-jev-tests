@@ -1,0 +1,57 @@
+{
+  "name": "page-creator-slide-shows",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account with offline presenting enabled; deck with a page-creator slide and a native slide. Start every presentation title you create with 'JEVT-6897-MC1'. Steps: 1. Start presenting. 2. Go offline. 3. Move to the page-creator slide. Then check that the \"unavailable offline\" placeholder shows instead of a blank or broken slide.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "page creator slide shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6897,
+    "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+    "case_id": "MC-1",
+    "mark": "JEVT-6897-MC1",
+    "priority": "critical",
+    "feature": "Offline presenting placeholder",
+    "title": "Page-creator slide shows placeholder offline",
+    "purpose": "Guards against a blank slide when a page-creator slide is reached while presenting offline, by showing an unavailable-offline placeholder.",
+    "expected": "The \"unavailable offline\" placeholder shows instead of a blank or broken slide",
+    "history": [
+      {
+        "pr": 6897,
+        "sha": "ad18c6b8ced983900cd4cbe758e7947f2986a63f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Offline presenting placeholder",
+      "title": "Page-creator slide shows placeholder offline",
+      "preconditions": "Account with offline presenting enabled; deck with a page-creator slide and a native slide",
+      "steps": [
+        "Start presenting",
+        "Go offline",
+        "Move to the page-creator slide"
+      ],
+      "expected": "The \"unavailable offline\" placeholder shows instead of a blank or broken slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser to go offline mid-presentation and a page-creator slide; the driver cannot toggle the network."
+  }
+}

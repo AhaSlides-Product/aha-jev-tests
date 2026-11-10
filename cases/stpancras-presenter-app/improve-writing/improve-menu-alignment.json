@@ -1,0 +1,45 @@
+{
+  "name": "improve-menu-alignment",
+  "meta": {
+    "area": "improve writing",
+    "short_name": "improve menu alignment",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6876,
+    "sha": "a9f3b66344ff02da83d04c045f646d5d1fa66365",
+    "case_id": "MC-3",
+    "mark": "JEVT-6876-MC3",
+    "priority": "medium",
+    "feature": "Improve writing dropdown",
+    "title": "Improve menu lines up with the toolbar edge",
+    "purpose": "Guards the Improve writing dropdown panel lining up with the toolbar's left edge.",
+    "expected": "The panel's left edge lines up with the toolbar's left edge in both; items still clickable",
+    "history": [
+      {
+        "pr": 6876,
+        "sha": "a9f3b66344ff02da83d04c045f646d5d1fa66365",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs human: edge alignment is a pixel-level visual judgement, and it needs a text element plus the AI toolbar.",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "medium",
+      "feature": "Improve writing dropdown",
+      "title": "Improve menu lines up with the toolbar edge",
+      "preconditions": "Same, on a slide with a text element, AI on",
+      "steps": [
+        "Select the text",
+        "Open the Improve dropdown in the freestyle toolbar",
+        "Open it again in the PPT toolbar"
+      ],
+      "expected": "The panel's left edge lines up with the toolbar's left edge in both; items still clickable",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Edge alignment is a visual pixel judgement"
+    }
+  }
+}

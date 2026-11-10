@@ -1,0 +1,57 @@
+{
+  "name": "success-page-loads-after",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account on the PR sandbox, Stripe test card. Start every presentation title you create with 'JEVT-6874-MC1'. Steps: 1. Open Upgrade and pick Pro monthly. 2. Pay with the Stripe test card. 3. Wait for the redirect to /upgrade/checkout-success. Then check that the Checkout Success page renders with its normal content, no blank page or chunk-load error in the console.",
+  "meta": {
+    "area": "post checkout",
+    "short_name": "success page loads after",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6874,
+    "sha": "8e863ab8d7b1f7217f065b129eefa201246a49f5",
+    "case_id": "MC-1",
+    "mark": "JEVT-6874-MC1",
+    "priority": "high",
+    "feature": "Post-checkout success page",
+    "title": "Success page loads after upgrade",
+    "purpose": "Guards that the checkout success page renders after an upgrade rather than blank or with a chunk-load error.",
+    "expected": "The Checkout Success page renders with its normal content, no blank page or chunk-load error in the console",
+    "history": [
+      {
+        "pr": 6874,
+        "sha": "8e863ab8d7b1f7217f065b129eefa201246a49f5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Post-checkout success page",
+      "title": "Success page loads after upgrade",
+      "preconditions": "Free account on the PR sandbox, Stripe test card",
+      "steps": [
+        "Open Upgrade and pick Pro monthly",
+        "Pay with the Stripe test card",
+        "Wait for the redirect to /upgrade/checkout-success"
+      ],
+      "expected": "The Checkout Success page renders with its normal content, no blank page or chunk-load error in the console",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a real Stripe payment with a test card and a paid-plan upgrade on the shared Free login, plus a console check."
+  }
+}

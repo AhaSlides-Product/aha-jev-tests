@@ -1,0 +1,58 @@
+{
+  "name": "overlay-keeps-query",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click the profile menu (your avatar, top right) and click 'AI impact'. An overlay opens that embeds the AI usage page in an iframe. Create nothing; if a presentation is ever created, start its title with 'JEVT-6880-MC1'. Then check that the overlay iframe loads the address with the path '/ai-usage/' and the query 'embed=1&scope=me', and that the overlay is not blank.",
+  "meta": {
+    "area": "ai impact",
+    "short_name": "overlay keeps query",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6880,
+    "sha": "e2cb28db987a8fc66697458954f9a71502917f2c",
+    "case_id": "MC-1",
+    "mark": "JEVT-6880-MC1",
+    "priority": "P2",
+    "feature": "AI impact overlay",
+    "title": "AI impact overlay keeps its query",
+    "purpose": "Guards against the AI impact overlay opening on a redirecting address that drops its query, which would leave it blank or on the wrong view.",
+    "expected": "The overlay iframe request goes to /ai-usage/?embed=1&scope=me&source=... with no redirect that drops the query, and the overlay renders its content instead of a blank or error frame",
+    "history": [
+      {
+        "pr": 6880,
+        "sha": "e2cb28db987a8fc66697458954f9a71502917f2c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "P2",
+      "feature": "AI impact overlay",
+      "title": "AI impact overlay keeps its query",
+      "preconditions": "Logged-in presenter account with AI impact available, on the PR sandbox",
+      "steps": [
+        "Open the profile menu",
+        "Click AI impact"
+      ],
+      "expected": "The overlay iframe request goes to /ai-usage/?embed=1&scope=me&source=... with no redirect that drops the query, and the overlay renders its content instead of a blank or error frame",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "On staging the profile menu 'AI impact' opens a native modal with no iframe (checked: the page has an iframe but none pointing at /ai-usage); the iframe overlay PR 6880 changed is opened from the AI import and prompt flows (source presenter-import or presentation-prompt), which need AI usage conditions Jev cannot set, and the redirect is only visible in network traffic."
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const f = all(document, 'iframe').find((i) => i.src.includes('ai-usage')); if (!f) return false; const u = new URL(f.src); return u.pathname === '/ai-usage/' && u.searchParams.get('embed') === '1' && u.searchParams.get('scope') === 'me';"
+}

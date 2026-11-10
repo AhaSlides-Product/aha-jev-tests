@@ -1,0 +1,44 @@
+{
+  "name": "google-signup-event",
+  "meta": {
+    "area": "sso tracking",
+    "short_name": "google signup event",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6884,
+    "sha": "ddfcb26acbf65fae0cf3443a5bf553938f153185",
+    "case_id": "MC-1",
+    "mark": "JEVT-6884-MC1",
+    "priority": "high",
+    "feature": "SSO sign-up / login analytics",
+    "title": "New Google account sign-up via add-in device flow records Sign up",
+    "purpose": "Guards the analytics: a new Google sign-up through the add-in device flow must record exactly one Sign up event.",
+    "expected": "Exactly one Sign up event (signUpSource = with google) under the new user id in Mixpanel/AhaBigQ",
+    "history": [
+      {
+        "pr": 6884,
+        "sha": "ddfcb26acbf65fae0cf3443a5bf553938f153185",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a brand-new Google account, the PowerPoint add-in and Mixpanel access; no test credentials on the fleet, and the result is an analytics event, not a page",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "SSO sign-up / login analytics",
+      "title": "New Google account sign-up via add-in device flow records Sign up",
+      "preconditions": "Flag AHAB-53-sso-auth-tracking-before-redirect on; a Google account never used on AhaSlides",
+      "steps": [
+        "Open the add-in sign-in and choose Google",
+        "Finish consent and land on the device page"
+      ],
+      "expected": "Exactly one Sign up event (signUpSource = with google) under the new user id in Mixpanel/AhaBigQ",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a brand-new Google account, the PowerPoint add-in and Mixpanel access; no test credentials on the fleet"
+    }
+  }
+}

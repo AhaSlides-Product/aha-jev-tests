@@ -1,0 +1,56 @@
+{
+  "name": "tabs-panel-close",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6908-MC2 tabs panel' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. In the picker, click the 'Word Cloud' slide type (search for it if it is not in view) so the slide is added and its right panel opens. In the right panel, click its 'Design' tab, then click the X close button in the panel header. Then check that the tabbed right panel with its 'Design' tab is no longer visible.",
+  "meta": {
+    "area": "right panel",
+    "short_name": "tabs panel close",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6908,
+    "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+    "case_id": "MC-2",
+    "mark": "JEVT-6908-MC2",
+    "priority": "high",
+    "feature": "Right panel header",
+    "title": "Close button closes the multi-tab panel",
+    "purpose": "Guards the new design system close button in the tabbed right panel closing it after it was swapped for a DS icon button.",
+    "expected": "the multi-tab panel is no longer visible",
+    "history": [
+      {
+        "pr": 6908,
+        "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Right panel header",
+      "title": "Close button closes the multi-tab panel",
+      "preconditions": "Staging, DS flag on, a multi-tab right panel open",
+      "steps": [
+        "Open a right panel that shows tabs",
+        "Click [data-testid=multi-tabs-close-button]"
+      ],
+      "expected": "the multi-tab panel is no longer visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const pickBtn = () => all(document, '[data-testid=slide-type-search-surprise-me-button]').filter(vis); const search = () => all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return all(document, '[data-testid=multi-tabs-close-button]').filter(vis).length === 0 && all(document, '[data-testid=editor-side-right-edit-panel-header-close-button]').filter(vis).length === 0;"
+}

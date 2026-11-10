@@ -1,0 +1,57 @@
+{
+  "name": "range-follows-moves",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: As MC-1. Start every presentation title you create with 'JEVT-6864-MC2'. Steps: 1. Import an 8-page PDF. 2. Move one imported slide. 3. Click Add. Then check that the range still names the imported slides' current positions.",
+  "meta": {
+    "area": "import finished",
+    "short_name": "range follows moves",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6864,
+    "sha": "2f1a21a1c271c3ff007e39b18054c416b219f0f6",
+    "case_id": "MC-2",
+    "mark": "JEVT-6864-MC2",
+    "priority": "high",
+    "feature": "Import finished card, AI follow-up row",
+    "title": "Range follows moved slides",
+    "purpose": "Guards against a stale slide range in the follow-up prompt after the user moves an imported slide.",
+    "expected": "The range still names the imported slides' current positions",
+    "history": [
+      {
+        "pr": 6864,
+        "sha": "2f1a21a1c271c3ff007e39b18054c416b219f0f6",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Import finished card, AI follow-up row",
+      "title": "Range follows moved slides",
+      "preconditions": "As MC-1",
+      "steps": [
+        "Import an 8-page PDF",
+        "Move one imported slide",
+        "Click Add"
+      ],
+      "expected": "The range still names the imported slides' current positions",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an 8-page PDF upload (the Jev driver cannot upload files), the PRE-290-import-ai-followup-cta flag on for a Master Agent account, and drag-reordering a slide"
+  }
+}

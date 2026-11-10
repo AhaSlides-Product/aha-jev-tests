@@ -1,0 +1,45 @@
+{
+  "name": "post-feedback",
+  "meta": {
+    "area": "slide feedback",
+    "short_name": "post feedback",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6877,
+    "sha": "f80129fff3f1525136e4ff36a0d3ba458c1f0268",
+    "case_id": "MC-1",
+    "mark": "JEVT-6877-MC1",
+    "priority": "high",
+    "feature": "Editor slide-type feedback",
+    "title": "Post slide-type feedback after prod/canary deploy",
+    "purpose": "Guards the slide-type feedback post: it must reach the slide type's community topic as the presenter, starting with Liked.",
+    "expected": "Post appears on the slide type's community topic as the presenter, starting with Liked; hint reads Shared with the developer and posted publicly under your AhaSlides Community name",
+    "history": [
+      {
+        "pr": 6877,
+        "sha": "f80129fff3f1525136e4ff36a0d3ba458c1f0268",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Production community account sign-in and public post cannot be driven by the agent",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Editor slide-type feedback",
+      "title": "Post slide-type feedback after prod/canary deploy",
+      "preconditions": "Presenter account, editor open on a Word Cloud slide, after the next production or canary deploy",
+      "steps": [
+        "Open the slide-type CSAT in the editor",
+        "Write a comment with a thumbs up and submit",
+        "Complete the forum sign-in popup and Authorize"
+      ],
+      "expected": "Post appears on the slide type's community topic as the presenter, starting with Liked; hint reads Shared with the developer and posted publicly under your AhaSlides Community name",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Production community account sign-in and public post cannot be driven by the agent"
+    }
+  }
+}

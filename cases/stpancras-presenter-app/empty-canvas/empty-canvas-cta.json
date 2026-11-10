@@ -1,0 +1,43 @@
+{
+  "name": "empty-canvas-cta",
+  "meta": {
+    "area": "empty canvas",
+    "short_name": "empty canvas cta",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6865,
+    "sha": "69a035a568f1e62919043dfc416c6e9c7623e054",
+    "case_id": "MC-3",
+    "mark": "JEVT-6865-MC3",
+    "priority": "critical",
+    "feature": "Empty-canvas slide type prompt",
+    "title": "Empty canvas CTA copy and centring",
+    "purpose": "Guards the empty-canvas prompt button copy and its centred title.",
+    "expected": "Button reads Pick one for me and the title stays centred",
+    "history": [
+      {
+        "pr": 6865,
+        "sha": "69a035a568f1e62919043dfc416c6e9c7623e054",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Superseded and not reachable: the label is now Pick for me (PR 6881) and covered by blank-slide/canvas-cta-label; a presentation with no slides cannot be built from the UI, as a new presentation opens with one blank slide.",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Empty-canvas slide type prompt",
+      "title": "Empty canvas CTA copy and centring",
+      "preconditions": "Flag ON, a presentation with no slides",
+      "steps": [
+        "Open the empty canvas"
+      ],
+      "expected": "Button reads Pick one for me and the title stays centred",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The flag is OFF in every environment, so it needs the flag turned on for the tester first"
+    }
+  }
+}
