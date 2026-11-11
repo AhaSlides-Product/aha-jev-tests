@@ -1,7 +1,7 @@
 {
   "name": "view-more-files-on.must-fail",
   "auth": "ahaslides-staging",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-46433-my-files-menu:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -22,7 +22,7 @@
     "sha": "8ed4b0ab8647d39238cb32a478c7ca7cab8b67f8",
     "case_id": "MC-1",
     "mark": "JEVT-6883-MC1",
-    "priority": "critical",
+    "priority": "high",
     "feature": "Home View more",
     "title": "View more with My Files on",
     "purpose": "Guards the Home shortcut: with the My Files menu on, 'View more' must open the same workspace presentations list as the sidebar Presentations entry, not the old list.",
@@ -36,10 +36,10 @@
     ],
     "source_case": {
       "id": "MC-1",
-      "priority": "critical",
+      "priority": "high",
       "feature": "Home View more",
       "title": "View more with My Files on",
-      "preconditions": "Account in the My Files menu treatment, at least one recent presentation",
+      "preconditions": "Account in the My Files menu treatment: open Home with ?unleashOverride=AHA-46433-my-files-menu:treatment (flag AHA-46433-my-files-menu, variant treatment), at least one recent presentation",
       "steps": [
         "Open Home",
         "Click View more next to Your recent works"

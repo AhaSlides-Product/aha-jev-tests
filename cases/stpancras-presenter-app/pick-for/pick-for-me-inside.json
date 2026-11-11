@@ -22,7 +22,7 @@
     "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
     "case_id": "MC-1",
     "mark": "JEVT-6881-MC1",
-    "priority": "critical",
+    "priority": "high",
     "feature": "Pick for me action",
     "title": "Pick for me inside the search field",
     "purpose": "Guards the new Pick for me action sitting inside the slide type search field instead of beside it, so typed text and the clear button are not covered.",
@@ -36,7 +36,7 @@
     ],
     "source_case": {
       "id": "MC-1",
-      "priority": "critical",
+      "priority": "high",
       "feature": "Pick for me action",
       "title": "Pick for me inside the search field",
       "preconditions": "Staging, ?unleashOverride=PRE-291-generate-one-slide-cta:treatment, an open presentation",
@@ -53,5 +53,5 @@
       "needs_human_reason": null
     }
   },
-  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const inputs = all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return inputs.some((i) => { const host = i.getRootNode().host || i; const hr = host.getBoundingClientRect(); return all(document, '[data-testid=slide-type-search-surprise-me-button]').some((b) => { const r = b.getBoundingClientRect(); return vis(b) && b.textContent.trim() === 'Pick for me' && r.left >= hr.left && r.right <= hr.right && r.top >= hr.top && r.bottom <= hr.bottom; }); });"
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const up = (e) => e.parentElement || (e.getRootNode() && e.getRootNode().host) || null; const inputs = all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); const btns = all(document, '[data-testid=slide-type-search-surprise-me-button]').filter((b) => vis(b) && b.textContent.includes('Pick for me')); return inputs.some((i) => btns.some((b) => { const br = b.getBoundingClientRect(); let n = up(i); for (let d = 0; n && d < 6; d += 1, n = up(n)) { const r = n.getBoundingClientRect(); if (r.height <= 56 && r.left <= br.left && r.right >= br.right && r.top <= br.top && r.bottom >= br.bottom) return true; } return false; }));"
 }

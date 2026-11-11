@@ -15,7 +15,7 @@
   "meta": {
     "area": "themes panel",
     "short_name": "brand empty state",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6873,
@@ -50,6 +50,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Below the hotfix bar: cosmetic, label-only, ambiguous or duplicated check (Pink review, LONG-10484)."
   }
 }

@@ -22,7 +22,7 @@
     "sha": "f938b6d5cd17a53f3bbdc8bfc43e8e3d56bffcb3",
     "case_id": "MC-1",
     "mark": "JEVT-6881-MC1",
-    "priority": "critical",
+    "priority": "high",
     "feature": "Pick for me action",
     "title": "Pick for me inside the search field",
     "purpose": "Guards the new Pick for me action sitting inside the slide type search field instead of beside it, so typed text and the clear button are not covered.",

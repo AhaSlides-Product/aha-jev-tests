@@ -15,7 +15,7 @@
   "meta": {
     "area": "slide type",
     "short_name": "typed text and clear",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6881,
@@ -50,7 +50,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Below the hotfix bar: cosmetic, label-only, ambiguous or duplicated check (Pink review, LONG-10484)."
   },
   "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const pickBtn = () => all(document, '[data-testid=slide-type-search-surprise-me-button]').filter(vis); const search = () => all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return search().some((i) => i.value === '') && pickBtn().some((b) => b.textContent.trim() === 'Pick for me');"
 }

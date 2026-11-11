@@ -22,9 +22,9 @@
     "sha": "1edd3eaa2d987f4c38b18a994593ef1f5b726ee8",
     "case_id": "MC-1",
     "mark": "JEVT-6870-MC1",
-    "priority": "critical",
-    "feature": "Pick one for me (blank slide CTA)",
-    "title": "Surprise me does not freeze the editor",
+    "priority": "high",
+    "feature": "Pick for me (blank slide CTA)",
+    "title": "Pick for me does not freeze the editor",
     "purpose": "Guards the editor staying responsive after Pick for me is clicked, as a scale loop on the blank-slide button once froze the tab.",
     "expected": "Editor stays responsive, the button shows its loading state and finishes, no tab hang",
     "history": [

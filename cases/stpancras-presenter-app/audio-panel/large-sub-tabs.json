@@ -15,7 +15,7 @@
   "meta": {
     "area": "audio panel",
     "short_name": "large sub tabs",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6893,
@@ -52,7 +52,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Below the hotfix bar: cosmetic, label-only, ambiguous or duplicated check (Pink review, LONG-10484)."
   },
   "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const names = [\"Slide\",\"Presentation\"]; const tabs = all(document, '[role=tab]').filter((t) => names.includes(t.textContent.trim())); return tabs.length === names.length && tabs.every((t) => getComputedStyle(t).fontSize === '16px');"
 }
