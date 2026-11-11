@@ -1,0 +1,57 @@
+{
+  "name": "hand-off-retry",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, Pro account, open the editor with ?unleashOverride=MSTR-266-master-agent-import-handoff-retry:treatment. Start every presentation title you create with 'JEVT-6920-MC1'. Steps: 1. Import a .docx from the presentation list. 2. Choose Import and generate. 3. Click Start import. Then check that the Master Agent panel opens and new slides appear in the left column within 60 s; no import-failed toast.",
+  "meta": {
+    "area": "master agent",
+    "short_name": "hand off retry",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6920,
+    "sha": "0327f044aa142e23109270f83798891f09213b0d",
+    "case_id": "MC-1",
+    "mark": "JEVT-6920-MC1",
+    "priority": "high",
+    "feature": "Master Agent import hand-off",
+    "title": "Hand-off succeeds with the flag on",
+    "purpose": "Guards against the Master Agent panel failing to open, or an import-failed toast, after Import and generate.",
+    "expected": "The Master Agent panel opens and new slides appear in the left column within 60 s; no import-failed toast",
+    "history": [
+      {
+        "pr": 6920,
+        "sha": "0327f044aa142e23109270f83798891f09213b0d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Master Agent import hand-off",
+      "title": "Hand-off succeeds with the flag on",
+      "preconditions": "Staging, Pro account, open the editor with ?unleashOverride=MSTR-266-master-agent-import-handoff-retry:treatment",
+      "steps": [
+        "Import a .docx from the presentation list",
+        "Choose Import and generate",
+        "Click Start import"
+      ],
+      "expected": "The Master Agent panel opens and new slides appear in the left column within 60 s; no import-failed toast",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a file upload (the driver cannot upload files)"
+  }
+}

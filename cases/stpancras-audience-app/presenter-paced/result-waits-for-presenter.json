@@ -1,0 +1,65 @@
+{
+  "name": "result-waits-for-presenter",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on this home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Select Answer' quiz slide. Type 'JEVT-1185-MC4 Pick one' as the question and fill the first two answer options with 'Yes' and 'No', marking 'Yes' as the correct answer; leave Audience pacing at its default (off). Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' and click 'Join now'), choose 'Yes' and click 'Submit'. Then check that on the audience phone, while the question timer is still running and the presenter has not revealed the answer, no result screen (no 'Correct' or 'Incorrect' text) is shown.",
+  "meta": {
+    "area": "presenter paced",
+    "short_name": "result waits for presenter",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1185,
+    "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+    "case_id": "MC-4",
+    "mark": "JEVT-1185-MC4",
+    "priority": "normal",
+    "feature": "Presenter-paced quiz",
+    "title": "Presenter-paced unchanged",
+    "purpose": "Guards that the instant-result change for self-paced quizzes does not reveal results early in a presenter-paced quiz.",
+    "expected": "Result appears only when the presenter reveals it",
+    "history": [
+      {
+        "pr": 1185,
+        "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "normal",
+      "feature": "Presenter-paced quiz",
+      "title": "Presenter-paced unchanged",
+      "preconditions": "Same quiz, Audience Pacing off",
+      "steps": [
+        "Join",
+        "Answer",
+        "Submit"
+      ],
+      "expected": "Result appears only when the presenter reveals it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

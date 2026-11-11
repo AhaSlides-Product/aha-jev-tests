@@ -1,0 +1,56 @@
+{
+  "name": "late-token-retry",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on, a private deck, share view inside an iframe. Start every presentation title you create with 'JEVT-6923-MC2'. Steps: 1. Load the frame with no token. 2. Post {type:'aha:view-token', token} from the parent within 3 s. Then check that the first call 403s, one retry succeeds and the deck renders; with no token the private-deck error shows after 3 s.",
+  "meta": {
+    "area": "share view",
+    "short_name": "late token retry",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6923,
+    "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+    "case_id": "MC-2",
+    "mark": "JEVT-6923-MC2",
+    "priority": "high",
+    "feature": "Share view token",
+    "title": "Late token via postMessage (flag on)",
+    "purpose": "Guards against a private deck failing to render when the embedding page sends its view token late.",
+    "expected": "The first call 403s, one retry succeeds and the deck renders; with no token the private-deck error shows after 3 s",
+    "history": [
+      {
+        "pr": 6923,
+        "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Share view token",
+      "title": "Late token via postMessage (flag on)",
+      "preconditions": "Flag on, a private deck, share view inside an iframe",
+      "steps": [
+        "Load the frame with no token",
+        "Post {type:'aha:view-token', token} from the parent within 3 s"
+      ],
+      "expected": "The first call 403s, one retry succeeds and the deck renders; with no token the private-deck error shows after 3 s",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an embedding iframe posting a message from a parent page and inspection of request retries"
+  }
+}

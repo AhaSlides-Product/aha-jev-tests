@@ -1,0 +1,64 @@
+{
+  "name": "grid-drag-reorder",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Same as case 1 on a sandbox with general-api#3279. Start every presentation title you create with 'JEVT-1184-MC3'. Steps: 1. Presenter drags a slide in grid view. Then check that audience order updates; without #3279 (message must carry id/order pairs) only PUT /sort-slide reorders update it.",
+  "meta": {
+    "area": "audience live",
+    "short_name": "grid drag reorder",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1184,
+    "sha": "f45a3891514757c651013dd4a93af1fe9d50fe75",
+    "case_id": "MC-3",
+    "mark": "JEVT-1184-MC3",
+    "priority": "normal",
+    "feature": "Audience live slide order after a presenter reorder",
+    "title": "Reorder via the grid view drag (needs paired general-api PR #3279 deployed)",
+    "purpose": "Guards that a drag reorder in grid view sends the new slide order to an open audience tab.",
+    "expected": "Audience order updates; without #3279 (message must carry id/order pairs) only PUT /sort-slide reorders update it",
+    "history": [
+      {
+        "pr": 1184,
+        "sha": "f45a3891514757c651013dd4a93af1fe9d50fe75",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Audience live slide order after a presenter reorder",
+      "title": "Reorder via the grid view drag (needs paired general-api PR #3279 deployed)",
+      "preconditions": "Same as case 1 on a sandbox with general-api#3279",
+      "steps": [
+        "Presenter drags a slide in grid view"
+      ],
+      "expected": "Audience order updates; without #3279 (message must carry id/order pairs) only PUT /sort-slide reorders update it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a drag in grid view plus the paired general-api change, and the driver cannot drag slides."
+  }
+}

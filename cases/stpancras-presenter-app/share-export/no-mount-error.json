@@ -1,0 +1,56 @@
+{
+  "name": "no-mount-error",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on; a share view or export available. Start every presentation title you create with 'JEVT-6944-MC2'. Steps: 1. Load the share view or export. 2. Close it. Then check that no Mount Point not found or $el error in console or Sentry.",
+  "meta": {
+    "area": "share export",
+    "short_name": "no mount error",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6944,
+    "sha": "acca9bc029da628ee09ffd4c83f89fe84714ffc7",
+    "case_id": "MC-2",
+    "mark": "JEVT-6944-MC2",
+    "priority": "medium",
+    "feature": "Share / export / thumbnail views",
+    "title": "Share view without target",
+    "purpose": "Guards that share and export views, which lack the typing bubble target, load without a Mount Point error.",
+    "expected": "No Mount Point not found or $el error in console or Sentry",
+    "history": [
+      {
+        "pr": 6944,
+        "sha": "acca9bc029da628ee09ffd4c83f89fe84714ffc7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "medium",
+      "feature": "Share / export / thumbnail views",
+      "title": "Share view without target",
+      "preconditions": "Flag on; a share view or export available",
+      "steps": [
+        "Load the share view or export",
+        "Close it"
+      ],
+      "expected": "No Mount Point not found or $el error in console or Sentry",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The only outcome is the absence of a console or Sentry error, which the driver cannot read."
+  }
+}

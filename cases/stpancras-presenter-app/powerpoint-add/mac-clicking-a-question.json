@@ -1,0 +1,45 @@
+{
+  "name": "mac-clicking-a-question",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "mac clicking a question",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6952,
+    "sha": "516d6e259e027ed619e16698bfa95bcb00cf24bd",
+    "case_id": "MC-1",
+    "mark": "JEVT-6952-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in frame focus ownership",
+    "title": "Mac: clicking a question does not latch peer frames",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Other add-in frames are not stood down and sync normally on each advance\"",
+    "expected": "Other add-in frames are not stood down and sync normally on each advance",
+    "history": [
+      {
+        "pr": 6952,
+        "sha": "516d6e259e027ed619e16698bfa95bcb00cf24bd",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint for Mac; no Mac rig in the fleet",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in frame focus ownership",
+      "title": "Mac: clicking a question does not latch peer frames",
+      "preconditions": "PowerPoint for Mac with the add-in, flag AHA-49001-ppt-mac-focus-no-stand-down = treatment, deck with several add-in slides",
+      "steps": [
+        "Start the slide show",
+        "Click into Q1",
+        "Advance to the next add-in slide"
+      ],
+      "expected": "Other add-in frames are not stood down and sync normally on each advance",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint for Mac; no Mac rig in the fleet"
+    }
+  }
+}

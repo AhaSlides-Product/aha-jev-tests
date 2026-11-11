@@ -1,0 +1,39 @@
+{
+  "name": "valid-value-asks-first",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?open=setting-quiz-countdown-seconds&value=10&unleashOverride=BOO-1272-universal-deep-link:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this address: it opens Account settings with the flag 'BOO-1272-universal-deep-link' forced on, points at the setting 'Length of countdown before answers' in 'Advanced settings' and carries the value 10. Wait for the page to settle and read the dialog that opens; do not click anything in it. The case creates nothing; its mark is JEVT-6928-MC1. Then check that a dialog titled 'Set Length of countdown before answers to 10 seconds?' is open with a 'Set' button and a 'Cancel' button.",
+  "meta": {
+    "area": "setting link",
+    "short_name": "valid value asks first",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6928,
+    "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6928-MC1",
+    "priority": "critical",
+    "feature": "Setting link with a value",
+    "title": "Valid value asks before saving",
+    "purpose": "Guards that a set-value link asks before changing a setting, so opening a link can never change an account silently.",
+    "expected": "Dialog asks to set Length of countdown to 10 seconds; Set saves it; Cancel, close, Escape and mask change nothing",
+    "history": [
+      {
+        "pr": 6928,
+        "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=setting-link-prompt]').some((e)=>/Set Length of countdown before answers to 10 seconds\\?/.test((e.getAttribute('heading')||'')+' '+txt(e)));"
+}

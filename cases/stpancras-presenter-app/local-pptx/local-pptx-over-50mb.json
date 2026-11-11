@@ -1,0 +1,44 @@
+{
+  "name": "local-pptx-over-50mb",
+  "meta": {
+    "area": "local pptx",
+    "short_name": "local pptx over 50mb",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6949,
+    "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+    "case_id": "MC-1",
+    "mark": "JEVT-6949-MC1",
+    "priority": "normal",
+    "feature": "Local PPTX/PDF upload and auto-start of import",
+    "title": "Local PPTX over 50MB within the limit starts Import slides straight away",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"No larger-files overlay and no options modal; import starts as Import slides and new slides appear\"",
+    "expected": "No larger-files overlay and no options modal; import starts as Import slides and new slides appear",
+    "history": [
+      {
+        "pr": 6949,
+        "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a 70MB file and a staging Unleash variant payload the suite cannot set",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Local PPTX/PDF upload and auto-start of import",
+      "title": "Local PPTX over 50MB within the limit starts Import slides straight away",
+      "preconditions": "Flag RPRT-733-large-file-image-import on treatment with payload {\"maxFileSizeMb\": 100}, release-AHA-46775-import-pipeline-v2 on, backend accepting max_file_bytes, a 70MB .pptx",
+      "steps": [
+        "Open Home and click Import",
+        "Upload the 70MB .pptx"
+      ],
+      "expected": "No larger-files overlay and no options modal; import starts as Import slides and new slides appear",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a 70MB file and a staging Unleash variant payload the suite cannot set"
+    }
+  }
+}

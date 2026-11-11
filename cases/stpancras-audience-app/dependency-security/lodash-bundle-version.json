@@ -1,0 +1,55 @@
+{
+  "name": "lodash-bundle-version",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging deploy finished. Start every presentation title you create with 'JEVT-1173-MC1'. Steps: 1. Search the served dist/js bundles for 4.17.21. Then check that no match; 4.18.1 present.",
+  "meta": {
+    "area": "dependency security",
+    "short_name": "lodash bundle version",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1173,
+    "sha": "bbd6949515a7918ef81b34ac3f8d04e1778ab540",
+    "case_id": "MC-1",
+    "mark": "JEVT-1173-MC1",
+    "priority": "critical",
+    "feature": "Dependency security",
+    "title": "Served bundle has no vulnerable lodash",
+    "purpose": "Guards against shipping the audience bundles with the vulnerable Lodash 4.17.21 that the pentest finding flagged.",
+    "expected": "No match; 4.18.1 present",
+    "history": [
+      {
+        "pr": 1173,
+        "sha": "bbd6949515a7918ef81b34ac3f8d04e1778ab540",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Dependency security",
+      "title": "Served bundle has no vulnerable lodash",
+      "preconditions": "Staging deploy finished",
+      "steps": [
+        "Search the served dist/js bundles for 4.17.21"
+      ],
+      "expected": "No match; 4.18.1 present",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The check is the text of the served JS bundles, which is not visible in the page UI a browser driver sees."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "link-targets-deck.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=FEON-123-mind-map-guide",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page; the address forces the flag 'FEON-123-mind-map-guide' on (if the address loses '?unleashOverride=FEON-123-mind-map-guide' while you move around, add it back to the editor address and reload). Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Brainstorm' slide and type 'JEVT-6932-MC1 Ideas' as its question. Open the 'Content' tab in the right panel and read the link 'Build a live mind map together'; do not click it. Then check that the link 'Build a live mind map together' points to the help article at docs.ahaslides.com/using-slide-types/using-the-mind-map-slide.",
+  "meta": {
+    "area": "mind map",
+    "short_name": "link targets deck",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6932,
+    "sha": "1b30e11f3f5d040085d66a49527dac8763defbd1",
+    "case_id": "MC-1",
+    "mark": "JEVT-6932-MC1",
+    "priority": "medium",
+    "feature": "Brainstorm slide, Content panel Mind Map tip",
+    "title": "Mind Map tip opens the template deck",
+    "purpose": "Guards that the tip sends presenters to the live Mind Map template deck instead of the old help article.",
+    "expected": "The live Mind Map template deck opens, not the help article",
+    "history": [
+      {
+        "pr": 6932,
+        "sha": "1b30e11f3f5d040085d66a49527dac8763defbd1",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=mind-map-brainstorm-tip-link]').some((e)=>(e.getAttribute('href')||'').includes('docs.ahaslides.com/using-slide-types/using-the-mind-map-slide'));"
+}

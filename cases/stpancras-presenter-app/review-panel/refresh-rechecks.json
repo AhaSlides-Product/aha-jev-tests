@@ -1,0 +1,57 @@
+{
+  "name": "refresh-rechecks",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, DS flag on, presentation with 5 or more slides. Start every presentation title you create with 'JEVT-6908-MC3'. Steps: 1. Open the Review panel. 2. Click [data-testid=re-check-potential-issues-button]. Then check that the text Scanning... appears, then a last-checked time replaces it.",
+  "meta": {
+    "area": "review panel",
+    "short_name": "refresh rechecks",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6908,
+    "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+    "case_id": "MC-3",
+    "mark": "JEVT-6908-MC3",
+    "priority": "high",
+    "feature": "Review panel",
+    "title": "Review panel refresh button re-checks",
+    "purpose": "Guards that the redesigned refresh button in the Review panel still starts a new check.",
+    "expected": "the text Scanning... appears, then a last-checked time replaces it",
+    "history": [
+      {
+        "pr": 6908,
+        "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "high",
+      "feature": "Review panel",
+      "title": "Review panel refresh button re-checks",
+      "preconditions": "Staging, DS flag on, presentation with 5 or more slides",
+      "steps": [
+        "Open the Review panel",
+        "Click [data-testid=re-check-potential-issues-button]"
+      ],
+      "expected": "the text Scanning... appears, then a last-checked time replaces it",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The Scanning... state is transient and the panel needs a deck of 5 or more slides, too many actions to reach it reliably."
+  }
+}

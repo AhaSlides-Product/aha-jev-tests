@@ -1,0 +1,39 @@
+{
+  "name": "tabbed-panel-closes.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this home page; the new design system is switched on for this tab. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Select Answer' quiz slide and type 'JEVT-6908-MC2 Pick one' as its question. Select the slide and open the right-hand panel that shows tabs, for example 'Design' in the right sidebar (if a tabbed panel is already open, leave it open). Click the panel's close button (the X, aria-label 'Close'). Then check that the tabbed right-hand panel is still shown with its close button.",
+  "meta": {
+    "area": "right panel",
+    "short_name": "tabbed panel closes",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6908,
+    "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+    "case_id": "MC-2",
+    "mark": "JEVT-6908-MC2",
+    "priority": "high",
+    "feature": "Right panel header",
+    "title": "Close button closes the multi-tab panel",
+    "purpose": "Guards that the redesigned close button in the tabbed right-hand panel still closes the panel.",
+    "expected": "the multi-tab panel is no longer visible",
+    "history": [
+      {
+        "pr": 6908,
+        "sha": "47f98f05ec14d332ab80c9ac8dfa9de3d4606bad",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "[...document.querySelectorAll('[data-testid=multi-tabs-close-button]')].some((e) => e.getBoundingClientRect().width > 0)"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "hidden-flag-off",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with no flag override. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Brainstorm' slide and type 'JEVT-6930-MC2 Ideas' as its question, and open the 'Content' tab in the right panel. Then add a 'Word cloud' slide and open its 'Content' tab. Then check that neither the Brainstorm slide nor the Word cloud slide shows the link 'Build a live mind map together'.",
+  "meta": {
+    "area": "mind map",
+    "short_name": "hidden flag off",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6930,
+    "sha": "f9d223094606707b1d7c9c7c7ce4c8b3ae98a246",
+    "case_id": "MC-2",
+    "mark": "JEVT-6930-MC2",
+    "priority": "medium",
+    "feature": "Brainstorm slide Content panel (editor)",
+    "title": "Tip stays hidden with the flag off or an ineligible account",
+    "purpose": "Guards that an account without the guide flag sees no Mind Map tip on any slide, so the nudge cannot leak before launch.",
+    "expected": "No link or dot on any slide; the Content panel layout is unchanged",
+    "history": [
+      {
+        "pr": 6930,
+        "sha": "f9d223094606707b1d7c9c7c7ce4c8b3ae98a246",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=mind-map-brainstorm-tip-link]').length===0;"
+}

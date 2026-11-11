@@ -1,0 +1,39 @@
+{
+  "name": "tip-gone-after-click",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=FEON-125-guess-the-image-guide",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page; the address forces the flag 'FEON-125-guess-the-image-guide' on (if the address loses '?unleashOverride=FEON-125-guess-the-image-guide' while you move around, add it back to the editor address and reload). Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Guess the image' slide and type 'JEVT-6939-MC1 Guess it' as its question. Open the 'Content' tab in the right panel: the link 'Play a picture guessing game' with a dot shows above the content settings. Click that link (it opens the template deck in a new tab; stay on the editor tab). Then check that the link 'Play a picture guessing game' and its dot are no longer shown on the 'Content' tab.",
+  "meta": {
+    "area": "guess image",
+    "short_name": "tip gone after click",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6939,
+    "sha": "2d3c8c640c24ec649788b58e743081660a7aedd6",
+    "case_id": "MC-1",
+    "mark": "JEVT-6939-MC1",
+    "priority": "medium",
+    "feature": "Guess the image slide Content panel tip",
+    "title": "Tip appears, then goes after a click",
+    "purpose": "Guards that the Guess the image tip clears itself once used, so the nudge does not nag a presenter who has already followed it.",
+    "expected": "Link and dot show above the content settings; link opens the template deck in a new tab; link and dot are gone afterwards; with the flag off no link shows",
+    "history": [
+      {
+        "pr": 6939,
+        "sha": "2d3c8c640c24ec649788b58e743081660a7aedd6",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=guess-the-image-tip-link]').filter(vis).length===0;"
+}

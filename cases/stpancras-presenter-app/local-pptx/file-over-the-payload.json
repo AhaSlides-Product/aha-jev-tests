@@ -1,0 +1,44 @@
+{
+  "name": "file-over-the-payload",
+  "meta": {
+    "area": "local pptx",
+    "short_name": "file over the payload",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6949,
+    "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+    "case_id": "MC-2",
+    "mark": "JEVT-6949-MC2",
+    "priority": "normal",
+    "feature": "Local PPTX/PDF upload and auto-start of import",
+    "title": "File over the payload limit keeps today's behaviour",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The over-limit overlay shows and import-file-over-limit is tracked\"",
+    "expected": "The over-limit overlay shows and import-file-over-limit is tracked",
+    "history": [
+      {
+        "pr": 6949,
+        "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a 120MB file and a staging Unleash variant payload the suite cannot set",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Local PPTX/PDF upload and auto-start of import",
+      "title": "File over the payload limit keeps today's behaviour",
+      "preconditions": "Same flag and pipeline setup as MC-1, a 120MB .pptx",
+      "steps": [
+        "Open Home and click Import",
+        "Upload the 120MB .pptx"
+      ],
+      "expected": "The over-limit overlay shows and import-file-over-limit is tracked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a 120MB file and a staging Unleash variant payload the suite cannot set"
+    }
+  }
+}

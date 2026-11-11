@@ -1,0 +1,44 @@
+{
+  "name": "flag-off-keeps-current",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "flag off keeps current",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6952,
+    "sha": "516d6e259e027ed619e16698bfa95bcb00cf24bd",
+    "case_id": "MC-2",
+    "mark": "JEVT-6952-MC2",
+    "priority": "normal",
+    "feature": "PowerPoint add-in frame focus ownership",
+    "title": "Flag off keeps current behaviour",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Behaviour is unchanged from before the PR\"",
+    "expected": "Behaviour is unchanged from before the PR",
+    "history": [
+      {
+        "pr": 6952,
+        "sha": "516d6e259e027ed619e16698bfa95bcb00cf24bd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint for Mac; no Mac rig in the fleet",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "PowerPoint add-in frame focus ownership",
+      "title": "Flag off keeps current behaviour",
+      "preconditions": "PowerPoint for Mac with the add-in, flag AHA-49001-ppt-mac-focus-no-stand-down off, deck with several add-in slides",
+      "steps": [
+        "Start the slide show",
+        "Click into Q1"
+      ],
+      "expected": "Behaviour is unchanged from before the PR",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint for Mac; no Mac rig in the fleet"
+    }
+  }
+}

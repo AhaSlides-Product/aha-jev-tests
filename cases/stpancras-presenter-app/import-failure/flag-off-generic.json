@@ -1,0 +1,57 @@
+{
+  "name": "flag-off-generic",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag off; same mocked response. Start every presentation title you create with 'JEVT-6922-MC2'. Steps: 1. Import any PPTX. 2. Wait for the failure. Then check that generic failure text is shown; importing-failed still carries error_code.",
+  "meta": {
+    "area": "import failure",
+    "short_name": "flag off generic",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6922,
+    "sha": "2435ed60562ca1700044853beb67699ff264cf95",
+    "case_id": "MC-2",
+    "mark": "JEVT-6922-MC2",
+    "priority": "medium",
+    "feature": "Import failure message",
+    "title": "Same failure with flag off",
+    "purpose": "Guards against the new font message leaking to users outside the flag.",
+    "expected": "Generic failure text is shown; importing-failed still carries error_code",
+    "history": [
+      {
+        "pr": 6922,
+        "sha": "2435ed60562ca1700044853beb67699ff264cf95",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "medium",
+      "feature": "Import failure message",
+      "title": "Same failure with flag off",
+      "preconditions": "Flag off; same mocked response",
+      "steps": [
+        "Import any PPTX",
+        "Wait for the failure"
+      ],
+      "expected": "Generic failure text is shown; importing-failed still carries error_code",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a file upload (the driver cannot upload files) and a mocked import-job poll response"
+  }
+}

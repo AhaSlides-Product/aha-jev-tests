@@ -1,0 +1,39 @@
+{
+  "name": "panel-clean-flag-off",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with no flag override. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Brainstorm' slide and type 'JEVT-6932-MC2 Ideas' as its question. Open the 'Content' tab in the right panel. Then check that the Brainstorm 'Content' tab has no Mind Map tip: no link 'Build a live mind map together' and no dot above the image settings.",
+  "meta": {
+    "area": "mind map",
+    "short_name": "panel clean flag off",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6932,
+    "sha": "1b30e11f3f5d040085d66a49527dac8763defbd1",
+    "case_id": "MC-2",
+    "mark": "JEVT-6932-MC2",
+    "priority": "low",
+    "feature": "Brainstorm slide, Content panel Mind Map tip",
+    "title": "Tip hidden with the flag off",
+    "purpose": "Guards that the Brainstorm Content panel is unchanged for everyone while the Mind Map guide flag is off.",
+    "expected": "No Mind Map tip is shown",
+    "history": [
+      {
+        "pr": 6932,
+        "sha": "1b30e11f3f5d040085d66a49527dac8763defbd1",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=mind-map-brainstorm-tip]').length===0&&txt(document.body).includes('Content');"
+}

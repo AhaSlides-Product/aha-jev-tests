@@ -1,0 +1,57 @@
+{
+  "name": "fonts-message",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Sandbox/dev with PLCO-7-import-read-only-fonts-message on; import-job poll response mocked to status=failed, error_code=READ_ONLY_FONTS. Start every presentation title you create with 'JEVT-6922-MC1'. Steps: 1. Import any PPTX with Import slides. 2. Wait for the failure. Then check that progress card shows the font message about turning off Embed fonts or importing as a PDF; importing-failed carries error_code=READ_ONLY_FONTS.",
+  "meta": {
+    "area": "import failure",
+    "short_name": "fonts message",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6922,
+    "sha": "2435ed60562ca1700044853beb67699ff264cf95",
+    "case_id": "MC-1",
+    "mark": "JEVT-6922-MC1",
+    "priority": "high",
+    "feature": "Import failure message",
+    "title": "READ_ONLY_FONTS message with flag on",
+    "purpose": "Guards against users with read-only embedded fonts seeing a generic failure instead of how to fix it.",
+    "expected": "Progress card shows the font message about turning off Embed fonts or importing as a PDF; importing-failed carries error_code=READ_ONLY_FONTS",
+    "history": [
+      {
+        "pr": 6922,
+        "sha": "2435ed60562ca1700044853beb67699ff264cf95",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Import failure message",
+      "title": "READ_ONLY_FONTS message with flag on",
+      "preconditions": "Sandbox/dev with PLCO-7-import-read-only-fonts-message on; import-job poll response mocked to status=failed, error_code=READ_ONLY_FONTS",
+      "steps": [
+        "Import any PPTX with Import slides",
+        "Wait for the failure"
+      ],
+      "expected": "Progress card shows the font message about turning off Embed fonts or importing as a PDF; importing-failed carries error_code=READ_ONLY_FONTS",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a file upload (the driver cannot upload files) and a mocked import-job poll response"
+  }
+}

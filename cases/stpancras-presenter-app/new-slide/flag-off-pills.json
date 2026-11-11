@@ -1,0 +1,55 @@
+{
+  "name": "flag-off-pills",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account with the flag off. Start every presentation title you create with 'JEVT-6957-MC2'. Steps: 1. Open the New slide picker. Then check that picker behaves as on prod: New pills and release-guide ordering still appear.",
+  "meta": {
+    "area": "new slide",
+    "short_name": "flag off pills",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6957,
+    "sha": "2e2545c55607c4c688d7feebe1983a5f92a0b34a",
+    "case_id": "MC-2",
+    "mark": "JEVT-6957-MC2",
+    "priority": "normal",
+    "feature": "New slide picker (flag off)",
+    "title": "Flag off is unchanged",
+    "purpose": "Guards that with the merit list off the picker keeps its New pills and release-guide ordering.",
+    "expected": "Picker behaves as on prod: New pills and release-guide ordering still appear",
+    "history": [
+      {
+        "pr": 6957,
+        "sha": "2e2545c55607c4c688d7feebe1983a5f92a0b34a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "New slide picker (flag off)",
+      "title": "Flag off is unchanged",
+      "preconditions": "Account with the flag off",
+      "steps": [
+        "Open the New slide picker"
+      ],
+      "expected": "Picker behaves as on prod: New pills and release-guide ordering still appear",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "New pills only show once the account clears a hosting bar, which the shared Free account does not, so the default state cannot show them."
+  }
+}

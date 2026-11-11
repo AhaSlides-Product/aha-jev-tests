@@ -1,0 +1,56 @@
+{
+  "name": "row-menu-item",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=BOO-1272-universal-deep-link:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this Account settings page, which opens with the universal deep link feature forced on. Scroll to 'Advanced settings'. Find the row 'Rating scale results in separate rows' and open its row actions menu (the small menu button on the row). Nothing is created in this case (mark JEVT-6925-MC4). Then check that the open menu lists an item 'Copy turn-on link'.",
+  "meta": {
+    "area": "turn on",
+    "short_name": "row menu item",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6925,
+    "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+    "case_id": "MC-4",
+    "mark": "JEVT-6925-MC4",
+    "priority": "medium",
+    "feature": "Row actions menu",
+    "title": "Copy turn-on link",
+    "purpose": "Guards against boolean setting rows missing the Copy turn-on link action in their row menu.",
+    "expected": "Link contains open and enable=1 and opening it shows the modal",
+    "history": [
+      {
+        "pr": 6925,
+        "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "medium",
+      "feature": "Row actions menu",
+      "title": "Copy turn-on link",
+      "preconditions": "Flag on, an unlocked on/off row",
+      "steps": [
+        "Open the row menu",
+        "Click Copy turn-on link",
+        "Paste the link in a new tab"
+      ],
+      "expected": "Link contains open and enable=1 and opening it shows the modal",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

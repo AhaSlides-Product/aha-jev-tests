@@ -1,0 +1,39 @@
+{
+  "name": "header-popover-rates",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the address '?unleashOverride=PRE-294-slide-type-rating-comments:on'. Click 'New presentation', select a slide and open the rate popover in the right-panel header. The case creates nothing; its mark is JEVT-6940-MC2. Click 4 stars, add a comment and post it, then click 'See all ratings'. Then check that the status shows 'Rating saved' and 'Comment posted' and 'See all ratings' opens the details modal at 'Ratings and comments'.",
+  "meta": {
+    "area": "type ratings",
+    "short_name": "header popover rates",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6940,
+    "sha": "0276b577aae65e9901dfac503086ccec74c61a04",
+    "case_id": "MC-2",
+    "mark": "JEVT-6940-MC2",
+    "priority": "medium",
+    "feature": "Editor right-panel header rate popover",
+    "title": "Header popover rates and comments",
+    "purpose": "Guards that the header popover can rate and comment on a slide type and reach the full ratings section.",
+    "expected": "Status shows Rating saved and Comment posted; See all ratings opens the details modal at the Ratings and comments section",
+    "skip_reason": "Posting a comment needs the community-forum sign-in popup and writes to the staging forum, which the driver cannot complete",
+    "history": [
+      {
+        "pr": 6940,
+        "sha": "0276b577aae65e9901dfac503086ccec74c61a04",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

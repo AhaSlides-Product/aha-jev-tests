@@ -1,0 +1,46 @@
+{
+  "name": "quiz-stays-on-results",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "quiz stays on results",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6911,
+    "sha": "77100a669c9daf1ea68ff304675ec91075a5bcdd",
+    "case_id": "MC-1",
+    "mark": "JEVT-6911-MC1",
+    "priority": "high",
+    "feature": "PowerPoint add-in quiz reload/restart verdict",
+    "title": "Quiz stays on results after the ADD-IN ERROR bar restart",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The restarted frame shows the quiz results, not the lobby\"",
+    "expected": "The restarted frame shows the quiz results, not the lobby",
+    "history": [
+      {
+        "pr": 6911,
+        "sha": "77100a669c9daf1ea68ff304675ec91075a5bcdd",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs real PowerPoint desktop on Windows; a browser cannot reproduce the ADD-IN ERROR bar",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "PowerPoint add-in quiz reload/restart verdict",
+      "title": "Quiz stays on results after the ADD-IN ERROR bar restart",
+      "preconditions": "Windows PowerPoint desktop, a deck with a quiz slide and another AhaSlides slide, flag AHA-49529-ppt-reload-keep-quiz-state on for the user",
+      "steps": [
+        "Start the PowerPoint show",
+        "Play the quiz to its results view",
+        "Let the quiz frame hit the ADD-IN ERROR bar while another slide keeps beating",
+        "Click Restart on the error bar"
+      ],
+      "expected": "The restarted frame shows the quiz results, not the lobby",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs real PowerPoint desktop on Windows; a browser cannot reproduce the ADD-IN ERROR bar"
+    }
+  }
+}

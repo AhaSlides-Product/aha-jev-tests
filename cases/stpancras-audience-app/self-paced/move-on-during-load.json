@@ -1,0 +1,56 @@
+{
+  "name": "move-on-during-load",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Self-paced quiz, throttled network. Start every presentation title you create with 'JEVT-1185-MC3'. Steps: 1. Submit. 2. Press Next before the result arrives. Then check that stays on the new slide, no jump back to the old result.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "move on during load",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1185,
+    "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+    "case_id": "MC-3",
+    "mark": "JEVT-1185-MC3",
+    "priority": "normal",
+    "feature": "Self-paced native quiz result reveal",
+    "title": "Moving on while the result loads",
+    "purpose": "Guards against jumping back to an old result when the participant moves to the next slide while the result is still loading.",
+    "expected": "Stays on the new slide, no jump back to the old result",
+    "history": [
+      {
+        "pr": 1185,
+        "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Self-paced native quiz result reveal",
+      "title": "Moving on while the result loads",
+      "preconditions": "Self-paced quiz, throttled network",
+      "steps": [
+        "Submit",
+        "Press Next before the result arrives"
+      ],
+      "expected": "Stays on the new slide, no jump back to the old result",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a throttled network and a click timed inside the result wait, which the driver cannot arrange."
+  }
+}

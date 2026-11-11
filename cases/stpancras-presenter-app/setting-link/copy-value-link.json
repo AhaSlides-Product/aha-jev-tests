@@ -1,0 +1,39 @@
+{
+  "name": "copy-value-link",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=BOO-1272-universal-deep-link:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this Account settings page; the address forces the flag 'BOO-1272-universal-deep-link' on. Scroll to the 'Advanced settings' section and find the row 'Length of countdown before answers'. Open that row's more-actions menu (the three-dots button on the row) and read its entries. The case creates nothing; its mark is JEVT-6928-MC3. Then check that the menu lists an entry that starts with 'Copy link to set' and ends with the row's current value in seconds, for example 'Copy link to set 10 seconds'.",
+  "meta": {
+    "area": "setting link",
+    "short_name": "copy value link",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6928,
+    "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+    "case_id": "MC-3",
+    "mark": "JEVT-6928-MC3",
+    "priority": "high",
+    "feature": "Row menu",
+    "title": "Copy link to set current value",
+    "purpose": "Guards that a number setting row offers a link carrying its current value, so a timer value can be shared as one link.",
+    "expected": "Link carries the current value; opening it shows the already-set info toast and no dialog",
+    "history": [
+      {
+        "pr": 6928,
+        "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+        "case_id": "MC-3"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return /Copy link to set \\d+(\\.\\d+)? seconds?/.test(txt(document.body));"
+}

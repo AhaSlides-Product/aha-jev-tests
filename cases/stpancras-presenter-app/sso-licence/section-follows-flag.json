@@ -1,0 +1,56 @@
+{
+  "name": "section-follows-flag",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team admin account on staging, RPRT-732-sso-no-auto-licence on for the account, then off. Start every presentation title you create with 'JEVT-6914-MC1'. Steps: 1. Open Team settings and look for Licences in the side nav and the section. 2. Turn the flag off and reload Team settings. Then check that flag on: the Licences section with the switch is visible and the nav link scrolls to it. Flag off: neither the section nor the nav link is present.",
+  "meta": {
+    "area": "sso licence",
+    "short_name": "section follows flag",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6914,
+    "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+    "case_id": "MC-1",
+    "mark": "JEVT-6914-MC1",
+    "priority": "critical",
+    "feature": "Team settings - Licences section",
+    "title": "Licences section appears on Team settings only when the flag is on",
+    "purpose": "Guards against the Licences section and its nav link showing on Team settings when the feature flag is off.",
+    "expected": "Flag on: the Licences section with the switch is visible and the nav link scrolls to it. Flag off: neither the section nor the nav link is present",
+    "history": [
+      {
+        "pr": 6914,
+        "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team settings - Licences section",
+      "title": "Licences section appears on Team settings only when the flag is on",
+      "preconditions": "Team admin account on staging, RPRT-732-sso-no-auto-licence on for the account, then off",
+      "steps": [
+        "Open Team settings and look for Licences in the side nav and the section",
+        "Turn the flag off and reload Team settings"
+      ],
+      "expected": "Flag on: the Licences section with the switch is visible and the nav link scrolls to it. Flag off: neither the section nor the nav link is present",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team admin account and toggling the flag on and off; the driver login is a Free-plan account without a team"
+  }
+}

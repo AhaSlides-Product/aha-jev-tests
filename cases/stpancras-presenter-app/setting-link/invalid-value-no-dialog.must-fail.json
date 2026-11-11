@@ -1,0 +1,39 @@
+{
+  "name": "invalid-value-no-dialog.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?open=setting-quiz-countdown-seconds&value=99&unleashOverride=BOO-1272-universal-deep-link:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this address: it opens Account settings with the flag 'BOO-1272-universal-deep-link' forced on, points at the setting 'Length of countdown before answers' in 'Advanced settings' and carries the out-of-range value 99. Wait for the page to settle and look at the 'Advanced settings' section. The case creates nothing; its mark is JEVT-6928-MC2. Then check that a confirmation dialog titled 'Set Length of countdown before answers to 99 seconds?' is open with a 'Set' button.",
+  "meta": {
+    "area": "setting link",
+    "short_name": "invalid value no dialog",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6928,
+    "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+    "case_id": "MC-2",
+    "mark": "JEVT-6928-MC2",
+    "priority": "high",
+    "feature": "Setting link with a value",
+    "title": "Invalid value shows no dialog",
+    "purpose": "Guards against a mistyped or out-of-range link value opening a confirmation that could save a bad setting.",
+    "expected": "Row is highlighted, no dialog appears, the setting is unchanged",
+    "history": [
+      {
+        "pr": 6928,
+        "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=setting-link-prompt]').some((e)=>/to 99 seconds\\?/.test((e.getAttribute('heading')||'')+' '+txt(e)));"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "already-on-locked",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: One setting already on, one locked by plan. Start every presentation title you create with 'JEVT-6925-MC3'. Steps: 1. Open the turn-on link for the on setting. 2. Open the turn-on link for the locked setting. Then check that already on shows an info toast with no modal; locked shows the paywall with no modal.",
+  "meta": {
+    "area": "turn on",
+    "short_name": "already on locked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6925,
+    "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+    "case_id": "MC-3",
+    "mark": "JEVT-6925-MC3",
+    "priority": "high",
+    "feature": "Setting deep link",
+    "title": "Already on and plan-locked settings",
+    "purpose": "Guards against the turn-on link prompting for a setting that is already on or locked by the plan.",
+    "expected": "Already on shows an info toast with no modal; locked shows the paywall with no modal",
+    "history": [
+      {
+        "pr": 6925,
+        "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "high",
+      "feature": "Setting deep link",
+      "title": "Already on and plan-locked settings",
+      "preconditions": "One setting already on, one locked by plan",
+      "steps": [
+        "Open the turn-on link for the on setting",
+        "Open the turn-on link for the locked setting"
+      ],
+      "expected": "Already on shows an info toast with no modal; locked shows the paywall with no modal",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "checks two outcomes at once and needs a plan-locked setting that cannot be identified for the Free-plan driver login"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "esc-event-fields",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag AUAP-40-session-end-tracking ON; same deck, slide 4 hidden. Start every presentation title you create with 'JEVT-6950-MC2'. Steps: 1. Present and move to hidden slide 4. 2. Press Esc. Then check that event has slide_position=null, slide_count=3, is_last_slide=true, method=keyboard.",
+  "meta": {
+    "area": "stop presenting",
+    "short_name": "esc event fields",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6950,
+    "sha": "3de0f262c02f47410cb369e6e1326a5a170ef978",
+    "case_id": "MC-2",
+    "mark": "JEVT-6950-MC2",
+    "priority": "normal",
+    "feature": "Stop presenting analytics",
+    "title": "Stop via Esc on a hidden last slide",
+    "purpose": "Guards that stopping with Esc on a hidden last slide reports the right event fields.",
+    "expected": "Event has slide_position=null, slide_count=3, is_last_slide=true, method=keyboard",
+    "history": [
+      {
+        "pr": 6950,
+        "sha": "3de0f262c02f47410cb369e6e1326a5a170ef978",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Stop presenting analytics",
+      "title": "Stop via Esc on a hidden last slide",
+      "preconditions": "Flag AUAP-40-session-end-tracking ON; same deck, slide 4 hidden",
+      "steps": [
+        "Present and move to hidden slide 4",
+        "Press Esc"
+      ],
+      "expected": "Event has slide_position=null, slide_count=3, is_last_slide=true, method=keyboard",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The result is a Mixpanel event payload and needs a keyboard shortcut; neither is available to the driver."
+  }
+}

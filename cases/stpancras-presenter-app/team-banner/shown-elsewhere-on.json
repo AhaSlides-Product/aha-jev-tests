@@ -1,0 +1,39 @@
+{
+  "name": "shown-elsewhere-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the address '?unleashOverride=LAEX-232-hide-team-join-at-payment:treatment'. Open the home page banner area and then Team settings. The case creates nothing; its mark is JEVT-6934-MC3. Then check that the home page banner and Team settings look the same as without the override.",
+  "meta": {
+    "area": "team banner",
+    "short_name": "shown elsewhere on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6934,
+    "sha": "c466f9934fcbd02e587ac39317a94b18a53cd68a",
+    "case_id": "MC-3",
+    "mark": "JEVT-6934-MC3",
+    "priority": "medium",
+    "feature": "Team join banner",
+    "title": "Banner still shown off the payment surfaces on treatment",
+    "purpose": "Guards that hiding the Team join banner at payment does not remove it from the home page and Team settings.",
+    "expected": "Home banner and Team settings are unchanged",
+    "skip_reason": "Needs a Free account that is eligible for the Team join banner; the shared agent account's eligibility cannot be set or read from the page, so a missing banner would prove nothing",
+    "history": [
+      {
+        "pr": 6934,
+        "sha": "c466f9934fcbd02e587ac39317a94b18a53cd68a",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

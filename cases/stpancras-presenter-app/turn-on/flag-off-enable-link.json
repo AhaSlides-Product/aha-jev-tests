@@ -1,0 +1,56 @@
+{
+  "name": "flag-off-enable-link",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag off, then on. Start every presentation title you create with 'JEVT-6928-MC4'. Steps: 1. With the flag off open a profile setting link. 2. With the flag on open a boolean setting link with enable=1. Then check that flag off: today's behaviour; enable=1: the same turn-on prompt as before.",
+  "meta": {
+    "area": "turn on",
+    "short_name": "flag off enable link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6928,
+    "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+    "case_id": "MC-4",
+    "mark": "JEVT-6928-MC4",
+    "priority": "high",
+    "feature": "Confirm dialog",
+    "title": "Flag off and enable=1 unchanged",
+    "purpose": "Guards against the confirm-dialog change altering today behaviour for users outside the flag.",
+    "expected": "Flag off: today's behaviour; enable=1: the same turn-on prompt as before",
+    "history": [
+      {
+        "pr": 6928,
+        "sha": "488ff2b1afefb708f6d31f6d61ff68cd446ea95b",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "high",
+      "feature": "Confirm dialog",
+      "title": "Flag off and enable=1 unchanged",
+      "preconditions": "Flag off, then on",
+      "steps": [
+        "With the flag off open a profile setting link",
+        "With the flag on open a boolean setting link with enable=1"
+      ],
+      "expected": "Flag off: today's behaviour; enable=1: the same turn-on prompt as before",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "checks two states (flag off, then on) and the flag-off state is not reachable by default on staging"
+  }
+}

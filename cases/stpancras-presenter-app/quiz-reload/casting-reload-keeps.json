@@ -1,0 +1,39 @@
+{
+  "name": "casting-reload-keeps",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the address '?unleashOverride=AHA-49809-quiz-reload-reset-guard:on'. Present a quiz slide with a live question, join with a phone and open the casting screen. The case creates nothing; its mark is JEVT-6943-MC1. Reload the casting screen. Then check that the phone view still shows the live question and the host slide is the question, not the lobby.",
+  "meta": {
+    "area": "quiz reload",
+    "short_name": "casting reload keeps",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6943,
+    "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+    "case_id": "MC-1",
+    "mark": "JEVT-6943-MC1",
+    "priority": "critical",
+    "feature": "Quiz reload / lobby reset",
+    "title": "Casting screen reload keeps live quiz",
+    "purpose": "Guards that reloading a casting screen mid-question does not drop every phone back to the lobby.",
+    "expected": "the phone view still shows the live question and the host slide is the question, not the lobby",
+    "skip_reason": "Needs a casting screen and a phone joined to a live quiz at the same time; the single-browser driver cannot hold that multi-device setup",
+    "history": [
+      {
+        "pr": 6943,
+        "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

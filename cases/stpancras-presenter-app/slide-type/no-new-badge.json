@@ -1,0 +1,57 @@
+{
+  "name": "no-new-badge",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Test user with SLPL-2196-remove-new-badge on, release guides on, staging. Start every presentation title you create with 'JEVT-6955-MC1'. Steps: 1. Open a presentation and click New slide. 2. Scan the slide type popup. 3. Open the marketplace popup. Then check that no element with the text New is shown on any slide type card in either popup.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "no new badge",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6955,
+    "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+    "case_id": "MC-1",
+    "mark": "JEVT-6955-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker",
+    "title": "No New badge with the flag on",
+    "purpose": "Guards that no slide type card wears a New badge once the badge-removal flag is on.",
+    "expected": "No element with the text New is shown on any slide type card in either popup",
+    "history": [
+      {
+        "pr": 6955,
+        "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker",
+      "title": "No New badge with the flag on",
+      "preconditions": "Test user with SLPL-2196-remove-new-badge on, release guides on, staging",
+      "steps": [
+        "Open a presentation and click New slide",
+        "Scan the slide type popup",
+        "Open the marketplace popup"
+      ],
+      "expected": "No element with the text New is shown on any slide type card in either popup",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Release-guide New badges only show once the account clears a hosting bar, which the shared Free account does not, so a pass would prove nothing."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "no-key-no-relay",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation', add an 'Open ended' slide and open the rate popover in the editor header. The case creates nothing; its mark is JEVT-6931-MC3. Click the thumbs-down. Then check that the thumbs-down shows as selected and no request to the forum poll appears in the network tab.",
+  "meta": {
+    "area": "editor header",
+    "short_name": "no key no relay",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6931,
+    "sha": "e3469dd51c0be8bda2d32a712f883ac953e0c733",
+    "case_id": "MC-3",
+    "mark": "JEVT-6931-MC3",
+    "priority": "medium",
+    "feature": "Editor header slide-type rating popover",
+    "title": "No forum key means no forum request",
+    "purpose": "Guards that a presenter with no forum key rates locally without any forum request, so the popover never errors for them.",
+    "expected": "the thumbs-down shows as selected and no request to /polls/vote.json appears in the network tab",
+    "skip_reason": "Needs a stored community-forum sign-in key and the browser network tab to see the vote request (PUT /polls/vote.json, POST /slide-types/vote-ping); neither can be set up or observed from the page; the case is about the absence of a request",
+    "history": [
+      {
+        "pr": 6931,
+        "sha": "e3469dd51c0be8bda2d32a712f883ac953e0c733",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

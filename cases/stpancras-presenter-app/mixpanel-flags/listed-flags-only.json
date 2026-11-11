@@ -1,0 +1,56 @@
+{
+  "name": "listed-flags-only",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging presenter app, UNFL-1235-mixpanel-tracked-flags enabled with the tracked-flags variant and a {\"flags\":[...]} payload. Start every presentation title you create with 'JEVT-6926-MC1'. Steps: 1. Load the app signed in. 2. Open devtools Network and find the featureFlagsUpdated track call. Then check that the registered featureFlags keys equal the listed flags that exist, and UNFL-1235-mixpanel-tracked-flags is not among them.",
+  "meta": {
+    "area": "mixpanel flags",
+    "short_name": "listed flags only",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6926,
+    "sha": "b8a2d330089b6a12789b88ec2cb2758880439652",
+    "case_id": "MC-1",
+    "mark": "JEVT-6926-MC1",
+    "priority": "medium",
+    "feature": "Mixpanel super properties",
+    "title": "Only listed flags reach Mixpanel when the settings flag is on",
+    "purpose": "Guards against the analytics super-properties carrying flags that are not on the tracked list.",
+    "expected": "the registered featureFlags keys equal the listed flags that exist, and UNFL-1235-mixpanel-tracked-flags is not among them",
+    "history": [
+      {
+        "pr": 6926,
+        "sha": "b8a2d330089b6a12789b88ec2cb2758880439652",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "medium",
+      "feature": "Mixpanel super properties",
+      "title": "Only listed flags reach Mixpanel when the settings flag is on",
+      "preconditions": "Staging presenter app, UNFL-1235-mixpanel-tracked-flags enabled with the tracked-flags variant and a {\"flags\":[...]} payload",
+      "steps": [
+        "Load the app signed in",
+        "Open devtools Network and find the featureFlagsUpdated track call"
+      ],
+      "expected": "the registered featureFlags keys equal the listed flags that exist, and UNFL-1235-mixpanel-tracked-flags is not among them",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "pure analytics: the featureFlagsUpdated track payload is not visible in the page"
+  }
+}

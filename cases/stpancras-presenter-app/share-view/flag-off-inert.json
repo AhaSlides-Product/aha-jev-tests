@@ -1,0 +1,55 @@
+{
+  "name": "flag-off-inert",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag off, private deck. Start every presentation title you create with 'JEVT-6923-MC3'. Steps: 1. Open /share/<code>#aha_view_token=<token>. Then check that private-deck error as today; the fragment is stripped and no token header is sent.",
+  "meta": {
+    "area": "share view",
+    "short_name": "flag off inert",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6923,
+    "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+    "case_id": "MC-3",
+    "mark": "JEVT-6923-MC3",
+    "priority": "medium",
+    "feature": "Share view token",
+    "title": "Flag off is inert",
+    "purpose": "Guards against the view-token handling changing the share page for users outside the flag.",
+    "expected": "Private-deck error as today; the fragment is stripped and no token header is sent",
+    "history": [
+      {
+        "pr": 6923,
+        "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "medium",
+      "feature": "Share view token",
+      "title": "Flag off is inert",
+      "preconditions": "Flag off, private deck",
+      "steps": [
+        "Open /share/<code>#aha_view_token=<token>"
+      ],
+      "expected": "Private-deck error as today; the fragment is stripped and no token header is sent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a view token minted by the general-api service and inspection of request headers"
+  }
+}
