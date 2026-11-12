@@ -1,0 +1,42 @@
+{
+  "name": "a-new-sso-member",
+  "meta": {
+    "area": "team settings",
+    "short_name": "a new sso member",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6914,
+    "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+    "case_id": "MC-3",
+    "mark": "JEVT-6914-MC3",
+    "priority": "critical",
+    "feature": "Team settings - Licences section",
+    "title": "A new SSO member gets no team licence when the switch is off",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps",
+    "expected": null,
+    "history": [
+      {
+        "pr": 6914,
+        "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs a real identity-provider login",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Team settings - Licences section",
+      "title": "A new SSO member gets no team licence when the switch is off",
+      "preconditions": "Team with SSO configured, automatic licence switch off, a spare team licence, a test identity-provider user",
+      "steps": [
+        "Sign the SSO test user in to AhaSlides for the first time",
+        "Open Team members as an admin"
+      ],
+      "expected": null,
+      "evidence": [],
+      "needs_human": true,
+      "needs_human_reason": "needs a real identity-provider login"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "reloaded-offline-shows-page",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging presenter app, account with PRE-204-offline-presenting on, a deck with a Fill in the Blanks slide, browser devtools open. Start every presentation title you create with 'JEVT-6956-MC1'. Steps: 1. In the presenter editor open the deck online and wait until the slide-type picker is usable. 2. In devtools Network set throttling to Offline. 3. Reload the page. 4. Present the deck from the saved copy and go to the Fill in the Blanks slide. Then check that the Fill in the Blanks slide page is visible and the offline placeholder is not shown.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "reloaded offline shows page",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6956,
+    "sha": "df3559038f4ae28b76c9a757cd719145a8f5d6e6",
+    "case_id": "MC-1",
+    "mark": "JEVT-6956-MC1",
+    "priority": "normal",
+    "feature": "Offline presenting (saved copy)",
+    "title": "Fill in the Blanks slide shows its page, not the placeholder, in a deck reloaded offline",
+    "purpose": "Guards that a deck reloaded offline still shows its Fill in the Blanks slide instead of the placeholder.",
+    "expected": "the Fill in the Blanks slide page is visible and the offline placeholder is not shown",
+    "history": [
+      {
+        "pr": 6956,
+        "sha": "df3559038f4ae28b76c9a757cd719145a8f5d6e6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Offline presenting (saved copy)",
+      "title": "Fill in the Blanks slide shows its page, not the placeholder, in a deck reloaded offline",
+      "preconditions": "Staging presenter app, account with PRE-204-offline-presenting on, a deck with a Fill in the Blanks slide, browser devtools open",
+      "steps": [
+        "In the presenter editor open the deck online and wait until the slide-type picker is usable",
+        "In devtools Network set throttling to Offline",
+        "Reload the page",
+        "Present the deck from the saved copy and go to the Fill in the Blanks slide"
+      ],
+      "expected": "the Fill in the Blanks slide page is visible and the offline placeholder is not shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser set offline through DevTools, which the driver cannot do."
+  }
+}

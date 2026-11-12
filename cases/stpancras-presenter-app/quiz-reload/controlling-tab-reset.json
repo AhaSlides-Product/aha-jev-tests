@@ -1,0 +1,55 @@
+{
+  "name": "controlling-tab-reset",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same as MC-1. Start every presentation title you create with 'JEVT-6943-MC3'. Steps: 1. Reload the controlling (presenting) tab. Then check that the quiz returns to the lobby screen, as before.",
+  "meta": {
+    "area": "quiz reload",
+    "short_name": "controlling tab reset",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6943,
+    "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+    "case_id": "MC-3",
+    "mark": "JEVT-6943-MC3",
+    "priority": "normal",
+    "feature": "Quiz reload / lobby reset",
+    "title": "Controlling tab reload still resets",
+    "purpose": "Guards that reloading the controlling tab still resets the quiz to the lobby, so the live-quiz guard does not leave the host stuck.",
+    "expected": "the quiz returns to the lobby screen, as before",
+    "history": [
+      {
+        "pr": 6943,
+        "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Quiz reload / lobby reset",
+      "title": "Controlling tab reload still resets",
+      "preconditions": "Same as MC-1",
+      "steps": [
+        "Reload the controlling (presenting) tab"
+      ],
+      "expected": "the quiz returns to the lobby screen, as before",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a running quiz with a joined phone and a page reload of the presenting tab; the lobby state has no stable page marker the driver can read."
+  }
+}

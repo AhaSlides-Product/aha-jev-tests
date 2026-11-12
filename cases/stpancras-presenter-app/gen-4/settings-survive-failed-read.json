@@ -1,0 +1,58 @@
+{
+  "name": "settings-survive-failed-read",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on (?unleashOverride=SLPL-2210-plugin-attribute-read-guard:on), a presentation with a Gen 4 Ranking slide with 3 saved items. Start every presentation title you create with 'JEVT-6964-MC1'. Steps: 1. Open the slide in the editor with the plugin attribute read request blocked in DevTools. 2. Unblock the request and reload the slide. 3. Open the Ranking items. Then check that the 3 saved items are still listed and the default items are not shown.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "settings survive failed read",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6964,
+    "sha": "8722c6876096ff644c05727b5855dc392a5eff6b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6964-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 plugin slide settings read/write",
+    "title": "Saved plugin settings survive a failed read",
+    "purpose": "Guards that saved Ranking items are not overwritten with defaults when the plugin settings read fails.",
+    "expected": "the 3 saved items are still listed and the default items are not shown",
+    "history": [
+      {
+        "pr": 6964,
+        "sha": "8722c6876096ff644c05727b5855dc392a5eff6b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 4 plugin slide settings read/write",
+      "title": "Saved plugin settings survive a failed read",
+      "preconditions": "Flag on (?unleashOverride=SLPL-2210-plugin-attribute-read-guard:on), a presentation with a Gen 4 Ranking slide with 3 saved items",
+      "steps": [
+        "Open the slide in the editor with the plugin attribute read request blocked in DevTools",
+        "Unblock the request and reload the slide",
+        "Open the Ranking items"
+      ],
+      "expected": "the 3 saved items are still listed and the default items are not shown",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the settings request blocked through DevTools, which the driver cannot do."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "google-drive-large-pick",
+  "meta": {
+    "area": "cloud import",
+    "short_name": "google drive large pick",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6949,
+    "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+    "case_id": "MC-5",
+    "mark": "JEVT-6949-MC5",
+    "priority": "normal",
+    "feature": "Cloud import (Google Drive / OneDrive)",
+    "title": "Google Drive large pick imports without the over-limit block",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"No over-limit block and import starts as Import slides\"",
+    "expected": "No over-limit block and import starts as Import slides",
+    "history": [
+      {
+        "pr": 6949,
+        "sha": "da6d3a80340c7a98e9b1f547151c027adbec6106",
+        "case_id": "MC-5"
+      }
+    ],
+    "skip_reason": "Needs a 70MB Drive file and a staging Unleash variant payload the suite cannot set",
+    "source_case": {
+      "id": "MC-5",
+      "priority": "normal",
+      "feature": "Cloud import (Google Drive / OneDrive)",
+      "title": "Google Drive large pick imports without the over-limit block",
+      "preconditions": "Same flag and pipeline setup as MC-1, a 70MB .pptx in Google Drive",
+      "steps": [
+        "Open Home and click Import",
+        "Choose Google Drive and pick the 70MB .pptx"
+      ],
+      "expected": "No over-limit block and import starts as Import slides",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a 70MB Drive file and a staging Unleash variant payload the suite cannot set"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "no-notice-cases",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same sandbox. Start every presentation title you create with 'JEVT-6921-MC2'. Steps: 1. Remove the PLCO-8 override and upload the .ppt file. 2. Add the override back and upload a .pptx file. Then check that no notice appears in either case and the modal renders as before.",
+  "meta": {
+    "area": "import modal",
+    "short_name": "no notice cases",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6921,
+    "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+    "case_id": "MC-2",
+    "mark": "JEVT-6921-MC2",
+    "priority": "normal",
+    "feature": "Import modal, .ppt notice",
+    "title": "No notice with the flag off or for a .pptx",
+    "purpose": "Guards against the legacy .ppt notice appearing for a .pptx file or when its flag is off.",
+    "expected": "No notice appears in either case and the modal renders as before",
+    "history": [
+      {
+        "pr": 6921,
+        "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Import modal, .ppt notice",
+      "title": "No notice with the flag off or for a .pptx",
+      "preconditions": "Same sandbox",
+      "steps": [
+        "Remove the PLCO-8 override and upload the .ppt file",
+        "Add the override back and upload a .pptx file"
+      ],
+      "expected": "No notice appears in either case and the modal renders as before",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a file upload (the driver cannot upload files)"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "token-opens-private",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag PLCO-9-share-view-token on treatment; a private deck; a valid view token from the general-api sibling PR. Start every presentation title you create with 'JEVT-6923-MC1'. Steps: 1. Open /share/<code>#aha_view_token=<token>. Then check that the deck renders, the fragment is removed from the URL, and the request carries X-Aha-View-Token and publicOnly=true, not capture=true.",
+  "meta": {
+    "area": "share view",
+    "short_name": "token opens private",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6923,
+    "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+    "case_id": "MC-1",
+    "mark": "JEVT-6923-MC1",
+    "priority": "critical",
+    "feature": "Share view token",
+    "title": "Token opens a private deck (flag on)",
+    "purpose": "Guards against a valid view token failing to open a private deck, or leaking in the URL.",
+    "expected": "The deck renders, the fragment is removed from the URL, and the request carries X-Aha-View-Token and publicOnly=true, not capture=true",
+    "history": [
+      {
+        "pr": 6923,
+        "sha": "4a69af0953ab3a584e99db0d8ca64f4949388c72",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Share view token",
+      "title": "Token opens a private deck (flag on)",
+      "preconditions": "Flag PLCO-9-share-view-token on treatment; a private deck; a valid view token from the general-api sibling PR",
+      "steps": [
+        "Open /share/<code>#aha_view_token=<token>"
+      ],
+      "expected": "The deck renders, the fragment is removed from the URL, and the request carries X-Aha-View-Token and publicOnly=true, not capture=true",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a view token minted by the general-api service and inspection of request headers"
+  }
+}

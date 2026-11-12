@@ -1,0 +1,58 @@
+{
+  "name": "uncached-page-falls-back",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, a deck with a page-creator slide never opened online, ?unleashOverride=PRE-204-offline-presenting:true, editor open. Start every presentation title you create with 'JEVT-6947-MC2'. Steps: 1. Open the editor on staging with the override. 2. In DevTools Network, switch to Offline. 3. Click Present. 4. Go to the never-viewed slide and wait 3 seconds. Then check that the text 'This slide needs a connection' is drawn over the slide after about 2 seconds.",
+  "meta": {
+    "area": "offline placeholder",
+    "short_name": "uncached page falls back",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6947,
+    "sha": "95e5a98f7eaefdbce7d0eaad4dbe2ab6270dcfe9",
+    "case_id": "MC-2",
+    "mark": "JEVT-6947-MC2",
+    "priority": "normal",
+    "feature": "Offline placeholder timer in present/backstage",
+    "title": "Slide whose page was never cached falls back to the placeholder after 2s while presenting offline",
+    "purpose": "Guards that a page-creator slide never cached falls back to the offline placeholder after about 2 seconds.",
+    "expected": "the text 'This slide needs a connection' is drawn over the slide after about 2 seconds",
+    "history": [
+      {
+        "pr": 6947,
+        "sha": "95e5a98f7eaefdbce7d0eaad4dbe2ab6270dcfe9",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Offline placeholder timer in present/backstage",
+      "title": "Slide whose page was never cached falls back to the placeholder after 2s while presenting offline",
+      "preconditions": "Staging, a deck with a page-creator slide never opened online, ?unleashOverride=PRE-204-offline-presenting:true, editor open",
+      "steps": [
+        "Open the editor on staging with the override",
+        "In DevTools Network, switch to Offline",
+        "Click Present",
+        "Go to the never-viewed slide and wait 3 seconds"
+      ],
+      "expected": "the text 'This slide needs a connection' is drawn over the slide after about 2 seconds",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser set offline through DevTools, which the driver cannot do."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "prompt-then-saves.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this Account settings page. Scroll to 'Advanced settings'; if the switch 'Rating scale results in separate rows' is on, turn it off and wait until it is off. Then open https://presenter.dev.ahaslide.com/apps/user-profile?open=setting-rating-scale-separate-rows&enable=1&unleashOverride=BOO-1272-universal-deep-link:true (mark JEVT-6925-MC1, nothing is created): a modal 'Turn on Rating scale results in separate rows?' opens. Click 'Turn on'. Then check that the modal closes and the switch 'Rating scale results in separate rows' is still off.",
+  "meta": {
+    "area": "turn on",
+    "short_name": "prompt then saves",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6925,
+    "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+    "case_id": "MC-1",
+    "mark": "JEVT-6925-MC1",
+    "priority": "critical",
+    "feature": "Turn-on confirmation modal",
+    "title": "Turn-on link asks, then saves",
+    "purpose": "Guards against the turn-on link switching a setting on without asking, or failing to save after the user confirms.",
+    "expected": "Setting is on, Saved toast shows, row is highlighted, enable is removed from the URL",
+    "history": [
+      {
+        "pr": 6925,
+        "sha": "9910758addfe2f0a4429aa9b4a8178c25d3b3c2d",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

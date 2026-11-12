@@ -1,0 +1,67 @@
+{
+  "name": "switch-off-persists",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Team admin account on staging, RPRT-732-sso-no-auto-licence on, switch currently on. Start every presentation title you create with 'JEVT-6914-MC2'. Steps: 1. Open Team settings and go to Licences. 2. Toggle the Automatic licence for members who join through SSO or SCIM switch off. 3. Reload the page. Then check that A Saved toast appears, a PATCH to account settings carries isSsoAutoLicenseEnabled=false, and the switch is still off after reload.",
+  "meta": {
+    "area": "sso licence",
+    "short_name": "switch off persists",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6914,
+    "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+    "case_id": "MC-2",
+    "mark": "JEVT-6914-MC2",
+    "priority": "critical",
+    "feature": "Account settings API",
+    "title": "Turning the switch off saves and persists after reload",
+    "purpose": "Guards against the SSO automatic-licence switch silently failing to save or reverting after a reload.",
+    "expected": "A Saved toast appears, a PATCH to account settings carries isSsoAutoLicenseEnabled=false, and the switch is still off after reload",
+    "history": [
+      {
+        "pr": 6914,
+        "sha": "aba07b1afaec14a2f5daf89d47a11e47ec2965d7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Account settings API",
+      "title": "Turning the switch off saves and persists after reload",
+      "preconditions": "Team admin account on staging, RPRT-732-sso-no-auto-licence on, switch currently on",
+      "steps": [
+        "Open Team settings and go to Licences",
+        "Toggle the Automatic licence for members who join through SSO or SCIM switch off",
+        "Reload the page"
+      ],
+      "expected": "A Saved toast appears, a PATCH to account settings carries isSsoAutoLicenseEnabled=false, and the switch is still off after reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team admin account with SSO and inspection of the PATCH request; the driver login is a Free-plan account without a team"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "merit-list-no-pills",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account with CORE-75-fair-picker-short-list on (an Ahaslides staff account), on the PR sandbox. Start every presentation title you create with 'JEVT-6957-MC1'. Steps: 1. Open a presentation. 2. Click New slide. 3. Scan the Poll, Quiz and Content sections. 4. Check the Poll short list. Then check that no row shows a New pill, no row aria-label says New, release-guide types are not first in their section, and Team Retro is not pinned top of Poll.",
+  "meta": {
+    "area": "new slide",
+    "short_name": "merit list no pills",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6957,
+    "sha": "2e2545c55607c4c688d7feebe1983a5f92a0b34a",
+    "case_id": "MC-1",
+    "mark": "JEVT-6957-MC1",
+    "priority": "normal",
+    "feature": "New slide picker (merit short list)",
+    "title": "No New pill or lift with the merit list on",
+    "purpose": "Guards that the merit short list shows no New pill and no release-guide lift.",
+    "expected": "No row shows a New pill, no row aria-label says New, release-guide types are not first in their section, and Team Retro is not pinned top of Poll",
+    "history": [
+      {
+        "pr": 6957,
+        "sha": "2e2545c55607c4c688d7feebe1983a5f92a0b34a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "New slide picker (merit short list)",
+      "title": "No New pill or lift with the merit list on",
+      "preconditions": "Account with CORE-75-fair-picker-short-list on (an Ahaslides staff account), on the PR sandbox",
+      "steps": [
+        "Open a presentation",
+        "Click New slide",
+        "Scan the Poll, Quiz and Content sections",
+        "Check the Poll short list"
+      ],
+      "expected": "No row shows a New pill, no row aria-label says New, release-guide types are not first in their section, and Team Retro is not pinned top of Poll",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the staff-only merit flag and an account that would otherwise show New pills; with the shared Free account a pass would prove nothing."
+  }
+}

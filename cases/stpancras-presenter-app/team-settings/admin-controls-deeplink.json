@@ -1,0 +1,58 @@
+{
+  "name": "admin-controls-deeplink",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-out browser; paid team owner account; flag treatment on (Global/US). Start every presentation title you create with 'JEVT-6905-MC1'. Steps: 1. Open the Team settings URL with ?open=admin-controls. 2. Sign in as the paid team owner. 3. Wait for the page to load. 4. Refresh the page. Then check that the Unlock admin controls box opens after sign-in; open is removed from the URL and deepLinkSource stays; refresh does not reopen it.",
+  "meta": {
+    "area": "team settings",
+    "short_name": "admin controls deeplink",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6905,
+    "sha": "eae2dff7a70e22710dd5b33bb907d35470474188",
+    "case_id": "MC-1",
+    "mark": "JEVT-6905-MC1",
+    "priority": "high",
+    "feature": "Team settings page",
+    "title": "Admin controls deeplink opens the box",
+    "purpose": "Guards that the admin-controls deeplink opens the Unlock admin controls box once after sign-in and does not reopen it on refresh.",
+    "expected": "The Unlock admin controls box opens after sign-in; open is removed from the URL and deepLinkSource stays; refresh does not reopen it",
+    "history": [
+      {
+        "pr": 6905,
+        "sha": "eae2dff7a70e22710dd5b33bb907d35470474188",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Team settings page",
+      "title": "Admin controls deeplink opens the box",
+      "preconditions": "Signed-out browser; paid team owner account; flag treatment on (Global/US)",
+      "steps": [
+        "Open the Team settings URL with ?open=admin-controls",
+        "Sign in as the paid team owner",
+        "Wait for the page to load",
+        "Refresh the page"
+      ],
+      "expected": "The Unlock admin controls box opens after sign-in; open is removed from the URL and deepLinkSource stays; refresh does not reopen it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a paid team owner account signed out first; the driver login is a Free-plan account that is already signed in."
+  }
+}

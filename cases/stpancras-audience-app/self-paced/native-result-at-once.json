@@ -1,0 +1,66 @@
+{
+  "name": "native-result-at-once",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Deck with a quiz slide, Audience Pacing on (sandbox pr-1185). Start every presentation title you create with 'JEVT-1185-MC1'. Steps: 1. Join as audience. 2. Answer the quiz. 3. Submit. Then check that result screen shows as soon as the result arrives, with no 2 s pause.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "native result at once",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1185,
+    "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+    "case_id": "MC-1",
+    "mark": "JEVT-1185-MC1",
+    "priority": "critical",
+    "feature": "Self-paced native quiz result reveal",
+    "title": "Native quiz reveals result at once",
+    "purpose": "Guards that a native quiz shows its result as soon as it arrives, without the old fixed 2 s wait.",
+    "expected": "Result screen shows as soon as the result arrives, with no 2 s pause",
+    "history": [
+      {
+        "pr": 1185,
+        "sha": "0d9f2bfc96a67f04f683a6de916ae711351d48f4",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced native quiz result reveal",
+      "title": "Native quiz reveals result at once",
+      "preconditions": "Deck with a quiz slide, Audience Pacing on (sandbox pr-1185)",
+      "steps": [
+        "Join as audience",
+        "Answer the quiz",
+        "Submit"
+      ],
+      "expected": "Result screen shows as soon as the result arrives, with no 2 s pause",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The change is a 2 s delay removed; a page-state check cannot tell 30 ms from 2 s, so the case would pass before and after the PR."
+  }
+}

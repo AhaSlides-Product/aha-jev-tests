@@ -1,0 +1,55 @@
+{
+  "name": "second-tab-keeps-quiz",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same as MC-1, plus a second host tab open on the same presentation. Start every presentation title you create with 'JEVT-6943-MC2'. Steps: 1. Reload the second host tab. Then check that the phone view and the controlling tab both still show the live question.",
+  "meta": {
+    "area": "quiz reload",
+    "short_name": "second tab keeps quiz",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6943,
+    "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+    "case_id": "MC-2",
+    "mark": "JEVT-6943-MC2",
+    "priority": "normal",
+    "feature": "Quiz reload / lobby reset",
+    "title": "Second host tab reload keeps live quiz",
+    "purpose": "Guards against a reload of a second host tab pulling every phone off the live question.",
+    "expected": "the phone view and the controlling tab both still show the live question",
+    "history": [
+      {
+        "pr": 6943,
+        "sha": "6e834f35e83f46139493ede21c3fad8fe4974a63",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Quiz reload / lobby reset",
+      "title": "Second host tab reload keeps live quiz",
+      "preconditions": "Same as MC-1, plus a second host tab open on the same presentation",
+      "steps": [
+        "Reload the second host tab"
+      ],
+      "expected": "the phone view and the controlling tab both still show the live question",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two host tabs on one deck plus a phone view and a reload; more tabs than the driver supports and a live-quiz state across devices."
+  }
+}

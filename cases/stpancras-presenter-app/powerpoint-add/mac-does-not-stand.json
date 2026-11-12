@@ -1,0 +1,44 @@
+{
+  "name": "mac-does-not-stand",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "mac does not stand",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6953,
+    "sha": "6552b868f6d087ad515028082eda5f9369bf9f1b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6953-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in focus ownership (Mac)",
+    "title": "Mac does not stand down for a peer's focus",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The first frame keeps control and does not lose its slide focus\"",
+    "expected": "The first frame keeps control and does not lose its slide focus",
+    "history": [
+      {
+        "pr": 6953,
+        "sha": "6552b868f6d087ad515028082eda5f9369bf9f1b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a physical Mac with PowerPoint; the fleet has none",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in focus ownership (Mac)",
+      "title": "Mac does not stand down for a peer's focus",
+      "preconditions": "PowerPoint for Mac with the AhaSlides add-in open in two frames",
+      "steps": [
+        "Focus the second frame",
+        "Return to the first frame"
+      ],
+      "expected": "The first frame keeps control and does not lose its slide focus",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a physical Mac with PowerPoint; the fleet has none"
+    }
+  }
+}

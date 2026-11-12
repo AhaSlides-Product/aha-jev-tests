@@ -1,0 +1,45 @@
+{
+  "name": "poll-and-quiz-headings",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "poll and quiz headings",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6941,
+    "sha": "2099bbc63e2c47e209de88e0433b75152a41956b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6941-MC1",
+    "priority": "normal",
+    "feature": "Offline presenting",
+    "title": "Poll and quiz headings still show when presenting offline with the HTTP cache disabled",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"tinymce.min.js is listed in aha-offline-remote-assets and the poll and quiz headings show text\"",
+    "expected": "tinymce.min.js is listed in aha-offline-remote-assets and the poll and quiz headings show text",
+    "history": [
+      {
+        "pr": 6941,
+        "sha": "2099bbc63e2c47e209de88e0433b75152a41956b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs DevTools offline mode and Cache Storage inspection under a flag",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Offline presenting",
+      "title": "Poll and quiz headings still show when presenting offline with the HTTP cache disabled",
+      "preconditions": "Presenter account, PRE-204-offline-presenting on, a deck with one poll and one quiz slide, Chrome on the presenter app",
+      "steps": [
+        "Open the deck in the presenter editor online once, then open DevTools Application, Cache Storage, aha-offline-remote-assets",
+        "Go offline in DevTools Network and tick Disable cache",
+        "Present the deck and open the poll and quiz slides"
+      ],
+      "expected": "tinymce.min.js is listed in aha-offline-remote-assets and the poll and quiz headings show text",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs DevTools offline mode and Cache Storage inspection under a flag"
+    }
+  }
+}

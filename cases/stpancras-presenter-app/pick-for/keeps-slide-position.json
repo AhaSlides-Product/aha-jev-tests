@@ -1,0 +1,57 @@
+{
+  "name": "keeps-slide-position",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, deck of 5 saved slides, open with ?unleashOverride=PRE-291-generate-one-slide-cta:treatment. Start every presentation title you create with 'JEVT-6918-MC1'. Steps: 1. Add a blank slide at position 3. 2. Click Pick for me. 3. Wait for the agent to finish. Then check that the new slide is at position 3 of 6, the other 5 slides keep their order and content, and no empty blank slide remains in the slide list.",
+  "meta": {
+    "area": "pick for",
+    "short_name": "keeps slide position",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6918,
+    "sha": "b9705e1c6cec8e8f578a44a689183d90b6ac771b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6918-MC1",
+    "priority": "high",
+    "feature": "Pick for me (generate one slide)",
+    "title": "Pick for me places the slide between its neighbours",
+    "purpose": "Guards against the generated slide landing at the end or leaving an empty blank slide instead of filling its chosen position.",
+    "expected": "The new slide is at position 3 of 6, the other 5 slides keep their order and content, and no empty blank slide remains in the slide list",
+    "history": [
+      {
+        "pr": 6918,
+        "sha": "b9705e1c6cec8e8f578a44a689183d90b6ac771b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Pick for me (generate one slide)",
+      "title": "Pick for me places the slide between its neighbours",
+      "preconditions": "Staging, deck of 5 saved slides, open with ?unleashOverride=PRE-291-generate-one-slide-cta:treatment",
+      "steps": [
+        "Add a blank slide at position 3",
+        "Click Pick for me",
+        "Wait for the agent to finish"
+      ],
+      "expected": "The new slide is at position 3 of 6, the other 5 slides keep their order and content, and no empty blank slide remains in the slide list",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a 5-slide deck and a non-deterministic AI generation run that the Free-plan driver cannot rely on"
+  }
+}

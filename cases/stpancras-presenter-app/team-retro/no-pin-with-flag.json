@@ -1,0 +1,56 @@
+{
+  "name": "no-pin-with-flag",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on, FEON-76-team-retro-discovery on. Start every presentation title you create with 'JEVT-6955-MC3'. Steps: 1. Open the New slide popup. 2. Look at the For-you Poll section. Then check that team Retro is not the first item of the For-you Poll section and has no New pill.",
+  "meta": {
+    "area": "team retro",
+    "short_name": "no pin with flag",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6955,
+    "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+    "case_id": "MC-3",
+    "mark": "JEVT-6955-MC3",
+    "priority": "normal",
+    "feature": "Team Retro discovery",
+    "title": "Team Retro pin with the flag on",
+    "purpose": "Guards that Team Retro is not pinned first in the picker once the badge-removal flag is on.",
+    "expected": "Team Retro is not the first item of the For-you Poll section and has no New pill",
+    "history": [
+      {
+        "pr": 6955,
+        "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Team Retro discovery",
+      "title": "Team Retro pin with the flag on",
+      "preconditions": "Flag on, FEON-76-team-retro-discovery on",
+      "steps": [
+        "Open the New slide popup",
+        "Look at the For-you Poll section"
+      ],
+      "expected": "Team Retro is not the first item of the For-you Poll section and has no New pill",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The Team Retro pin depends on server-side per-account state (hosting history, retirement) the shared account does not have, so a pass would prove nothing."
+  }
+}

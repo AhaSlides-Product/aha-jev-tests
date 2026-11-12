@@ -1,0 +1,56 @@
+{
+  "name": "ppt-notice-shown",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Sandbox with ?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment and a .ppt file. Start every presentation title you create with 'JEVT-6921-MC1'. Steps: 1. Open the Import modal and upload the .ppt file. 2. Read the modal. Then check that an info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled.",
+  "meta": {
+    "area": "import modal",
+    "short_name": "ppt notice shown",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6921,
+    "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+    "case_id": "MC-1",
+    "mark": "JEVT-6921-MC1",
+    "priority": "normal",
+    "feature": "Import modal, .ppt notice",
+    "title": ".ppt upload shows the notice with both flags on",
+    "purpose": "Guards against users uploading a legacy .ppt without being told to save it as .pptx for editable slides.",
+    "expected": "An info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled",
+    "history": [
+      {
+        "pr": 6921,
+        "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Import modal, .ppt notice",
+      "title": ".ppt upload shows the notice with both flags on",
+      "preconditions": "Sandbox with ?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment and a .ppt file",
+      "steps": [
+        "Open the Import modal and upload the .ppt file",
+        "Read the modal"
+      ],
+      "expected": "An info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a file upload (the driver cannot upload files)"
+  }
+}

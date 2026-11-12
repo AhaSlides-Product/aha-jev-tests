@@ -1,0 +1,66 @@
+{
+  "name": "quiz-only-counter-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Audience app sandbox for PR 1181 (or staging) with flag SLPV-263-1-self-paced-quiz-result on; a presentation with audience pacing on, 6 True or False slides and 1 Leaderboard slide. Start every presentation title you create with 'JEVT-1181-MC1'. Steps: 1. Open the presentation on the audience app (self-paced view). 2. Go to the 4th True or False question. 3. Go on to the Leaderboard slide. Then check that the counter text on the 4th question reads Q4/6, and no slide shows a /7 total.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "quiz only counter on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1181,
+    "sha": "61e26a3d0e18bdb8cccac05d627453e4a47d24b6",
+    "case_id": "MC-1",
+    "mark": "JEVT-1181-MC1",
+    "priority": "normal",
+    "feature": "Self-paced Qx/y counter in slide plugins",
+    "title": "With the flag on, the self-paced True or False counter counts quiz slides only",
+    "purpose": "Guards that with the flag on the self-paced counter counts quiz slides only, so a trailing Leaderboard does not inflate the total.",
+    "expected": "the counter text on the 4th question reads Q4/6, and no slide shows a /7 total",
+    "history": [
+      {
+        "pr": 1181,
+        "sha": "61e26a3d0e18bdb8cccac05d627453e4a47d24b6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Self-paced Qx/y counter in slide plugins",
+      "title": "With the flag on, the self-paced True or False counter counts quiz slides only",
+      "preconditions": "Audience app sandbox for PR 1181 (or staging) with flag SLPV-263-1-self-paced-quiz-result on; a presentation with audience pacing on, 6 True or False slides and 1 Leaderboard slide",
+      "steps": [
+        "Open the presentation on the audience app (self-paced view)",
+        "Go to the 4th True or False question",
+        "Go on to the Leaderboard slide"
+      ],
+      "expected": "the counter text on the 4th question reads Q4/6, and no slide shows a /7 total",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The audience app has no unleashOverride, so the flag arm on staging cannot be set from the case. It also needs a 7-slide True or False deck, beyond the 25-action limit."
+  }
+}
