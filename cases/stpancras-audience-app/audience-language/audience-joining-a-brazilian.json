@@ -1,0 +1,27 @@
+{
+  "name": "audience-joining-a-brazilian",
+  "meta": {
+    "area": "audience language",
+    "short_name": "audience joining a brazilian",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1199,
+    "sha": "3aead44a7f30fa3358edab745f3e1118e1d1000d",
+    "case_id": "MC-1",
+    "mark": "JEVT-1199-MC1",
+    "priority": "critical",
+    "feature": "Audience language loading",
+    "title": "Audience joining a Brazilian Portuguese presentation sees Brazilian wording when the flag is on",
+    "purpose": "Guards against Brazilian Portuguese presentations falling back to English wording on the audience join page when the language flag is on.",
+    "expected": "the text contains 'acesse' or 'voc\u00ea' and the page does not fall back to English",
+    "history": [
+      {
+        "pr": 1199,
+        "sha": "3aead44a7f30fa3358edab745f3e1118e1d1000d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Both the case and its must-fail copy failed on staging run 2026-11-12: the run stopped on the presenter Settings language dialog (Portugu\u00eas (Brasil) set) and never reached the audience tab; the goal needs a simpler path to the audience join page."
+  }
+}

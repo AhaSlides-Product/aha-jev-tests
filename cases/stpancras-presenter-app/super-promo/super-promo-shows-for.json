@@ -1,0 +1,49 @@
+{
+  "name": "super-promo-shows-for",
+  "meta": {
+    "area": "super promo",
+    "short_name": "super promo shows for",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6790,
+    "sha": "9654e690e05b06f9459fe6db646335f9ccab9f30",
+    "case_id": "MC-1",
+    "mark": "JEVT-6790-MC1",
+    "priority": "critical",
+    "feature": "Super promo banner (Free users)",
+    "title": "Super promo shows for a Free user and closes",
+    "purpose": "Guards that the Free-user super promo banner appears above the greeting with one CTA and, once closed, stays gone on reload.",
+    "expected": "Banner is visible above the greeting with one CTA; after closing it is not in the DOM on reload",
+    "history": [
+      {
+        "pr": 6790,
+        "sha": "9654e690e05b06f9459fe6db646335f9ccab9f30",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Super promo banner (Free users)",
+      "title": "Super promo shows for a Free user and closes",
+      "preconditions": "Free account, at least 14 days old, in the Home segment with a live booked card; flag DABM-117-new-home-and-screening overridden to treatment and flag DABM-117-super-promo overridden on",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: shown only for Free plan, aged account, live card, not holdout, not closed in last 24h",
+      "risk_kind": "permission",
+      "flag": "DABM-117-super-promo",
+      "beyond_unit": "Real plan, segment and rememberSettings save in the browser; unit specs mock the store",
+      "steps": [
+        "Open Home",
+        "Click the close button on the banner",
+        "Reload Home"
+      ],
+      "expected": "Banner is visible above the greeting with one CTA; after closing it is not in the DOM on reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account at least 14 days old in a Home segment with a live booked promo card, which the shared staging account does not guarantee"
+  }
+}

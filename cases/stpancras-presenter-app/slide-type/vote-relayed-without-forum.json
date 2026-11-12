@@ -1,0 +1,45 @@
+{
+  "name": "vote-relayed-without-forum",
+  "meta": {
+    "area": "slide type",
+    "short_name": "vote relayed without forum",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6946,
+    "sha": "51ef2fd9dacaaa72f887d0f1e9a5132eb4be3a5d",
+    "case_id": "MC-1",
+    "mark": "JEVT-6946-MC1",
+    "priority": "high",
+    "feature": "Slide type rating (thumbs)",
+    "title": "Vote relayed without forum key",
+    "purpose": "Guards that a thumbs vote on a slide type reaches the developer's Slack thread even when the voter has no forum key, with no error toast.",
+    "expected": "POST /api/slide/slide-type-vote returns 2xx with slide type, rating, presentation id, slide id; reply appears in the developer's Slack thread; no toast",
+    "history": [
+      {
+        "pr": 6946,
+        "sha": "51ef2fd9dacaaa72f887d0f1e9a5132eb4be3a5d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs Slack thread confirmation and a presenter account with no forum key",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Slide type rating (thumbs)",
+      "title": "Vote relayed without forum key",
+      "preconditions": "Staging with general-api#3276 deployed, both flags on, presenter who never commented on a slide type",
+      "steps": [
+        "Open the editor and open a slide type's rating in the content panel",
+        "Click thumbs up",
+        "Click thumbs down"
+      ],
+      "expected": "POST /api/slide/slide-type-vote returns 2xx with slide type, rating, presentation id, slide id; reply appears in the developer's Slack thread; no toast",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs Slack thread confirmation and a presenter account with no forum key"
+    }
+  }
+}

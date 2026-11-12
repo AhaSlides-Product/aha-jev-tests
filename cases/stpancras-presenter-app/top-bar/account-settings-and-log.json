@@ -1,0 +1,50 @@
+{
+  "name": "account-settings-and-log",
+  "meta": {
+    "area": "top bar",
+    "short_name": "account settings and log",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6981,
+    "sha": "bec37ae8319b00eb640d645111d303fd5633300a",
+    "case_id": "MC-3",
+    "mark": "JEVT-6981-MC3",
+    "priority": "critical",
+    "feature": "Top bar and account menu",
+    "title": "Account settings and Log out cannot be hidden",
+    "purpose": "Guards that Account settings and Log out can never be hidden from the customised top bar, so a person cannot lock themselves out of their account menu.",
+    "expected": "Account settings and Log out show no hide control and stay in the avatar menu; Log out returns to the login page",
+    "history": [
+      {
+        "pr": 6981,
+        "sha": "bec37ae8319b00eb640d645111d303fd5633300a",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Top bar and account menu",
+      "title": "Account settings and Log out cannot be hidden",
+      "preconditions": "Treatment arm on via ?unleashOverride=RPRT-737-workspace-menu:treatment; any account",
+      "guards": "src/features/workspace-menu/model/catalogue.js: Account settings and Log out are marked always shown",
+      "risk_kind": "main-path",
+      "flag": "RPRT-737-workspace-menu",
+      "beyond_unit": "Only the rendered modal shows whether the hide control is really absent and Log out still ends the session after every other item is hidden",
+      "steps": [
+        "Open the top bar \u22ef menu, then Customise top bar",
+        "Untick every item that has a control",
+        "Save",
+        "Open the avatar menu and click Log out"
+      ],
+      "expected": "Account settings and Log out show no hide control and stay in the avatar menu; Log out returns to the login page",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Both runs failed on staging: the flagged page opened the new Home without the top-bar Customise entry, so the modal was never reached; needs the correct flag name and menu path."
+  }
+}

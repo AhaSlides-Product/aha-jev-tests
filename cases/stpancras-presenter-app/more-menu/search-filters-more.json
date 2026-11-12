@@ -1,0 +1,39 @@
+{
+  "name": "search-filters-more",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-737-workspace-menu:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'RPRT-737-workspace-menu' to its treatment arm. In the left sidebar open the 'More' menu, click its 'Search' box and type 'zzzz'. The case creates nothing; its mark is JEVT-6998-MC1. Then check that the More menu shows the message 'No results found' and lists no menu items.",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const e=all(document,'[data-testid=\"sidebar-workspace-more-empty\"]');return e.length>0&&/No results found/.test(txt(e[0]));",
+  "meta": {
+    "area": "more menu",
+    "short_name": "search filters more",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6998,
+    "sha": "45a840da8173bdfdf8f142486db3d76873f7403e",
+    "case_id": "MC-1",
+    "mark": "JEVT-6998-MC1",
+    "priority": "critical",
+    "feature": "More menu search and chunking",
+    "title": "Search filters More",
+    "purpose": "Guards against the More menu search leaving a blank panel when nothing matches, instead of telling the user there are no results.",
+    "expected": "Typing cert leaves only items whose label contains cert; zzzz shows the empty-state message; clearing restores the full list with dividers",
+    "history": [
+      {
+        "pr": 6998,
+        "sha": "45a840da8173bdfdf8f142486db3d76873f7403e",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

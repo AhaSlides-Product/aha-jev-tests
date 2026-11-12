@@ -1,0 +1,62 @@
+{
+  "name": "certificate-picker-lists-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with at least one non-archived certificate, editor open on staging with ?unleashOverride=AHA-49775-certificate-redesign:treatment. Start every presentation title you create with 'JEVT-6991-MC1'. Steps: 1. Open a presentation in the editor and find the certificate choice setting in the right panel. 2. Open the certificate select and pick a certificate. 3. Click Preview. Then check that the select lists the library certificates and no archived one, and the Preview drawer shows rendered certificate HTML after a 200 response from /api/certificate/v1/preview.",
+  "meta": {
+    "area": "certificate picker",
+    "short_name": "certificate picker lists the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6991,
+    "sha": "568d60567b1fbcefab8a6516ed88d27149f946bd",
+    "case_id": "MC-1",
+    "mark": "JEVT-6991-MC1",
+    "priority": "critical",
+    "feature": "Certificate picker",
+    "title": "Certificate picker lists the aha-certificate library and Preview renders the chosen certificate",
+    "purpose": "Guards against the certificate picker listing archived certificates, or the Preview drawer failing to render the chosen one.",
+    "expected": "the select lists the library certificates and no archived one, and the Preview drawer shows rendered certificate HTML after a 200 response from /api/certificate/v1/preview",
+    "history": [
+      {
+        "pr": 6991,
+        "sha": "568d60567b1fbcefab8a6516ed88d27149f946bd",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Certificate picker",
+      "title": "Certificate picker lists the aha-certificate library and Preview renders the chosen certificate",
+      "preconditions": "Presenter account with at least one non-archived certificate, editor open on staging with ?unleashOverride=AHA-49775-certificate-redesign:treatment",
+      "guards": "src/components-v2/presentation-editor/certificate/CertificateChoiceSetting.vue: the canUseCertificateRedesign branch of loadTemplates() and the previewCertificate call in the preview handler",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real aha-certificate service response, including the credentialed fetch POST to /api/certificate/v1/preview",
+      "steps": [
+        "Open a presentation in the editor and find the certificate choice setting in the right panel",
+        "Open the certificate select and pick a certificate",
+        "Click Preview"
+      ],
+      "expected": "the select lists the library certificates and no archived one, and the Preview drawer shows rendered certificate HTML after a 200 response from /api/certificate/v1/preview",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs certificates already in the account's aha-certificate library and a network-response check; the shared Free account has neither"
+  }
+}

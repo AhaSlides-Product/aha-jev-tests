@@ -1,0 +1,49 @@
+{
+  "name": "editing-a-slide-while",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "editing a slide while",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6969,
+    "sha": "511302609ec226f58229eef7af3304135cc9f8c7",
+    "case_id": "MC-6",
+    "mark": "JEVT-6969-MC6",
+    "priority": "critical",
+    "feature": "Virtual host",
+    "title": "Editing a slide while a recording runs leaves its lines marked out of date",
+    "purpose": "Guards against a slide edited during a voice recording being treated as up to date, so its lines are marked out of date and can be rewritten.",
+    "expected": "the slide's line shows the out-of-date state and the Write script button is offered for it again",
+    "history": [
+      {
+        "pr": 6969,
+        "sha": "511302609ec226f58229eef7af3304135cc9f8c7",
+        "case_id": "MC-6"
+      }
+    ],
+    "source_case": {
+      "id": "MC-6",
+      "priority": "critical",
+      "feature": "Virtual host",
+      "title": "Editing a slide while a recording runs leaves its lines marked out of date",
+      "preconditions": "Presenter, staging, development build of presenter-app with mock voice service on (VUE_APP_VIRTUAL_HOST_MOCK=true), SLPV-306-virtual-host on via ?unleashOverride=SLPV-306-virtual-host:on, new presenting control bar on, a presentation with one quiz slide and a recorded script",
+      "guards": "src/features/virtual-host/ui/VirtualHostDrawer.vue: sourceHash taken when the recording is submitted, not when the job ends",
+      "risk_kind": "data",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "the real record job running while the slide is edited in the live editor",
+      "steps": [
+        "Open the presentation editor with the unleashOverride above and click the Virtual host button (virtual-host-open-button)",
+        "Click Record voice, and while the progress bar runs edit the question text on the slide",
+        "Wait for the progress bar to finish and look at the slide's line in the drawer"
+      ],
+      "expected": "the slide's line shows the out-of-date state and the Write script button is offered for it again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a development build with the mock voice service (VUE_APP_VIRTUAL_HOST_MOCK=true) and an edit made while the recording runs, which staging and the driver cannot do"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "tip-shows-on-match",
+  "meta": {
+    "area": "release guides",
+    "short_name": "tip shows on match",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6937,
+    "sha": "e4c382810320428d8eada18a4ce91c6e478b7865",
+    "case_id": "MC-1",
+    "mark": "JEVT-6937-MC1",
+    "priority": "medium",
+    "feature": "Release guides",
+    "title": "Tip shows on Match Pairs only when the flag is on",
+    "purpose": "Guards that the Matching Poll tip appears on a Match Pairs slide only when its flag is on.",
+    "expected": "The link and dot appear; the link opens the Matching Poll help article in a new tab; afterwards the link and dot are gone. With the flag off nothing is shown.",
+    "history": [
+      {
+        "pr": 6937,
+        "sha": "e4c382810320428d8eada18a4ce91c6e478b7865",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the Unleash flags turned on for a test account with 3+ hosted sessions, which the agent cannot arrange.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "medium",
+      "feature": "Release guides",
+      "title": "Tip shows on Match Pairs only when the flag is on",
+      "preconditions": "Account with 3+ hosted sessions, FEON-124-matching-poll-guide (treatment variant) and FEON-63-in-app-guides-backfill on, Matching Poll slide type available (non-EU)",
+      "steps": [
+        "Open a presentation and add a Match Pairs slide",
+        "Look under the content settings of the slide",
+        "Click the Opinions, not answers? Try Matching Poll link"
+      ],
+      "expected": "The link and dot appear; the link opens the Matching Poll help article in a new tab; afterwards the link and dot are gone. With the flag off nothing is shown.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs the Unleash flags turned on for a test account with 3+ hosted sessions, which the agent cannot arrange."
+    }
+  }
+}

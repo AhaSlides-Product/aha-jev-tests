@@ -1,0 +1,50 @@
+{
+  "name": "picking-portugues-brasil-in",
+  "meta": {
+    "area": "presentation language",
+    "short_name": "picking portugues brasil in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7011,
+    "sha": "07ad55ac764d2b92a77bc7b02ac817746161988b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7011-MC1",
+    "priority": "critical",
+    "feature": "Presentation language picker",
+    "title": "Presentation language list offers Portugu\u00eas (Brasil) right after Portugu\u00eas (Portugal)",
+    "purpose": "Guards that Brazilian Portuguese is a separate pickable presentation language next to European Portuguese when the flag is at treatment.",
+    "expected": "Portugu\u00eas (Brasil) is listed right after Portugu\u00eas (Portugal) in Presentation language",
+    "history": [
+      {
+        "pr": 7011,
+        "sha": "07ad55ac764d2b92a77bc7b02ac817746161988b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presentation language picker",
+      "title": "Picking Portugu\u00eas (Brasil) in presentation settings shows Brazilian strings on the canvas",
+      "preconditions": "Any account, a deck with one Word Cloud slide, presenter on staging with ?unleashOverride=AHA-49831-pt-br-language:treatment",
+      "guards": "src/vuex/mutations/index.js: the setLang branch when canUsePtBrLanguage and isBrazilianPortuguese(payload)",
+      "risk_kind": "main-path",
+      "flag": "AHA-49831-pt-br-language",
+      "beyond_unit": "the lang-br chunk loading in a real browser and the audience page reading the saved language",
+      "steps": [
+        "Open the deck in the presenter and go to Settings > Presentation language",
+        "Pick Portugu\u00eas (Brasil)",
+        "Open the audience join page for the deck"
+      ],
+      "expected": "Portugu\u00eas (Brasil) is listed right after Portugu\u00eas (Portugal); the presentation save request carries language br; the audience join page shows Brazilian Portuguese strings, not raw keys",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Both runs failed on staging although the screenshot shows Portugu\u00eas (Brasil) listed right after Portugu\u00eas (Portugal): the final check or assert does not match the page and must be rewritten."
+  }
+}

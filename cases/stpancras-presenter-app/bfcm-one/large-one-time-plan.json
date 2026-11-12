@@ -1,0 +1,48 @@
+{
+  "name": "large-one-time-plan",
+  "meta": {
+    "area": "bfcm one",
+    "short_name": "large one time plan",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6986,
+    "sha": "91baf4d1681a97175e174a1dd30b4cf994ca3132",
+    "case_id": "MC-1",
+    "mark": "JEVT-6986-MC1",
+    "priority": "critical",
+    "feature": "BFCM one-time sale price",
+    "title": "Large one-time plan shows the sale price inside the window",
+    "purpose": "Guards against the large one-time plan showing the full price instead of the sale price while the BFCM window is open.",
+    "expected": "Price line, subtotal and total all read $29.95",
+    "history": [
+      {
+        "pr": 6986,
+        "sha": "91baf4d1681a97175e174a1dd30b4cf994ca3132",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the clock inside 23 Nov to 6 Dec UTC and a general-api build with #3311, which automation cannot set",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "BFCM one-time sale price",
+      "title": "Large one-time plan shows the sale price inside the window",
+      "preconditions": "USD user with no currency set, on staging with the clock set to 2026-11-23T00:00Z or later (before 2026-12-07T00:00Z); open /apps/upgrade/one-time-large?unleashOverride=GRON-177-bfcm2026-event-plan:on",
+      "guards": "src/pages/billing/ui/UpgradePlan.vue: computed plan applies withBfcmOneTimePrice for a new one-time purchase so Price line, totals and GA value show the sale price",
+      "risk_kind": "main-path",
+      "flag": "GRON-177-bfcm2026-event-plan",
+      "beyond_unit": "Page wiring of Price line, subtotal, total and the re-quote after flags load, visible only in the rendered checkout with a live flag read",
+      "steps": [
+        "Open /apps/upgrade/one-time-large with the flag override on",
+        "Read the Price line, subtotal and total"
+      ],
+      "expected": "Price line, subtotal and total all read $29.95",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs the clock inside 23 Nov to 6 Dec UTC and a general-api build with #3311, which automation cannot set"
+    }
+  }
+}

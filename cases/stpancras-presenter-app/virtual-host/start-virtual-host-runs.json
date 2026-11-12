@@ -1,0 +1,49 @@
+{
+  "name": "start-virtual-host-runs",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "start virtual host runs",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6993,
+    "sha": "2ee8f4e7987efe9548a3a7bf6132b0cc9915ee77",
+    "case_id": "MC-1",
+    "mark": "JEVT-6993-MC1",
+    "priority": "critical",
+    "feature": "Virtual host autopilot",
+    "title": "Start virtual host runs a quiz deck from lobby to the last slide with no further clicks",
+    "purpose": "Guards that Start virtual host runs a whole quiz deck on its own, from the lobby to the closing line on the last slide, with no manual click.",
+    "expected": "the quiz starts by itself, the question reaches time up and shows its results, the leaderboard slide appears, and the host stops on the last slide after the closing line without any manual click",
+    "history": [
+      {
+        "pr": 6993,
+        "sha": "2ee8f4e7987efe9548a3a7bf6132b0cc9915ee77",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host autopilot",
+      "title": "Start virtual host runs a quiz deck from lobby to the last slide with no further clicks",
+      "preconditions": "Presenter app on staging, development build with mock voice service on (VUE_APP_VIRTUAL_HOST_MOCK=true), flag SLPV-306-virtual-host on via ?unleashOverride=SLPV-306-virtual-host:on, new presenting control bar on, a presentation with a quiz lobby, one multiple-choice question slide with a timer, and a leaderboard slide",
+      "guards": "src/features/virtual-host/lib/autopilot.js: per slide kind sequence of lines, press of the presenter's own controls, then advance to the next slide until the last slide",
+      "risk_kind": "main-path",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "the real presenter store actions, SlideApi calls and audience screen moving through the deck together",
+      "steps": [
+        "Open the presenter app on staging with the unleashOverride above and enter present mode on the first slide",
+        "Click Start virtual host in the control bar and do not touch anything else",
+        "Watch the presenter screen and an audience join screen until the host stops"
+      ],
+      "expected": "the quiz starts by itself, the question reaches time up and shows its results, the leaderboard slide appears, and the host stops on the last slide after the closing line without any manual click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a development build with the mock voice service plus a second audience screen watching the deck, which staging and the driver cannot do"
+  }
+}
