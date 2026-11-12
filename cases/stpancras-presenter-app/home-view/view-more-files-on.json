@@ -1,0 +1,56 @@
+{
+  "name": "view-more-files-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-46433-my-files-menu:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page (this case creates nothing; any title you type starts with 'JEVT-6883-MC1'). Click 'View more' next to 'Your recent works'. Then check that the page address is on the path /apps/addons/aha-workspace/presentations.",
+  "meta": {
+    "area": "home view",
+    "short_name": "view more files on",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6883,
+    "sha": "8ed4b0ab8647d39238cb32a478c7ca7cab8b67f8",
+    "case_id": "MC-1",
+    "mark": "JEVT-6883-MC1",
+    "priority": "high",
+    "feature": "Home View more",
+    "title": "View more with My Files on",
+    "purpose": "Guards the Home shortcut: with the My Files menu on, 'View more' must open the same workspace presentations list as the sidebar Presentations entry, not the old list.",
+    "expected": "Lands on /apps/addons/aha-workspace/presentations, the same page as the sidebar Presentations entry",
+    "history": [
+      {
+        "pr": 6883,
+        "sha": "8ed4b0ab8647d39238cb32a478c7ca7cab8b67f8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Home View more",
+      "title": "View more with My Files on",
+      "preconditions": "Account in the My Files menu treatment: open Home with ?unleashOverride=AHA-46433-my-files-menu:treatment (flag AHA-46433-my-files-menu, variant treatment), at least one recent presentation",
+      "steps": [
+        "Open Home",
+        "Click View more next to Your recent works"
+      ],
+      "expected": "Lands on /apps/addons/aha-workspace/presentations, the same page as the sidebar Presentations entry",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname === '/apps/addons/aha-workspace/presentations';"
+}

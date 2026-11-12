@@ -1,0 +1,39 @@
+{
+  "name": "pick-for-me-freeze.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-291-generate-one-slide-cta:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6870-MC1 no freeze' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Click 'Pick for me' inside the 'Search slide types' field, wait 10 seconds, then click the presentation name in the editor header. Then check that the editor is frozen and the 'Change presentation name' box does not open.",
+  "meta": {
+    "area": "pick one",
+    "short_name": "pick for me freeze",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6870,
+    "sha": "1edd3eaa2d987f4c38b18a994593ef1f5b726ee8",
+    "case_id": "MC-1",
+    "mark": "JEVT-6870-MC1",
+    "priority": "high",
+    "feature": "Pick for me (blank slide CTA)",
+    "title": "Pick for me does not freeze the editor",
+    "purpose": "Guards the editor staying responsive after Pick for me is clicked, as a scale loop on the blank-slide button once froze the tab.",
+    "expected": "Editor stays responsive, the button shows its loading state and finishes, no tab hang",
+    "history": [
+      {
+        "pr": 6870,
+        "sha": "1edd3eaa2d987f4c38b18a994593ef1f5b726ee8",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const pickBtn = () => all(document, '[data-testid=slide-type-search-surprise-me-button]').filter(vis); const search = () => all(document, 'input').filter((i) => (i.placeholder || '').includes('Search slide types') && vis(i)); return !all(document, 'input').some((i) => vis(i) && /presentation name/i.test(i.getAttribute('aria-label') || i.name || i.title || i.placeholder || ''));"
+}
