@@ -1,0 +1,57 @@
+{
+  "name": "no-new-badge.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-2196-remove-new-badge:off,CORE-75-fair-picker-short-list:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces SLPL-2196-remove-new-badge off and CORE-75-fair-picker-short-list off, so release-guide New pills show. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6955-MC1 no new badge' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Scroll through the For you list of the picker. Then check that no slide type card in the picker shows a 'New' pill.",
+  "assert": "const all = (root) => { const out = [...root.querySelectorAll('*')]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const els = all(document); const picker = els.some((i) => i.tagName === 'INPUT' && (i.placeholder || '').includes('Search slide types') && vis(i)); return picker && !els.some((e) => vis(e) && !e.children.length && e.textContent.trim() === 'New');",
+  "meta": {
+    "area": "slide type",
+    "short_name": "no new badge",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6955,
+    "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+    "case_id": "MC-1",
+    "mark": "JEVT-6955-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker",
+    "title": "No New badge with the flag on",
+    "purpose": "Guards that no slide type card wears a New badge once the badge-removal flag is on.",
+    "expected": "No element with the text New is shown on any slide type card in either popup",
+    "history": [
+      {
+        "pr": 6955,
+        "sha": "158d00ae2a5f542261078cefa7b27fd805a33e2d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker",
+      "title": "No New badge with the flag on",
+      "preconditions": "Test user with SLPL-2196-remove-new-badge on, release guides on, staging",
+      "steps": [
+        "Open a presentation and click New slide",
+        "Scan the slide type popup",
+        "Open the marketplace popup"
+      ],
+      "expected": "No element with the text New is shown on any slide type card in either popup",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

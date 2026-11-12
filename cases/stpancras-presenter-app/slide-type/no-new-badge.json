@@ -1,7 +1,7 @@
 {
   "name": "no-new-badge",
   "auth": "ahaslides-staging",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-2196-remove-new-badge:on,CORE-75-fair-picker-short-list:off",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,12 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Test user with SLPL-2196-remove-new-badge on, release guides on, staging. Start every presentation title you create with 'JEVT-6955-MC1'. Steps: 1. Open a presentation and click New slide. 2. Scan the slide type popup. 3. Open the marketplace popup. Then check that no element with the text New is shown on any slide type card in either popup.",
+  "goal": "The start URL forces SLPL-2196-remove-new-badge on and CORE-75-fair-picker-short-list off, so only the badge-removal flag can hide the pills. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6955-MC1 no new badge' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Scroll through the For you list of the picker. Then check that no slide type card in the picker shows a 'New' pill.",
+  "assert": "const all = (root) => { const out = [...root.querySelectorAll('*')]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const els = all(document); const picker = els.some((i) => i.tagName === 'INPUT' && (i.placeholder || '').includes('Search slide types') && vis(i)); return picker && !els.some((e) => vis(e) && !e.children.length && e.textContent.trim() === 'New');",
   "meta": {
     "area": "slide type",
     "short_name": "no new badge",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6955,
@@ -51,7 +52,6 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Release-guide New badges only show once the account clears a hosting bar, which the shared Free account does not, so a pass would prove nothing."
+    }
   }
 }
