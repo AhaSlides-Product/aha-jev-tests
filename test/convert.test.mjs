@@ -12,7 +12,7 @@ const automatable = {
   preconditions: "Logged-in presenter on staging", steps: ["Create a poll slide", "Have the audience vote"],
   expected: "the presenter shows 1 vote", evidence: ["screenshot"], needs_human: false, needs_human_reason: null,
 };
-const human = { ...automatable, id: "MC-2", expected: null, needs_human: true, needs_human_reason: "requires a real card charge" };
+const human = { ...automatable, id: "MC-2", title: "Voting updates the presenter count by card", expected: null, needs_human: true, needs_human_reason: "requires a real card charge" };
 
 test("a needs_human case is kept as a skipped file with its reason, not dropped", () => {
   const files = convertCases([automatable, human], context);
@@ -23,6 +23,20 @@ test("a needs_human case is kept as a skipped file with its reason, not dropped"
   ]);
   assert.equal(files[2].scenario.meta.status, "skipped");
   assert.equal(files[2].scenario.meta.skip_reason, "requires a real card charge");
+});
+
+test("two cases with the same feature and title in one batch file one case, the first, even with --force", () => {
+  const twin = { ...automatable, id: "MC-2", steps: ["Something else"] };
+  for (const force of [false, true]) {
+    const files = convertCases([automatable, twin], context, [], { force });
+    assert.deepEqual(files.map((f) => [f.path, f.action]), [
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.json", "new"],
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.must-fail.json", "new"],
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.json", "keep"],
+    ]);
+    assert.equal(files[2].scenario.meta.case_id, "MC-1");
+    assert.deepEqual(errorsOf(asEntries(files.filter((f) => f.action !== "keep"))), []);
+  }
 });
 
 test("a converted case runs the case's steps under its cleanup mark and wires the audience tab", () => {
@@ -109,7 +123,7 @@ test("a later PR still links by feature and title after the area and short name 
 
 test("a --force redraft to skipped removes the old must-fail copy, so no stale ready twin is left", () => {
   const existing = asEntries(convertCases([automatable], context));
-  const files = convertCases([{ ...human, id: "MC-4" }], later, existing, { force: true });
+  const files = convertCases([{ ...human, id: "MC-4", title: automatable.title }], later, existing, { force: true });
   assert.deepEqual(files.map((f) => [f.path, f.action]), [[existing[0].file, "redraft"], [existing[1].file, "remove"]]);
   const left = asEntries(files.filter((f) => f.action !== "remove"));
   assert.deepEqual(errorsOf(left), []);
