@@ -25,6 +25,20 @@ test("a needs_human case is kept as a skipped file with its reason, not dropped"
   assert.equal(files[2].scenario.meta.skip_reason, "requires a real card charge");
 });
 
+test("two cases with the same feature and title in one batch file one case, the first, even with --force", () => {
+  const twin = { ...automatable, id: "MC-2", steps: ["Something else"] };
+  for (const force of [false, true]) {
+    const files = convertCases([automatable, twin], context, [], { force });
+    assert.deepEqual(files.map((f) => [f.path, f.action]), [
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.json", "new"],
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.must-fail.json", "new"],
+      ["cases/stpancras-presenter-app/poll/voting-updates-the-presenter.json", "keep"],
+    ]);
+    assert.equal(files[2].scenario.meta.case_id, "MC-1");
+    assert.deepEqual(errorsOf(asEntries(files.filter((f) => f.action !== "keep"))), []);
+  }
+});
+
 test("a converted case runs the case's steps under its cleanup mark and wires the audience tab", () => {
   const [{ scenario }] = convertCases([automatable], context);
   assert.match(scenario.goal, /'JEVT-1234-MC1'/);
