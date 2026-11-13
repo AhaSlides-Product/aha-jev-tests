@@ -1,0 +1,43 @@
+{
+  "name": "share-link-with-flags",
+  "meta": {
+    "area": "slide type",
+    "short_name": "share link with flags",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6900,
+    "sha": "7d2359e0cf1c2b70cd25d00b42dc97a9013733e7",
+    "case_id": "MC-1",
+    "mark": "JEVT-6900-MC1",
+    "priority": "critical",
+    "feature": "Slide type share link",
+    "title": "Share link with flags host blocked",
+    "purpose": "Guards against the share link hanging on a blank page when the flags host is unreachable: it must reach the troubleshooter within about 8 seconds and name the blocked host.",
+    "expected": "Within about 8 s you land on /slide-types/troubleshoot?code=<same code> and the page names the blocked host",
+    "history": [
+      {
+        "pr": 6900,
+        "sha": "7d2359e0cf1c2b70cd25d00b42dc97a9013733e7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type share link",
+      "title": "Share link with flags host blocked",
+      "preconditions": "Signed-in presenter; block the flags host (features.ahaslides.com) in DevTools; #6896 deployed",
+      "steps": [
+        "Open /slide-types/accept?code=<valid code>"
+      ],
+      "expected": "Within about 8 s you land on /slide-types/troubleshoot?code=<same code> and the page names the blocked host",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the flags host (features.ahaslides.com) blocked in DevTools and a valid share code, which the driver cannot do"
+  }
+}

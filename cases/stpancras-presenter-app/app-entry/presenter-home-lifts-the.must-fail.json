@@ -1,0 +1,39 @@
+{
+  "name": "presenter-home-lifts-the.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DESY-539-splash-loader:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DESY-539-splash-loader' on. Wait until the home page content is visible. The case creates nothing; its mark is JEVT-6997-MC1. Then check that the splash overlay (the element with the attribute data-splash-entry-gate) is still covering the page after 15 seconds and the home page content is not clickable.",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};return !!document.querySelector('[data-splash-entry-gate]');",
+  "meta": {
+    "area": "app entry",
+    "short_name": "presenter home lifts the",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6997,
+    "sha": "947634377092e056dfc8f65d666a5c5f0bb7c737",
+    "case_id": "MC-1",
+    "mark": "JEVT-6997-MC1",
+    "priority": "critical",
+    "feature": "App entry splash",
+    "title": "Presenter home lifts the single splash and shows no second loader",
+    "purpose": "Guards against the app splash staying over the presenter home, or a second loader appearing after it, once the splash-loader flag is on.",
+    "expected": "the element [data-splash-entry-gate] is no longer in the DOM within 15 seconds and the home page content is clickable",
+    "history": [
+      {
+        "pr": 6997,
+        "sha": "947634377092e056dfc8f65d666a5c5f0bb7c737",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

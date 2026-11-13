@@ -1,0 +1,60 @@
+{
+  "name": "pt-br-offered-when",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=AHA-49831-pt-br-language:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on Account settings; the address forces the flag 'AHA-49831-pt-br-language' on (plain on, no variant). This case creates nothing; any title you type starts with 'JEVT-7020-MC1'. Find the display language dropdown and open it. Then check that the list includes 'Português (Brasil)'.",
+  "meta": {
+    "area": "pt br",
+    "short_name": "pt br offered when",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7020,
+    "sha": "01df8279d3fb0151d25761a4d7c3441806969412",
+    "case_id": "MC-1",
+    "mark": "JEVT-7020-MC1",
+    "priority": "normal",
+    "feature": "pt-BR language availability",
+    "title": "pt-BR offered when the flag is plain on",
+    "purpose": "Guards that Brazilian Portuguese is offered when the shared flag is plainly on with no variant, as the audience and other apps read it.",
+    "expected": "Português (Brasil) appears in the language list",
+    "history": [
+      {
+        "pr": 7020,
+        "sha": "01df8279d3fb0151d25761a4d7c3441806969412",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "pt-BR language availability",
+      "title": "pt-BR offered when the flag is plain on",
+      "preconditions": "Presenter on the PR sandbox opened with ?unleashOverride=AHA-49831-pt-br-language:on",
+      "guards": "src/vuex/modules/featureToggles.module.js: canUsePtBrLanguage under AHA-49831-pt-br-language",
+      "risk_kind": "logic",
+      "flag": "AHA-49831-pt-br-language",
+      "beyond_unit": "the flag resolved in a real browser session with no variant served",
+      "steps": [
+        "Open the presenter with the override on",
+        "Open the language switcher"
+      ],
+      "expected": "Brazilian Portuguese appears in the list and can be selected",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return /Português \\(Brasil\\)/.test(document.body.innerText);"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "hide-a-sidebar-page",
+  "meta": {
+    "area": "workspace menu",
+    "short_name": "hide a sidebar page",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6981,
+    "sha": "bec37ae8319b00eb640d645111d303fd5633300a",
+    "case_id": "MC-1",
+    "mark": "JEVT-6981-MC1",
+    "priority": "critical",
+    "feature": "Workspace menu customisation (new, flagged)",
+    "title": "Hide a sidebar page and reorder, then reload",
+    "purpose": "Guards that hiding and reordering a sidebar page survives sidebar re-renders and a reload, with Home and My files never hideable.",
+    "expected": "Reports is gone from the sidebar and listed under More; Templates keeps the new order after reload; Home and My files cannot be unticked",
+    "history": [
+      {
+        "pr": 6981,
+        "sha": "bec37ae8319b00eb640d645111d303fd5633300a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Workspace menu customisation (new, flagged)",
+      "title": "Hide a sidebar page and reorder, then reload",
+      "preconditions": "Treatment arm on via ?unleashOverride=RPRT-737-workspace-menu:treatment with the sidebar redesign on; account with Reports and Templates rows visible",
+      "guards": "src/features/workspace-menu/model/domLayout.js: hidden rows get the hide attribute and order is applied by CSS order inside the row's own list",
+      "risk_kind": "state",
+      "flag": "RPRT-737-workspace-menu",
+      "beyond_unit": "The unit specs test the layout maths; only a real browser shows the MutationObserver re-applying hide and order after the sidebar re-renders and a reload",
+      "steps": [
+        "Open More, then Edit sidebar",
+        "Untick Reports",
+        "Drag Templates above Presentations",
+        "Save",
+        "Reload the page"
+      ],
+      "expected": "Reports is gone from the sidebar and listed under More; Templates keeps the new order after reload; Home and My files cannot be unticked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs drag-and-drop reordering, the sidebar redesign flag (not named in the PR) and a saved layout that would change the shared account for every later case"
+  }
+}

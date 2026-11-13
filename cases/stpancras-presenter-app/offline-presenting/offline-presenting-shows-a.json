@@ -1,0 +1,62 @@
+{
+  "name": "offline-presenting-shows-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter app on the PR sandbox with ?unleashOverride=PRE-204-offline-presenting:treatment; a deck with a content-v2 slide that was opened once online. Start every presentation title you create with 'JEVT-6996-MC1'. Steps: 1. Open the deck online and view the content-v2 slide. 2. Start presenting. 3. Set DevTools Network to Offline. 4. Go to the content-v2 slide. Then check that the content-v2 frame renders its content and the text 'This slide needs a connection.' is not in the DOM.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "offline presenting shows a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6996,
+    "sha": "371993c899c24fda86dd5a54265a046a78874b2c",
+    "case_id": "MC-1",
+    "mark": "JEVT-6996-MC1",
+    "priority": "critical",
+    "feature": "Offline presenting - plugin slide placeholder",
+    "title": "Offline presenting shows a content-v2 slide instead of the \"needs a connection\" placeholder",
+    "purpose": "Guards that a built-in content-v2 slide still renders offline instead of being replaced by the needs-a-connection placeholder.",
+    "expected": "the content-v2 frame renders its content and the text 'This slide needs a connection.' is not in the DOM",
+    "history": [
+      {
+        "pr": 6996,
+        "sha": "371993c899c24fda86dd5a54265a046a78874b2c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Offline presenting - plugin slide placeholder",
+      "title": "Offline presenting shows a content-v2 slide instead of the \"needs a connection\" placeholder",
+      "preconditions": "Presenter app on the PR sandbox with ?unleashOverride=PRE-204-offline-presenting:treatment; a deck with a content-v2 slide that was opened once online",
+      "guards": "src/business-logic/offline-slide-placeholder-gate.js: the same-origin built-in plugin exemption in needsOfflinePlaceholder",
+      "risk_kind": "logic",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "the real offline service worker serving the cached plugin frame in a browser",
+      "steps": [
+        "Open the deck online and view the content-v2 slide",
+        "Start presenting",
+        "Set DevTools Network to Offline",
+        "Go to the content-v2 slide"
+      ],
+      "expected": "the content-v2 frame renders its content and the text 'This slide needs a connection.' is not in the DOM",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser taken offline mid-show, which the driver cannot do"
+  }
+}

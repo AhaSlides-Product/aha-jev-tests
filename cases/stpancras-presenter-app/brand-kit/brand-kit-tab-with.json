@@ -1,0 +1,57 @@
+{
+  "name": "brand-kit-tab-with",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on, account with at least one brand kit theme, presentation open in the editor. Start every presentation title you create with 'JEVT-6917-MC3'. Steps: 1. Click the Design tab. 2. Click Themes. 3. Click the Brand kit tab. Then check that 3 tabs are shown (Brand kit, My themes, AhaSlides) and the Brand kit tab lists theme items with data-testid editor-side-right-brand-theme-item; no editor-side-right-brand-create-tile.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "brand kit tab with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6917,
+    "sha": "fc6d3db0d972d894672d66fd5b22596ab0aff41c",
+    "case_id": "MC-3",
+    "mark": "JEVT-6917-MC3",
+    "priority": "high",
+    "feature": "Brand kit tab content",
+    "title": "Brand kit tab with themes",
+    "purpose": "Guards against the Brand kit tab disappearing, or the create tile returning, in the editor theme panel when an account has brand themes.",
+    "expected": "3 tabs are shown (Brand kit, My themes, AhaSlides) and the Brand kit tab lists theme items with data-testid editor-side-right-brand-theme-item; no editor-side-right-brand-create-tile",
+    "history": [
+      {
+        "pr": 6917,
+        "sha": "fc6d3db0d972d894672d66fd5b22596ab0aff41c",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "high",
+      "feature": "Brand kit tab content",
+      "title": "Brand kit tab with themes",
+      "preconditions": "Flag on, account with at least one brand kit theme, presentation open in the editor",
+      "steps": [
+        "Click the Design tab",
+        "Click Themes",
+        "Click the Brand kit tab"
+      ],
+      "expected": "3 tabs are shown (Brand kit, My themes, AhaSlides) and the Brand kit tab lists theme items with data-testid editor-side-right-brand-theme-item; no editor-side-right-brand-create-tile",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Brand kit with themes, a paid-plan feature the Free agent account does not have"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "signed-in-user-opening",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=pin-on-image-quiz&deepLinkSource=test-pin-on-image-quiz&unleashOverride=slideTypeMarketGen4-Pin-On-Image-Quiz:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this create-blank address; it creates one blank deck and the address forces the flag 'slideTypeMarketGen4-Pin-On-Image-Quiz' to treatment. If a title is asked for, type one starting with 'JEVT-6541-MC1'. Wait for the editor to open. Then check that the editor shows slide 1 as a Pin on Image Quiz slide and no slide-type picker popup is displayed.",
+  "meta": {
+    "area": "pin on",
+    "short_name": "signed in user opening",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6541,
+    "sha": "e9782ae428a4b51454a84b2a84d72881f06a6e14",
+    "case_id": "MC-1",
+    "mark": "JEVT-6541-MC1",
+    "priority": "critical",
+    "feature": "Pin on Image Quiz deep link",
+    "title": "Signed-in user opening the link lands in a deck whose first slide is Pin on Image Quiz",
+    "purpose": "Guards the Pin on Image Quiz deep link: a signed-in user must land in a new deck whose first slide is already that type, not on the slide-type picker.",
+    "expected": "The editor opens with slide 1 as a Pin on Image Quiz slide and the slide-type picker is not shown",
+    "history": [
+      {
+        "pr": 6541,
+        "sha": "e9782ae428a4b51454a84b2a84d72881f06a6e14",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pin on Image Quiz deep link",
+      "title": "Signed-in user opening the link lands in a deck whose first slide is Pin on Image Quiz",
+      "preconditions": "Signed in on the PR sandbox presenter app, slideTypeMarketGen4-Pin-On-Image-Quiz on (?unleashOverride=slideTypeMarketGen4-Pin-On-Image-Quiz:treatment), no unsaved deck open",
+      "steps": [
+        "In the browser address bar open /apps/create-blank?open=pin-on-image-quiz&deepLinkSource=test-pin-on-image-quiz on the sandbox presenter app"
+      ],
+      "expected": "the editor opens with slide 1 showing the Pin on Image Quiz slide type and the slide-type picker popup is not displayed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "risk_kind": "main-path",
+      "guards": "src/components-v2/presentation-editor/OpenIntentOnLoad.vue: fillBlankSlideWithType runs only when open=pin-on-image-quiz resolves to a published slide type",
+      "flag": "slideTypeMarketGen4-Pin-On-Image-Quiz",
+      "beyond_unit": "real create-blank navigation plus flag resolution in a signed-in session, which the Jest units mock"
+    }
+  },
+  "assert": "return /Pin on Image Quiz/i.test(document.body.innerText) && !/create-blank/.test(location.pathname);"
+}

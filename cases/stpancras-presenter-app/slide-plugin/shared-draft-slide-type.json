@@ -1,0 +1,50 @@
+{
+  "name": "shared-draft-slide-type",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "shared draft slide type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6985,
+    "sha": "9251c9ccdbb9d138d6b433b1d28f5f636745251f",
+    "case_id": "MC-1",
+    "mark": "JEVT-6985-MC1",
+    "priority": "normal",
+    "feature": "Slide plugin videoSession trust rule",
+    "title": "Shared draft slide type gets its call",
+    "purpose": "Guards that a draft slide type shared by another user still starts its video call for the presenter.",
+    "expected": "The call, mic and camera start inside the slide; with the SLPV-292 flag off the same steps leave them disabled",
+    "history": [
+      {
+        "pr": 6985,
+        "sha": "9251c9ccdbb9d138d6b433b1d28f5f636745251f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a live camera and mic and a second account that shares the draft slide type",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide plugin videoSession trust rule",
+      "title": "Shared draft slide type gets its call",
+      "preconditions": "Flag SLPV-292-slide-plugin-video-session on; a draft developer slide type (for example Pair Telephone) shared with the presenter by another user",
+      "guards": "src/mixins/slidePluginVideoSession.mixin.js: owner-only videoSessionSlideTypeTrusted check removed from videoSessionEnabled and videoSessionCaptureAllowed",
+      "risk_kind": "permission",
+      "flag": "SLPV-292-slide-plugin-video-session",
+      "beyond_unit": "A real OpenTok call, mic and camera starting inside the slide plugin iframe for a user who does not own the slide type",
+      "steps": [
+        "Open the deck from the share link",
+        "Add the shared draft slide",
+        "Present the slide",
+        "Start the call"
+      ],
+      "expected": "The call, mic and camera start inside the slide; with the SLPV-292 flag off the same steps leave them disabled",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a live camera and mic and a second account that shares the draft slide type"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "offline-presenting-still",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter app on the PR sandbox with ?unleashOverride=PRE-204-offline-presenting:treatment; a deck with a YouTube slide. Start every presentation title you create with 'JEVT-6996-MC2'. Steps: 1. Open the deck and start presenting. 2. Set DevTools Network to Offline. 3. Go to the YouTube slide. Then check that the text 'This slide needs a connection.' is visible.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "offline presenting still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6996,
+    "sha": "371993c899c24fda86dd5a54265a046a78874b2c",
+    "case_id": "MC-2",
+    "mark": "JEVT-6996-MC2",
+    "priority": "normal",
+    "feature": "Offline presenting - plugin slide placeholder",
+    "title": "Offline presenting still blocks a YouTube slide with the placeholder",
+    "purpose": "Guards that a non-plugin slide such as YouTube still shows the needs-a-connection placeholder while offline.",
+    "expected": "the text 'This slide needs a connection.' is visible",
+    "history": [
+      {
+        "pr": 6996,
+        "sha": "371993c899c24fda86dd5a54265a046a78874b2c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Offline presenting - plugin slide placeholder",
+      "title": "Offline presenting still blocks a YouTube slide with the placeholder",
+      "preconditions": "Presenter app on the PR sandbox with ?unleashOverride=PRE-204-offline-presenting:treatment; a deck with a YouTube slide",
+      "guards": "src/business-logic/offline-slide-placeholder-gate.js: non-plugin slide types keep the placeholder",
+      "risk_kind": "logic",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "the placeholder rendering in a real offline browser",
+      "steps": [
+        "Open the deck and start presenting",
+        "Set DevTools Network to Offline",
+        "Go to the YouTube slide"
+      ],
+      "expected": "the text 'This slide needs a connection.' is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser taken offline mid-show, which the driver cannot do"
+  }
+}

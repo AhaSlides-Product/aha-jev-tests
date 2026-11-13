@@ -1,0 +1,62 @@
+{
+  "name": "a-plugin-slide-shows",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on staging, a deck with two text slides then a Duck Race slide, opened with ?unleashOverride=PRE-204-offline-presenting:on. Start every presentation title you create with 'JEVT-7000-MC1'. Steps: 1. In the presenter app open the deck with ?unleashOverride=PRE-204-offline-presenting:on and click Present to start a live show. 2. On slide 1 turn the browser offline (devtools Network, Offline). 3. Move to slide 3 (the Duck Race) and wait 3 seconds. 4. Turn the browser back online. Then check that after 3 seconds offline the slide shows the text 'This slide needs a connection' and not a blank frame; after going back online the Duck Race loads and the placeholder is gone.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "a plugin slide shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7000,
+    "sha": "8f1c0d53f1745308aaaeed0bc97bbf803cd6e4e1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7000-MC1",
+    "priority": "critical",
+    "feature": "Offline presenting - plugin slide placeholder",
+    "title": "A plugin slide shows the offline placeholder when a live show loses its connection, and loads again on reconnect",
+    "purpose": "Guards that a plugin slide shows the offline placeholder instead of a blank frame when a live show loses its connection.",
+    "expected": "after 3 seconds offline the slide shows the text 'This slide needs a connection' and not a blank frame; after going back online the Duck Race loads and the placeholder is gone",
+    "history": [
+      {
+        "pr": 7000,
+        "sha": "8f1c0d53f1745308aaaeed0bc97bbf803cd6e4e1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Offline presenting - plugin slide placeholder",
+      "title": "A plugin slide shows the offline placeholder when a live show loses its connection, and loads again on reconnect",
+      "preconditions": "Presenter account on staging, a deck with two text slides then a Duck Race slide, opened with ?unleashOverride=PRE-204-offline-presenting:on",
+      "guards": "src/features/offline-plugin-frame/model/offline-plugin-frame.mixin.js: placeholder shown for a stalled plugin handshake while offline during a live show",
+      "risk_kind": "state",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "a real plugin iframe that never loads when the browser goes offline, then reloads on reconnect",
+      "steps": [
+        "In the presenter app open the deck with ?unleashOverride=PRE-204-offline-presenting:on and click Present to start a live show",
+        "On slide 1 turn the browser offline (devtools Network, Offline)",
+        "Move to slide 3 (the Duck Race) and wait 3 seconds",
+        "Turn the browser back online"
+      ],
+      "expected": "after 3 seconds offline the slide shows the text 'This slide needs a connection' and not a blank frame; after going back online the Duck Race loads and the placeholder is gone",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser taken offline mid-show, which the driver cannot do"
+  }
+}

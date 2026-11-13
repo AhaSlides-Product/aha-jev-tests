@@ -1,0 +1,61 @@
+{
+  "name": "login-to-register-hop",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Logged out; flag DABM-117-new-home-and-screening on its treatment arm via ?unleashOverride=DABM-117-new-home-and-screening:treatment. Start every presentation title you create with 'JEVT-7018-MC1'. Steps: 1. Open /pages/login with utm_term=mcp and a redirect to /pages/confirm-third-party-access. 2. Click Sign up. 3. Inspect the register page URL. Then check that register URL keeps utm_term=mcp.",
+  "meta": {
+    "area": "login to",
+    "short_name": "login to register hop",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7018,
+    "sha": "888dec5754e30871c299ddfd112f4aa33eae2f4e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7018-MC1",
+    "priority": "critical",
+    "feature": "Login to register utm carry",
+    "title": "Login to register hop keeps utm",
+    "purpose": "Guards against the utm tracking parameters being lost on the hop from the login page to the register page.",
+    "expected": "Register URL keeps utm_term=mcp",
+    "history": [
+      {
+        "pr": 7018,
+        "sha": "888dec5754e30871c299ddfd112f4aa33eae2f4e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Login to register utm carry",
+      "title": "Login to register hop keeps utm",
+      "preconditions": "Logged out; flag DABM-117-new-home-and-screening on its treatment arm via ?unleashOverride=DABM-117-new-home-and-screening:treatment",
+      "guards": "src/features/user-screening/model/signupSource.js: carryUtmParams carries utm_* only when enabled",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "Real flag resolution through the featureToggles getter in LoginV3",
+      "steps": [
+        "Open /pages/login with utm_term=mcp and a redirect to /pages/confirm-third-party-access",
+        "Click Sign up",
+        "Inspect the register page URL"
+      ],
+      "expected": "Register URL keeps utm_term=mcp",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a logged-out start; the driver always signs in as the shared staging account"
+  }
+}

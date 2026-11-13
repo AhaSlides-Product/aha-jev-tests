@@ -1,0 +1,50 @@
+{
+  "name": "a-recorded-script-saved",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "a recorded script saved",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6969,
+    "sha": "511302609ec226f58229eef7af3304135cc9f8c7",
+    "case_id": "MC-5",
+    "mark": "JEVT-6969-MC5",
+    "priority": "critical",
+    "feature": "Virtual host",
+    "title": "A recorded script saved in the drawer is still there after reloading the editor",
+    "purpose": "Guards that a recorded virtual host script is saved to the slide, so the drawer still shows it after the editor reloads.",
+    "expected": "the drawer shows the question line for the slide with its text, and a PUT /api/slide/update request returned 200 with virtualHost in the payload",
+    "history": [
+      {
+        "pr": 6969,
+        "sha": "511302609ec226f58229eef7af3304135cc9f8c7",
+        "case_id": "MC-5"
+      }
+    ],
+    "source_case": {
+      "id": "MC-5",
+      "priority": "critical",
+      "feature": "Virtual host",
+      "title": "A recorded script saved in the drawer is still there after reloading the editor",
+      "preconditions": "Presenter, staging, development build of presenter-app with mock voice service on (VUE_APP_VIRTUAL_HOST_MOCK=true), SLPV-306-virtual-host on via ?unleashOverride=SLPV-306-virtual-host:on, new presenting control bar on, a presentation with one quiz slide and no recorded script",
+      "guards": "src/features/virtual-host/ui/VirtualHostDrawer.vue: PUT /api/slide/update with virtualHost after record completes",
+      "risk_kind": "data",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "the real PUT /api/slide/update persistence and the reloaded slide data",
+      "steps": [
+        "Open the presentation editor with the unleashOverride above and click the Virtual host button (virtual-host-open-button)",
+        "Click Write script, then Record voice and wait for the progress bar to finish",
+        "Reload the editor and reopen the Virtual host drawer"
+      ],
+      "expected": "the drawer shows the question line for the slide with its text, and a PUT /api/slide/update request returned 200 with virtualHost in the payload",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a development build with the mock voice service (VUE_APP_VIRTUAL_HOST_MOCK=true), which staging does not run"
+  }
+}
