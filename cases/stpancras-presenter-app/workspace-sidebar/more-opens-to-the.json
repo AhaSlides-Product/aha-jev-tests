@@ -1,0 +1,49 @@
+{
+  "name": "more-opens-to-the",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "more opens to the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6994,
+    "sha": "5ea7662c784841d628b2123f4efc72ee33af969b",
+    "case_id": "MC-1",
+    "mark": "JEVT-6994-MC1",
+    "priority": "critical",
+    "feature": "Workspace sidebar (flagged)",
+    "title": "More opens to the right and stays on screen",
+    "purpose": "Guards that the More panel opens beside the sidebar and stays fully on screen on a short window, with its footer pinned and outside click closing it.",
+    "expected": "Panel opens to the right of the sidebar, never leaves the screen, scrolls inside, keeps the Edit sidebar footer pinned, and closes on outside click",
+    "history": [
+      {
+        "pr": 6994,
+        "sha": "5ea7662c784841d628b2123f4efc72ee33af969b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Workspace sidebar (flagged)",
+      "title": "More opens to the right and stays on screen",
+      "preconditions": "Treatment arm on via ?unleashOverride=RPRT-737-workspace-menu:treatment; desktop width; viewport about 600 px high",
+      "guards": "src/features/workspace-menu/model/popoverFit.js: side-placed height is the viewport minus the popover's 8 px edge margins",
+      "risk_kind": "main-path",
+      "flag": "RPRT-737-workspace-menu",
+      "beyond_unit": "The popover height arithmetic is unit-tested; only a real browser shows the panel flipping and shifting against the viewport edge and the pinned footer",
+      "steps": [
+        "Click More in the sidebar",
+        "Scroll the list inside the panel",
+        "Click outside the panel"
+      ],
+      "expected": "Panel opens to the right of the sidebar, never leaves the screen, scrolls inside, keeps the Edit sidebar footer pinned, and closes on outside click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a controlled 600 px high viewport and the sidebar redesign flag (not named in the PR); the result is a layout judgement the driver cannot assert reliably"
+  }
+}

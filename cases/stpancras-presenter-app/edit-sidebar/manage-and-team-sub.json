@@ -1,0 +1,56 @@
+{
+  "name": "manage-and-team-sub",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Admin on a team, open the sandbox with ?unleashOverride=RPRT-737-workspace-menu:treatment. Start every presentation title you create with 'JEVT-7010-MC1'. Steps: 1. Open Edit sidebar and tick Participants and Members. 2. Save. Then check that tabs sit indented under Manage and Team in the sidebar and mobile drawer; unticked tabs stay in More.",
+  "meta": {
+    "area": "edit sidebar",
+    "short_name": "manage and team sub",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7010,
+    "sha": "11083355756e10f08c62099c108d7d32ca8b1211",
+    "case_id": "MC-1",
+    "mark": "JEVT-7010-MC1",
+    "priority": "normal",
+    "feature": "Edit sidebar modal",
+    "title": "Manage and Team sub-rows show under their parent",
+    "purpose": "Guards against the Manage and Team sub-rows not showing under their parent once they are ticked in Edit sidebar.",
+    "expected": "Tabs sit indented under Manage and Team in the sidebar and mobile drawer; unticked tabs stay in More",
+    "history": [
+      {
+        "pr": 7010,
+        "sha": "11083355756e10f08c62099c108d7d32ca8b1211",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Edit sidebar modal",
+      "title": "Manage and Team sub-rows show under their parent",
+      "preconditions": "Admin on a team, open the sandbox with ?unleashOverride=RPRT-737-workspace-menu:treatment",
+      "steps": [
+        "Open Edit sidebar and tick Participants and Members",
+        "Save"
+      ],
+      "expected": "Tabs sit indented under Manage and Team in the sidebar and mobile drawer; unticked tabs stay in More",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team admin account; the Free staging login belongs to no team"
+  }
+}

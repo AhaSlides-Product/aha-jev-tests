@@ -1,0 +1,44 @@
+{
+  "name": "deep-link-opens-the",
+  "meta": {
+    "area": "universal deep",
+    "short_name": "deep link opens the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6971,
+    "sha": "5780cd079281d94e94a4263db1e7ecb1e8b06126",
+    "case_id": "MC-1",
+    "mark": "JEVT-6971-MC1",
+    "priority": "normal",
+    "feature": "Universal deep link (BOO-1272, flag-gated)",
+    "title": "Deep link opens the interface language picker",
+    "purpose": "Guards that the interface language deep link finds its header trigger and opens the picker on load, so links from emails land on the language choice.",
+    "expected": "The interface language dropdown is open on load, and the header trigger carries data-deep-link-target=\"interface-language\"",
+    "history": [
+      {
+        "pr": 6971,
+        "sha": "5780cd079281d94e94a4263db1e7ecb1e8b06126",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Universal deep link (BOO-1272, flag-gated)",
+      "title": "Deep link opens the interface language picker",
+      "preconditions": "Sandbox build of this PR; BOO-1272-universal-deep-link overridden ON for the test account; logged in",
+      "steps": [
+        "Open /apps/user-profile?open=interface-language&deepLinkSource=email-test",
+        "Wait for the page to finish loading"
+      ],
+      "expected": "The interface language dropdown is open on load, and the header trigger carries data-deep-link-target=\"interface-language\"",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The case failed and its must-fail copy passed on staging: Account settings loaded but the language picker did not open, so either the deep link is not live on staging or the assert is wrong; unconfirmed, not reported as a product bug."
+  }
+}

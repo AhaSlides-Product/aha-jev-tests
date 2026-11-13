@@ -1,0 +1,27 @@
+{
+  "name": "a-link-typed-in",
+  "meta": {
+    "area": "content slide",
+    "short_name": "a link typed in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6967,
+    "sha": "d1419f40b2215e034aa8f73f461b325381f16761",
+    "case_id": "MC-1",
+    "mark": "JEVT-6967-MC1",
+    "priority": "critical",
+    "feature": "Content slide text block - hyperlink render",
+    "title": "A link typed in a content slide renders as one clickable link with no stray \"> text when the flag is on",
+    "purpose": "Guards against a typed web address turning into a link that also prints stray markup characters beside it in the editor.",
+    "expected": "Each link shows exactly once as the text https://example.com and is clickable; no literal \"> characters appear next to it, before or after reload",
+    "history": [
+      {
+        "pr": 6967,
+        "sha": "d1419f40b2215e034aa8f73f461b325381f16761",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Both runs failed on staging: the goal never typed into the Content slide body (the editor showed the empty \"Click to add content\" box), so the typed-link check was never reached; needs a different way to enter text."
+  }
+}

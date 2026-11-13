@@ -1,0 +1,50 @@
+{
+  "name": "tools-rows-follow-their",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "tools rows follow their",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7021,
+    "sha": "e9b7d3f076acd2c26ad529f0ed7d849ad55df3b7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7021-MC1",
+    "priority": "critical",
+    "feature": "Workspace sidebar - Tools category",
+    "title": "Tools rows follow their access gates",
+    "purpose": "Guards that the Developer and AI usage rows show only for accounts allowed to see them and stay out of the avatar menu.",
+    "expected": "Tools lists Developer and AI usage; clicking AI usage opens the AI usage window; the avatar menu shows neither Developer nor AI usage",
+    "history": [
+      {
+        "pr": 7021,
+        "sha": "e9b7d3f076acd2c26ad529f0ed7d849ad55df3b7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Workspace sidebar - Tools category",
+      "title": "Tools rows follow their access gates",
+      "preconditions": "Staging, desktop 1280px wide, account that can create new slide types and has AI credit usage, flag RPRT-737-workspace-menu forced to treatment via ?unleashOverride=RPRT-737-workspace-menu:treatment",
+      "guards": "src/features/workspace-menu/model/catalogue.js: Developer row requires canUseCreateNewSlideType and AI usage requires canUseAiCreditUsage and not canHideProfileAiImpact",
+      "risk_kind": "permission",
+      "flag": "RPRT-737-workspace-menu",
+      "beyond_unit": "real store getters per account and the avatar-menu CSS hide in the live header",
+      "steps": [
+        "Open the sandbox and click More",
+        "Find the Tools category",
+        "Click AI usage",
+        "Open the avatar menu"
+      ],
+      "expected": "Tools lists Developer and AI usage; clicking AI usage opens the AI usage window; the avatar menu shows neither Developer nor AI usage",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account that can create slide types and has AI credit usage, which the shared staging account is not known to have, plus the sidebar redesign flag (not named in the PR)"
+  }
+}

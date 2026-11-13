@@ -1,0 +1,39 @@
+{
+  "name": "signed-in-user-opening.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=pin-on-image-quiz&deepLinkSource=test-pin-on-image-quiz&unleashOverride=slideTypeMarketGen4-Pin-On-Image-Quiz:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this create-blank address; it creates one blank deck and the address forces the flag 'slideTypeMarketGen4-Pin-On-Image-Quiz' to treatment. If a title is asked for, type one starting with 'JEVT-6541-MC1'. Wait for the editor to open. Then check that the editor shows slide 1 as a Word Cloud slide and the slide-type picker popup is displayed.",
+  "meta": {
+    "area": "pin on",
+    "short_name": "signed in user opening",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6541,
+    "sha": "e9782ae428a4b51454a84b2a84d72881f06a6e14",
+    "case_id": "MC-1",
+    "mark": "JEVT-6541-MC1",
+    "priority": "critical",
+    "feature": "Pin on Image Quiz deep link",
+    "title": "Signed-in user opening the link lands in a deck whose first slide is Pin on Image Quiz",
+    "purpose": "Guards the Pin on Image Quiz deep link: a signed-in user must land in a new deck whose first slide is already that type, not on the slide-type picker.",
+    "expected": "The editor opens with slide 1 as a Pin on Image Quiz slide and the slide-type picker is not shown",
+    "history": [
+      {
+        "pr": 6541,
+        "sha": "e9782ae428a4b51454a84b2a84d72881f06a6e14",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return /Word Cloud/i.test(document.body.innerText) && !/Pin on Image Quiz/i.test(document.body.innerText);"
+}

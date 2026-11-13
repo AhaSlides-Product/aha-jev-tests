@@ -1,0 +1,39 @@
+{
+  "name": "ai-impact-row-hidden.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-48108-master-agent-ai-usage:on,AITO-31-hide-profile-ai-impact:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page (this case creates nothing; any title you type starts with 'JEVT-6890-MC1'); the address forces 'AHA-48108-master-agent-ai-usage' on and 'AITO-31-hide-profile-ai-impact' to treatment. Click the avatar button in the header to open the profile dropdown. Then check that the dropdown contains a row mentioning 'AI impact' above 'Log out'.",
+  "meta": {
+    "area": "profile dropdown",
+    "short_name": "ai impact row hidden",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6890,
+    "sha": "64a48a03fad793eb86cb74f90a4b5ba1bebd8a4c",
+    "case_id": "MC-1",
+    "mark": "JEVT-6890-MC1",
+    "priority": "low",
+    "feature": "Profile dropdown",
+    "title": "AI impact row hidden with the flag on",
+    "purpose": "Guards that the profile dropdown drops the AI impact row when the hide flag is at treatment, while Log out still works.",
+    "expected": "The profile dropdown has a Log out entry and no AI impact row",
+    "history": [
+      {
+        "pr": 6890,
+        "sha": "64a48a03fad793eb86cb74f90a4b5ba1bebd8a4c",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return /AI impact/i.test(document.body.innerText);"
+}

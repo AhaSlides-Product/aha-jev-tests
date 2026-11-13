@@ -1,0 +1,62 @@
+{
+  "name": "saved-layout-with-retired",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, desktop, flag RPRT-737-workspace-menu at treatment via ?unleashOverride=RPRT-737-workspace-menu:treatment, account whose saved sidebar layout still holds logout, billing and the myaccount section. Start every presentation title you create with 'JEVT-7021-MC2'. Steps: 1. Open the app signed in as that account. 2. Click More. 3. Click Edit sidebar. Then check that edit sidebar has no My account section and no Videos, Notifications or Help centre rows; the sidebar renders and the console shows no error.",
+  "meta": {
+    "area": "saved sidebar",
+    "short_name": "saved layout with retired",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7021,
+    "sha": "e9b7d3f076acd2c26ad529f0ed7d849ad55df3b7",
+    "case_id": "MC-2",
+    "mark": "JEVT-7021-MC2",
+    "priority": "critical",
+    "feature": "Saved sidebar layouts",
+    "title": "Saved layout with retired keys loads clean",
+    "purpose": "Guards that a saved sidebar layout holding retired keys loads cleanly instead of breaking the sidebar.",
+    "expected": "Edit sidebar has no My account section and no Videos, Notifications or Help centre rows; the sidebar renders and the console shows no error",
+    "history": [
+      {
+        "pr": 7021,
+        "sha": "e9b7d3f076acd2c26ad529f0ed7d849ad55df3b7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Saved sidebar layouts",
+      "title": "Saved layout with retired keys loads clean",
+      "preconditions": "Staging, desktop, flag RPRT-737-workspace-menu at treatment via ?unleashOverride=RPRT-737-workspace-menu:treatment, account whose saved sidebar layout still holds logout, billing and the myaccount section",
+      "guards": "src/features/workspace-menu/model/layout.js: normaliseLayout drops the myaccount section and retired keys from order, hidden and shown",
+      "risk_kind": "data",
+      "flag": "RPRT-737-workspace-menu",
+      "beyond_unit": "a layout persisted in the user's real saved preferences loaded at page start",
+      "steps": [
+        "Open the app signed in as that account",
+        "Click More",
+        "Click Edit sidebar"
+      ],
+      "expected": "Edit sidebar has no My account section and no Videos, Notifications or Help centre rows; the sidebar renders and the console shows no error",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account whose saved sidebar layout already holds retired keys, which the agent cannot arrange"
+  }
+}

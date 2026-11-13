@@ -1,0 +1,61 @@
+{
+  "name": "the-one-time-pass",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=GRON-192-one-time-pass-cta:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page (this case creates nothing; any title you type starts with 'JEVT-6980-MC1'); the address forces the flag 'GRON-192-one-time-pass-cta' to treatment and the signed-in account is on the Free plan. Look at the top of the Home content. Then check that the bar text 'Every feature for 24 hours. No subscription.' is visible on the page.",
+  "meta": {
+    "area": "one time",
+    "short_name": "the one time pass",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6980,
+    "sha": "93865868981353eb5d87232c70e67cee4de0e3c3",
+    "case_id": "MC-1",
+    "mark": "JEVT-6980-MC1",
+    "priority": "critical",
+    "feature": "One-time pass bar and return banner",
+    "title": "The one-time pass bar shows on Home with the flag at treatment",
+    "purpose": "Guards that the one-time pass bar reaches a Free user on Home when the flag is at treatment, so the offer is not silently hidden.",
+    "expected": "The text 'Every feature for 24 hours. No subscription.' is visible on Home",
+    "history": [
+      {
+        "pr": 6980,
+        "sha": "93865868981353eb5d87232c70e67cee4de0e3c3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time pass bar and return banner",
+      "title": "The one-time pass bar shows on Home and in the editor, and not on the presenting screen",
+      "preconditions": "Free account on https://presenter.dev.ahaslide.com/sandbox/presenter/pr-6980/?unleashOverride=GRON-192-one-time-pass-cta:treatment (flag GRON-192-one-time-pass-cta, treatment arm via the override)",
+      "guards": "src/components-v2/home/Home.vue: OneTimePassBar renders only when showsOneTimePassCta, and PresentationEditorWrapper.vue mounts it in the editor only",
+      "risk_kind": "state",
+      "flag": "GRON-192-one-time-pass-cta",
+      "beyond_unit": "real flag resolution in a session and which routes mount the bar",
+      "steps": [
+        "Open the sandbox URL with the override and sign in as a Free user, landing on Home",
+        "Open any presentation in the editor",
+        "Start presenting that presentation"
+      ],
+      "expected": "the text 'Every feature for 24 hours. No subscription.' is visible on Home and in the editor, and is absent from the DOM on the presenting screen",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return /Every feature for 24 hours\\. No subscription\\./.test(document.body.innerText);"
+}

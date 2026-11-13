@@ -1,0 +1,61 @@
+{
+  "name": "a-fresh-star-vote",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: AhaSlides presenter on staging, signed in as a presenter, in an editor with the new-slide picker open, with ?unleashOverride=scalable-slide-type-picker:treatment and PRE-294-slide-type-rating-comments:treatment (blended ratings on), on a slide type that already has at least 5 ratings. Start every presentation title you create with 'JEVT-6979-MC1'. Steps: 1. In the editor open the new-slide picker and note the star score on one slide type card. 2. Open that slide type's details page, submit a star rating that differs from the current average. 3. Close the details page and look at the same card in the picker without reloading. Then check that the card's star score and rating count differ from the noted values and match the details page score after the vote.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "a fresh star vote",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6979,
+    "sha": "77f7f5d302593693c40821ae5a557f8d5be4af74",
+    "case_id": "MC-1",
+    "mark": "JEVT-6979-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker rating display",
+    "title": "A fresh star vote on a slide type shows on its picker card rating without reloading",
+    "purpose": "Guards that a fresh star vote on a slide type shows on its picker card rating without a reload.",
+    "expected": "the card's star score and rating count differ from the noted values and match the details page score after the vote",
+    "history": [
+      {
+        "pr": 6979,
+        "sha": "77f7f5d302593693c40821ae5a557f8d5be4af74",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker rating display",
+      "title": "A fresh star vote on a slide type shows on its picker card rating without reloading",
+      "preconditions": "AhaSlides presenter on staging, signed in as a presenter, in an editor with the new-slide picker open, with ?unleashOverride=scalable-slide-type-picker:treatment and PRE-294-slide-type-rating-comments:treatment (blended ratings on), on a slide type that already has at least 5 ratings",
+      "guards": "src/features/slide-type-rating-comments/ui/SlideTypeCardRating.vue: shownRating prefers storedBlendedRating when blendsLegacyRatings is on",
+      "risk_kind": "state",
+      "flag": "PRE-294-slide-type-rating-comments",
+      "beyond_unit": "a real vote saved through the backend then read back by the picker card via the review store",
+      "steps": [
+        "In the editor open the new-slide picker and note the star score on one slide type card",
+        "Open that slide type's details page, submit a star rating that differs from the current average",
+        "Close the details page and look at the same card in the picker without reloading"
+      ],
+      "expected": "the card's star score and rating count differ from the noted values and match the details page score after the vote",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a real vote saved on a shared slide type and a before/after comparison of live rating numbers, which has no stable assertable state"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "escape-room-deck-with",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: ESRO-472-escape-room-leaderboard-slide on for the audience app; Escape Room deck with no native quiz slide. Start every presentation title you create with 'JEVT-1191-MC1'. Steps: 1. Join the Escape Room deck as audience. 2. Play through to the final leaderboard. Then check that points show; no 0 / 0 (0%) correct line.",
+  "meta": {
+    "area": "audience final",
+    "short_name": "escape room deck with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1191,
+    "sha": "6c1061d13a90662872911125c5877b79dee1d0cc",
+    "case_id": "MC-1",
+    "mark": "JEVT-1191-MC1",
+    "priority": "normal",
+    "feature": "Audience final leaderboard stat line",
+    "title": "Escape Room deck with no quiz slide hides the correct line",
+    "purpose": "Guards against the audience final leaderboard printing a misleading '0 / 0 (0%) correct' line for an Escape Room deck with no quiz slide.",
+    "expected": "Points show; no 0 / 0 (0%) correct line",
+    "history": [
+      {
+        "pr": 1191,
+        "sha": "6c1061d13a90662872911125c5877b79dee1d0cc",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Audience final leaderboard stat line",
+      "title": "Escape Room deck with no quiz slide hides the correct line",
+      "preconditions": "ESRO-472-escape-room-leaderboard-slide on for the audience app; Escape Room deck with no native quiz slide",
+      "guards": "src/components/types/LeaderBoardHead.vue: isAnswerStatShown hides final-stat when flag on and currentVisibleQuiz is 0",
+      "risk_kind": "logic",
+      "flag": "ESRO-472-escape-room-leaderboard-slide",
+      "beyond_unit": "The real final leaderboard render with live Escape Room scoring; the unit test only checks the computed.",
+      "steps": [
+        "Join the Escape Room deck as audience",
+        "Play through to the final leaderboard"
+      ],
+      "expected": "Points show; no 0 / 0 (0%) correct line",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a live Escape Room played through to the final leaderboard, which the driver cannot solve reliably"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "share-link-with-2",
+  "meta": {
+    "area": "slide type",
+    "short_name": "share link with 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6900,
+    "sha": "7d2359e0cf1c2b70cd25d00b42dc97a9013733e7",
+    "case_id": "MC-2",
+    "mark": "JEVT-6900-MC2",
+    "priority": "high",
+    "feature": "Slide type share link",
+    "title": "Share link with flags reachable",
+    "purpose": "Guards that the new flag wait does not break the share link: with flags loaded, the slide type share page must still open instead of redirecting to the troubleshooter.",
+    "expected": "The share page opens as before",
+    "history": [
+      {
+        "pr": 6900,
+        "sha": "7d2359e0cf1c2b70cd25d00b42dc97a9013733e7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Slide type share link",
+      "title": "Share link with flags reachable",
+      "preconditions": "Signed-in presenter with the create-slide-type flag on",
+      "steps": [
+        "Open /slide-types/accept?code=<valid code>"
+      ],
+      "expected": "The share page opens as before",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a valid slide type share code that the shared staging account cannot mint on its own"
+  }
+}

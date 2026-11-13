@@ -1,0 +1,48 @@
+{
+  "name": "one-time-to-one",
+  "meta": {
+    "area": "one time",
+    "short_name": "one time to one",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6986,
+    "sha": "91baf4d1681a97175e174a1dd30b4cf994ca3132",
+    "case_id": "MC-3",
+    "mark": "JEVT-6986-MC3",
+    "priority": "normal",
+    "feature": "One-time to one-time upgrade quote",
+    "title": "One-time to one-time upgrade keeps list price",
+    "purpose": "Guards that a one-time to one-time upgrade is quoted at list price, the same amount charged, not the sale price.",
+    "expected": "The page shows the server quote at list price, the same amount that is charged, not $29.95",
+    "history": [
+      {
+        "pr": 6986,
+        "sha": "91baf4d1681a97175e174a1dd30b4cf994ca3132",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs a user already on a one-time plan and the clock inside the sale window",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "One-time to one-time upgrade quote",
+      "title": "One-time to one-time upgrade keeps list price",
+      "preconditions": "Presenter user on a one-time plan, clock inside the sale window, flag overridden on with ?unleashOverride=GRON-177-bfcm2026-event-plan:on",
+      "guards": "src/pages/billing/ui/UpgradePlan.vue: updateOneTime payment type returns basePlan so the page matches the server quote",
+      "risk_kind": "state",
+      "flag": "GRON-177-bfcm2026-event-plan",
+      "beyond_unit": "The updateOneTime branch lives in the component computed and depends on the live payment type and server quote",
+      "steps": [
+        "Open the upgrade page for a larger one-time plan",
+        "Read the quote shown"
+      ],
+      "expected": "The page shows the server quote at list price, the same amount that is charged, not $29.95",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a user already on a one-time plan and the clock inside the sale window"
+    }
+  }
+}

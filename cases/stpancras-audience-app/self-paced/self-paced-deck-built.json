@@ -1,0 +1,65 @@
+{
+  "name": "self-paced-deck-built",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staff account on the PR sandbox pr-1188 (flag AHA-49277-replayable-self-paced on); a self-paced deck of 3 heading slides created through the API, so presentation.lastSlide is null. Start every presentation title you create with 'JEVT-1188-MC1'. Steps: 1. In the audience app on the PR sandbox pr-1188, open the deck's join link. 2. Tap Next twice to reach slide 3 of 3. Then check that the footer text reads 'Thank you for your participation!' and a Play again button is visible.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "self paced deck built",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1188,
+    "sha": "ab36a79ee1681875bc14c1fb80b611bf975edf59",
+    "case_id": "MC-1",
+    "mark": "JEVT-1188-MC1",
+    "priority": "critical",
+    "feature": "Self-paced end screen (footer, thank-you CTA, Play again)",
+    "title": "Self-paced deck built by API with no last slide shows the thank-you footer and Play again on its final slide",
+    "purpose": "Guards against a self-paced deck without a stored last slide missing its thank-you footer and Play again button on the final slide.",
+    "expected": "the footer text reads 'Thank you for your participation!' and a Play again button is visible",
+    "history": [
+      {
+        "pr": 1188,
+        "sha": "ab36a79ee1681875bc14c1fb80b611bf975edf59",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced end screen (footer, thank-you CTA, Play again)",
+      "title": "Self-paced deck built by API with no last slide shows the thank-you footer and Play again on its final slide",
+      "preconditions": "Staff account on the PR sandbox pr-1188 (flag AHA-49277-replayable-self-paced on); a self-paced deck of 3 heading slides created through the API, so presentation.lastSlide is null",
+      "steps": [
+        "In the audience app on the PR sandbox pr-1188, open the deck's join link",
+        "Tap Next twice to reach slide 3 of 3"
+      ],
+      "expected": "the footer text reads 'Thank you for your participation!' and a Play again button is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a self-paced deck built through the API so presentation.lastSlide is null; a deck made in the editor always has a last slide"
+  }
+}
