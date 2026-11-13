@@ -1,0 +1,70 @@
+{
+  "name": "popup-on-session-end",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49953-audience-end-actions:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation', rename it by clicking its name in the editor header and typing 'JEVT-1206-MC2 end' then Enter, and add a 'Pick Answer' slide if none exists. Click 'Present'. The audience tab joins the presentation. Then in the presenter tab stop presenting. Then check that in the audience tab a popup shows a star rating, then after rating a comment box, and finally 'Play again' and 'Review slides' options.",
+  "meta": {
+    "area": "session end",
+    "short_name": "popup on session end",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1206,
+    "sha": "6af1aa540e0124cdf882f24fab69370da8af4dbd",
+    "case_id": "MC-2",
+    "mark": "JEVT-1206-MC2",
+    "priority": "critical",
+    "feature": "Session end popup and rating",
+    "title": "Popup on session end",
+    "purpose": "Guards that audience members get the rating then comment then Play again and Review slides popup when the session ends.",
+    "expected": "Popup shows stars, then comment, then Play again and Review slides; rating is saved",
+    "history": [
+      {
+        "pr": 1206,
+        "sha": "6af1aa540e0124cdf882f24fab69370da8af4dbd",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Session end popup and rating",
+      "title": "Popup on session end",
+      "preconditions": "Flag AHA-49953-audience-end-actions on; live session",
+      "guards": "src/store/modules/end-actions.module.js: hasSessionEnded opens the popup",
+      "risk_kind": "logic",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "Real session-end event and aha-rate web component loaded from the CDN",
+      "steps": [
+        "Stop presenting",
+        "Tap a star",
+        "Add a comment and tap Send"
+      ],
+      "expected": "Popup shows stars, then comment, then Play again and Review slides; rating is saved",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the driver never captured the join code, so the audience tab did not open; needs a goal that reads the join code from the Present screen"
+  }
+}

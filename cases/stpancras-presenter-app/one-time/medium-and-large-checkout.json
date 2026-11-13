@@ -1,0 +1,62 @@
+{
+  "name": "medium-and-large-checkout",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/upgrade/one-time-medium",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start directly on the one-time medium checkout page (the start URL). This case creates nothing; any title you type starts with 'JEVT-7051-MC1'. Read the price line and the total. Then open https://presenter.dev.ahaslide.com/apps/upgrade/one-time-large and read the price line and the total. Then check that medium shows $23.95 and large shows $49.95 in the price line and totals.",
+  "meta": {
+    "area": "one time",
+    "short_name": "medium and large checkout",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7051,
+    "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+    "case_id": "MC-1",
+    "mark": "JEVT-7051-MC1",
+    "priority": "critical",
+    "feature": "One-time plan checkout price",
+    "title": "Medium and large checkout show new prices",
+    "purpose": "Guards that the one-time Medium and Large checkouts quote the new $23.95 and $49.95 prices.",
+    "expected": "Medium shows $23.95 and large shows $49.95 in the price line and totals",
+    "history": [
+      {
+        "pr": 7051,
+        "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time plan checkout price",
+      "title": "Medium and large checkout show new prices",
+      "preconditions": "Presenter account that can reach one-time checkout, on staging, outside the BFCM window (before 23 Nov 2026) and no flag involved",
+      "guards": "src/pricing.js: one-time-medium and one-time-large price literals read by the upgrade checkout",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "Real checkout rendering and the quote fetched from the live backend, which must agree with the displayed price",
+      "steps": [
+        "Open /apps/upgrade/one-time-medium",
+        "Read the price line and total",
+        "Open /apps/upgrade/one-time-large",
+        "Read the price line and total"
+      ],
+      "expected": "Medium shows $23.95 and large shows $49.95 in the price line and totals",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the Free staging login is refused on One-time checkout (\"Cannot upgrade\"), so prices never render; needs a plan the driver does not have"
+  }
+}

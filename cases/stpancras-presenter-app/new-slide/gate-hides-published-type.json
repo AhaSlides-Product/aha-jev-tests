@@ -1,0 +1,56 @@
+{
+  "name": "gate-hides-published-type",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-2467-published-slide-flag-gate:on,slideTypeMarketGen4-Guess-The-Number:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces SLPL-2467-published-slide-flag-gate on and slideTypeMarketGen4-Guess-The-Number off. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7090-MC1 gate' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Then check that no slide type card named 'Guess the Number' is listed in the picker.",
+  "meta": {
+    "area": "new slide",
+    "short_name": "gate hides published type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7090,
+    "sha": "232af4700f4f47b12977d6566c120610084362df",
+    "case_id": "MC-1",
+    "mark": "JEVT-7090-MC1",
+    "priority": "normal",
+    "feature": "New slide picker (published slide types)",
+    "title": "Published type with its own flag off is hidden when the gate is on",
+    "purpose": "Guards that a published slide type whose own flag is off stays out of the picker once the gate is on.",
+    "expected": "Guess the Number is not listed; with the gate OFF it is listed",
+    "history": [
+      {
+        "pr": 7090,
+        "sha": "232af4700f4f47b12977d6566c120610084362df",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "New slide picker (published slide types)",
+      "title": "Published type with its own flag off is hidden when the gate is on",
+      "preconditions": "PR sandbox; editor open; SLPL-2467-published-slide-flag-gate ON via ?unleashOverride=; slideTypeMarketGen4-Guess-The-Number OFF",
+      "needs_human": false,
+      "evidence": [
+        "screenshot"
+      ],
+      "steps": [
+        "Click New slide",
+        "Look through the picker sections"
+      ],
+      "expected": "Guess the Number is not listed; with the gate OFF it is listed"
+    },
+    "skip_reason": "Run 1: untrustworthy, Guess the Number was absent from the picker with the gate off too, so the check cannot tell the arms apart"
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const vis=(e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const els=all(document);const picker=els.some((i)=>i.tagName==='INPUT'&&(i.placeholder||'').includes('Search slide types')&&vis(i));return picker&&!els.some((e)=>vis(e)&&!e.children.length&&/guess the number/i.test(e.textContent.trim()));"
+}

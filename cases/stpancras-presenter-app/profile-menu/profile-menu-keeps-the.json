@@ -1,0 +1,44 @@
+{
+  "name": "profile-menu-keeps-the",
+  "meta": {
+    "area": "profile menu",
+    "short_name": "profile menu keeps the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7051,
+    "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+    "case_id": "MC-3",
+    "mark": "JEVT-7051-MC3",
+    "priority": "normal",
+    "feature": "Profile menu upgrade entry",
+    "title": "Profile menu keeps the upgrade entry on a one-time plan",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The upgrade entry is shown for the one-time plan, and still hidden for Pro monthly or yearly accounts\"",
+    "expected": "The upgrade entry is shown for the one-time plan, and still hidden for Pro monthly or yearly accounts",
+    "history": [
+      {
+        "pr": 7051,
+        "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs a staging account that already holds a purchased one-time plan",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Profile menu upgrade entry",
+      "title": "Profile menu keeps the upgrade entry on a one-time plan",
+      "preconditions": "Account holding a one-time large plan (One-time Pro) on staging",
+      "steps": [
+        "Open the profile menu in the presenter app",
+        "Look for the upgrade entry"
+      ],
+      "expected": "The upgrade entry is shown for the one-time plan, and still hidden for Pro monthly or yearly accounts",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a staging account that already holds a purchased one-time plan"
+    }
+  }
+}

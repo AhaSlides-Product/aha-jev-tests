@@ -1,0 +1,49 @@
+{
+  "name": "timer-lines-play-at",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "timer lines play at",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7072,
+    "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+    "case_id": "MC-1",
+    "mark": "JEVT-7072-MC1",
+    "priority": "critical",
+    "feature": "Virtual host autopilot on Pick Answer",
+    "title": "Timer lines play at the right moments",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Start line plays after the question lines, halfway line near 15 s, last-5-seconds line near 25 s, and no line starts inside the last 2 s\"",
+    "expected": "Start line plays after the question lines, halfway line near 15 s, last-5-seconds line near 25 s, and no line starts inside the last 2 s",
+    "history": [
+      {
+        "pr": 7072,
+        "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Judging when spoken audio plays against the countdown needs a person listening",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host autopilot on Pick Answer",
+      "title": "Timer lines play at the right moments",
+      "preconditions": "Staging, flag SLPV-306-virtual-host on (ON at 100% on staging); deck with a 30 s Pick Answer slide, host enabled, all lines recorded",
+      "guards": "src/features/virtual-host/lib/autopilot.js: runTimerLines plays each timer line at its slot and skips it when canStartTimerLine says it would overrun the last 2 seconds",
+      "risk_kind": "logic",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "Unit specs fake the clock and audio; only a real run shows the lines landing on the live countdown with real audio length",
+      "steps": [
+        "Present the deck",
+        "Start the quiz",
+        "Listen through the 30 s timer"
+      ],
+      "expected": "Start line plays after the question lines, halfway line near 15 s, last-5-seconds line near 25 s, and no line starts inside the last 2 s",
+      "evidence": [
+        "screen recording"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Judging when spoken audio plays against the countdown needs a person listening"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "drawer-line-rows",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation' and, if the slide-type picker opens, add a 'Pick Answer' slide. Rename the presentation: click its name in the editor header, type 'JEVT-7072-MC3 host' and press Enter. Open the Virtual host drawer and open the script for the slide. Then check that the rows 'Welcome line', 'Timer start line', 'Halfway line', 'Last 5 seconds line' and 'Results comments' are listed and the helper text says 'Each slide can have up to 16 lines'.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "drawer line rows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7072,
+    "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+    "case_id": "MC-3",
+    "mark": "JEVT-7072-MC3",
+    "priority": "normal",
+    "feature": "Virtual host script drawer",
+    "title": "Drawer shows the new line rows and the 16 line limit",
+    "purpose": "Guards that the Virtual host drawer lists the new line rows and states the 16 line limit.",
+    "expected": "Rows show Welcome line (first quiz slide only), Timer start line, Halfway line (timer 20 s or more), Last 5 seconds line (timer 15 s or more) and Results comments; helper text says Each slide can have up to 16 lines.",
+    "history": [
+      {
+        "pr": 7072,
+        "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Virtual host script drawer",
+      "title": "Drawer shows the new line rows and the 16 line limit",
+      "preconditions": "Editor open on staging, flag SLPV-306-virtual-host on (ON at 100% on staging), Pick Answer slide selected",
+      "steps": [
+        "Open the Virtual host drawer",
+        "Open the script for the slide"
+      ],
+      "expected": "Rows show Welcome line (first quiz slide only), Timer start line, Halfway line (timer 20 s or more), Last 5 seconds line (timer 15 s or more) and Results comments; helper text says Each slide can have up to 16 lines.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the planner got stuck reaching the Virtual host drawer; needs a goal naming the real control"
+  }
+}

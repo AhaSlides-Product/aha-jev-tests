@@ -1,0 +1,62 @@
+{
+  "name": "right-panel-slide-type",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, a presentation with a Poll slide, staging editor opened first with ?unleashOverride=PRE-314-frame-drop-fix:off, then with ?unleashOverride=PRE-314-frame-drop-fix:on. Start every presentation title you create with 'JEVT-7080-MC1'. Steps: 1. Open the presentation and select the Poll slide. 2. In the right panel click the slide-type dropdown trigger and note the listed types. 3. Reload with the flag on and repeat. Then check that the dropdown lists the same type names in the same order with the flag on as with it off.",
+  "meta": {
+    "area": "right panel",
+    "short_name": "right panel slide type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7080,
+    "sha": "049e80fe22e97d55b956c88210de2d00a2ca9fa7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7080-MC1",
+    "priority": "critical",
+    "feature": "Right-panel slide-type dropdown",
+    "title": "Right-panel slide-type dropdown lists the same types with the flag on and off",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the dropdown lists the same type names in the same order with the flag on as with it off\"",
+    "expected": "the dropdown lists the same type names in the same order with the flag on as with it off",
+    "history": [
+      {
+        "pr": 7080,
+        "sha": "049e80fe22e97d55b956c88210de2d00a2ca9fa7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Right-panel slide-type dropdown",
+      "title": "Right-panel slide-type dropdown lists the same types with the flag on and off",
+      "preconditions": "Pro account, a presentation with a Poll slide, staging editor opened first with ?unleashOverride=PRE-314-frame-drop-fix:off, then with ?unleashOverride=PRE-314-frame-drop-fix:on",
+      "guards": "src/mixins/slide/MarketplaceSlideTypesMixin.js: the canUseFrameDropFix branch of visibleSlideTypes that feeds the right-panel dropdown",
+      "risk_kind": "data",
+      "flag": "PRE-314-frame-drop-fix",
+      "beyond_unit": "the real marketplace feed and real store loading in the editor, with the flag resolved in the session",
+      "steps": [
+        "Open the presentation and select the Poll slide",
+        "In the right panel click the slide-type dropdown trigger and note the listed types",
+        "Reload with the flag on and repeat"
+      ],
+      "expected": "the dropdown lists the same type names in the same order with the flag on as with it off",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro account and a flag-on versus flag-off comparison of the slide-type dropdown in one run"
+  }
+}

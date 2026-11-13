@@ -1,0 +1,61 @@
+{
+  "name": "repeat-new-slide-clicks",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-312-new-slide-repeat-click-guard:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRE-312-new-slide-repeat-click-guard on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7060-MC1 repeat' into the name box and press Enter. Close the picker if it is open (Escape). Click 'New slide' in the slide list, close the picker, click 'New slide' again, close the picker, and click 'New slide' a third time. Then check that the slide list shows exactly one more slide than before the first click (the one blank slide was reused, not three added).",
+  "meta": {
+    "area": "new slide",
+    "short_name": "repeat new slide clicks",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7060,
+    "sha": "5b089893e04c1d8c98aaae48b152fc820e9a64d5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7060-MC1",
+    "priority": "critical",
+    "feature": "New slide creation (side-left New slide button, \"+\" CTA, context menu)",
+    "title": "Repeat New slide clicks reuse the blank slide",
+    "purpose": "Guards against a pile of empty slides when New slide is clicked repeatedly before a type is chosen.",
+    "expected": "Only one blank slide exists after the repeated clicks and the picker reopens each time; after a type is chosen the next New slide click adds a new slide",
+    "history": [
+      {
+        "pr": 7060,
+        "sha": "5b089893e04c1d8c98aaae48b152fc820e9a64d5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "New slide creation (side-left New slide button, \"+\" CTA, context menu)",
+      "title": "Repeat New slide clicks reuse the blank slide",
+      "preconditions": "Presentation editor open with at least one typed slide, URL carries ?unleashOverride=PRE-312-new-slide-repeat-click-guard:on",
+      "guards": "src/pages/presentation-editor/ui/side-left/SideLeft.vue: addNewSlide early return when the active slide is the blank untyped placeholder",
+      "risk_kind": "state",
+      "flag": "PRE-312-new-slide-repeat-click-guard",
+      "beyond_unit": "Real click sequence through the New slide button, + CTA and context menu against the live store and picker popup; the unit test only covers the placeholder predicate",
+      "steps": [
+        "Click New slide",
+        "Click New slide again before choosing a type",
+        "Repeat via the + CTA and the context menu New slide",
+        "Choose a slide type, then click New slide"
+      ],
+      "expected": "Only one blank slide exists after the repeated clicks and the picker reopens each time; after a type is chosen the next New slide click adds a new slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

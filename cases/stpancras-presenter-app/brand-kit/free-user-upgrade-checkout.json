@@ -1,0 +1,62 @@
+{
+  "name": "free-user-upgrade-checkout",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=THEM-156-brand-kit-pro-gate:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces THEM-156-brand-kit-pro-gate on. Start on the home page. Click 'New presentation' to open the editor, then open the locked Brand kit action and its upgrade tooltip. Click the 'Upgrade' button. Then check that the browser navigates to a checkout.stripe.com page and no new tab opens on the pricing page. This case creates nothing; any title you type starts with 'JEVT-7067-MC1'.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "free user upgrade checkout",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7067,
+    "sha": "31a26a29ef51fd48db8db5023a102a07c599744d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7067-MC1",
+    "priority": "critical",
+    "feature": "Brand kit locked action",
+    "title": "Free personal user Upgrade opens Stripe Checkout",
+    "purpose": "Guards that a Free user without a team goes straight to Stripe Checkout from the Brand kit upgrade tooltip.",
+    "expected": "the browser navigates to a checkout.stripe.com URL and no new tab opens on the pricing page",
+    "history": [
+      {
+        "pr": 7067,
+        "sha": "31a26a29ef51fd48db8db5023a102a07c599744d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Brand kit locked action",
+      "title": "Free personal user Upgrade opens Stripe Checkout",
+      "preconditions": "Free account with no team, editor opened with ?unleashOverride=THEM-156-brand-kit-pro-gate:on",
+      "guards": "src/components-v2/brand-kit/BrandKitLockedAction.vue: the PERSONAL route renders the standard UpgradePopover footer (isStandardTooltip) instead of the legacy custom CTA",
+      "risk_kind": "main-path",
+      "flag": "THEM-156-brand-kit-pro-gate",
+      "beyond_unit": "the real Stripe Checkout navigation from the standard popover footer in a browser session",
+      "steps": [
+        "Open a presentation in the editor",
+        "Open the Brand kit locked action tooltip",
+        "Click the Upgrade button"
+      ],
+      "expected": "the browser navigates to a checkout.stripe.com URL and no new tab opens on the pricing page",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the planner could not reach the Brand kit locked action in the editor (stuck choosing a slide type); needs a goal naming the real controls"
+  }
+}

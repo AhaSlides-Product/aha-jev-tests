@@ -1,0 +1,38 @@
+{
+  "name": "certificates-highlighted.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49775-certificate-redesign to treatment. Start on the Home page. In the sidebar open 'My files' and click 'Certificates'. Wait for the page to load. Then check that the 'Manage' row is highlighted as the active sidebar item and 'Certificates' is not. This case creates nothing; any title you type starts with 'JEVT-7087-MC1'.",
+  "meta": {
+    "area": "sidebar active",
+    "short_name": "certificates highlighted",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7087,
+    "sha": "a8cc995742c51b0a3d6913024662ac061a5d7027",
+    "case_id": "MC-1",
+    "mark": "JEVT-7087-MC1",
+    "priority": "normal",
+    "feature": "Sidebar active state for certificates",
+    "title": "Certificate editor highlights My Files > Certificates",
+    "purpose": "Guards that the sidebar highlights My files > Certificates, not Manage, on the certificates page.",
+    "expected": "My Files > Certificates is highlighted in the sidebar, Manage is not, and the Customise menu has no Manage Certificates shortcut",
+    "history": [
+      {
+        "pr": 7087,
+        "sha": "a8cc995742c51b0a3d6913024662ac061a5d7027",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

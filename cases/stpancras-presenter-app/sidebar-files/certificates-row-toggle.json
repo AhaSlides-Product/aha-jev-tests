@@ -1,0 +1,57 @@
+{
+  "name": "certificates-row-toggle",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presentation list with the sidebar open. Expand 'My files' and look at the 'Certificates' row. Click 'Customise' and turn 'Certificates' off, then turn it on again, then close the dialog. Then check that after turning it off the 'Certificates' row disappeared from the sidebar and after turning it on again it is back with its icon. This case creates nothing; any title you type starts with 'JEVT-7064-MC1'.",
+  "meta": {
+    "area": "sidebar files",
+    "short_name": "certificates row toggle",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7064,
+    "sha": "e1b29d69d63665700b620c6e3abcc2faaef22464",
+    "case_id": "MC-1",
+    "mark": "JEVT-7064-MC1",
+    "priority": "normal",
+    "feature": "Sidebar My Files rows",
+    "title": "Certificates row shows its icon and can be hidden and shown",
+    "purpose": "Guards that the Certificates sidebar row renders its icon and can be hidden and shown from Customise.",
+    "expected": "The icon renders at the same size as Courses and Lesson; the row disappears when off and returns with its icon when on",
+    "history": [
+      {
+        "pr": 7064,
+        "sha": "e1b29d69d63665700b620c6e3abcc2faaef22464",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Sidebar My Files rows",
+      "title": "Certificates row shows its icon and can be hidden and shown",
+      "preconditions": "Presenter account on the presentation list, sidebar open",
+      "steps": [
+        "Expand My Files and check the Certificates row icon",
+        "Open Customise and turn Certificates off",
+        "Turn Certificates on again"
+      ],
+      "expected": "The icon renders at the same size as Courses and Lesson; the row disappears when off and returns with its icon when on",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the planner got stuck finding Customise in the sidebar; needs a goal naming the real control"
+  }
+}
