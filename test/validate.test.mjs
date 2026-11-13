@@ -54,6 +54,9 @@ test("each convention break is reported with its reason", () => {
     ["must-fail copy with no case", (e) => e.splice(0, 1), /must-fail copy has no case file beside it/],
     ["history that does not start at the origin", (e) => { e[0].scenario.meta.history[0].pr = 8; }, /history\[0\] must be the origin/],
     ["the same case filed twice", (e) => { e.push(...e.map(({ file, scenario }) => ({ file: file.replace("/t-check", "/t-again"), scenario: { ...scenario, name: scenario.name.replace("t-check", "t-again"), meta: { ...scenario.meta, short_name: "t again" } } }))); }, /duplicates cases\/stpancras-presenter-app\/poll\/t-check\.json \(same repo, feature and title\)/],
+    ["must-fail copy dropping the case's flag override", (e) => { e[0].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:on"; }, /overrides other flags than its case/],
+    ["must-fail copy forcing another flag", (e) => { e[0].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:on"; e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=other-flag:off"; }, /overrides other flags than its case/],
+    ["must-fail copy forcing the flag to another on arm", (e) => { e[0].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:off"; e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:on"; }, /sets 'some-flag' to 'on'/],
     ["must-fail copy on another start page", (e) => { e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/settings"; }, /must-fail copy differs in 'url'/],
     ["mark moved off the origin PR", (e) => { e[0].scenario.meta.mark = "JEVT-8-MC1"; }, /mark should be 'JEVT-7-MC1'/],
   ];
