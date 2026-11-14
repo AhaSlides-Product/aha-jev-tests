@@ -1,0 +1,62 @@
+{
+  "name": "live-tips-shelf-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-12-community-tips-feed:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-12-community-tips-feed on. Start on the home page and scroll down through the shelves. Then check that a shelf headed 'AhaSlides community' is visible with a 'Read more posts' link and at least one card showing a like count. Any title you create starts with 'JEVT-7097-MC1'.",
+  "meta": {
+    "area": "home community",
+    "short_name": "live tips shelf on",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7097,
+    "sha": "4c97d2b72e762b626b9de4c1866385a7ec2d93df",
+    "case_id": "MC-1",
+    "mark": "JEVT-7097-MC1",
+    "priority": "critical",
+    "feature": "Home community shelf (live feed)",
+    "title": "Live tips shelf with flag on",
+    "purpose": "Guards that the Home community shelf shows live Tips & Tricks cards when its flag is on.",
+    "expected": "Shelf shows up to 7 live tips as video or post cards; the like icon opens that tip's community topic in a new tab; the more link opens the Tips & Tricks category",
+    "history": [
+      {
+        "pr": 7097,
+        "sha": "4c97d2b72e762b626b9de4c1866385a7ec2d93df",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home community shelf (live feed)",
+      "title": "Live tips shelf with flag on",
+      "preconditions": "Account with the PRHO-12-community-tips-feed flag override on, Home opened on staging",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: blocks() returns the tips-aware blocks only when canUseHomeCommunityTipsFeed is true",
+      "risk_kind": "logic",
+      "flag": "PRHO-12-community-tips-feed",
+      "beyond_unit": "Unit specs stub the feed; only a browser proves the real community-api fetch succeeds within the 2s timeout and the cards render and link to the real topics",
+      "steps": [
+        "Open Home",
+        "Find the community shelf",
+        "Click a post's like icon",
+        "Go back and click the shelf's more link"
+      ],
+      "expected": "Shelf shows up to 7 live tips as video or post cards; the like icon opens that tip's community topic in a new tab; the more link opens the Tips & Tricks category",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const vis=(e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const els=all(document).filter(vis);const h='AhaSlides community';return els.some((e)=>!e.children.length&&e.textContent.trim()===h)&&els.some((e)=>!e.children.length&&e.textContent.trim()==='Read more posts');"
+}

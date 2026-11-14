@@ -1,0 +1,39 @@
+{
+  "name": "unknown-key-error.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/upgrade/pass/nope",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the pass link for the unknown key 'nope'; wait for the page to settle. Then check that a 'Go to Checkout' button is visible and the page is still on presenter.dev.ahaslide.com. Any title you create starts with 'JEVT-6961-MC2'.",
+  "meta": {
+    "area": "pass buy",
+    "short_name": "unknown key error",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6961,
+    "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+    "case_id": "MC-2",
+    "mark": "JEVT-6961-MC2",
+    "priority": "normal",
+    "feature": "Pass buy link and sign-up redirect",
+    "title": "An unknown pass key shows the error state with a Go to My Plan button",
+    "purpose": "Guards that an unknown pass link lands on an error page with a way back, not a broken Stripe checkout.",
+    "expected": "a Go to My Plan button is visible and the URL does not leave the presenter app for checkout.stripe.com",
+    "history": [
+      {
+        "pr": 6961,
+        "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const vis=(e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const t='Go to Checkout';return all(document).some((e)=>vis(e)&&e.textContent.trim()===t&&!e.children.length)&&location.hostname==='presenter.dev.ahaslide.com';"
+}

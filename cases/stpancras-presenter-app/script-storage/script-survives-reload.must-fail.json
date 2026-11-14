@@ -1,0 +1,39 @@
+{
+  "name": "script-survives-reload.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging account with the SLPV-306-virtual-host flag on; editor of the deck. Start every presentation title you create with 'JEVT-7098-MC4'. Steps: 1. Open the virtual host drawer and record a script. 2. Reload the editor. 3. Reopen the drawer. Then check that TODO: write an expectation that contradicts \"The recorded lines are still shown in the drawer\".",
+  "meta": {
+    "area": "script storage",
+    "short_name": "script survives reload",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7098,
+    "sha": "80d490a1d3f5080c67c0a18aba8862d47b3fce41",
+    "case_id": "MC-4",
+    "mark": "JEVT-7098-MC4",
+    "priority": "normal",
+    "feature": "Script storage",
+    "title": "Recorded script survives a reload",
+    "purpose": "Guards that a recorded virtual host script survives an editor reload.",
+    "expected": "The recorded lines are still shown in the drawer",
+    "history": [
+      {
+        "pr": 7098,
+        "sha": "80d490a1d3f5080c67c0a18aba8862d47b3fce41",
+        "case_id": "MC-4"
+      }
+    ],
+    "skip_reason": "Needs recording a host script (microphone and audio); the driver cannot record."
+  }
+}

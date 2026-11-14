@@ -1,0 +1,39 @@
+{
+  "name": "search-narrows-and-selects.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:on,RPRT-748-editor-language-search:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the searchable language select on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7092-MC1 language search' into the name box and press Enter. Open the presentation settings: click 'Settings', then find 'Presentation language'. Click the Language select: it opens a list with a search field that already has focus. Type 'tieng' straight away (type into that focused field, do not click it again). Click 'Tiếng Việt' in the list. Then check that the Language select now shows 'Deutsch'.",
+  "meta": {
+    "area": "presentation language",
+    "short_name": "search narrows and selects",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7092,
+    "sha": "15f86a8bd78b9cdbedd6a8c13533aa777b0e97b0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7092-MC1",
+    "priority": "critical",
+    "feature": "Presentation language settings",
+    "title": "Typing tieng in the Language dropdown narrows the list to Tiếng Việt and selecting it saves",
+    "purpose": "Guards that the searchable presentation language select narrows to a language as you type and keeps the pick.",
+    "expected": "after typing, only Tiếng Việt is listed; after clicking it the select shows Tiếng Việt and a presentation update request carries the vi language",
+    "history": [
+      {
+        "pr": 7092,
+        "sha": "15f86a8bd78b9cdbedd6a8c13533aa777b0e97b0",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The driver cannot type into the language select search field (a shadow-DOM combobox with no textbox role): two runs stopped at the type step with the list open. Needs a driver that types into a focused combobox."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "rank-outside-top-10.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: `AHA-49118-replay` on (`?unleashOverride=AHA-49118-replay:treatment`), quiz deck with scored slides, backend #3222 live, 11 or more Retake players have finished the deck. Start every presentation title you create with 'JEVT-1162-MC2'. Steps: 1. Finish a Retake as the lowest scorer. 2. Open the Your result screen. Then check that TODO: write an expectation that contradicts \"Your row appears after the top 10 rows with your real rank number, highlighted\".",
+  "meta": {
+    "area": "retake result",
+    "short_name": "rank outside top 10",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1162,
+    "sha": "e01a09da3c90766b118082bfcb4a47266a2b3b1f",
+    "case_id": "MC-2",
+    "mark": "JEVT-1162-MC2",
+    "priority": "normal",
+    "feature": "Retake result screen",
+    "title": "Learner outside top 10 sees own real rank",
+    "purpose": "Guards that a learner outside the top 10 sees their own real rank, not a capped one.",
+    "expected": "Your row appears after the top 10 rows with your real rank number, highlighted",
+    "history": [
+      {
+        "pr": 1162,
+        "sha": "e01a09da3c90766b118082bfcb4a47266a2b3b1f",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs 11 or more finished Retake players on one deck; one driver login cannot create them."
+  }
+}

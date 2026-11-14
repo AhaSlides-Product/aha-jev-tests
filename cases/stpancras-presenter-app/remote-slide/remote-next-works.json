@@ -1,0 +1,60 @@
+{
+  "name": "remote-next-works",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, a presentation with two quiz slides, presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7085/ opened with ?unleashOverride=PRE-315-slide-id-key-remount:treatment, plus a second tab on the same presentation's remote control. Start every presentation title you create with 'JEVT-7085-MC2'. Steps: 1. Start presenting on slide 1. 2. In the remote control tab, click Next. Then check that the presenter stage shows slide 2's question text and the slide counter reads 2.",
+  "meta": {
+    "area": "remote slide",
+    "short_name": "remote next works",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7085,
+    "sha": "e4860f02509feb89e4528f682b76ac7080ca052a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7085-MC2",
+    "priority": "critical",
+    "feature": "Remote slide switch",
+    "title": "Slide switched from the remote control shows the new slide content with the flag on",
+    "purpose": "Guards that a slide switched from the remote control shows the new slide on the stage.",
+    "expected": "the presenter stage shows slide 2's question text and the slide counter reads 2",
+    "history": [
+      {
+        "pr": 7085,
+        "sha": "e4860f02509feb89e4528f682b76ac7080ca052a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Remote slide switch",
+      "title": "Slide switched from the remote control shows the new slide content with the flag on",
+      "preconditions": "Pro account, a presentation with two quiz slides, presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7085/ opened with ?unleashOverride=PRE-315-slide-id-key-remount:treatment, plus a second tab on the same presentation's remote control",
+      "guards": "src/websocket/subscribers/presentation.websocket.subscriber.js: nextSlideHandler skips the null frame under PRE-315-slide-id-key-remount",
+      "risk_kind": "state",
+      "flag": "PRE-315-slide-id-key-remount",
+      "beyond_unit": "the real websocket slide switch driving the keyed remount in a browser",
+      "steps": [
+        "Start presenting on slide 1",
+        "In the remote control tab, click Next"
+      ],
+      "expected": "the presenter stage shows slide 2's question text and the slide counter reads 2",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro account and a second remote-control tab on a PR sandbox; the login is Free."
+  }
+}

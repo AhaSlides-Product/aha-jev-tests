@@ -1,0 +1,48 @@
+{
+  "name": "lobby-greets-by-name.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging account with the SLPV-306-virtual-host flag on; deck with recorded host lines; host started in the lobby before the first question. Start every presentation title you create with 'JEVT-7098-MC1'. Steps: 1. Start the host in the lobby. 2. Join as one participant. 3. Join three more participants within 2 s. Then check that TODO: write an expectation that contradicts \"First joiner hears a stall then a greeting with their name; the group of four hears one line with three names and the number of others\".",
+  "meta": {
+    "area": "join greetings",
+    "short_name": "lobby greets by name",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7098,
+    "sha": "80d490a1d3f5080c67c0a18aba8862d47b3fce41",
+    "case_id": "MC-1",
+    "mark": "JEVT-7098-MC1",
+    "priority": "critical",
+    "feature": "Join greetings",
+    "title": "Lobby greets joiners by name",
+    "purpose": "Guards that the virtual host greets lobby joiners by name.",
+    "expected": "First joiner hears a stall then a greeting with their name; the group of four hears one line with three names and the number of others",
+    "history": [
+      {
+        "pr": 7098,
+        "sha": "80d490a1d3f5080c67c0a18aba8862d47b3fce41",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs host audio and several joining participants; the driver cannot hear audio."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "rename-sticks",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team owner/admin account on staging; fresh page load of Home. Start every presentation title you create with 'JEVT-5778-MC2'. Steps: 1. Reload Home. 2. Within 10 seconds rename the team in Team > Settings. 3. Open any presentation in the editor. 4. Go back to Home. 5. Rename the team back to its original name. Then check that after returning from the editor the workspace bar and sidebar show the new team name, not the pre-rename name.",
+  "meta": {
+    "area": "team account",
+    "short_name": "rename sticks",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 5778,
+    "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+    "case_id": "MC-2",
+    "mark": "JEVT-5778-MC2",
+    "priority": "normal",
+    "feature": "Team account on load",
+    "title": "Team rename sticks when the editor opens right after",
+    "purpose": "Guards that a team rename sticks when the editor is opened right after.",
+    "expected": "After returning from the editor the workspace bar and sidebar show the new team name, not the pre-rename name",
+    "history": [
+      {
+        "pr": 5778,
+        "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Team account on load",
+      "title": "Team rename sticks when the editor opens right after",
+      "preconditions": "Team owner/admin account on staging; fresh page load of Home",
+      "steps": [
+        "Reload Home",
+        "Within 10 seconds rename the team in Team > Settings",
+        "Open any presentation in the editor",
+        "Go back to Home",
+        "Rename the team back to its original name"
+      ],
+      "expected": "After returning from the editor the workspace bar and sidebar show the new team name, not the pre-rename name",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner or admin account; the shared login is a Free personal account."
+  }
+}
