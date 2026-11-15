@@ -1,0 +1,60 @@
+{
+  "name": "team-pro-team-sees",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team owner of an account on a pro- plan with a future planEndAt; override LAEX-260-team-pro-analytics ON. Start every presentation title you create with 'JEVT-7107-MC1'. Steps: 1. Sign in as the owner of a live Team Pro team. 2. Open Admin analytics. Then check that the analytics iframe renders with real data; no Sample data badge, demo banner or qualification request box is visible.",
+  "meta": {
+    "area": "admin analytics",
+    "short_name": "team pro team sees",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7107,
+    "sha": "0df6d8ec59eed11549c6009917a598339277acff",
+    "case_id": "MC-1",
+    "mark": "JEVT-7107-MC1",
+    "priority": "critical",
+    "feature": "Admin analytics page",
+    "title": "Team Pro team sees real analytics with the flag on",
+    "purpose": "Guards that a live Team Pro team sees the real analytics dashboard, not the sample or demo view, when the flag is on.",
+    "expected": "The analytics iframe renders with real data; no Sample data badge, demo banner or qualification request box is visible",
+    "history": [
+      {
+        "pr": 7107,
+        "sha": "0df6d8ec59eed11549c6009917a598339277acff",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Admin analytics page",
+      "title": "Team Pro team sees real analytics with the flag on",
+      "preconditions": "Team owner of an account on a pro- plan with a future planEndAt; override LAEX-260-team-pro-analytics ON",
+      "guards": "src/components-v2/admin-analytics/AdminAnalytical.vue: showsTeamAnalytics true only when canUseTeamProAnalytics and isTeamProAccount",
+      "risk_kind": "permission",
+      "flag": "LAEX-260-team-pro-analytics",
+      "beyond_unit": "The real iframe dashboard loading with live team data in the deployed app, which the jest spec stubs out",
+      "steps": [
+        "Sign in as the owner of a live Team Pro team",
+        "Open Admin analytics"
+      ],
+      "expected": "The analytics iframe renders with real data; no Sample data badge, demo banner or qualification request box is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the owner of a live Team Pro team; the driver login is one Free-plan account."
+  }
+}

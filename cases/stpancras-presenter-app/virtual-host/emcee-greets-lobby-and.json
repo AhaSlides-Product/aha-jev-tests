@@ -1,0 +1,70 @@
+{
+  "name": "emcee-greets-lobby-and",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Quiz with a leaderboard slide, SLPV-306-virtual-host on, host mode emcee, one audience joined. Start every presentation title you create with 'JEVT-7103-MC1'. Steps: 1. Open the quiz lobby. 2. Join as an audience member. 3. Press Start. Then check that host greets joiners in the lobby, reads the question, then the countdown starts and the quiz continues; leaderboard line plays on the leaderboard slide.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "emcee greets lobby and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7103,
+    "sha": "e6f5fb822cbd8281c8908567052435a8006998cf",
+    "case_id": "MC-1",
+    "mark": "JEVT-7103-MC1",
+    "priority": "critical",
+    "feature": "Virtual host emcee",
+    "title": "Emcee greets lobby and reads question before countdown",
+    "purpose": "Guards that the emcee greets joiners, reads the question before the countdown and plays the leaderboard line.",
+    "expected": "Host greets joiners in the lobby, reads the question, then the countdown starts and the quiz continues; leaderboard line plays on the leaderboard slide",
+    "history": [
+      {
+        "pr": 7103,
+        "sha": "e6f5fb822cbd8281c8908567052435a8006998cf",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host emcee",
+      "title": "Emcee greets lobby and reads question before countdown",
+      "preconditions": "Quiz with a leaderboard slide, SLPV-306-virtual-host on, host mode emcee, one audience joined",
+      "guards": "src/components/presentations/contents/QuizSlideContent.vue: the quiz start hold delays the countdown only while the emcee holds it",
+      "risk_kind": "logic",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "Real audio playback, lobby audience joins and the hold releasing into the live countdown",
+      "steps": [
+        "Open the quiz lobby",
+        "Join as an audience member",
+        "Press Start"
+      ],
+      "expected": "Host greets joiners in the lobby, reads the question, then the countdown starts and the quiz continues; leaderboard line plays on the leaderboard slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an audience participant and judging spoken audio; the lobby greeting by name is already covered by join-greetings/lobby-greets-by-name."
+  }
+}

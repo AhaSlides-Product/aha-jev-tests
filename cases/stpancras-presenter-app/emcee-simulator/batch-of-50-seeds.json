@@ -1,0 +1,58 @@
+{
+  "name": "batch-of-50-seeds",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag SLPV-306-virtual-host on, editor URL with ?hostSim=1. Start every presentation title you create with 'JEVT-7106-MC3'. Steps: 1. Open the editor with ?hostSim=1. 2. Click the batch button. 3. Click the re-run button on a worst seed. Then check that a passed count, a mean score and 3 worst seeds appear, and the re-run button re-runs that seed.",
+  "meta": {
+    "area": "emcee simulator",
+    "short_name": "batch of 50 seeds",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7106,
+    "sha": "cb2acd1fa20fb0cee77e95494386bfd73f9c0ad3",
+    "case_id": "MC-3",
+    "mark": "JEVT-7106-MC3",
+    "priority": "normal",
+    "feature": "Emcee simulator page",
+    "title": "Batch of 50 seeds",
+    "purpose": "Guards that the simulator batch reports a passed count, a mean score and the three worst seeds, and re-runs a chosen seed.",
+    "expected": "a passed count, a mean score and 3 worst seeds appear, and the re-run button re-runs that seed",
+    "history": [
+      {
+        "pr": 7106,
+        "sha": "cb2acd1fa20fb0cee77e95494386bfd73f9c0ad3",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Emcee simulator page",
+      "title": "Batch of 50 seeds",
+      "preconditions": "Flag SLPV-306-virtual-host on, editor URL with ?hostSim=1",
+      "steps": [
+        "Open the editor with ?hostSim=1",
+        "Click the batch button",
+        "Click the re-run button on a worst seed"
+      ],
+      "expected": "a passed count, a mean score and 3 worst seeds appear, and the re-run button re-runs that seed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "flag": "SLPV-306-virtual-host"
+    },
+    "skip_reason": "Optional second simulator case: the seeded-run case proves the core change, and batch of 50 repeats the run path 50 times on the shared agent account."
+  }
+}

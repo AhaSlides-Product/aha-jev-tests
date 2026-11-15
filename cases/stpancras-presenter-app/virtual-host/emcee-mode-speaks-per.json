@@ -1,0 +1,71 @@
+{
+  "name": "emcee-mode-speaks-per",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter with the SLPV-306 virtual-host flag on, a quiz deck with host lines, opened with ?virtualHostMode=emcee and the mocked decision service. Start every presentation title you create with 'JEVT-7101-MC2'. Steps: 1. Start the presentation. 2. Join with one audience device. 3. Open and close a question. 4. Show the leaderboard. Then check that window.virtualHostTimings.rows() has one row per played clip and window.virtualHostEvents.history() lists join, question open, question closed and leaderboard shown.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "emcee mode speaks per",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7101,
+    "sha": "4bf81a22a89802639b772cbb342eb4d9d909c9ed",
+    "case_id": "MC-2",
+    "mark": "JEVT-7101-MC2",
+    "priority": "normal",
+    "feature": "Virtual host (emcee mode)",
+    "title": "Emcee mode speaks per game event and falls back to deck lines",
+    "purpose": "Guards that emcee mode plays one clip per game event and falls back to deck lines.",
+    "expected": "window.virtualHostTimings.rows() has one row per played clip and window.virtualHostEvents.history() lists join, question open, question closed and leaderboard shown",
+    "history": [
+      {
+        "pr": 7101,
+        "sha": "4bf81a22a89802639b772cbb342eb4d9d909c9ed",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Virtual host (emcee mode)",
+      "title": "Emcee mode speaks per game event and falls back to deck lines",
+      "preconditions": "Presenter with the SLPV-306 virtual-host flag on, a quiz deck with host lines, opened with ?virtualHostMode=emcee and the mocked decision service",
+      "guards": "src/features/virtual-host/lib/emcee.js: the decision timeout fallback to deck lines",
+      "risk_kind": "state",
+      "flag": "SLPV-306",
+      "beyond_unit": "a real audience join and question flow driving the event stream with real audio output",
+      "steps": [
+        "Start the presentation",
+        "Join with one audience device",
+        "Open and close a question",
+        "Show the leaderboard"
+      ],
+      "expected": "window.virtualHostTimings.rows() has one row per played clip and window.virtualHostEvents.history() lists join, question open, question closed and leaderboard shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the mocked decision service, an audience device and reading window.virtualHostTimings; the driver cannot read page globals as a user."
+  }
+}

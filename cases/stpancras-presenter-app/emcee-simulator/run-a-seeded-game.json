@@ -1,0 +1,59 @@
+{
+  "name": "run-a-seeded-game",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation'. Click 'Pick Answer' once in the slide-type picker; the editor then shows a Pick Answer slide, and no more slides are needed. Rename the presentation: click its name in the editor header, type 'JEVT-7106-MC2 sim' and press Enter. Reload the editor page with '?hostSim=1' added to the end of its address (if the Virtual host drawer does not open by itself, open it from the editor's Virtual host entry). Click the 'Run seed' button. Then check that the Transcript list has at least one line and the result metrics show 'Overlaps (must be 0)' as 0 and 'Reveals before results (must be 0)' as 0.",
+  "meta": {
+    "area": "emcee simulator",
+    "short_name": "run a seeded game",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7106,
+    "sha": "cb2acd1fa20fb0cee77e95494386bfd73f9c0ad3",
+    "case_id": "MC-2",
+    "mark": "JEVT-7106-MC2",
+    "priority": "normal",
+    "feature": "Emcee simulator page",
+    "title": "Run a seeded game",
+    "purpose": "Guards that a seeded emcee simulation fills the transcript and reports no overlapping lines and no answer revealed before the results screen.",
+    "expected": "the transcript lists lines and the metrics show overlaps 0 and reveals before results 0",
+    "history": [
+      {
+        "pr": 7106,
+        "sha": "cb2acd1fa20fb0cee77e95494386bfd73f9c0ad3",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Emcee simulator page",
+      "title": "Run a seeded game",
+      "preconditions": "Flag SLPV-306-virtual-host on, editor URL with ?hostSim=1",
+      "steps": [
+        "Open the editor with ?hostSim=1",
+        "Wait for the simulator drawer",
+        "Click run"
+      ],
+      "expected": "the transcript lists lines and the metrics show overlaps 0 and reveals before results 0",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "flag": "SLPV-306-virtual-host"
+    },
+    "skip_reason": "Needs '?hostSim=1' on the editor address of a deck the case creates; the driver cannot edit the address, and two staging runs stopped at that step (the Virtual host drawer opens without the simulator)."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "emcee-takes-a-presentation",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging or sandbox, SLPV-306-virtual-host on, hostMode=emcee, quiz with auto-advance on. Start every presentation title you create with 'JEVT-7105-MC1'. Steps: 1. Open the lobby. 2. Start the quiz. 3. Answer a question. 4. Wait for results. Then check that host speaks once per line, never over itself; quiz starts and results show through the existing controls.",
+  "meta": {
+    "area": "host presentation",
+    "short_name": "emcee takes a presentation",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7105,
+    "sha": "ee3b7eb6ec3fe3b57f9c34013702688ce35ce0d1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7105-MC1",
+    "priority": "normal",
+    "feature": "Host presentation actions",
+    "title": "Emcee takes a presentation action",
+    "purpose": "Guards that the emcee host speaks once per line and never over itself while a quiz runs through the existing controls.",
+    "expected": "Host speaks once per line, never over itself; quiz starts and results show through the existing controls",
+    "history": [
+      {
+        "pr": 7105,
+        "sha": "ee3b7eb6ec3fe3b57f9c34013702688ce35ce0d1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Host presentation actions",
+      "title": "Emcee takes a presentation action",
+      "preconditions": "Staging or sandbox, SLPV-306-virtual-host on, hostMode=emcee, quiz with auto-advance on",
+      "steps": [
+        "Open the lobby",
+        "Start the quiz",
+        "Answer a question",
+        "Wait for results"
+      ],
+      "expected": "Host speaks once per line, never over itself; quiz starts and results show through the existing controls",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a live quiz with an audience participant and judging spoken audio timing, which needs a listener."
+  }
+}

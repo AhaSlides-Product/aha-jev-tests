@@ -1,0 +1,72 @@
+{
+  "name": "playing-a-quiz-in",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter on staging with a quiz that has at least 3 questions and one audience participant, opened with ?unleashOverride=SLPV-306-virtual-host:true&hostMode=emcee (mocked decision service). Start every presentation title you create with 'JEVT-7102-MC1'. Steps: 1. Open the presenter app on staging with the override URL and start the quiz. 2. Join as a participant in another browser and answer a question. 3. Let the results and leaderboard screens show. 4. Open the debug panel and read its rows. Then check that the debug panel lists one row per game event with an action and a reason, and a host line is heard during results and leaderboard but none while the question is on.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "playing a quiz in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7102,
+    "sha": "b964cf231dab98dd5c5cc4589263f039de9b9f06",
+    "case_id": "MC-1",
+    "mark": "JEVT-7102-MC1",
+    "priority": "critical",
+    "feature": "Virtual host emcee mode",
+    "title": "Playing a quiz in emcee mode voices lines chosen per game event and logs one debug row per decision",
+    "purpose": "Guards that emcee mode logs one debug row per game event and voices lines only at results and leaderboard.",
+    "expected": "the debug panel lists one row per game event with an action and a reason, and a host line is heard during results and leaderboard but none while the question is on",
+    "history": [
+      {
+        "pr": 7102,
+        "sha": "b964cf231dab98dd5c5cc4589263f039de9b9f06",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host emcee mode",
+      "title": "Playing a quiz in emcee mode voices lines chosen per game event and logs one debug row per decision",
+      "preconditions": "Presenter on staging with a quiz that has at least 3 questions and one audience participant, opened with ?unleashOverride=SLPV-306-virtual-host:true&hostMode=emcee (mocked decision service)",
+      "guards": "src/features/virtual-host/lib/emceeShow.js: which game events fire a decision and when",
+      "risk_kind": "main-path",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "real audio playback and live game events from a real audience session in a browser",
+      "steps": [
+        "Open the presenter app on staging with the override URL and start the quiz",
+        "Join as a participant in another browser and answer a question",
+        "Let the results and leaderboard screens show",
+        "Open the debug panel and read its rows"
+      ],
+      "expected": "the debug panel lists one row per game event with an action and a reason, and a host line is heard during results and leaderboard but none while the question is on",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second browser as the participant and judging spoken audio."
+  }
+}
