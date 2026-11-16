@@ -1,0 +1,39 @@
+{
+  "name": "arrows-follow-slide-count.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Backstage deck with enough slides to scroll the list, flag on via ?unleashOverride=PRE-314-frame-drop-fix:on. Start every presentation title you create with 'JEVT-7099-MC1'. Steps: 1. Add slides until the list overflows. 2. Delete slides until it fits. Then check that TODO: write an expectation that contradicts \"Scroll arrows appear when the list overflows and disappear when it fits, with no reload\".",
+  "meta": {
+    "area": "backstage scroll",
+    "short_name": "arrows follow slide count",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7099,
+    "sha": "9a80ff93486e3d5f6f909dabd03936b7bdf97e32",
+    "case_id": "MC-1",
+    "mark": "JEVT-7099-MC1",
+    "priority": "normal",
+    "feature": "Backstage scroll arrows",
+    "title": "Scroll arrows follow slide count",
+    "purpose": "Guards that the backstage slide list scroll arrows follow the slide count without a reload.",
+    "expected": "Scroll arrows appear when the list overflows and disappear when it fits, with no reload",
+    "history": [
+      {
+        "pr": 7099,
+        "sha": "9a80ff93486e3d5f6f909dabd03936b7bdf97e32",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs enough slides to overflow the list and then deleting them; more than the driver 25 action cap."
+  }
+}

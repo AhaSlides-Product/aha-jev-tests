@@ -48,7 +48,9 @@ carries the same purpose as its case.
 ## Must-fail copies (lint)
 
 Every ready case has a `<case>.must-fail.json` twin: the same flow (`url`, `auth`, `tabs` identical) with a
-deliberately wrong expectation (and a wrong `assert` when the case has one). It **must FAIL**. A case is
+deliberately wrong expectation (and a wrong `assert` when the case has one). It **must FAIL**.
+For a flag-gated case whose flag is on for everyone on staging, the twin may instead keep the case's
+expectation and force the flag off in its start URL (`?unleashOverride=<flag>:off`, the only part of `url` the two may differ in). A case is
 only reported `pass` when the case passes and its must-fail copy fails; a passing must-fail means the
 check proves nothing and the case is `untrustworthy`.
 

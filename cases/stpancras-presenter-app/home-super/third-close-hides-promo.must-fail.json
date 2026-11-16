@@ -1,0 +1,39 @@
+{
+  "name": "third-close-hides-promo.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free staging account older than the layout's minDaysSinceSignup, a super promo booked in the Home layout file for its segment, no saved homeSuperPromoClosedAt or homeSuperPromoCloseCount, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment. Start every presentation title you create with 'JEVT-7093-MC1'. Steps: 1. Open Home and click the close button on the super promo banner. 2. Open any presentation in the Editor and confirm the banner is hidden. 3. Clear homeSuperPromoClosedAt in the user's remember settings, reload the Editor and close the banner again, then repeat once more so the count reaches 3. 4. Hard reload Home and then the Editor. Then check that TODO: write an expectation that contradicts \"After the 3rd close no super promo banner is in the DOM on Home or in the Editor after a hard reload, and the user's settings response shows homeSuperPromoCloseCount equal to 3\".",
+  "meta": {
+    "area": "home super",
+    "short_name": "third close hides promo",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7093,
+    "sha": "f6e71f167014f8d1ac6e6a2cad188ab6b8e35f6c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7093-MC1",
+    "priority": "critical",
+    "feature": "Home super promo banner",
+    "title": "Closing the super promo three times hides it for good on both Home and the Editor, still hidden after reload",
+    "purpose": "Guards that closing the super promo three times hides it for good on Home and the Editor.",
+    "expected": "After the 3rd close no super promo banner is in the DOM on Home or in the Editor after a hard reload, and the user's settings response shows homeSuperPromoCloseCount equal to 3",
+    "history": [
+      {
+        "pr": 7093,
+        "sha": "f6e71f167014f8d1ac6e6a2cad188ab6b8e35f6c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the user remember settings cleared between closes and a settings response read; the driver cannot do either."
+  }
+}

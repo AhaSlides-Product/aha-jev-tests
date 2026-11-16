@@ -1,0 +1,62 @@
+{
+  "name": "next-and-previous-with",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, a presentation with a Word Cloud slide followed by a Multiple Choice slide, presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7085/ opened with ?unleashOverride=PRE-315-slide-id-key-remount:treatment. Start every presentation title you create with 'JEVT-7085-MC1'. Steps: 1. Open the presentation in presenting mode and stay on the Word Cloud slide. 2. Press the Right arrow key. 3. Press the Left arrow key. Then check that after the Right arrow the stage shows the Multiple Choice content, after the Left arrow it shows the Word Cloud content, and the stage is never empty in between.",
+  "meta": {
+    "area": "slide navigation",
+    "short_name": "next and previous with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7085,
+    "sha": "e4860f02509feb89e4528f682b76ac7080ca052a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7085-MC1",
+    "priority": "critical",
+    "feature": "Slide navigation while presenting",
+    "title": "Next and previous with the flag on show the destination slide with no blank stage between slides",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"after the Right arrow the stage shows the Multiple Choice content, after the Left arrow it shows the Word Cloud content, and the stage is never empty in between\"",
+    "expected": "after the Right arrow the stage shows the Multiple Choice content, after the Left arrow it shows the Word Cloud content, and the stage is never empty in between",
+    "history": [
+      {
+        "pr": 7085,
+        "sha": "e4860f02509feb89e4528f682b76ac7080ca052a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide navigation while presenting",
+      "title": "Next and previous with the flag on show the destination slide with no blank stage between slides",
+      "preconditions": "Pro account, a presentation with a Word Cloud slide followed by a Multiple Choice slide, presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7085/ opened with ?unleashOverride=PRE-315-slide-id-key-remount:treatment",
+      "guards": "src/components/presentations/Middle.vue: _autoNextSlide and _autoPrevSlide skip the null frame under PRE-315-slide-id-key-remount",
+      "risk_kind": "main-path",
+      "flag": "PRE-315-slide-id-key-remount",
+      "beyond_unit": "the real Vue remount from the :key in a browser, with the flag resolved in the session",
+      "steps": [
+        "Open the presentation in presenting mode and stay on the Word Cloud slide",
+        "Press the Right arrow key",
+        "Press the Left arrow key"
+      ],
+      "expected": "after the Right arrow the stage shows the Multiple Choice content, after the Left arrow it shows the Word Cloud content, and the stage is never empty in between",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro account, presenting mode key presses and a timing check for a blank stage between slides"
+  }
+}

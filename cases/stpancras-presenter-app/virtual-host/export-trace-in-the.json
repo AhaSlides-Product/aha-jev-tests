@@ -1,0 +1,61 @@
+{
+  "name": "export-trace-in-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter on staging, a quiz with at least 1 question played, opened with ?unleashOverride=SLPV-306-virtual-host:true&hostMode=emcee. Start every presentation title you create with 'JEVT-7102-MC2'. Steps: 1. Open the presenter app on staging with the override URL and play one question. 2. Open the debug panel. 3. Click Export trace. Then check that a .json file appears in the browser download list.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "export trace in the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7102,
+    "sha": "b964cf231dab98dd5c5cc4589263f039de9b9f06",
+    "case_id": "MC-2",
+    "mark": "JEVT-7102-MC2",
+    "priority": "normal",
+    "feature": "Virtual host debug panel",
+    "title": "Export trace in the debug panel downloads the trace as a JSON file",
+    "purpose": "Guards that Export trace in the debug panel downloads the trace as a JSON file.",
+    "expected": "a .json file appears in the browser download list",
+    "history": [
+      {
+        "pr": 7102,
+        "sha": "b964cf231dab98dd5c5cc4589263f039de9b9f06",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Virtual host debug panel",
+      "title": "Export trace in the debug panel downloads the trace as a JSON file",
+      "preconditions": "Presenter on staging, a quiz with at least 1 question played, opened with ?unleashOverride=SLPV-306-virtual-host:true&hostMode=emcee",
+      "guards": "src/features/virtual-host/ui/EmceeDebugPanel.vue: the Export trace button",
+      "risk_kind": "data",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "the real browser file download",
+      "steps": [
+        "Open the presenter app on staging with the override URL and play one question",
+        "Open the debug panel",
+        "Click Export trace"
+      ],
+      "expected": "a .json file appears in the browser download list",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a played quiz and a browser download check; the driver cannot read the download list."
+  }
+}

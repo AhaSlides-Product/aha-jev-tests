@@ -1,0 +1,69 @@
+{
+  "name": "quiet-footer-from-80",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Flag AHA-49953-audience-end-actions on; live deck of 10 slides. Start every presentation title you create with 'JEVT-1206-MC1'. Steps: 1. Join as audience. 2. Move presenter to slide 8. Then check that footer shows Review slides, Give feedback, Play again (disabled) and stays after going back.",
+  "meta": {
+    "area": "audience end",
+    "short_name": "quiet footer from 80",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1206,
+    "sha": "6af1aa540e0124cdf882f24fab69370da8af4dbd",
+    "case_id": "MC-1",
+    "mark": "JEVT-1206-MC1",
+    "priority": "critical",
+    "feature": "Audience end footer",
+    "title": "Quiet footer from 80%",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Footer shows Review slides, Give feedback, Play again (disabled) and stays after going back\"",
+    "expected": "Footer shows Review slides, Give feedback, Play again (disabled) and stays after going back",
+    "history": [
+      {
+        "pr": 1206,
+        "sha": "6af1aa540e0124cdf882f24fab69370da8af4dbd",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience end footer",
+      "title": "Quiet footer from 80%",
+      "preconditions": "Flag AHA-49953-audience-end-actions on; live deck of 10 slides",
+      "guards": "src/containers/footer/Footer.js: renders EndActions when endActions/isOn",
+      "risk_kind": "logic",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "Real progress maths and footer layout in a live session",
+      "steps": [
+        "Join as audience",
+        "Move presenter to slide 8"
+      ],
+      "expected": "Footer shows Review slides, Give feedback, Play again (disabled) and stays after going back",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a live 10 slide deck moved to slide 8 with a second audience tab, beyond the driver 25 action cap"
+  }
+}

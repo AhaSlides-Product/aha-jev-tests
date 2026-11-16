@@ -1,0 +1,62 @@
+{
+  "name": "presentations-opens-offline",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account with PRE-204-offline-presenting on; Home loaded once online on the PR sandbox so the worker is installed. Start every presentation title you create with 'JEVT-7040-MC1'. Steps: 1. Open Home online and wait for the worker to install. 2. Set the network to Offline in DevTools. 3. Click Presentations in the sidebar. Then check that the Presentations list renders and no Cannot connect to server modal appears.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "presentations opens offline",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7040,
+    "sha": "f6c3d2370c72bc38d0197336353cf4565d2cadd2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7040-MC1",
+    "priority": "normal",
+    "feature": "Offline presenting",
+    "title": "Presentations opens offline",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Presentations list renders and no Cannot connect to server modal appears\"",
+    "expected": "The Presentations list renders and no Cannot connect to server modal appears",
+    "history": [
+      {
+        "pr": 7040,
+        "sha": "f6c3d2370c72bc38d0197336353cf4565d2cadd2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Offline presenting",
+      "title": "Presentations opens offline",
+      "preconditions": "Account with PRE-204-offline-presenting on; Home loaded once online on the PR sandbox so the worker is installed",
+      "guards": "scripts/offline-service-worker-build.cjs: the EmbedAppContainer.vue entry in PRECACHED_ROUTE_COMPONENTS",
+      "risk_kind": "state",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "the real service worker precache and an offline route load in a browser",
+      "steps": [
+        "Open Home online and wait for the worker to install",
+        "Set the network to Offline in DevTools",
+        "Click Presentations in the sidebar"
+      ],
+      "expected": "The Presentations list renders and no Cannot connect to server modal appears",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser set offline in DevTools, which the driver cannot do"
+  }
+}

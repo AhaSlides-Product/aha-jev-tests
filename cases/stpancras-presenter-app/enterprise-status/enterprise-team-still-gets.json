@@ -1,0 +1,45 @@
+{
+  "name": "enterprise-team-still-gets",
+  "meta": {
+    "area": "enterprise status",
+    "short_name": "enterprise team still gets",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 5778,
+    "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+    "case_id": "MC-1",
+    "mark": "JEVT-5778-MC1",
+    "priority": "critical",
+    "feature": "Enterprise status",
+    "title": "Enterprise team still gets Enterprise UI",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Home header shows the Enterprise badge; My Plan shows no plan cost, no Upgrade button and no upgrade section\"",
+    "expected": "The Home header shows the Enterprise badge; My Plan shows no plan cost, no Upgrade button and no upgrade section",
+    "history": [
+      {
+        "pr": 5778,
+        "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "No staging account has an active is_enterprise contract (AHA-T2118/T2109 skip notes); needs the canary/prod enterprise credentials",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Enterprise status",
+      "title": "Enterprise team still gets Enterprise UI",
+      "preconditions": "Canary/prod enterprise team member with an active is_enterprise sales-assisted contract (e.g. qa_enterprise_test_acc)",
+      "steps": [
+        "Log in as the enterprise team member",
+        "Open Home",
+        "Open My Plan"
+      ],
+      "expected": "The Home header shows the Enterprise badge; My Plan shows no plan cost, no Upgrade button and no upgrade section",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "No staging account has an active is_enterprise contract (AHA-T2118/T2109 skip notes); needs the canary/prod enterprise credentials"
+    }
+  }
+}

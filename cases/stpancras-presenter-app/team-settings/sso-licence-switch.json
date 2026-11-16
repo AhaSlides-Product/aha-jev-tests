@@ -1,0 +1,62 @@
+{
+  "name": "sso-licence-switch",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team owner account on the PR sandbox; flag RPRT-732-sso-no-auto-licence on with no variant (override ?unleashOverride=RPRT-732-sso-no-auto-licence:on). Start every presentation title you create with 'JEVT-7100-MC1'. Steps: 1. Sign in as a team owner on the PR sandbox. 2. Open Team settings. 3. Append ?unleashOverride=RPRT-732-sso-no-auto-licence:on to the URL and reload. 4. Look for the SSO auto-licence section. Then check that the SSO auto-licence section is visible with the override on and hidden without it.",
+  "meta": {
+    "area": "team settings",
+    "short_name": "sso licence switch",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7100,
+    "sha": "af7f2c6e4560d8ca2a87575a958f187c93d6ae46",
+    "case_id": "MC-1",
+    "mark": "JEVT-7100-MC1",
+    "priority": "critical",
+    "feature": "Team settings - SSO auto-licence setting",
+    "title": "SSO auto-licence switch shows with the flag on and no variant",
+    "purpose": "Guards that the SSO auto-licence switch shows only with its flag on.",
+    "expected": "The SSO auto-licence section is visible with the override on and hidden without it",
+    "history": [
+      {
+        "pr": 7100,
+        "sha": "af7f2c6e4560d8ca2a87575a958f187c93d6ae46",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team settings - SSO auto-licence setting",
+      "title": "SSO auto-licence switch shows with the flag on and no variant",
+      "preconditions": "Team owner account on the PR sandbox; flag RPRT-732-sso-no-auto-licence on with no variant (override ?unleashOverride=RPRT-732-sso-no-auto-licence:on)",
+      "guards": "src/vuex/modules/featureToggles.module.js: canUseSsoNoAutoLicence must be true when the flag is on, whatever the variant",
+      "risk_kind": "main-path",
+      "flag": "RPRT-732-sso-no-auto-licence",
+      "beyond_unit": "A unit test stubs the getter; only the real Unleash flag state (on, no variant) proves the switch renders on Team settings",
+      "steps": [
+        "Sign in as a team owner on the PR sandbox",
+        "Open Team settings",
+        "Append ?unleashOverride=RPRT-732-sso-no-auto-licence:on to the URL and reload",
+        "Look for the SSO auto-licence section"
+      ],
+      "expected": "The SSO auto-licence section is visible with the override on and hidden without it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner account; the shared login is a Free personal account."
+  }
+}

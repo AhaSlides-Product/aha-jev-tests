@@ -1,0 +1,71 @@
+{
+  "name": "emcee-stays-silent-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on the sandbox, a quiz slide with a correct option, flag SLPV-306-virtual-host on (?unleashOverride=SLPV-306-virtual-host:treatment), localStorage virtualHost:mode=emcee, one audience member joined. Start every presentation title you create with 'JEVT-7104-MC1'. Steps: 1. In the presenter app, start presenting the quiz slide. 2. As the audience member, answer before the timer ends. 3. Watch the host debug panel until the results screen shows. Then check that no question_closed or reveal line starts before the results screen; the reveal line starts at or after it; a held line shows answerGate 'held ... until the answer showed' in the debug panel.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "emcee stays silent on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7104,
+    "sha": "3d04cb693313b7fa0a95f9259b300e53a5454a6f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7104-MC1",
+    "priority": "critical",
+    "feature": "Virtual host emcee play-time gate",
+    "title": "Emcee stays silent on the answer while the timer runs and plays the reveal once the results screen shows",
+    "purpose": "Guards that the emcee never reveals the answer before the results screen.",
+    "expected": "No question_closed or reveal line starts before the results screen; the reveal line starts at or after it; a held line shows answerGate 'held ... until the answer showed' in the debug panel",
+    "history": [
+      {
+        "pr": 7104,
+        "sha": "3d04cb693313b7fa0a95f9259b300e53a5454a6f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host emcee play-time gate",
+      "title": "Emcee stays silent on the answer while the timer runs and plays the reveal once the results screen shows",
+      "preconditions": "Presenter account on the sandbox, a quiz slide with a correct option, flag SLPV-306-virtual-host on (?unleashOverride=SLPV-306-virtual-host:treatment), localStorage virtualHost:mode=emcee, one audience member joined",
+      "guards": "src/features/virtual-host/lib/emcee.js: answerShownFor holds a reveal line until the answer is shown, then drops it after REVEAL_HOLD_MAX_MS",
+      "risk_kind": "state",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "real quiz timing and the results screen in a browser with the flag resolved in the session",
+      "steps": [
+        "In the presenter app, start presenting the quiz slide",
+        "As the audience member, answer before the timer ends",
+        "Watch the host debug panel until the results screen shows"
+      ],
+      "expected": "No question_closed or reveal line starts before the results screen; the reveal line starts at or after it; a held line shows answerGate 'held ... until the answer showed' in the debug panel",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an audience participant, localStorage seeding and reading the host debug panel."
+  }
+}

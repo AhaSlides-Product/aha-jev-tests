@@ -1,0 +1,48 @@
+{
+  "name": "default-stitched-mode-is",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "default stitched mode is",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7101,
+    "sha": "4bf81a22a89802639b772cbb342eb4d9d909c9ed",
+    "case_id": "MC-1",
+    "mark": "JEVT-7101-MC1",
+    "priority": "critical",
+    "feature": "Virtual host (stitched mode, default)",
+    "title": "Default stitched mode is unchanged",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The host speaks the deck lines at the same moments as before and no emcee events or decision calls appear\"",
+    "expected": "The host speaks the deck lines at the same moments as before and no emcee events or decision calls appear",
+    "history": [
+      {
+        "pr": 7101,
+        "sha": "4bf81a22a89802639b772cbb342eb4d9d909c9ed",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Judging that spoken audio timing matches the previous behaviour needs a listener",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Virtual host (stitched mode, default)",
+      "title": "Default stitched mode is unchanged",
+      "preconditions": "Presenter with the SLPV-306 virtual-host flag on, a quiz deck with host lines, no virtualHostMode URL param and no virtualHost:mode localStorage key",
+      "guards": "src/features/virtual-host/ui/HostLayer.vue: the host-mode branch that must keep the stitched path when emcee is not asked for",
+      "risk_kind": "main-path",
+      "flag": "SLPV-306",
+      "beyond_unit": "real audio playback and autopilot timing in a browser during a live game, which the mocked-clock unit specs cannot show",
+      "steps": [
+        "Start the presentation",
+        "Let the autopilot run through a question and the leaderboard"
+      ],
+      "expected": "The host speaks the deck lines at the same moments as before and no emcee events or decision calls appear",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Judging that spoken audio timing matches the previous behaviour needs a listener"
+    }
+  }
+}

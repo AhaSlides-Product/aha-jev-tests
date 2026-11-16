@@ -1,0 +1,39 @@
+{
+  "name": "changes-show-at-once.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team owner on staging with a second team member; fresh page load of Home. Start every presentation title you create with 'JEVT-5778-MC4'. Steps: 1. Reload Home. 2. Within 10 seconds invite a new member and reload the Team page. 3. Change the member's role and reload the Team page. 4. As the member, leave the team. 5. Go to Home. Then check that TODO: write an expectation that contradicts \"The pending invite / licence count, the new role and the member leaving show straight away; Home no longer shows the team name or workspace bar\".",
+  "meta": {
+    "area": "cache invalidation",
+    "short_name": "changes show at once",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 5778,
+    "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+    "case_id": "MC-4",
+    "mark": "JEVT-5778-MC4",
+    "priority": "normal",
+    "feature": "Cache invalidation",
+    "title": "Team changes show at once, not after the cache window",
+    "purpose": "Guards that team changes show at once instead of after the cache window.",
+    "expected": "The pending invite / licence count, the new role and the member leaving show straight away; Home no longer shows the team name or workspace bar",
+    "history": [
+      {
+        "pr": 5778,
+        "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+        "case_id": "MC-4"
+      }
+    ],
+    "skip_reason": "Needs a team owner with a second member; the shared login is a Free personal account."
+  }
+}

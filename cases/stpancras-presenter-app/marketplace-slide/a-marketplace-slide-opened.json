@@ -1,0 +1,61 @@
+{
+  "name": "a-marketplace-slide-opened",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account on staging, a presentation holding a marketplace slide (for example 2x2 Matrix), editor opened with ?unleashOverride=PRE-314-frame-drop-fix:enabled to reach the flag-on arm. Start every presentation title you create with 'JEVT-7082-MC1'. Steps: 1. Open the presentation in the editor on staging with the flag override and hard reload the page. 2. Click the 2x2 Matrix slide in the slide rail as soon as the rail appears. 3. Wait until the marketplace catalogue has loaded. Then check that the canvas shows the 2x2 grid stage and the rail thumbnail shows the marketplace icon, with no blank placeholder.",
+  "meta": {
+    "area": "marketplace slide",
+    "short_name": "a marketplace slide opened",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7082,
+    "sha": "d41e3595f826e20eb186a46497ed2908e975a591",
+    "case_id": "MC-1",
+    "mark": "JEVT-7082-MC1",
+    "priority": "critical",
+    "feature": "Marketplace slide types (plugin defaults, title setting)",
+    "title": "A marketplace slide opened right after a hard reload still renders its plugin once the catalogue finishes loading",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the canvas shows the 2x2 grid stage and the rail thumbnail shows the marketplace icon, with no blank placeholder\"",
+    "expected": "the canvas shows the 2x2 grid stage and the rail thumbnail shows the marketplace icon, with no blank placeholder",
+    "history": [
+      {
+        "pr": 7082,
+        "sha": "d41e3595f826e20eb186a46497ed2908e975a591",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Marketplace slide types (plugin defaults, title setting)",
+      "title": "A marketplace slide opened right after a hard reload still renders its plugin once the catalogue finishes loading",
+      "preconditions": "Pro account on staging, a presentation holding a marketplace slide (for example 2x2 Matrix), editor opened with ?unleashOverride=PRE-314-frame-drop-fix:enabled to reach the flag-on arm",
+      "guards": "src/entities/custom-slide-type/model/customSlideTypeLookup.js: the lookup is rebuilt when the marketplace catalogue changes, so a type that missed before the catalogue loaded resolves afterwards",
+      "risk_kind": "state",
+      "flag": "PRE-314-frame-drop-fix",
+      "beyond_unit": "the real asynchronous marketplace catalogue load in a browser session with the flag resolved",
+      "steps": [
+        "Open the presentation in the editor on staging with the flag override and hard reload the page",
+        "Click the 2x2 Matrix slide in the slide rail as soon as the rail appears",
+        "Wait until the marketplace catalogue has loaded"
+      ],
+      "expected": "the canvas shows the 2x2 grid stage and the rail thumbnail shows the marketplace icon, with no blank placeholder",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro account and a deck holding a marketplace slide, plus a hard reload race the driver cannot time"
+  }
+}

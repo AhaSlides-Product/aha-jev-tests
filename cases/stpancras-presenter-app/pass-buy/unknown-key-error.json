@@ -1,0 +1,59 @@
+{
+  "name": "unknown-key-error",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/upgrade/pass/nope",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the pass link for the unknown key 'nope'; wait for the page to settle. Then check that a 'Go to My Plan' button is visible and the page is still on presenter.dev.ahaslide.com. Any title you create starts with 'JEVT-6961-MC2'.",
+  "meta": {
+    "area": "pass buy",
+    "short_name": "unknown key error",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6961,
+    "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+    "case_id": "MC-2",
+    "mark": "JEVT-6961-MC2",
+    "priority": "normal",
+    "feature": "Pass buy link and sign-up redirect",
+    "title": "An unknown pass key shows the error state with a Go to My Plan button",
+    "purpose": "Guards that an unknown pass link lands on an error page with a way back, not a broken Stripe checkout.",
+    "expected": "a Go to My Plan button is visible and the URL does not leave the presenter app for checkout.stripe.com",
+    "history": [
+      {
+        "pr": 6961,
+        "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Pass buy link and sign-up redirect",
+      "title": "An unknown pass key shows the error state with a Go to My Plan button",
+      "preconditions": "Signed-in Free account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-6961/",
+      "guards": "src/pages/billing/ui/BuyPassCheckout.vue: error state for a rejected lookupKey",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real backend rejecting an unknown key",
+      "steps": [
+        "Open /sandbox/presenter/pr-6961/apps/upgrade/pass/nope"
+      ],
+      "expected": "a Go to My Plan button is visible and the URL does not leave the presenter app for checkout.stripe.com",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const vis=(e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};const t='Go to My Plan';return all(document).some((e)=>vis(e)&&e.textContent.trim()===t&&!e.children.length)&&location.hostname==='presenter.dev.ahaslide.com';"
+}

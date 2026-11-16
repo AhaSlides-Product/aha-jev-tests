@@ -1,7 +1,7 @@
 {
   "name": "merit-list-no-pills",
   "auth": "ahaslides-staging",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CORE-75-fair-picker-short-list:on,SLPL-2196-remove-new-badge:off",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,12 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Account with CORE-75-fair-picker-short-list on (an Ahaslides staff account), on the PR sandbox. Start every presentation title you create with 'JEVT-6957-MC1'. Steps: 1. Open a presentation. 2. Click New slide. 3. Scan the Poll, Quiz and Content sections. 4. Check the Poll short list. Then check that no row shows a New pill, no row aria-label says New, release-guide types are not first in their section, and Team Retro is not pinned top of Poll.",
+  "goal": "The start URL forces CORE-75-fair-picker-short-list on and SLPL-2196-remove-new-badge off, so only the merit short list can hide the pills. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6957-MC1 merit list' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Then check that no slide type card in the picker shows a 'New' pill.",
+  "assert": "const all = (root) => { const out = [...root.querySelectorAll('*')]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const els = all(document); const picker = els.some((i) => i.tagName === 'INPUT' && (i.placeholder || '').includes('Search slide types') && vis(i)); return picker && !els.some((e) => vis(e) && !e.children.length && e.textContent.trim() === 'New');",
   "meta": {
     "area": "new slide",
     "short_name": "merit list no pills",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6957,
@@ -52,7 +53,6 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Needs the staff-only merit flag and an account that would otherwise show New pills; with the shared Free account a pass would prove nothing."
+    }
   }
 }

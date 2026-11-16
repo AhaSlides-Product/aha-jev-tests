@@ -1,0 +1,44 @@
+{
+  "name": "my-plan-shows-the",
+  "meta": {
+    "area": "my plan",
+    "short_name": "my plan shows the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7051,
+    "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+    "case_id": "MC-2",
+    "mark": "JEVT-7051-MC2",
+    "priority": "normal",
+    "feature": "My Plan one-time cost",
+    "title": "My Plan shows the new one-time cost",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One-time cost shows $23.95 for medium or $49.95 for large\"",
+    "expected": "One-time cost shows $23.95 for medium or $49.95 for large",
+    "history": [
+      {
+        "pr": 7051,
+        "sha": "dd04cc350cde609535e071f55156f14e0b492262",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a staging account that already holds a purchased one-time plan",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "My Plan one-time cost",
+      "title": "My Plan shows the new one-time cost",
+      "preconditions": "Account holding a one-time medium or large plan, on staging",
+      "steps": [
+        "Open My Plan",
+        "Read the One-time cost line"
+      ],
+      "expected": "One-time cost shows $23.95 for medium or $49.95 for large",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a staging account that already holds a purchased one-time plan"
+    }
+  }
+}

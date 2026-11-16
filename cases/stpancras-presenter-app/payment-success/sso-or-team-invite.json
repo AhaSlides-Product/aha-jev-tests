@@ -1,0 +1,49 @@
+{
+  "name": "sso-or-team-invite",
+  "meta": {
+    "area": "payment success",
+    "short_name": "sso or team invite",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7071,
+    "sha": "121f518c31fcd4fc20e60e95a9c4581fefbca913",
+    "case_id": "MC-1",
+    "mark": "JEVT-7071-MC1",
+    "priority": "normal",
+    "feature": "Payment Success screening",
+    "title": "SSO or team-invite signup user sees only Q1 on Payment Success",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the screening panel shows 'What will you use AhaSlides for?' with a Save button and does not show 'Who are you using AhaSlides for?'\"",
+    "expected": "the screening panel shows 'What will you use AhaSlides for?' with a Save button and does not show 'Who are you using AhaSlides for?'",
+    "history": [
+      {
+        "pr": 7071,
+        "sha": "121f518c31fcd4fc20e60e95a9c4581fefbca913",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires a real card charge and an SSO or invited account",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Payment Success screening",
+      "title": "SSO or team-invite signup user sees only Q1 on Payment Success",
+      "preconditions": "Account created by an SSO or team-invite signup (server track source rule), on staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment, completing a paid upgrade",
+      "guards": "src/components-v2/my-plan/plan-audience/PaymentSuccessAsks.vue: the userTrack fetch feeding screeningQuestionsToAsk",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real GET /api/user-track response and the checkout redirect landing on the success page",
+      "steps": [
+        "Complete a paid upgrade as the SSO or team-invite user",
+        "Wait for the Payment Success page to load"
+      ],
+      "expected": "the screening panel shows 'What will you use AhaSlides for?' with a Save button and does not show 'Who are you using AhaSlides for?'",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires a real card charge and an SSO or invited account"
+    }
+  }
+}

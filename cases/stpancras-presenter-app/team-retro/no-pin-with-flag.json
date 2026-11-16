@@ -51,6 +51,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "The Team Retro pin depends on server-side per-account state (hosting history, retirement) the shared account does not have, so a pass would prove nothing."
+    "skip_reason": "Measured 2026-11-12: the driver login's Team Retro discovery is retired for good (personalInformation.teamRetroDiscovery.retiredAt 2026-10-29, reason unclicked_views, 3 views), so even with SLPL-2196 and CORE-75 forced off and FEON-76 forced on the pin never shows and a pass proves nothing. Needs a login that has never retired the pin, and each run that shows it uses up one of its 3 views."
   }
 }

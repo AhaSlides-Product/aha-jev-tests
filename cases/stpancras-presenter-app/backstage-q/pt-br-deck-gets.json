@@ -1,0 +1,58 @@
+{
+  "name": "pt-br-deck-gets",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, deck language Brazilian Portuguese, flag AHA-49831-pt-br-language ON. Start every presentation title you create with 'JEVT-7048-MC1'. Steps: 1. Open Backstage. 2. Open the Q&A tab and inspect the iframe src. 3. Open Remote Control and copy the link. 4. Open the Backstage pop-out. Then check that Q&A iframe src and the QR/copy link both end with ptbr=1; the pop-out URL has ptbr=1.",
+  "meta": {
+    "area": "backstage q",
+    "short_name": "pt br deck gets",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7048,
+    "sha": "e1c5fb417a3bfd42eef2fbb35deb163b507e15b9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7048-MC1",
+    "priority": "normal",
+    "feature": "Backstage Q&A panel",
+    "title": "pt-BR deck gets ptbr=1 on Q&A iframe and remote links",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Q&A iframe src and the QR/copy link both end with ptbr=1; the pop-out URL has ptbr=1\"",
+    "expected": "Q&A iframe src and the QR/copy link both end with ptbr=1; the pop-out URL has ptbr=1",
+    "history": [
+      {
+        "pr": 7048,
+        "sha": "e1c5fb417a3bfd42eef2fbb35deb163b507e15b9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Backstage Q&A panel",
+      "title": "pt-BR deck gets ptbr=1 on Q&A iframe and remote links",
+      "preconditions": "Pro account, deck language Brazilian Portuguese, flag AHA-49831-pt-br-language ON",
+      "steps": [
+        "Open Backstage",
+        "Open the Q&A tab and inspect the iframe src",
+        "Open Remote Control and copy the link",
+        "Open the Backstage pop-out"
+      ],
+      "expected": "Q&A iframe src and the QR/copy link both end with ptbr=1; the pop-out URL has ptbr=1",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro account (Backstage Q&A and Remote Control) and a Portuguese deck; the driver login is Free"
+  }
+}

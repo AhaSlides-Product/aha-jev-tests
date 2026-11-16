@@ -1,0 +1,60 @@
+{
+  "name": "super-promo-shown",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces DABM-117-new-home-and-screening to treatment. Start on the Home page and look above the shelves. Then check that a compact super promo banner is visible above the shelves and the 'New presentation' button is still visible without scrolling. This case creates nothing; any title you type starts with 'JEVT-7044-MC1'.",
+  "meta": {
+    "area": "home super",
+    "short_name": "super promo shown",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7044,
+    "sha": "bf49d415fcedde5d398ed19a4ce46e5d0c55fd51",
+    "case_id": "MC-1",
+    "mark": "JEVT-7044-MC1",
+    "priority": "critical",
+    "feature": "Home super promo",
+    "title": "Super promo shows on the new Home for an eligible Free user",
+    "purpose": "Guards that an eligible Free user sees the compact super promo on the new Home without losing New presentation above the fold.",
+    "expected": "the compact super promo banner is visible and New presentation is still above the fold",
+    "history": [
+      {
+        "pr": 7044,
+        "sha": "bf49d415fcedde5d398ed19a4ce46e5d0c55fd51",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home super promo",
+      "title": "Super promo shows on the new Home for an eligible Free user",
+      "preconditions": "Free account in its first 14 days, not in the holdout, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: canShowSuperPromo and the FlagGate under DABM-117-new-home-and-screening",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real Unleash variant resolved in the session and the banner rendering inside the launchpad Home",
+      "steps": [
+        "Open Home with the treatment override",
+        "Look above the shelves"
+      ],
+      "expected": "the compact super promo banner is visible and New presentation is still above the fold",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1: the promo check failed and its flag-off copy passed; the staging login is probably not an eligible first 14 days user, so the case is unconfirmed"
+  }
+}

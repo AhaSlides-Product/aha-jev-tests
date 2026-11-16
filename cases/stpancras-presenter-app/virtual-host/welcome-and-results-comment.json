@@ -1,0 +1,49 @@
+{
+  "name": "welcome-and-results-comment",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "welcome and results comment",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7072,
+    "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+    "case_id": "MC-2",
+    "mark": "JEVT-7072-MC2",
+    "priority": "critical",
+    "feature": "Virtual host autopilot on Pick Answer",
+    "title": "Welcome and results comment follow the outcome",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Welcome line plays once before the first question; the results comment differs between everyone right, 30 to 70% right and nobody right\"",
+    "expected": "Welcome line plays once before the first question; the results comment differs between everyone right, 30 to 70% right and nobody right",
+    "history": [
+      {
+        "pr": 7072,
+        "sha": "b88b54b0c7bb89ba1dd8c8be9ed88de69ee61807",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Telling which spoken comment played needs a person listening",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Virtual host autopilot on Pick Answer",
+      "title": "Welcome and results comment follow the outcome",
+      "preconditions": "Staging, flag SLPV-306-virtual-host on (ON at 100% on staging); deck with a Pick Answer slide as its first quiz slide, host enabled, all lines recorded, 4 audience members joined",
+      "guards": "src/features/virtual-host/model/hostRules.js: resultCueOf picks the results cue from the share of correct answers",
+      "risk_kind": "logic",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "Unit specs feed fixed counts; the live quiz must supply real answer counts to quizOutcomeOf when results arrive",
+      "steps": [
+        "Present the deck",
+        "Have 4 audience members answer correctly and reveal",
+        "Run again with 1 correct answer and again with none"
+      ],
+      "expected": "Welcome line plays once before the first question; the results comment differs between everyone right, 30 to 70% right and nobody right",
+      "evidence": [
+        "screen recording"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Telling which spoken comment played needs a person listening"
+    }
+  }
+}

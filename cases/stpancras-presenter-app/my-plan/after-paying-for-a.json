@@ -1,0 +1,49 @@
+{
+  "name": "after-paying-for-a",
+  "meta": {
+    "area": "my plan",
+    "short_name": "after paying for a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6961,
+    "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+    "case_id": "MC-3",
+    "mark": "JEVT-6961-MC3",
+    "priority": "critical",
+    "feature": "My Plan page and plan badge",
+    "title": "After paying for a pass the header badge and My Plan show the pass name",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the header badge and the My Plan card show the same pass name or One-time, and neither shows Lifetime\"",
+    "expected": "the header badge and the My Plan card show the same pass name or One-time, and neither shows Lifetime",
+    "history": [
+      {
+        "pr": 6961,
+        "sha": "c8594be4b18e3633e2487a0a133be9d51ec61c0e",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "requires a real Stripe test-mode payment completed by hand",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "My Plan page and plan badge",
+      "title": "After paying for a pass the header badge and My Plan show the pass name",
+      "preconditions": "Free account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-6961/, Stripe test card, pass key ahaslides-festive-gathering-20261111",
+      "guards": "src/vuex/mutations/currentUser.js: setPlan pass branch via isOneTimePassMyPlan",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real Stripe webhook landing late and the plan reload at 4, 8, 16 and 32 seconds",
+      "steps": [
+        "Open /sandbox/presenter/pr-6961/apps/upgrade/pass/ahaslides-festive-gathering-20261111 and pay with a Stripe test card",
+        "Wait on /apps/home for up to 32 seconds",
+        "Open My Plan"
+      ],
+      "expected": "the header badge and the My Plan card show the same pass name or One-time, and neither shows Lifetime",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires a real Stripe test-mode payment completed by hand"
+    }
+  }
+}

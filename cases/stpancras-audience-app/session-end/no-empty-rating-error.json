@@ -1,0 +1,69 @@
+{
+  "name": "no-empty-rating-error",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Flag AHA-49953-audience-end-actions on; live session. Start every presentation title you create with 'JEVT-1207-MC1'. Steps: 1. Stop presenting. 2. Look under the stars. Then check that no error icon or blank error row under the stars.",
+  "meta": {
+    "area": "session end",
+    "short_name": "no empty rating error",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1207,
+    "sha": "8b1d4d0e0d8f8e4076b60f86ca4d9f4a6e7eca4a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1207-MC1",
+    "priority": "normal",
+    "feature": "Session end popup, rating",
+    "title": "No empty rating error",
+    "purpose": "Guards that the session-end popup shows no blank error row under the stars before any rating fails.",
+    "expected": "No error icon or blank error row under the stars",
+    "history": [
+      {
+        "pr": 1207,
+        "sha": "8b1d4d0e0d8f8e4076b60f86ca4d9f4a6e7eca4a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Session end popup, rating",
+      "title": "No empty rating error",
+      "preconditions": "Flag AHA-49953-audience-end-actions on; live session",
+      "guards": "src/components/end-actions/EndActionsPopup.vue: v-if rateError on ds-field-error",
+      "risk_kind": "main-path",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "Rendered popup with the real design-system field error",
+      "steps": [
+        "Stop presenting",
+        "Look under the stars"
+      ],
+      "expected": "No error icon or blank error row under the stars",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the audience flag AHA-49953-audience-end-actions on a live session ended by the presenter; not reproducible with the driver login on the audience tab, to be tried with a flag override on the audience URL."
+  }
+}

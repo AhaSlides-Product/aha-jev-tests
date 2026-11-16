@@ -1,0 +1,46 @@
+{
+  "name": "one-account-one-contract",
+  "meta": {
+    "area": "team account",
+    "short_name": "one account one contract",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 5778,
+    "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+    "case_id": "MC-3",
+    "mark": "JEVT-5778-MC3",
+    "priority": "normal",
+    "feature": "Team account on load",
+    "title": "One account + one contract request per load (re-measure at 3b3d177)",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Network shows exactly one GET /api/accounts/<teamId> and at most one GET /api/accounts/sales-assisted-contract; more than one means the dedupe is not holding\"",
+    "expected": "Network shows exactly one GET /api/accounts/<teamId> and at most one GET /api/accounts/sales-assisted-contract; more than one means the dedupe is not holding",
+    "history": [
+      {
+        "pr": 5778,
+        "sha": "cdd4fb74f2dbab61d2442803d73045ce13864e3b",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Staging has no stable paid-team account (reo.test has no active subscription, LONG-1662), so the contract request may never fire",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Team account on load",
+      "title": "One account + one contract request per load (re-measure at 3b3d177)",
+      "preconditions": "Staging account in a paid team; cache-profile variant ON via ?cacheProfileAssignmentValue=-1, then OFF via =100",
+      "steps": [
+        "Open DevTools Network",
+        "Load Home cold, then warm, with the variant ON",
+        "Wait 15 seconds",
+        "Repeat with the variant OFF and for the editor"
+      ],
+      "expected": "Network shows exactly one GET /api/accounts/<teamId> and at most one GET /api/accounts/sales-assisted-contract; more than one means the dedupe is not holding",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Staging has no stable paid-team account (reo.test has no active subscription, LONG-1662), so the contract request may never fire"
+    }
+  }
+}

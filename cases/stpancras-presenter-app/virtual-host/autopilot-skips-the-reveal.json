@@ -1,0 +1,62 @@
+{
+  "name": "autopilot-skips-the-reveal",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the sandbox, a quiz slide with manual answer reveal on, flag SLPV-306-virtual-host on (?unleashOverride=SLPV-306-virtual-host:treatment), localStorage virtualHost:mode=autopilot. Start every presentation title you create with 'JEVT-7104-MC2'. Steps: 1. In the presenter app, start presenting the quiz slide. 2. Let the timer end and do not click Show correct answer. 3. Wait 20 s, watching the host debug panel. Then check that no reveal or result line is played during the wait; the debug panel shows those lines skipped instead of played.",
+  "meta": {
+    "area": "virtual host",
+    "short_name": "autopilot skips the reveal",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7104,
+    "sha": "3d04cb693313b7fa0a95f9259b300e53a5454a6f",
+    "case_id": "MC-2",
+    "mark": "JEVT-7104-MC2",
+    "priority": "critical",
+    "feature": "Virtual host autopilot",
+    "title": "Autopilot skips the reveal lines when the answer never shows within 15 s",
+    "purpose": "Guards that autopilot skips the reveal lines when the answer never shows within 15 seconds.",
+    "expected": "No reveal or result line is played during the wait; the debug panel shows those lines skipped instead of played",
+    "history": [
+      {
+        "pr": 7104,
+        "sha": "3d04cb693313b7fa0a95f9259b300e53a5454a6f",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Virtual host autopilot",
+      "title": "Autopilot skips the reveal lines when the answer never shows within 15 s",
+      "preconditions": "Presenter account on the sandbox, a quiz slide with manual answer reveal on, flag SLPV-306-virtual-host on (?unleashOverride=SLPV-306-virtual-host:treatment), localStorage virtualHost:mode=autopilot",
+      "guards": "src/features/virtual-host/lib/autopilot.js: the waitForResultsReady timeout now returns before the reveal and result lines",
+      "risk_kind": "logic",
+      "flag": "SLPV-306-virtual-host",
+      "beyond_unit": "real manual-reveal state and the 15 s wait in a browser",
+      "steps": [
+        "In the presenter app, start presenting the quiz slide",
+        "Let the timer end and do not click Show correct answer",
+        "Wait 20 s, watching the host debug panel"
+      ],
+      "expected": "No reveal or result line is played during the wait; the debug panel shows those lines skipped instead of played",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs localStorage seeding, recorded host lines and reading the host debug panel over a 20 s wait; the driver cannot set localStorage."
+  }
+}
