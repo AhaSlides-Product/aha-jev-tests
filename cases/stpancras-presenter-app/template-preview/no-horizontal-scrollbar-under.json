@@ -1,0 +1,45 @@
+{
+  "name": "no-horizontal-scrollbar-under",
+  "meta": {
+    "area": "template preview",
+    "short_name": "no horizontal scrollbar under",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7134,
+    "sha": "b2cd633f7f4f92539e1ebe88a0371546f3041ea3",
+    "case_id": "MC-2",
+    "mark": "JEVT-7134-MC2",
+    "priority": "normal",
+    "feature": "Template preview pane",
+    "title": "No horizontal scrollbar under the splash in the template preview",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The splash shows with no horizontal scrollbar under it, and the splash is not clipped\"",
+    "expected": "The splash shows with no horizontal scrollbar under it, and the splash is not clipped",
+    "history": [
+      {
+        "pr": 7134,
+        "sha": "b2cd633f7f4f92539e1ebe88a0371546f3041ea3",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "The scrollbar shows only during the brief load and needs a visual check",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Template preview pane",
+      "title": "No horizontal scrollbar under the splash in the template preview",
+      "preconditions": "Any account; open the page with ?unleashOverride=DESY-539-splash-loader:treatment",
+      "steps": [
+        "Open /apps/template-library",
+        "Click a template card",
+        "Watch the preview pane while it loads"
+      ],
+      "expected": "The splash shows with no horizontal scrollbar under it, and the splash is not clipped",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The scrollbar shows only during the brief load and needs a visual check"
+    }
+  }
+}

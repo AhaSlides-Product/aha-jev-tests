@@ -1,0 +1,72 @@
+{
+  "name": "a-chunk-that-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with a presentation. Open the presenter URL with ?unleashOverride=PRE-204-offline-presenting:treatment and let it load once so offline-sw.js registers. Start every presentation title you create with 'JEVT-7210-MC2'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. Then check that no reload follows the 404 and offline-sw.js is still listed as activated.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "a chunk that the",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7210,
+    "sha": "6cc98ddd4f7f83df5804bffb3042864ba6a7d2ad",
+    "case_id": "MC-2",
+    "mark": "JEVT-7210-MC2",
+    "priority": "normal",
+    "feature": "Offline presenting (service worker)",
+    "title": "A chunk that the server answers with 404 does not reload the presenter or remove the worker",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"No reload follows the 404 and offline-sw.js is still listed as activated\"",
+    "expected": "No reload follows the 404 and offline-sw.js is still listed as activated",
+    "history": [
+      {
+        "pr": 7210,
+        "sha": "6cc98ddd4f7f83df5804bffb3042864ba6a7d2ad",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Offline presenting (service worker)",
+      "title": "A chunk that the server answers with 404 does not reload the presenter or remove the worker",
+      "preconditions": "A Pro presenter account on staging with a presentation. Open the presenter URL with ?unleashOverride=PRE-204-offline-presenting:treatment and let it load once so offline-sw.js registers.",
+      "guards": "src/features/offline-worker-recovery/model/offline-worker-chunk-recovery.js: error status on the HEAD probe leaves the worker alone",
+      "risk_kind": "state",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "a real 404 from the staging server for a real chunk URL",
+      "steps": [
+        {
+          "action": "On the presenter page open devtools Network and add a local override so one /static/js/ chunk URL returns 404",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload the presenter page",
+          "data": null,
+          "expected": "the chunk fails to load"
+        },
+        {
+          "action": "Look at the Network tab filtered by Method HEAD and at Application > Service Workers",
+          "data": null,
+          "expected": "one HEAD to that chunk returned 404 and offline-sw.js is still listed as activated"
+        }
+      ],
+      "expected": "No reload follows the 404 and offline-sw.js is still listed as activated",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

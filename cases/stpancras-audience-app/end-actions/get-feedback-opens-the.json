@@ -1,0 +1,68 @@
+{
+  "name": "get-feedback-opens-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, flag AHA-50008-end-of-session-drawer on, live session with feedback enabled, phone joined. Start every presentation title you create with 'JEVT-1222-MC1'. Steps: 1. Join a live session on a phone. 2. Presenter clicks Get feedback. Then check that the phone shows an element with data-testid audience-end-actions-popup containing the rating stars and comment textarea, and the URL does not change to the feedback route.",
+  "meta": {
+    "area": "end actions",
+    "short_name": "get feedback opens the",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1222,
+    "sha": "440a5844ffe8cba10e45d6587c5fd47f5c624b5c",
+    "case_id": "MC-1",
+    "mark": "JEVT-1222-MC1",
+    "priority": "critical",
+    "feature": "End-actions popup",
+    "title": "Get feedback opens the popup",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the phone shows an element with data-testid audience-end-actions-popup containing the rating stars and comment textarea, and the URL does not change to the feedback route\"",
+    "expected": "the phone shows an element with data-testid audience-end-actions-popup containing the rating stars and comment textarea, and the URL does not change to the feedback route",
+    "history": [
+      {
+        "pr": 1222,
+        "sha": "440a5844ffe8cba10e45d6587c5fd47f5c624b5c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "End-actions popup",
+      "title": "Get feedback opens the popup",
+      "preconditions": "Staging, flag AHA-50008-end-of-session-drawer on, live session with feedback enabled, phone joined",
+      "guards": "src/websocket/subscribers/legacy/presentation.websocket.subscriber.js: open-private-feedback opens the popup when the flag is on",
+      "risk_kind": "main-path",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "real presenter-to-phone websocket event in a browser",
+      "steps": [
+        "Join a live session on a phone",
+        "Presenter clicks Get feedback"
+      ],
+      "expected": "the phone shows an element with data-testid audience-end-actions-popup containing the rating stars and comment textarea, and the URL does not change to the feedback route",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

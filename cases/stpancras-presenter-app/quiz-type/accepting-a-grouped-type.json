@@ -1,0 +1,70 @@
+{
+  "name": "accepting-a-grouped-type",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7115/ , Pro account, a presentation with a Type Answer quiz slide, an audience tab that has submitted a wrong spelling of the answer; devtools Network open on the presenter tab. Start every presentation title you create with 'JEVT-7115-MC3'. Steps: 1. Start presenting the Type Answer slide and close the question. 2. Open the accepted answers panel and accept the submitted spelling. 3. In devtools Network, select the POST request to /api/live/answer/quiz-type-answer/<slideId>/accept. Then check that the POST request headers contain a non-empty X-Aha-Host-Token and the response is 200, with the spelling listed as accepted in the panel.",
+  "meta": {
+    "area": "quiz type",
+    "short_name": "accepting a grouped type",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7115,
+    "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+    "case_id": "MC-3",
+    "mark": "JEVT-7115-MC3",
+    "priority": "critical",
+    "feature": "Quiz type answer",
+    "title": "Accepting a grouped type answer sends the host token and marks the group accepted",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the POST request headers contain a non-empty X-Aha-Host-Token and the response is 200, with the spelling listed as accepted in the panel\"",
+    "expected": "the POST request headers contain a non-empty X-Aha-Host-Token and the response is 200, with the spelling listed as accepted in the panel",
+    "history": [
+      {
+        "pr": 7115,
+        "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Quiz type answer",
+      "title": "Accepting a grouped type answer sends the host token and marks the group accepted",
+      "preconditions": "Presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7115/ , Pro account, a presentation with a Type Answer quiz slide, an audience tab that has submitted a wrong spelling of the answer; devtools Network open on the presenter tab.",
+      "guards": "src/api/answer.js: acceptTypeAnswerGroup posts to quiz-type-answer/{slideId}/accept via sendWithLiveHostToken",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real general-api accept endpoint with the host token and the audience score update",
+      "steps": [
+        "Start presenting the Type Answer slide and close the question",
+        "Open the accepted answers panel and accept the submitted spelling",
+        "In devtools Network, select the POST request to /api/live/answer/quiz-type-answer/<slideId>/accept"
+      ],
+      "expected": "the POST request headers contain a non-empty X-Aha-Host-Token and the response is 200, with the spelling listed as accepted in the panel",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

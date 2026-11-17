@@ -1,0 +1,58 @@
+{
+  "name": "existing-plugin-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team play off; deck with a Split the Points slide. Start every presentation title you create with 'JEVT-1209-MC4'. Steps: 1. Open the plugin slide on a phone. Then check that the slide loads as before with its normal UI.",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "existing plugin slide",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1209,
+    "sha": "a0fc25ef40d1b34abb82be8d01e733df06dbdeb9",
+    "case_id": "MC-4",
+    "mark": "JEVT-1209-MC4",
+    "priority": "normal",
+    "feature": "Slide plugin props on the audience phone",
+    "title": "Existing plugin slide unchanged",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The slide loads as before with its normal UI\"",
+    "expected": "The slide loads as before with its normal UI",
+    "history": [
+      {
+        "pr": 1209,
+        "sha": "a0fc25ef40d1b34abb82be8d01e733df06dbdeb9",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "normal",
+      "feature": "Slide plugin props on the audience phone",
+      "title": "Existing plugin slide unchanged",
+      "preconditions": "Team play off; deck with a Split the Points slide",
+      "guards": "src/components/types/SlidePluginMixin.js: presentationProps for a first-party frame is unchanged",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The slide rendering in a real phone browser",
+      "steps": [
+        "Open the plugin slide on a phone"
+      ],
+      "expected": "The slide loads as before with its normal UI",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

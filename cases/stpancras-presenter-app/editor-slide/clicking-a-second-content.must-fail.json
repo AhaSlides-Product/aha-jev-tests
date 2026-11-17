@@ -1,0 +1,38 @@
+{
+  "name": "clicking-a-second-content.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, presenter account, deck with two Content v2 slides with different titles, aha-slide-plugin#339 deployed, editor opened with ?unleashOverride=PRE-323-editor-content-v2-inplace-switch:on. Start every presentation title you create with 'JEVT-7150-MC1'. Steps: 1. In the editor left panel click Content v2 slide A. 2. Click Content v2 slide B. 3. Click slide A again. Then check that TODO: write an expectation that contradicts \"the canvas shows slide B's title after the second click and slide A's title after the third, and Network shows no new /content-v2/canvas/ document request after the first click\".",
+  "meta": {
+    "area": "editor slide",
+    "short_name": "clicking a second content",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7150,
+    "sha": "f29806bca085a41062456e4d28644c463c7dbfb5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7150-MC1",
+    "priority": "critical",
+    "feature": "Editor slide switching (Content v2 to Content v2)",
+    "title": "Clicking a second Content v2 slide shows that slide's content in the same canvas frame",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the canvas shows slide B's title after the second click and slide A's title after the third, and Network shows no new /content-v2/canvas/ document request after the first click\"",
+    "expected": "the canvas shows slide B's title after the second click and slide A's title after the third, and Network shows no new /content-v2/canvas/ document request after the first click",
+    "history": [
+      {
+        "pr": 7150,
+        "sha": "f29806bca085a41062456e4d28644c463c7dbfb5",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

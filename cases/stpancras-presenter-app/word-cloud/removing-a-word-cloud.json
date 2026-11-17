@@ -1,0 +1,70 @@
+{
+  "name": "removing-a-word-cloud",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7115/ , Pro account, a presentation with a Word Cloud slide, an audience tab on the join link that has submitted the word 'alpha'; devtools Network open on the presenter tab. Start every presentation title you create with 'JEVT-7115-MC2'. Steps: 1. Start presenting the Word Cloud slide. 2. Hover the word 'alpha' on the canvas and click its remove (delete) control. 3. In devtools Network, select the DELETE request to /api/live/answers/wordcloud. Then check that the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas.",
+  "meta": {
+    "area": "word cloud",
+    "short_name": "removing a word cloud",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7115,
+    "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+    "case_id": "MC-2",
+    "mark": "JEVT-7115-MC2",
+    "priority": "critical",
+    "feature": "Word Cloud",
+    "title": "Removing a Word Cloud submission sends the host token on the liveproxy DELETE",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas\"",
+    "expected": "the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas",
+    "history": [
+      {
+        "pr": 7115,
+        "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Word Cloud",
+      "title": "Removing a Word Cloud submission sends the host token on the liveproxy DELETE",
+      "preconditions": "Presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7115/ , Pro account, a presentation with a Word Cloud slide, an audience tab on the join link that has submitted the word 'alpha'; devtools Network open on the presenter tab.",
+      "guards": "src/api/answer.js: removeWordCloudAnswer always calls sendWithLiveHostToken",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real liveproxy delete and the audience screen dropping the word through the realtime path",
+      "steps": [
+        "Start presenting the Word Cloud slide",
+        "Hover the word 'alpha' on the canvas and click its remove (delete) control",
+        "In devtools Network, select the DELETE request to /api/live/answers/wordcloud"
+      ],
+      "expected": "the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

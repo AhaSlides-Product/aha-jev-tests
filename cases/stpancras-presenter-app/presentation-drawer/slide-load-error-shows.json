@@ -1,0 +1,60 @@
+{
+  "name": "slide-load-error-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account with at least 3 presentations, opened on staging with ?unleashOverride=AHA-49373-presentation-drawer:treatment. Start every presentation title you create with 'JEVT-6408-MC7'. Steps: 1. Block the slide image and assign embed requests. 2. Open the drawer. Then check that an inline error with the Try it yourself action shows, with no blank panel.",
+  "meta": {
+    "area": "presentation drawer",
+    "short_name": "slide load error shows",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6408,
+    "sha": "451ec1091bb59670941da820c9d8183d4c7b08f9",
+    "case_id": "MC-7",
+    "mark": "JEVT-6408-MC7",
+    "priority": "normal",
+    "feature": "Presentation drawer",
+    "title": "Slide load error shows the Try it yourself action and the Assign embed shows its inline timeout error",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"an inline error with the Try it yourself action shows, with no blank panel\"",
+    "expected": "an inline error with the Try it yourself action shows, with no blank panel",
+    "history": [
+      {
+        "pr": 6408,
+        "sha": "451ec1091bb59670941da820c9d8183d4c7b08f9",
+        "case_id": "MC-7"
+      }
+    ],
+    "source_case": {
+      "id": "MC-7",
+      "priority": "normal",
+      "feature": "Presentation drawer",
+      "title": "Slide load error shows the Try it yourself action and the Assign embed shows its inline timeout error",
+      "preconditions": "Pro account with at least 3 presentations, opened on staging with ?unleashOverride=AHA-49373-presentation-drawer:treatment",
+      "guards": "src/widgets/presentation-drawer/ui/PresentationDrawerAssign.vue: the embed load timeout state",
+      "risk_kind": "state",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "a real slow or failed network",
+      "steps": [
+        "Block the slide image and assign embed requests",
+        "Open the drawer"
+      ],
+      "expected": "an inline error with the Try it yourself action shows, with no blank panel",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

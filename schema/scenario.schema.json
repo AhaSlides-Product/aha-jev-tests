@@ -17,9 +17,10 @@
     },
     "auth": {
       "enum": [
-        "ahaslides-staging"
+        "ahaslides-staging",
+        "ahaslides-staging-qa-manual"
       ],
-      "description": "Login the driver sets before the first page load. Omit for an anonymous start."
+      "description": "Login the driver sets before the first page load: the shared agent cookie, or the QA manual account's email and password login. Omit for an anonymous start."
     },
     "url": {
       "type": "string",

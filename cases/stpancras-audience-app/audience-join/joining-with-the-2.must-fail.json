@@ -1,0 +1,47 @@
+{
+  "name": "joining-with-the-2.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, a live word cloud slide being presented, audience app opened with ?unleashOverride=AHA-49277-live-participant-token:treatment (flag AHA-49277-live-participant-token), the participant-tokens URL blocked in devtools Network. Start every presentation title you create with 'JEVT-1210-MC2'. Steps: 1. Block the participant-tokens request in devtools Network. 2. Open the audience app with the flag override and join. 3. Submit a word. Then check that TODO: write an expectation that contradicts \"the word appears on the presenter canvas and the live POST has no X-Aha-Participant-Token header\".",
+  "meta": {
+    "area": "audience join",
+    "short_name": "joining with the 2",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1210,
+    "sha": "26de26cb9f36afde1c69551b6681cb58b2941cda",
+    "case_id": "MC-2",
+    "mark": "JEVT-1210-MC2",
+    "priority": "critical",
+    "feature": "Audience join and participant identity",
+    "title": "Joining with the flag on and a blocked mint falls back to the client id and live answering still works",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the word appears on the presenter canvas and the live POST has no X-Aha-Participant-Token header\"",
+    "expected": "the word appears on the presenter canvas and the live POST has no X-Aha-Participant-Token header",
+    "history": [
+      {
+        "pr": 1210,
+        "sha": "26de26cb9f36afde1c69551b6681cb58b2941cda",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

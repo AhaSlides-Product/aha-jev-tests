@@ -1,0 +1,68 @@
+{
+  "name": "scope-token-header-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Sandbox pr-1215, a deck with Poll, Scale and Word Cloud slides, liveproxy-submit-poll on via ?unleashOverride=liveproxy-submit-poll:treatment (same for -scale and -wordcloud). Start every presentation title you create with 'JEVT-1215-MC1'. Steps: 1. Open the audience page with devtools Network open. 2. Answer the poll, scale and word cloud slides. Then check that each POST to /api/live/answers/poll, /scale, /wordcloud carries X-Aha-Slide-Scope-Token and returns 200; with the toggles off no header is sent.",
+  "meta": {
+    "area": "poll scale",
+    "short_name": "scope token header on",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1215,
+    "sha": "2b309684f3ff6ac3628c4c96ce2e1b60eec3d493",
+    "case_id": "MC-1",
+    "mark": "JEVT-1215-MC1",
+    "priority": "normal",
+    "feature": "Poll, Scale and Word Cloud answer submit",
+    "title": "Scope token header on answers",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Each POST to /api/live/answers/poll, /scale, /wordcloud carries X-Aha-Slide-Scope-Token and returns 200; with the toggles off no header is sent\"",
+    "expected": "Each POST to /api/live/answers/poll, /scale, /wordcloud carries X-Aha-Slide-Scope-Token and returns 200; with the toggles off no header is sent",
+    "history": [
+      {
+        "pr": 1215,
+        "sha": "2b309684f3ff6ac3628c4c96ce2e1b60eec3d493",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Poll, Scale and Word Cloud answer submit",
+      "title": "Scope token header on answers",
+      "preconditions": "Sandbox pr-1215, a deck with Poll, Scale and Word Cloud slides, liveproxy-submit-poll on via ?unleashOverride=liveproxy-submit-poll:treatment (same for -scale and -wordcloud)",
+      "guards": "src/api/answers.js: headers set only when the liveproxy method is chosen and a scopeToken exists",
+      "risk_kind": "logic",
+      "flag": "liveproxy-submit-poll",
+      "beyond_unit": "Real browser request headers against a live liveproxy; E2E suite cannot read request headers",
+      "steps": [
+        "Open the audience page with devtools Network open",
+        "Answer the poll, scale and word cloud slides"
+      ],
+      "expected": "Each POST to /api/live/answers/poll, /scale, /wordcloud carries X-Aha-Slide-Scope-Token and returns 200; with the toggles off no header is sent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

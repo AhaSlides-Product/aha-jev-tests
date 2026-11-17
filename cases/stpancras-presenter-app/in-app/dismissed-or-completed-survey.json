@@ -1,0 +1,45 @@
+{
+  "name": "dismissed-or-completed-survey",
+  "meta": {
+    "area": "in app",
+    "short_name": "dismissed or completed survey",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6787,
+    "sha": "97b68049cff6a4f062d12e708f10e46a8b2ea4f2",
+    "case_id": "MC-2",
+    "mark": "JEVT-6787-MC2",
+    "priority": "medium",
+    "feature": "In-app survey popup",
+    "title": "Dismissed or completed survey never returns",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Card does not show again for that survey, and only one popup per browser session\"",
+    "expected": "Card does not show again for that survey, and only one popup per browser session",
+    "history": [
+      {
+        "pr": 6787,
+        "sha": "97b68049cff6a4f062d12e708f10e46a8b2ea4f2",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs the Unleash variant payload set for the tester's user",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "medium",
+      "feature": "In-app survey popup",
+      "title": "Dismissed or completed survey never returns",
+      "preconditions": "Case 1 state",
+      "steps": [
+        "Close the card",
+        "Reload the page",
+        "Repeat after completing the survey"
+      ],
+      "expected": "Card does not show again for that survey, and only one popup per browser session",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs the Unleash variant payload set for the tester's user"
+    }
+  }
+}

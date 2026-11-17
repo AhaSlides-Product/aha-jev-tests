@@ -1,0 +1,58 @@
+{
+  "name": "delete-button-sits-top",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag PRE-294-slide-type-rating-comments on via ?unleashOverride=PRE-294-slide-type-rating-comments:on; own review with a comment on a slide type. Start every presentation title you create with 'JEVT-7156-MC1'. Steps: 1. Open the slide type Ratings section. 2. Click Edit on your review. Then check that the trash button is at the right end of the Your review stars row, and Cancel and Save are at the bottom right of the editor.",
+  "meta": {
+    "area": "ratings and",
+    "short_name": "delete button sits top",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7156,
+    "sha": "7aa0f2a1aa5544950177f983f4c032d509528119",
+    "case_id": "MC-1",
+    "mark": "JEVT-7156-MC1",
+    "priority": "normal",
+    "feature": "Ratings and comments section, edit mode",
+    "title": "Delete button sits top right in edit mode",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The trash button is at the right end of the Your review stars row, and Cancel and Save are at the bottom right of the editor\"",
+    "expected": "The trash button is at the right end of the Your review stars row, and Cancel and Save are at the bottom right of the editor",
+    "history": [
+      {
+        "pr": 7156,
+        "sha": "7aa0f2a1aa5544950177f983f4c032d509528119",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Ratings and comments section, edit mode",
+      "title": "Delete button sits top right in edit mode",
+      "preconditions": "Flag PRE-294-slide-type-rating-comments on via ?unleashOverride=PRE-294-slide-type-rating-comments:on; own review with a comment on a slide type",
+      "steps": [
+        "Open the slide type Ratings section",
+        "Click Edit on your review"
+      ],
+      "expected": "The trash button is at the right end of the Your review stars row, and Cancel and Save are at the bottom right of the editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "risk_kind": "main-path",
+      "flag": "PRE-294-slide-type-rating-comments",
+      "beyond_unit": "real layout at desktop and phone widths"
+    }
+  }
+}

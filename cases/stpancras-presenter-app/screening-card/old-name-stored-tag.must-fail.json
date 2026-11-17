@@ -1,0 +1,38 @@
+{
+  "name": "old-name-stored-tag.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment, account whose useCase tag is stored with source declared. Start every presentation title you create with 'JEVT-7200-MC3'. Steps: 1. Open Home. Then check that TODO: write an expectation that contradicts \"the screening card is shown and asks the Q1 question\".",
+  "meta": {
+    "area": "screening card",
+    "short_name": "old name stored tag",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7200,
+    "sha": "761460f1024be115bd098304fa66d6b156621ea2",
+    "case_id": "MC-3",
+    "mark": "JEVT-7200-MC3",
+    "priority": "normal",
+    "feature": "Screening card",
+    "title": "Old-name stored tag no longer counts as an answer",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the screening card is shown and asks the Q1 question\"",
+    "expected": "the screening card is shown and asks the Q1 question",
+    "history": [
+      {
+        "pr": 7200,
+        "sha": "761460f1024be115bd098304fa66d6b156621ea2",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "edit-view-untagged-slides",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "edit view untagged slides",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7182,
+    "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+    "case_id": "MC-2",
+    "mark": "JEVT-7182-MC2",
+    "priority": "critical",
+    "feature": "PowerPoint add-in: untagged-slide healing in edit view",
+    "title": "Edit view: untagged slides healed once",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Untagged add-in slides gain tags; one Save changes prompt appears on close; an already-tagged deck shows none\"",
+    "expected": "Untagged add-in slides gain tags; one Save changes prompt appears on close; an already-tagged deck shows none",
+    "history": [
+      {
+        "pr": 7182,
+        "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Requires PowerPoint desktop; the fleet has no Office host",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PowerPoint add-in: untagged-slide healing in edit view",
+      "title": "Edit view: untagged slides healed once",
+      "preconditions": "Same deck and sideload with ?unleashOverride=AHA-48190-ppt-untagged-addin-binding:on, edit view",
+      "guards": "src/features/ppt-untagged-addin-binding/model/heal-untagged-slides.js: lease plus compare-and-swap tagSlide writes only to still-untagged slides",
+      "risk_kind": "data",
+      "flag": "AHA-48190-ppt-untagged-addin-binding",
+      "beyond_unit": "Real document writes, localStorage lease across frames and the Save prompt need the host",
+      "steps": [
+        "Open the deck in edit view with the flag on",
+        "Wait for the heal to finish",
+        "Close the deck"
+      ],
+      "expected": "Untagged add-in slides gain tags; one Save changes prompt appears on close; an already-tagged deck shows none",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Requires PowerPoint desktop; the fleet has no Office host"
+    }
+  }
+}

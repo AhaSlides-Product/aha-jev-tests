@@ -1,0 +1,44 @@
+{
+  "name": "flag-on-cancel-mid",
+  "meta": {
+    "area": "video upload",
+    "short_name": "flag on cancel mid",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7149,
+    "sha": "6046501fbe66e62b7d94135f811abd4deff21264",
+    "case_id": "MC-2",
+    "mark": "JEVT-7149-MC2",
+    "priority": "normal",
+    "feature": "Video upload modal (new, flag on only)",
+    "title": "Flag on: cancel mid-upload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The modal closes, the plugin receives 'Video upload cancelled' and the abort call is sent once\"",
+    "expected": "The modal closes, the plugin receives 'Video upload cancelled' and the abort call is sent once",
+    "history": [
+      {
+        "pr": 7149,
+        "sha": "6046501fbe66e62b7d94135f811abd4deff21264",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "The backend upload endpoints are built separately and may not exist on the sandbox yet",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Video upload modal (new, flag on only)",
+      "title": "Flag on: cancel mid-upload",
+      "preconditions": "Sandbox with ?unleashOverride=AHAHUN-1732-video-upload, a plugin slide whose settings call openUploadVideoModal, backend upload endpoints available",
+      "steps": [
+        "Choose a valid MP4",
+        "Click Cancel while the progress bar is moving"
+      ],
+      "expected": "The modal closes, the plugin receives 'Video upload cancelled' and the abort call is sent once",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The backend upload endpoints are built separately and may not exist on the sandbox yet"
+    }
+  }
+}

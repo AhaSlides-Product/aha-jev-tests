@@ -1,0 +1,38 @@
+{
+  "name": "a-teamless-user-who.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Teamless account, opened on staging with ?unleashOverride=LAEX-250-team-onboarding-checklist:on. Start every presentation title you create with 'JEVT-7056-MC3'. Steps: 1. Open the Create team popup and create a team with one invitee. 2. Wait for the page to reload. Then check that TODO: write an expectation that contradicts \"the browser stays on /apps/team/members instead of bouncing to presentations, and the onboarding checklist card is visible above the member list\".",
+  "meta": {
+    "area": "team members",
+    "short_name": "a teamless user who",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7056,
+    "sha": "bac0d6104d06b7a1f6c5b382d49c8553cc9ebbfe",
+    "case_id": "MC-3",
+    "mark": "JEVT-7056-MC3",
+    "priority": "normal",
+    "feature": "Team members page",
+    "title": "A teamless user who creates a team lands on Team members with the onboarding checklist shown",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the browser stays on /apps/team/members instead of bouncing to presentations, and the onboarding checklist card is visible above the member list\"",
+    "expected": "the browser stays on /apps/team/members instead of bouncing to presentations, and the onboarding checklist card is visible above the member list",
+    "history": [
+      {
+        "pr": 7056,
+        "sha": "bac0d6104d06b7a1f6c5b382d49c8553cc9ebbfe",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

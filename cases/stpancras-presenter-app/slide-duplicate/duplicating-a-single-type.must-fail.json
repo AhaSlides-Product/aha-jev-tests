@@ -1,0 +1,38 @@
+{
+  "name": "duplicating-a-single-type.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging; open the presentation editor with a Multiple Choice slide titled \"Q1\"; open DevTools > Network, filter `mixpanel`. Start every presentation title you create with 'JEVT-7207-MC1'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. Then check that TODO: write an expectation that contradicts \"Exactly one Create new slide event for the action, with slide_type set to the Multiple Choice type, slide_sub_type present and slide_name equal to the type's catalogue name (not null)\".",
+  "meta": {
+    "area": "slide duplicate",
+    "short_name": "duplicating a single type",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7207,
+    "sha": "c94109a7d24719a71ebff9567076bab90dcfeba8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7207-MC1",
+    "priority": "normal",
+    "feature": "Slide Duplicate",
+    "title": "Duplicating a single-type selection sends Create new slide with that slide's type name",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Exactly one Create new slide event for the action, with slide_type set to the Multiple Choice type, slide_sub_type present and slide_name equal to the type's catalogue name (not null)\"",
+    "expected": "Exactly one Create new slide event for the action, with slide_type set to the Multiple Choice type, slide_sub_type present and slide_name equal to the type's catalogue name (not null)",
+    "history": [
+      {
+        "pr": 7207,
+        "sha": "c94109a7d24719a71ebff9567076bab90dcfeba8",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

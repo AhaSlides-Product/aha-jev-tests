@@ -1,0 +1,43 @@
+{
+  "name": "expired-pass",
+  "meta": {
+    "area": "self paced",
+    "short_name": "expired pass",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1079,
+    "sha": "35ff1f66e1ca899143095ffe80c770b127a39b1e",
+    "case_id": "MC-2",
+    "mark": "JEVT-1079-MC2",
+    "priority": "major",
+    "feature": "Self-paced pass",
+    "title": "Expired pass",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Toast 'This link has expired. Ask for a new one.' and reload without the param\"",
+    "expected": "Toast 'This link has expired. Ask for a new one.' and reload without the param",
+    "history": [
+      {
+        "pr": 1079,
+        "sha": "35ff1f66e1ca899143095ffe80c770b127a39b1e",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Pass token is minted by Core; no test credential",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "major",
+      "feature": "Self-paced pass",
+      "title": "Expired pass",
+      "preconditions": "Same, with an expired token",
+      "steps": [
+        "Open the link"
+      ],
+      "expected": "Toast 'This link has expired. Ask for a new one.' and reload without the param",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Pass token is minted by Core; no test credential"
+    }
+  }
+}

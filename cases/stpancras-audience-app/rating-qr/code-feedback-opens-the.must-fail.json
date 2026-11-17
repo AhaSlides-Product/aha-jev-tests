@@ -1,0 +1,38 @@
+{
+  "name": "code-feedback-opens-the.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with a flagged deck, presenting. A fresh browser profile (never joined) opens the presenter's Copy rating link URL /<code>/feedback with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment. Start every presentation title you create with 'JEVT-1234-MC2'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. Then check that TODO: write an expectation that contradicts \"Popup opens and the route is replaced with /<code>.\".",
+  "meta": {
+    "area": "rating qr",
+    "short_name": "code feedback opens the",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1234,
+    "sha": "6023717d219b0e083729a8cd2200cd597108b898",
+    "case_id": "MC-2",
+    "mark": "JEVT-1234-MC2",
+    "priority": "critical",
+    "feature": "Rating QR page opens the rating popup",
+    "title": "/:code/feedback opens the rating popup over the presentation",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Popup opens and the route is replaced with /<code>.\"",
+    "expected": "Popup opens and the route is replaced with /<code>.",
+    "history": [
+      {
+        "pr": 1234,
+        "sha": "6023717d219b0e083729a8cd2200cd597108b898",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

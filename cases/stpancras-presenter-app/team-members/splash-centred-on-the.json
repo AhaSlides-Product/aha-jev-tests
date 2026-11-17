@@ -1,0 +1,44 @@
+{
+  "name": "splash-centred-on-the",
+  "meta": {
+    "area": "team members",
+    "short_name": "splash centred on the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7134,
+    "sha": "b2cd633f7f4f92539e1ebe88a0371546f3041ea3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7134-MC1",
+    "priority": "normal",
+    "feature": "Team members page (team app embed)",
+    "title": "Splash centred on the team members page",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The splash sits in the middle of the visible area under the title and tabs, not below the fold\"",
+    "expected": "The splash sits in the middle of the visible area under the title and tabs, not below the fold",
+    "history": [
+      {
+        "pr": 7134,
+        "sha": "b2cd633f7f4f92539e1ebe88a0371546f3041ea3",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Vertical centring is a visual position that no DOM assertion in the suite checks",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Team members page (team app embed)",
+      "title": "Splash centred on the team members page",
+      "preconditions": "Team owner account; open the page with ?unleashOverride=DESY-539-splash-loader:treatment",
+      "steps": [
+        "Open /apps/team/members on a desktop-height window",
+        "Watch the loader before the table shows"
+      ],
+      "expected": "The splash sits in the middle of the visible area under the title and tabs, not below the fold",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Vertical centring is a visual position that no DOM assertion in the suite checks"
+    }
+  }
+}

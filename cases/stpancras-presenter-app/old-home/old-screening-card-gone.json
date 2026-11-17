@@ -1,0 +1,54 @@
+{
+  "name": "old-screening-card-gone",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Existing treatment-arm account on the PR sandbox with unanswered screening questions and no Later pressed. Start every presentation title you create with 'JEVT-7108-MC3'. Steps: 1. Open Home. Then check that at most one screening panel is visible and none offers the Client work option.",
+  "meta": {
+    "area": "old home",
+    "short_name": "old screening card gone",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7108,
+    "sha": "eb592317e9086816dbe01f4dcc4f2a81c7638271",
+    "case_id": "MC-3",
+    "mark": "JEVT-7108-MC3",
+    "priority": "normal",
+    "feature": "Old Home screening card removed",
+    "title": "Old screening card gone from Home",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"At most one screening panel is visible and none offers the Client work option\"",
+    "expected": "At most one screening panel is visible and none offers the Client work option",
+    "history": [
+      {
+        "pr": 7108,
+        "sha": "eb592317e9086816dbe01f4dcc4f2a81c7638271",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Old Home screening card removed",
+      "title": "Old screening card gone from Home",
+      "preconditions": "Existing treatment-arm account on the PR sandbox with unanswered screening questions and no Later pressed",
+      "steps": [
+        "Open Home"
+      ],
+      "expected": "At most one screening panel is visible and none offers the Client work option",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

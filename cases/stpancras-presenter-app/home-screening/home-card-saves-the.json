@@ -1,0 +1,61 @@
+{
+  "name": "home-card-saves-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment, user with no Q1 answer, general-api#3431 deployed on staging. Start every presentation title you create with 'JEVT-7200-MC1'. Steps: 1. Open Home. 2. Pick a Q1 chip on the screening card. 3. Click Save. Then check that the save request body contains the key useCase and not sessionAudience, and the card shows its thanks state.",
+  "meta": {
+    "area": "home screening",
+    "short_name": "home card saves the",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7200,
+    "sha": "761460f1024be115bd098304fa66d6b156621ea2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7200-MC1",
+    "priority": "critical",
+    "feature": "Home screening card",
+    "title": "Home card saves the new key",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the save request body contains the key useCase and not sessionAudience, and the card shows its thanks state\"",
+    "expected": "the save request body contains the key useCase and not sessionAudience, and the card shows its thanks state",
+    "history": [
+      {
+        "pr": 7200,
+        "sha": "761460f1024be115bd098304fa66d6b156621ea2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home screening card",
+      "title": "Home card saves the new key",
+      "preconditions": "Staging, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment, user with no Q1 answer, general-api#3431 deployed on staging",
+      "guards": "src/pages/home/ui/home-screening/HomeScreeningCard.vue: saveDeclaredUserTags now sends the tag key unmapped",
+      "risk_kind": "data",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real request accepted by the deployed general-api and the stored tag read back",
+      "steps": [
+        "Open Home",
+        "Pick a Q1 chip on the screening card",
+        "Click Save"
+      ],
+      "expected": "the save request body contains the key useCase and not sessionAudience, and the card shows its thanks state",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

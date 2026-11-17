@@ -1,0 +1,55 @@
+{
+  "name": "icons-and-buttons-match",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on via ?unleashOverride=RPRT-698-synced-slide-panel:on; a deck with a synced .pptx slide. Start every presentation title you create with 'JEVT-7171-MC2'. Steps: 1. Select the synced slide. 2. Compare the banner and the right panel. Then check that same file glyph in both; Update first and full width; Edit is an icon with tooltip.",
+  "meta": {
+    "area": "synced slide",
+    "short_name": "icons and buttons match",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7171,
+    "sha": "ec88d77e5d3af96027740382f2e6a79a9495be1c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7171-MC2",
+    "priority": "normal",
+    "feature": "Synced slide right panel",
+    "title": "Icons and buttons match",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Same file glyph in both; Update first and full width; Edit is an icon with tooltip\"",
+    "expected": "Same file glyph in both; Update first and full width; Edit is an icon with tooltip",
+    "history": [
+      {
+        "pr": 7171,
+        "sha": "ec88d77e5d3af96027740382f2e6a79a9495be1c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Synced slide right panel",
+      "title": "Icons and buttons match",
+      "preconditions": "Flag on via ?unleashOverride=RPRT-698-synced-slide-panel:on; a deck with a synced .pptx slide",
+      "steps": [
+        "Select the synced slide",
+        "Compare the banner and the right panel"
+      ],
+      "expected": "Same file glyph in both; Update first and full width; Edit is an icon with tooltip",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

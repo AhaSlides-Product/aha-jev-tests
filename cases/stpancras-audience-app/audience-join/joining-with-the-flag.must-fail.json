@@ -1,0 +1,47 @@
+{
+  "name": "joining-with-the-flag.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, a live word cloud slide being presented, audience app opened with ?unleashOverride=AHA-49277-live-participant-token:treatment (flag AHA-49277-live-participant-token). Start every presentation title you create with 'JEVT-1210-MC1'. Steps: 1. Open the audience app with the flag override and join the presentation. 2. Note the aha-live-token key in localStorage. 3. Submit a word. 4. Reload and submit another word. Then check that TODO: write an expectation that contradicts \"one POST to /api/presentation/<id>/participant-tokens on first load only, every /api/live/ POST carries X-Aha-Participant-Token, and the participant id is identical after reload\".",
+  "meta": {
+    "area": "audience join",
+    "short_name": "joining with the flag",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1210,
+    "sha": "26de26cb9f36afde1c69551b6681cb58b2941cda",
+    "case_id": "MC-1",
+    "mark": "JEVT-1210-MC1",
+    "priority": "critical",
+    "feature": "Audience join and participant identity",
+    "title": "Joining with the flag on keeps one participant id across reload and sends the token header on a live answer",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"one POST to /api/presentation/<id>/participant-tokens on first load only, every /api/live/ POST carries X-Aha-Participant-Token, and the participant id is identical after reload\"",
+    "expected": "one POST to /api/presentation/<id>/participant-tokens on first load only, every /api/live/ POST carries X-Aha-Participant-Token, and the participant id is identical after reload",
+    "history": [
+      {
+        "pr": 1210,
+        "sha": "26de26cb9f36afde1c69551b6681cb58b2941cda",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "pass-player-answers-without",
+  "meta": {
+    "area": "self paced",
+    "short_name": "pass player answers without",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1079,
+    "sha": "35ff1f66e1ca899143095ffe80c770b127a39b1e",
+    "case_id": "MC-1",
+    "mark": "JEVT-1079-MC1",
+    "priority": "critical",
+    "feature": "Self-paced pass",
+    "title": "Pass player answers without touching live results",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Slides play self-paced; live-only slides are missing; answers do not appear on the presenter canvas or live leaderboard\"",
+    "expected": "Slides play self-paced; live-only slides are missing; answers do not appear on the presenter canvas or live leaderboard",
+    "history": [
+      {
+        "pr": 1079,
+        "sha": "35ff1f66e1ca899143095ffe80c770b127a39b1e",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Pass token is minted by Core; no test credential",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced pass",
+      "title": "Pass player answers without touching live results",
+      "preconditions": "Staging, flag AHA-49373-presentation-drawer on, a valid pass token from Core (try purpose) for a deck with poll + quiz + open-ended + Q&A",
+      "steps": [
+        "Open audience link with ?selfPacedPass=<token>",
+        "Answer the quiz and word cloud",
+        "Submit an idea and a question"
+      ],
+      "expected": "Slides play self-paced; live-only slides are missing; answers do not appear on the presenter canvas or live leaderboard",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Pass token is minted by Core; no test credential"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "use-another-account-on.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Audience app on the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1225/ with ?unleashOverride=AHA-49277-live-participant-token:enabled, a live presentation with its access code, two signed-in AhaSlides accounts A and B, one shared browser profile, the presentation restricted to an email domain account A is not in, account B inside that domain. Start every presentation title you create with 'JEVT-1225-MC3'. Steps: 1. Sign in as account A on the audience link and wait for the not-allowed screen. 2. Click Use another account. 3. On the login page open DevTools Local Storage for the audience origin. 4. Sign in as account B and join. Then check that TODO: write an expectation that contradicts \"aha-live-token-<presentationId> is absent from Local Storage on the login page and account B is joined under a participant id different from account A's\".",
+  "meta": {
+    "area": "audience logout",
+    "short_name": "use another account on",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1225,
+    "sha": "4bbc62b6cf924756410b993cc2b8282a58484c47",
+    "case_id": "MC-3",
+    "mark": "JEVT-1225-MC3",
+    "priority": "critical",
+    "feature": "Audience logout and sign-in identity",
+    "title": "Use another account on the domain-restriction screen clears the refused account's stored id and live token",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"aha-live-token-<presentationId> is absent from Local Storage on the login page and account B is joined under a participant id different from account A's\"",
+    "expected": "aha-live-token-<presentationId> is absent from Local Storage on the login page and account B is joined under a participant id different from account A's",
+    "history": [
+      {
+        "pr": 1225,
+        "sha": "4bbc62b6cf924756410b993cc2b8282a58484c47",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

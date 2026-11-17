@@ -1,0 +1,60 @@
+{
+  "name": "present-free-from-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free personal-email account with Users.source starting quiz-creator, a deck with slides, open the editor with ?unleashOverride=GRON-200-present-upgrade-step:treatment. Start every presentation title you create with 'JEVT-7117-MC1'. Steps: 1. Open the deck in the editor and click Present. 2. Check the Before you present step appears. 3. Click Present free. Then check that the step closes and the presenting screen opens at once.",
+  "meta": {
+    "area": "present upgrade",
+    "short_name": "present free from the",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7117,
+    "sha": "38d76559e24680731985ea9c56cbcdc8c0d6de14",
+    "case_id": "MC-1",
+    "mark": "JEVT-7117-MC1",
+    "priority": "critical",
+    "feature": "Present upgrade step",
+    "title": "Present free from the treatment step",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the step closes and the presenting screen opens at once\"",
+    "expected": "the step closes and the presenting screen opens at once",
+    "history": [
+      {
+        "pr": 7117,
+        "sha": "38d76559e24680731985ea9c56cbcdc8c0d6de14",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present upgrade step",
+      "title": "Present free from the treatment step",
+      "preconditions": "Free personal-email account with Users.source starting quiz-creator, a deck with slides, open the editor with ?unleashOverride=GRON-200-present-upgrade-step:treatment",
+      "guards": "src/components-v2/presentation-editor/editor-header/PresentButton.vue: the guarded hook in onClickPresentButton that holds the press until Present free",
+      "risk_kind": "main-path",
+      "flag": "GRON-200-present-upgrade-step",
+      "beyond_unit": "the real modal in a browser with the flag resolved in the session and a real plan and Users.source",
+      "steps": [
+        "Open the deck in the editor and click Present",
+        "Check the Before you present step appears",
+        "Click Present free"
+      ],
+      "expected": "the step closes and the presenting screen opens at once",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

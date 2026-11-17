@@ -1,0 +1,67 @@
+{
+  "name": "rate-once-shows-thanks",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, flag AHA-50008-end-of-session-drawer on, phone already rated this presentation. Start every presentation title you create with 'JEVT-1222-MC2'. Steps: 1. Open the footer Give feedback on a phone that already rated. Then check that the popup shows the Thanks for your feedback line and no element with data-testid audience-end-actions-rating.",
+  "meta": {
+    "area": "end actions",
+    "short_name": "rate once shows thanks",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1222,
+    "sha": "440a5844ffe8cba10e45d6587c5fd47f5c624b5c",
+    "case_id": "MC-2",
+    "mark": "JEVT-1222-MC2",
+    "priority": "critical",
+    "feature": "End-actions popup",
+    "title": "Rate once shows thanks only",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the popup shows the Thanks for your feedback line and no element with data-testid audience-end-actions-rating\"",
+    "expected": "the popup shows the Thanks for your feedback line and no element with data-testid audience-end-actions-rating",
+    "history": [
+      {
+        "pr": 1222,
+        "sha": "440a5844ffe8cba10e45d6587c5fd47f5c624b5c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "End-actions popup",
+      "title": "Rate once shows thanks only",
+      "preconditions": "Staging, flag AHA-50008-end-of-session-drawer on, phone already rated this presentation",
+      "guards": "src/components/end-actions/EndActionsPopup.vue: thanks-only state when the phone already rated",
+      "risk_kind": "state",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "stored feedbackRating read in a real browser session",
+      "steps": [
+        "Open the footer Give feedback on a phone that already rated"
+      ],
+      "expected": "the popup shows the Thanks for your feedback line and no element with data-testid audience-end-actions-rating",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

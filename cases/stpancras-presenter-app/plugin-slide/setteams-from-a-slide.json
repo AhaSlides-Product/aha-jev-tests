@@ -1,0 +1,61 @@
+{
+  "name": "setteams-from-a-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account on staging; a deck with any plugin slide; editor opened with ?unleashOverride=PLST-57-slide-type-team-play. Start every presentation title you create with 'JEVT-7116-MC2'. Steps: 1. Open devtools on the plugin slide iframe and run xprops.setTeams([{ name: 'Lions' }, { name: 'Tigers' }]). 2. Open the deck's Team play settings. 3. Run xprops.setTeams([]) and then xprops.setTeams with a 21-character name. Then check that the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged.",
+  "meta": {
+    "area": "plugin slide",
+    "short_name": "setteams from a slide",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7116,
+    "sha": "09d3a1e00f8165407e22b0d691b861bf607764bd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7116-MC2",
+    "priority": "critical",
+    "feature": "Plugin slide iframe props",
+    "title": "setTeams from a slide type replaces the deck's team list and updates the Team play settings",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged\"",
+    "expected": "the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged",
+    "history": [
+      {
+        "pr": 7116,
+        "sha": "09d3a1e00f8165407e22b0d691b861bf607764bd",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Plugin slide iframe props",
+      "title": "setTeams from a slide type replaces the deck's team list and updates the Team play settings",
+      "preconditions": "Pro account on staging; a deck with any plugin slide; editor opened with ?unleashOverride=PLST-57-slide-type-team-play",
+      "guards": "src/mixins/slidePluginIframeMixin.js: setTeams (runFlagged PLST-57-slide-type-team-play), src/plugins/zoid/slidePluginZoid.js setTeams prop",
+      "risk_kind": "data",
+      "flag": "PLST-57-slide-type-team-play",
+      "beyond_unit": "the real save through PresentationApi and the Team play settings reflecting it in a live editor",
+      "steps": [
+        "Open devtools on the plugin slide iframe and run xprops.setTeams([{ name: 'Lions' }, { name: 'Tigers' }])",
+        "Open the deck's Team play settings",
+        "Run xprops.setTeams([]) and then xprops.setTeams with a 21-character name"
+      ],
+      "expected": "the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged",
+      "evidence": [
+        "console",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

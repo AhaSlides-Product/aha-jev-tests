@@ -1,0 +1,65 @@
+{
+  "name": "german-thank-you-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presentation with the end-of-session prompt on; audience language set to German. Start every presentation title you create with 'JEVT-1228-MC1'. Steps: 1. Join the presentation as audience in German. 2. Presenter moves to the last slide. 3. Wait for the Thank you popup. Then check that the popup heading reads \"Danke für Ihre Teilnahme!\" and the other popup texts are unchanged.",
+  "meta": {
+    "area": "audience end",
+    "short_name": "german thank you popup",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1228,
+    "sha": "93232e71599ec947d9a3ad3cbc8dd27a53552734",
+    "case_id": "MC-1",
+    "mark": "JEVT-1228-MC1",
+    "priority": "normal",
+    "feature": "Audience end-of-session Thank you popup (German)",
+    "title": "German Thank you popup heading",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The popup heading reads \"Danke für Ihre Teilnahme!\" and the other popup texts are unchanged\"",
+    "expected": "The popup heading reads \"Danke für Ihre Teilnahme!\" and the other popup texts are unchanged",
+    "history": [
+      {
+        "pr": 1228,
+        "sha": "93232e71599ec947d9a3ad3cbc8dd27a53552734",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Audience end-of-session Thank you popup (German)",
+      "title": "German Thank you popup heading",
+      "preconditions": "Presentation with the end-of-session prompt on; audience language set to German",
+      "steps": [
+        "Join the presentation as audience in German",
+        "Presenter moves to the last slide",
+        "Wait for the Thank you popup"
+      ],
+      "expected": "The popup heading reads \"Danke für Ihre Teilnahme!\" and the other popup texts are unchanged",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

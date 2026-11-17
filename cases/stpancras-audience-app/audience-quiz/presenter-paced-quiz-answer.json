@@ -1,0 +1,69 @@
+{
+  "name": "presenter-paced-quiz-answer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, livestats-quiz-submission-v2 on via ?unleashOverride=livestats-quiz-submission-v2:treatment, presenter running a Pick Answer quiz, audience tab open with devtools Network. Start every presentation title you create with 'JEVT-1212-MC1'. Steps: 1. Start the quiz. 2. Submit an answer in the audience tab. 3. Inspect the answer/create/v2 request. Then check that request has X-Aha-Slide-Scope-Token; the answer is accepted and the result shows.",
+  "meta": {
+    "area": "audience quiz",
+    "short_name": "presenter paced quiz answer",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1212,
+    "sha": "a2ef9dabb4cfd814823c8c2e982a48f56770ee64",
+    "case_id": "MC-1",
+    "mark": "JEVT-1212-MC1",
+    "priority": "critical",
+    "feature": "Audience quiz answer submit (presenter-paced)",
+    "title": "Presenter-paced quiz answer carries the slide scope token",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Request has X-Aha-Slide-Scope-Token; the answer is accepted and the result shows\"",
+    "expected": "Request has X-Aha-Slide-Scope-Token; the answer is accepted and the result shows",
+    "history": [
+      {
+        "pr": 1212,
+        "sha": "a2ef9dabb4cfd814823c8c2e982a48f56770ee64",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience quiz answer submit (presenter-paced)",
+      "title": "Presenter-paced quiz answer carries the slide scope token",
+      "preconditions": "Staging, livestats-quiz-submission-v2 on via ?unleashOverride=livestats-quiz-submission-v2:treatment, presenter running a Pick Answer quiz, audience tab open with devtools Network",
+      "guards": "src/api/answers.js: createQuizAnswer sends every quiz v2 answer through sendQuizAnswerThroughProxy",
+      "risk_kind": "logic",
+      "flag": "livestats-quiz-submission-v2",
+      "beyond_unit": "Unit tests mock Vue.http; only a real browser shows the header on the wire and liveproxy accepting the answer",
+      "steps": [
+        "Start the quiz",
+        "Submit an answer in the audience tab",
+        "Inspect the answer/create/v2 request"
+      ],
+      "expected": "Request has X-Aha-Slide-Scope-Token; the answer is accepted and the result shows",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

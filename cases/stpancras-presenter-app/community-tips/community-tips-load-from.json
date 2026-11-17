@@ -1,0 +1,60 @@
+{
+  "name": "community-tips-load-from",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter app on staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment, an account with a declared use case. Start every presentation title you create with 'JEVT-7127-MC2'. Steps: 1. Open devtools Network. 2. Open Home in the Presenter app. Then check that a GET to /home-tips returns status 200 and the Community shelf lists at least one tip card.",
+  "meta": {
+    "area": "community tips",
+    "short_name": "community tips load from",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7127,
+    "sha": "63a47c9bf0eb7aebfdd5a3e41dd9ccfb48dbb292",
+    "case_id": "MC-2",
+    "mark": "JEVT-7127-MC2",
+    "priority": "critical",
+    "feature": "Community tips shelf",
+    "title": "Community tips load from community-api when the epic flag is on",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"a GET to /home-tips returns status 200 and the Community shelf lists at least one tip card\"",
+    "expected": "a GET to /home-tips returns status 200 and the Community shelf lists at least one tip card",
+    "history": [
+      {
+        "pr": 7127,
+        "sha": "63a47c9bf0eb7aebfdd5a3e41dd9ccfb48dbb292",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Community tips shelf",
+      "title": "Community tips load from community-api when the epic flag is on",
+      "preconditions": "Presenter app on staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment, an account with a declared use case",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: loadCommunityTips() now gated by canUseNewHomeAndScreening",
+      "risk_kind": "data",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real community-api /home-tips call and its CORS response from the presenter origin",
+      "steps": [
+        "Open devtools Network",
+        "Open Home in the Presenter app"
+      ],
+      "expected": "a GET to /home-tips returns status 200 and the Community shelf lists at least one tip card",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

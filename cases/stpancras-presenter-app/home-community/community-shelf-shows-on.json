@@ -1,0 +1,59 @@
+{
+  "name": "community-shelf-shows-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Sandbox or staging; flag DABM-117-new-home-and-screening overridden to treatment for the new user; fresh email. Start every presentation title you create with 'JEVT-7180-MC3'. Steps: 1. Sign up and finish onboarding. 2. Land on Home and wait for the shelves to load. Then check that the Community tips shelf is visible with at least one tip card.",
+  "meta": {
+    "area": "home community",
+    "short_name": "community shelf shows on",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7180,
+    "sha": "4b81984d9cb87adf45c4515a4378cb74434ea5d9",
+    "case_id": "MC-3",
+    "mark": "JEVT-7180-MC3",
+    "priority": "critical",
+    "feature": "Home Community tips shelf",
+    "title": "Community shelf shows on the first Home load after sign-up",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Community tips shelf is visible with at least one tip card\"",
+    "expected": "The Community tips shelf is visible with at least one tip card",
+    "history": [
+      {
+        "pr": 7180,
+        "sha": "4b81984d9cb87adf45c4515a4378cb74434ea5d9",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Home Community tips shelf",
+      "title": "Community shelf shows on the first Home load after sign-up",
+      "preconditions": "Sandbox or staging; flag DABM-117-new-home-and-screening overridden to treatment for the new user; fresh email",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeCommunityTips.js: HOME_TIPS_TIMEOUT_MS budget before the shelf is hidden",
+      "risk_kind": "state",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "A unit test cannot reproduce a cold edge-cache feed read taking 2 to 6 s on the first load",
+      "steps": [
+        "Sign up and finish onboarding",
+        "Land on Home and wait for the shelves to load"
+      ],
+      "expected": "The Community tips shelf is visible with at least one tip card",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

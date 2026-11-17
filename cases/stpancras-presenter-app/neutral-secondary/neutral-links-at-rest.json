@@ -1,0 +1,56 @@
+{
+  "name": "neutral-links-at-rest",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Logged out, /pages/login and /pages/register. Start every presentation title you create with 'JEVT-6488-MC2'. Steps: 1. Look at the links at rest. 2. Hover Forgot password? 3. Tab onto Log in with SSO and the footer links. Then check that only Sign up now is pink at rest; the other links are ink, underlined on hover and focus, with a pink focus ring.",
+  "meta": {
+    "area": "neutral secondary",
+    "short_name": "neutral links at rest",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6488,
+    "sha": "ebde0f078e4de4d3fa169c24265f87ec50462b68",
+    "case_id": "MC-2",
+    "mark": "JEVT-6488-MC2",
+    "priority": "high",
+    "feature": "Neutral secondary links",
+    "title": "Neutral links at rest, hover and focus",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Only Sign up now is pink at rest; the other links are ink, underlined on hover and focus, with a pink focus ring\"",
+    "expected": "Only Sign up now is pink at rest; the other links are ink, underlined on hover and focus, with a pink focus ring",
+    "history": [
+      {
+        "pr": 6488,
+        "sha": "ebde0f078e4de4d3fa169c24265f87ec50462b68",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Neutral secondary links",
+      "title": "Neutral links at rest, hover and focus",
+      "preconditions": "Logged out, /pages/login and /pages/register",
+      "steps": [
+        "Look at the links at rest",
+        "Hover Forgot password?",
+        "Tab onto Log in with SSO and the footer links"
+      ],
+      "expected": "Only Sign up now is pink at rest; the other links are ink, underlined on hover and focus, with a pink focus ring",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

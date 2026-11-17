@@ -1,0 +1,38 @@
+{
+  "name": "pro-shows-and-charges.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free quiz-creator user on a company email on the PR sandbox, flag GRON-200-present-upgrade-step on the treatment arm via ?unleashOverride=GRON-200-present-upgrade-step:treatment, BF discount arm pro_only. Start every presentation title you create with 'JEVT-7130-MC1'. Steps: 1. Open a presentation and click Present. 2. Read the Pro card price. 3. Click Upgrade to Pro. Then check that TODO: write an expectation that contradicts \"Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied\".",
+  "meta": {
+    "area": "present upgrade",
+    "short_name": "pro shows and charges",
+    "status": "draft",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7130,
+    "sha": "46c1f08aa027c33b758f1273eac0a6c2397e5a32",
+    "case_id": "MC-1",
+    "mark": "JEVT-7130-MC1",
+    "priority": "critical",
+    "feature": "Present upgrade step (Black Friday price + CTA)",
+    "title": "Pro shows and charges the Black Friday price",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied\"",
+    "expected": "Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied",
+    "history": [
+      {
+        "pr": 7130,
+        "sha": "46c1f08aa027c33b758f1273eac0a6c2397e5a32",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

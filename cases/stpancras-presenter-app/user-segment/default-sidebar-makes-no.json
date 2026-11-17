@@ -1,0 +1,60 @@
+{
+  "name": "default-sidebar-makes-no",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, RPRT-737-workspace-menu on (treatment) and RPRT-756-sidebar-segment-defaults off (its default; no override needed). Start every presentation title you create with 'JEVT-7123-MC1'. Steps: 1. Open Home with a signed-in account. 2. Watch the network panel for /api/user-track. 3. Expand More in the sidebar. Then check that no GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More.",
+  "meta": {
+    "area": "user segment",
+    "short_name": "default sidebar makes no",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7123,
+    "sha": "2ba9e344e342ba44f6fb7fafc6aa343057707fee",
+    "case_id": "MC-1",
+    "mark": "JEVT-7123-MC1",
+    "priority": "critical",
+    "feature": "User segment fetch",
+    "title": "Default sidebar makes no segment request with the new flag off",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"No GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More\"",
+    "expected": "No GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More",
+    "history": [
+      {
+        "pr": 7123,
+        "sha": "2ba9e344e342ba44f6fb7fafc6aa343057707fee",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "User segment fetch",
+      "title": "Default sidebar makes no segment request with the new flag off",
+      "preconditions": "Staging, RPRT-737-workspace-menu on (treatment) and RPRT-756-sidebar-segment-defaults off (its default; no override needed)",
+      "guards": "src/features/workspace-menu/model/state.js: runFlagged('RPRT-756-sidebar-segment-defaults', fetchUserSegment) skips the fetch when the flag is off",
+      "risk_kind": "logic",
+      "flag": "RPRT-756-sidebar-segment-defaults",
+      "beyond_unit": "the unit spec only asserts sidebarDefaultsOff(null); it never sees the network request or the flag arm the session resolved to",
+      "steps": [
+        "Open Home with a signed-in account",
+        "Watch the network panel for /api/user-track",
+        "Expand More in the sidebar"
+      ],
+      "expected": "No GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "presenter-paced-answer-after",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, livestats-quiz-submission-v2 on via ?unleashOverride=livestats-quiz-submission-v2:treatment, quiz started, participant tab left open before a reset. Start every presentation title you create with 'JEVT-1212-MC2'. Steps: 1. Presenter resets the presentation. 2. Submit from the stale participant tab, after the reset. Then check that first request rejected (409), answer resent once and accepted, no repeat loop.",
+  "meta": {
+    "area": "audience quiz",
+    "short_name": "presenter paced answer after",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1212,
+    "sha": "a2ef9dabb4cfd814823c8c2e982a48f56770ee64",
+    "case_id": "MC-2",
+    "mark": "JEVT-1212-MC2",
+    "priority": "normal",
+    "feature": "Audience quiz answer submit (presenter-paced)",
+    "title": "Presenter-paced answer after a presentation reset is resent once",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"First request rejected (409), answer resent once and accepted, no repeat loop\"",
+    "expected": "First request rejected (409), answer resent once and accepted, no repeat loop",
+    "history": [
+      {
+        "pr": 1212,
+        "sha": "a2ef9dabb4cfd814823c8c2e982a48f56770ee64",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Audience quiz answer submit (presenter-paced)",
+      "title": "Presenter-paced answer after a presentation reset is resent once",
+      "preconditions": "Staging, livestats-quiz-submission-v2 on via ?unleashOverride=livestats-quiz-submission-v2:treatment, quiz started, participant tab left open before a reset",
+      "guards": "src/api/answers.js: sendQuizAnswerThroughProxy resends a presenter-paced 409 stale_scope answer once (resendPresenterPacedAnswer)",
+      "risk_kind": "logic",
+      "flag": "livestats-quiz-submission-v2",
+      "beyond_unit": "A reset raising the scope minimum without a version change needs the real liveproxy",
+      "steps": [
+        "Presenter resets the presentation",
+        "Submit from the stale participant tab, after the reset"
+      ],
+      "expected": "First request rejected (409), answer resent once and accepted, no repeat loop",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

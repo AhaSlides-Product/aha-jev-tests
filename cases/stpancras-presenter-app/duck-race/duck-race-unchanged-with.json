@@ -1,0 +1,56 @@
+{
+  "name": "duck-race-unchanged-with",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the PR sandbox with no flag override; a deck with a Duck Race slide. Start every presentation title you create with 'JEVT-7148-MC2'. Steps: 1. Present the Duck Race slide. 2. Click Race. 3. Open the session report. Then check that the slide shows the finishing order after Race, and the session report lists no Duck Race races.",
+  "meta": {
+    "area": "duck race",
+    "short_name": "duck race unchanged with",
+    "status": "draft",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7148,
+    "sha": "aec8a486807512a2afd941db95ead0634ff8aad5",
+    "case_id": "MC-2",
+    "mark": "JEVT-7148-MC2",
+    "priority": "normal",
+    "feature": "Duck Race history",
+    "title": "Duck Race unchanged with the flag off",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The slide shows the finishing order after Race, and the session report lists no Duck Race races\"",
+    "expected": "The slide shows the finishing order after Race, and the session report lists no Duck Race races",
+    "history": [
+      {
+        "pr": 7148,
+        "sha": "aec8a486807512a2afd941db95ead0634ff8aad5",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Duck Race history",
+      "title": "Duck Race unchanged with the flag off",
+      "preconditions": "Presenter account on the PR sandbox with no flag override; a deck with a Duck Race slide",
+      "steps": [
+        "Present the Duck Race slide",
+        "Click Race",
+        "Open the session report"
+      ],
+      "expected": "The slide shows the finishing order after Race, and the session report lists no Duck Race races",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
