@@ -24,7 +24,7 @@
   "meta": {
     "area": "audience end",
     "short_name": "live deck play again",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-audience-app",
     "pr": 1211,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Audience end actions footer",
     "title": "Live deck: Play again opens the earlier replay mid-session",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"a second browser tab opens on the replay link and the original tab still shows the live session\"",
+    "purpose": "Guards that Play again on a live deck opens the earlier session replay in a new tab and leaves the live tab alone.",
     "expected": "a second browser tab opens on the replay link and the original tab still shows the live session",
     "history": [
       {
@@ -63,6 +63,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a live deck with an earlier session replay link and a check that a second browser tab opened, which the driver cannot read"
   }
 }

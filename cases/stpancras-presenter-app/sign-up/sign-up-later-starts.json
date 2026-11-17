@@ -15,7 +15,7 @@
   "meta": {
     "area": "sign up",
     "short_name": "sign up later starts",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7108,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Sign-up Later counted on Home",
     "title": "Sign-up Later starts the 7-day wait on Home",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Home renders no screening panel and no screening question is visible\"",
+    "purpose": "Guards that pressing Later on the sign-up screening questions starts the 7-day wait on Home.",
     "expected": "Home renders no screening panel and no screening question is visible",
     "history": [
       {
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a fresh account signed up for each run; the runs are logged in as one fixed account and the new accounts cannot be cleaned up by the JEVT mark."
   }
 }

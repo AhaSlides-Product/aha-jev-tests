@@ -15,7 +15,7 @@
   "meta": {
     "area": "owner edit",
     "short_name": "the owner of a",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7172,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Owner edit rights from template preview",
     "title": "The owner of a template sees edit rights when opening it from the preview by share code",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the console shows no 'Cannot read properties of undefined (reading id)' error and the owner edit action is available\"",
+    "purpose": "Guards the owner edit action when opening an own template from its share-code preview.",
     "expected": "the console shows no 'Cannot read properties of undefined (reading id)' error and the owner edit action is available",
     "history": [
       {
@@ -56,6 +56,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a published template with a share code; the driver never clicks Publish"
   }
 }

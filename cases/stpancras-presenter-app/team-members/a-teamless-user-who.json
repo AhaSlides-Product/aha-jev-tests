@@ -15,7 +15,7 @@
   "meta": {
     "area": "team members",
     "short_name": "a teamless user who",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7056,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Team members page",
     "title": "A teamless user who creates a team lands on Team members with the onboarding checklist shown",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the browser stays on /apps/team/members instead of bouncing to presentations, and the onboarding checklist card is visible above the member list\"",
+    "purpose": "Guards that creating a team lands on Team members with the onboarding checklist instead of bouncing to presentations.",
     "expected": "the browser stays on /apps/team/members instead of bouncing to presentations, and the onboarding checklist card is visible above the member list",
     "history": [
       {
@@ -54,6 +54,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "creates a real team and emails an invitee, and the driver has no teardown, so the shared account would stay on a team"
   }
 }

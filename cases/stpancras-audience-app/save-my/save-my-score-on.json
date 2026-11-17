@@ -24,7 +24,7 @@
   "meta": {
     "area": "save my",
     "short_name": "save my score on",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-audience-app",
     "pr": 1232,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Save my score offer",
     "title": "Save my score on the final leaderboard links the score and shows Saved to your history",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the heading Keep your score? shows before sign-in, then the card reads Saved to your history and POST /api/audiences/<id>/account-link returns 200\"",
+    "purpose": "Guards that Save my score on the final leaderboard links the score to a Learn account and shows Saved to your history.",
     "expected": "the heading Keep your score? shows before sign-in, then the card reads Saved to your history and POST /api/audiences/<id>/account-link returns 200",
     "history": [
       {
@@ -64,6 +64,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a Learn test account to sign in with; none is available to the driver"
   }
 }

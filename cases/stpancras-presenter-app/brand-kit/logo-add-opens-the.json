@@ -15,7 +15,7 @@
   "meta": {
     "area": "brand kit",
     "short_name": "logo add opens the",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7213,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Brand kit theme editor",
     "title": "Logo Add opens the upload dialog and the chosen logo shows as an image row",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Logo row shows the uploaded image instead of the Add button\"",
+    "purpose": "Guards adding a logo from the new brand kit theme panel.",
     "expected": "The Logo row shows the uploaded image instead of the Add button",
     "history": [
       {
@@ -72,6 +72,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a file upload, which the driver cannot do"
   }
 }

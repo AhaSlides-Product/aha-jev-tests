@@ -15,7 +15,7 @@
   "meta": {
     "area": "share link",
     "short_name": "row fails when a",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7019,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Share-link troubleshooter, slide host row",
     "title": "Row fails when a filter stub answers",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Slide type files row shows Failed with the reason 'Something other than AhaSlides answered for' the slide host and the fix text asking IT to allow *.page.ahaslides.io.\"",
+    "purpose": "Guards the troubleshooter failing the slide host row when a web filter answers.",
     "expected": "The Slide type files row shows Failed with the reason 'Something other than AhaSlides answered for' the slide host and the fix text asking IT to allow *.page.ahaslides.io.",
     "history": [
       {
@@ -50,6 +50,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a network stub routing *.page.*ahaslides.io to a filter page, which a staging run cannot set up"
   }
 }

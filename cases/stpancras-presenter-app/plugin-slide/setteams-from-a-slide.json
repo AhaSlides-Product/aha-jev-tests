@@ -15,7 +15,7 @@
   "meta": {
     "area": "plugin slide",
     "short_name": "setteams from a slide",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7116,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Plugin slide iframe props",
     "title": "setTeams from a slide type replaces the deck's team list and updates the Team play settings",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged\"",
+    "purpose": "Guards that a slide type can replace the deck's team list through setTeams and that bad input is rejected without changing the deck.",
     "expected": "the first call resolves with 2 team rows, Team play settings lists Lions and Tigers with Play as teams on and xprops.presentation.teamData updates; the empty list rejects with code too-few and the long name rejects with code invalid-name, leaving the deck unchanged",
     "history": [
       {
@@ -56,6 +56,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs a devtools console call on the slide iframe (xprops.setTeams) and its rejection codes; the driver only clicks, types, scrolls and reloads"
   }
 }

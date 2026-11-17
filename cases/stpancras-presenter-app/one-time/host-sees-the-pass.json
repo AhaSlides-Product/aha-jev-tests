@@ -24,7 +24,7 @@
   "meta": {
     "area": "one time",
     "short_name": "host sees the pass",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7120,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "One-time plan activation (presenting screen)",
     "title": "Host sees the pass-activated card",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A card titled 'Your one-time pass is now active' is visible bottom-right and its text names a time 24 hours ahead\"",
+    "purpose": "Guards that a host on a One-time plan is told when the one-time pass activates.",
     "expected": "A card titled 'Your one-time pass is now active' is visible bottom-right and its text names a time 24 hours ahead",
     "history": [
       {
@@ -63,6 +63,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs an account already on a One-time plan and 8 audience participants joined at once; the QA manual login is Pro yearly."
   }
 }

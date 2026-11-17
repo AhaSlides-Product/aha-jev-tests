@@ -15,7 +15,7 @@
   "meta": {
     "area": "my files",
     "short_name": "opening a certificate in",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7208,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "My Files certificate modal scrim",
     "title": "Opening a certificate in My Files dims the presenter chrome, and closing it removes the dim and unblocks the top bar and left nav",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After the click on the dimmed area and after Esc, the element with data-testid certificate-modal-scrim is absent from the DOM, and the click on Home in the left nav opens the Home page.\"",
+    "purpose": "Guards the presenter chrome dimming while a My Files certificate opens.",
     "expected": "After the click on the dimmed area and after Esc, the element with data-testid certificate-modal-scrim is absent from the DOM, and the click on Home in the left nav opens the Home page.",
     "history": [
       {
@@ -82,6 +82,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a certificate in My Files; the QA account has none and the run cannot create one"
   }
 }

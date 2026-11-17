@@ -15,7 +15,7 @@
   "meta": {
     "area": "slide type",
     "short_name": "confirm modal covers the",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7159,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Slide type picker - Ratings and comments confirm modals",
     "title": "Confirm modal covers the screen and leaves the picker open",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The mask dims the whole screen and the dialog is centred above the picker; each close action dismisses only the dialog and the picker stays open\"",
+    "purpose": "Guards that closing the delete-review dialog leaves the slide-type picker open instead of dismissing both.",
     "expected": "The mask dims the whole screen and the dialog is centred above the picker; each close action dismisses only the dialog and the picker stays open",
     "history": [
       {
@@ -58,6 +58,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs an own review to delete, which means posting to the staging forum (driver cannot sign in to it, as in type-ratings/rate-and-comment, #6942), and the mask coverage is visual"
   }
 }

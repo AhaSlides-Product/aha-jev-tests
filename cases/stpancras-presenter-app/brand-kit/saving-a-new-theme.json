@@ -15,7 +15,7 @@
   "meta": {
     "area": "brand kit",
     "short_name": "saving a new theme",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7213,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Brand kit theme editor",
     "title": "Saving a new theme with a name from the new panel adds it to the brand kit themes list",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A theme named Parity-1 appears in the brand kit themes list\"",
+    "purpose": "Guards saving a new brand kit theme from the Presentation-style panel.",
     "expected": "A theme named Parity-1 appears in the brand kit themes list",
     "history": [
       {
@@ -72,6 +72,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Leaves a saved theme on the shared account that the deck cleanup cannot remove"
   }
 }

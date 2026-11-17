@@ -15,7 +15,7 @@
   "meta": {
     "area": "slide grid",
     "short_name": "narrow grid header shows",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7133,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Slide grid view toolbar",
     "title": "Narrow grid header shows the five actions in a More menu and keeps Select and close on one row",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the header stays on one row, the Duplicate, Copy to, Rearrange, Reset results and Delete buttons are not visible in the header, and the More menu lists those five rows\"",
+    "purpose": "Guards that a narrow grid header keeps one row and moves five actions into a More menu.",
     "expected": "the header stays on one row, the Duplicate, Copy to, Rearrange, Reset results and Delete buttons are not visible in the header, and the More menu lists those five rows",
     "history": [
       {
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "The More menu only appears with the window 960 to 1180px wide and the right panel open; the Jev browser window is fixed at 1280 by 800."
   }
 }

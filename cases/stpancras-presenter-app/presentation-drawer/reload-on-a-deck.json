@@ -1,7 +1,7 @@
 {
   "name": "reload-on-a-deck",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=AHA-49373-presentation-drawer:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,11 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Pro account with at least 3 presentations, opened on staging with ?unleashOverride=AHA-49373-presentation-drawer:treatment. Start every presentation title you create with 'JEVT-6408-MC6'. Steps: 1. Open the drawer. 2. Reload the page. 3. Close the drawer. Then check that the drawer restores after reload and the deck query is gone after close.",
+  "goal": "The start URL forces the flag 'AHA-49373-presentation-drawer' to treatment and opens the My presentations list, which can be empty. Click 'New presentation' (or the Blank template): the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Word cloud' slide and type 'JEVT-6408-MC6 Drawer deck' as its question; wait 3 seconds for it to save. Then click 'Presentations' in the left menu to return to the My presentations list, and click the title of the first presentation row in the list (the presentation just saved, or any other; a plain click, not the kebab menu). Reload the page and wait until the drawer shows again, then close the drawer with its close (x) button. Then check that the drawer is gone and the page address no longer contains 'deck='.",
   "meta": {
     "area": "presentation drawer",
     "short_name": "reload on a deck",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6408,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Presentation drawer",
     "title": "Reload on a ?deck= URL restores the drawer and close removes the query",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the drawer restores after reload and the deck query is gone after close\"",
+    "purpose": "Guards that the drawer is restored from the ?deck= address after a reload and that closing it removes the deck from the address.",
     "expected": "the drawer restores after reload and the deck query is gone after close",
     "history": [
       {
@@ -55,6 +55,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
-  }
+    },
+    "skip_reason": "The flag is forced by a URL override that the app drops after the first navigation, so after a reload the drawer is missing because the flag is off, not because restore failed; the case cannot tell the two apart."
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=presentation-drawer]').filter(vis).length===0&&!/[?&]deck=/.test(location.href);"
 }

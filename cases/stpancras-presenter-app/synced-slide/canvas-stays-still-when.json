@@ -15,7 +15,7 @@
   "meta": {
     "area": "synced slide",
     "short_name": "canvas stays still when",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7171,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Synced slide banner",
     "title": "Canvas stays still when the panel opens",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Banner keeps its height and the canvas does not move\"",
+    "purpose": "Guards the canvas against jumping when the synced slide panel switches tabs.",
     "expected": "Banner keeps its height and the canvas does not move",
     "history": [
       {
@@ -50,6 +50,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a synced .pptx slide, which needs a file upload the driver cannot do"
   }
 }

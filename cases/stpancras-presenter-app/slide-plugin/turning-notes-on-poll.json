@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "Slide plugin iframe props",
     "title": "Turning Notes on poll results on shows a note field in an open Gen 4 Poll plugin without reloading the editor",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A note field shows under each poll option after the switch is turned on and is gone after it is turned off, with no editor reload\"",
+    "purpose": "Guards that turning Notes on poll results on shows a note field in an open Gen 4 Poll plugin without reloading the editor.",
     "expected": "A note field shows under each poll option after the switch is turned on and is gone after it is turned off, with no editor reload",
     "history": [
       {

@@ -15,7 +15,7 @@
   "meta": {
     "area": "update banner",
     "short_name": "team turns the setting",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7175,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Update banner \"Get the latest\" button (editor, view-only copy)",
     "title": "Team turns the setting on, banner button turns primary",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"With Always on the banner's Get the latest button is primary pink; with Always off it is the secondary white button\"",
+    "purpose": "Guards the team setting that makes the update banner's 'Get the latest' button primary.",
     "expected": "With Always on the banner's Get the latest button is primary pink; with Always off it is the secondary white button",
     "history": [
       {
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a team-owned deck copy whose original was updated, which one session cannot create"
   }
 }

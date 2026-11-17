@@ -1,0 +1,59 @@
+{
+  "name": "survives-a-reload",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page and click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Rating scale' slide. Type 'JEVT-7073-MC2 Rate the workshop' as its question. Give it exactly 3 statements: 'Content', 'Pace' and 'Speaker' (fill the statement boxes the slide already has and click the add-statement control for any missing one). In the slide's own right-hand panel (never the global Settings dialog; close it if open) scroll down to the Low value and High value fields and turn on the switch 'Rating scale results in separate rows' beside them (if it is already on, leave it on). Wait 3 seconds for the setting to save, then reload the editor page and wait for the slide preview to load. Then check that after the reload the large slide preview still shows the 3 statements as 3 separate rows, each with its own chart.",
+  "meta": {
+    "area": "rating scale",
+    "short_name": "survives a reload",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7073,
+    "sha": "9823ff994296fbf8109eb502911d557ada3e6a4d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7073-MC2",
+    "priority": "normal",
+    "feature": "Rating scale Other settings panel",
+    "title": "Switch off and persistence",
+    "purpose": "Guards that the per-slide Separate results row setting is saved with the slide and survives a reload of the editor.",
+    "expected": "Off returns the shared chart; the chosen value survives a reload; other slide settings are unchanged",
+    "history": [
+      {
+        "pr": 7073,
+        "sha": "9823ff994296fbf8109eb502911d557ada3e6a4d",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Rating scale Other settings panel",
+      "title": "Switch off and persistence",
+      "preconditions": "Same slide with the switch on",
+      "steps": [
+        "Turn the switch off",
+        "Reload the editor",
+        "Turn it on again",
+        "Reload the editor"
+      ],
+      "expected": "Off returns the shared chart; the chosen value survives a reload; other slide settings are unchanged",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Attempts spent: first runs no-verdict (browser lacks element.checkVisibility), then the goal was reworded and the case failed at the final check; the reload persistence check is not proven stable, rework before enabling."
+  },
+  "assert": "const all=(root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const blocks = all(document, '[data-testid=scale-statement-rows]').filter((b) => b.getBoundingClientRect().width > 300); const labels = (b) => [...b.querySelectorAll('[data-testid=scale-statement-row]')].map((r) => r.textContent.trim()); return blocks.some((b) => { const l = labels(b); return l.length === 3 && ['Content', 'Pace', 'Speaker'].every((s) => l.includes(s)) && [...b.querySelectorAll('[data-testid=scale-statement-row] canvas')].length === 3; });"
+}

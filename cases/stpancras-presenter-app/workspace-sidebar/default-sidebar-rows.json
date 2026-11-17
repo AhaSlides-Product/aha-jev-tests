@@ -1,0 +1,61 @@
+{
+  "name": "default-sidebar-rows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-737-workspace-menu:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the new workspace sidebar 'RPRT-737-workspace-menu' to its treatment arm. Wait for the page to load. In the left sidebar click 'More' to expand it. The case creates nothing; its mark is JEVT-7123-MC1. Then check that the sidebar shows the rows Home, Reports, My files, Lessons, Knowledge base, Shared with me and Trash, and that 'Certificates' is listed under More.",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "default sidebar rows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7123,
+    "sha": "2ba9e344e342ba44f6fb7fafc6aa343057707fee",
+    "case_id": "MC-1",
+    "mark": "JEVT-7123-MC1",
+    "priority": "critical",
+    "feature": "User segment fetch",
+    "title": "Default sidebar makes no segment request with the new flag off",
+    "purpose": "Guards every account seeing the one default sidebar while the segment-defaults flag is still off.",
+    "expected": "No GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More",
+    "history": [
+      {
+        "pr": 7123,
+        "sha": "2ba9e344e342ba44f6fb7fafc6aa343057707fee",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "User segment fetch",
+      "title": "Default sidebar makes no segment request with the new flag off",
+      "preconditions": "Staging, RPRT-737-workspace-menu on (treatment) and RPRT-756-sidebar-segment-defaults off (its default; no override needed)",
+      "guards": "src/features/workspace-menu/model/state.js: runFlagged('RPRT-756-sidebar-segment-defaults', fetchUserSegment) skips the fetch when the flag is off",
+      "risk_kind": "logic",
+      "flag": "RPRT-756-sidebar-segment-defaults",
+      "beyond_unit": "the unit spec only asserts sidebarDefaultsOff(null); it never sees the network request or the flag arm the session resolved to",
+      "steps": [
+        "Open Home with a signed-in account",
+        "Watch the network panel for /api/user-track",
+        "Expand More in the sidebar"
+      ],
+      "expected": "No GET /api/user-track request is made; the rows are Home, Reports, My files, Lessons, Knowledge base, Shared with me, Trash and Certificates is listed under More",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The staging sidebar does not show the PR's rows even with RPRT-737-workspace-menu forced to treatment, and the driver browser cannot click 'More' (checkVisibility error)"
+  }
+}

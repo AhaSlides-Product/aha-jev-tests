@@ -15,7 +15,7 @@
   "meta": {
     "area": "present upgrade",
     "short_name": "pro shows and charges",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7130,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Present upgrade step (Black Friday price + CTA)",
     "title": "Pro shows and charges the Black Friday price",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied\"",
+    "purpose": "Guards that the Pro card shows the Black Friday price and that Stripe opens at the discounted amount with the promo code applied.",
     "expected": "Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied",
     "history": [
       {
@@ -56,6 +56,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs a Free company-email account with a quiz-creator signup source and a Stripe checkout read; the QA manual login is Pro yearly, which never gets the present upgrade step"
   }
 }

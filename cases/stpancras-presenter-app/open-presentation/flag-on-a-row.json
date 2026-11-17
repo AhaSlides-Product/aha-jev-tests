@@ -1,7 +1,7 @@
 {
   "name": "flag-on-a-row",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=AHA-49373-presentation-drawer:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,11 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Pro account with at least 3 presentations, opened on staging with ?unleashOverride=AHA-49373-presentation-drawer:treatment. Start every presentation title you create with 'JEVT-6408-MC1'. Steps: 1. Open My presentations. 2. Click a presentation row. Then check that the drawer opens with slide cards and the URL gains ?deck=<id> of that presentation.",
+  "goal": "The start URL forces the flag 'AHA-49373-presentation-drawer' to treatment and opens the My presentations list, which can be empty. Click 'New presentation' (or the Blank template): the editor opens straight away, sometimes with the slide-type picker already open. Add a 'Word cloud' slide and type 'JEVT-6408-MC1 Drawer deck' as its question; wait 3 seconds for it to save. Then click 'Presentations' in the left menu to return to the My presentations list, and click the title of the first presentation row in the list (the presentation just saved, or any other; a plain click, not the kebab menu). Then check that a drawer with the presentation's slides opens at the bottom of the page and the address now contains 'deck=' followed by a number.",
   "meta": {
     "area": "open presentation",
     "short_name": "flag on a row",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6408,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Open presentation from My presentations / folder / shared list",
     "title": "Flag on: a row click opens the drawer with slide cards and ?deck=<id>",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the drawer opens with slide cards and the URL gains ?deck=<id> of that presentation\"",
+    "purpose": "Guards that a My presentations row opens the presentation drawer, keeping the open deck in the address, instead of navigating to the editor.",
     "expected": "the drawer opens with slide cards and the URL gains ?deck=<id> of that presentation",
     "history": [
       {
@@ -55,6 +55,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
-  }
+    },
+    "skip_reason": "Attempts spent: repeated no-verdict from the browser lacking element.checkVisibility, last run unconfirmed (the drawer check was not provable by the final model check); needs a stable deck fixture on the QA manual account."
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=presentation-drawer-start]').some(vis)&&/[?&]deck=\\d+/.test(location.href);"
 }

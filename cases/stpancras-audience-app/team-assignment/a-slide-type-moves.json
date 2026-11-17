@@ -24,7 +24,7 @@
   "meta": {
     "area": "team assignment",
     "short_name": "a slide type moves",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-audience-app",
     "pr": 1209,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Team assignment socket message (new)",
     "title": "A slide type moves a participant to a team",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The phone's audienceQuizTeam changes to the given team and the presenter roster shows the participant on that team\"",
+    "purpose": "Guards that a plugin slide type can move a participant to a team over the socket message so the phone and the presenter roster agree.",
     "expected": "The phone's audienceQuizTeam changes to the given team and the presenter roster shows the participant on that team",
     "history": [
       {
@@ -63,6 +63,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a plugin slide whose code calls assignTeams (with stpancras-general-api#3411) and a read of the phone team state, which the driver cannot do"
   }
 }

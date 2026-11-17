@@ -24,7 +24,7 @@
   "meta": {
     "area": "audience logout",
     "short_name": "after participant a logs",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-audience-app",
     "pr": 1225,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Audience logout and sign-in identity",
     "title": "After participant A logs out, participant B on the same browser joins with a new participant id",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"after the logout reload the key aha-live-token-<presentationId> is absent and the join sends a POST to /participant-tokens whose body holds only deviceId; the participantId returned differs from account A's\"",
+    "purpose": "Guards that a participant who logs out leaves no live token behind, so the next account on the same browser gets its own participant id.",
     "expected": "after the logout reload the key aha-live-token-<presentationId> is absent and the join sends a POST to /participant-tokens whose body holds only deviceId; the participantId returned differs from account A's",
     "history": [
       {
@@ -66,6 +66,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs two signed-in accounts in one browser and reads of Local Storage and the network log, which the driver cannot do"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "a-user-with-no.must-fail",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,11 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Presenter app on staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment, a Free account that has finished onboarding. Start every presentation title you create with 'JEVT-7127-MC1'. Steps: 1. Open Home in the Presenter app. 2. Scroll below Your recent works. Then check that TODO: write an expectation that contradicts \"the screening question and the Community shelf render, and no promo card, slide-types shelf, from-team shelf or last-session section is in the page\".",
+  "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment. Start on the home page, wait for it to load, then scroll slowly to the bottom of the page. The case creates nothing; its mark is JEVT-7127-MC1. Then check that the page shows a large dismissible promoted card with a call-to-action button between the launchpad and the lower shelves.",
   "meta": {
     "area": "home launchpad",
     "short_name": "a user with no",
-    "status": "draft",
+    "status": "ready",
     "kind": "must-fail",
     "repo": "stpancras-presenter-app",
     "pr": 7127,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Home launchpad default sections",
     "title": "A user with no layout file sees only screening and community below the launchpad",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the screening question and the Community shelf render, and no promo card, slide-types shelf, from-team shelf or last-session section is in the page\"",
+    "purpose": "Guards that the first prod 50/50 Home shows only the launchpad, the super promo, screening and community, with no extra promo card or slide-types shelf.",
     "expected": "the screening question and the Community shelf render, and no promo card, slide-types shelf, from-team shelf or last-session section is in the page",
     "history": [
       {
@@ -34,5 +34,6 @@
         "case_id": "MC-1"
       }
     ]
-  }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=home-promoted-card]').some(vis);"
 }

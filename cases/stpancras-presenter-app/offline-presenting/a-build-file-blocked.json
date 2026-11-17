@@ -15,7 +15,7 @@
   "meta": {
     "area": "offline presenting",
     "short_name": "a build file blocked",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7210,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Offline presenting (service worker)",
     "title": "A build file blocked at the worker but served by the server removes the worker and reloads the presenter once",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After one automatic reload the presenter loads and the Network tab shows exactly one HEAD to the failed chunk URL returning 200\"",
+    "purpose": "Guards that the presenter recovers once, by removing the offline worker and reloading, when the worker cannot fetch a file the server can.",
     "expected": "After one automatic reload the presenter loads and the Network tab shows exactly one HEAD to the failed chunk URL returning 200",
     "history": [
       {
@@ -73,6 +73,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs devtools to block one build file, a registered service worker and a read of HEAD requests in the Network tab; the driver cannot do any of these"
   }
 }

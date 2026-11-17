@@ -13,7 +13,7 @@
     "priority": "normal",
     "feature": "Present upgrade step",
     "title": "Company-email offer and plans link",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Essential and Pro cards show, no pass card, and the plans page opens in a new tab\"",
+    "purpose": "Guards that a Free company-email user sees the Essential and Pro offer, no pass card, and a working plans link on the present upgrade step.",
     "expected": "Essential and Pro cards show, no pass card, and the plans page opens in a new tab",
     "history": [
       {

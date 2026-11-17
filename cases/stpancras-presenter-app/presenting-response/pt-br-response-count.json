@@ -1,0 +1,71 @@
+{
+  "name": "pt-br-response-count",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Create a new presentation (click 'New presentation' on the home page; the editor opens straight away, sometimes with the slide-type picker already open). Title it 'JEVT-7088-MC1 Deck'. Set the presentation language to 'Português (Brasil)' (in the presentation settings, Language), then close the settings dialog or panel with its close button so the editor is fully visible. Give its first slide the type 'Open Ended' with the question 'JEVT-7088-MC1 Say hi'. Click 'Present' (in Portuguese the join line reads 'Participe em'; once an audience phone has joined, click 'Iniciar' in the quiz lobby to start the question); the join page of an audience phone opens by itself. When the question is open on the audience phone, type 'oi' as the answer and submit it. Then check that the response count on the presenter screen has changed from 0 to 1.",
+  "meta": {
+    "area": "presenting response",
+    "short_name": "pt br response count",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7088,
+    "sha": "6628a0585a3aa1482e3f8f72d50a5ce22b095628",
+    "case_id": "MC-1",
+    "mark": "JEVT-7088-MC1",
+    "priority": "critical",
+    "feature": "Presenting response count and number formatting",
+    "title": "Response count updates and shows the Brazilian separator on a Brazilian Portuguese deck with the pt-BR flag on",
+    "purpose": "Guards the presenter response count updating, not crashing, on a Brazilian Portuguese deck.",
+    "expected": "the response count changes from 0 to 1 and the console shows no RangeError: Invalid language tag: pt_BR",
+    "history": [
+      {
+        "pr": 7088,
+        "sha": "6628a0585a3aa1482e3f8f72d50a5ce22b095628",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenting response count and number formatting",
+      "title": "Response count updates and shows the Brazilian separator on a Brazilian Portuguese deck with the pt-BR flag on",
+      "preconditions": "Presenter app on staging, account with flag AHA-49831-pt-br-language enabled in Unleash, a Short Answer slide in a deck whose presentation language is Português (Brasil), one audience device joined",
+      "guards": "src/util.js: formatNumber passes toNumberLocale(language, canUsePtBrLanguage) so a pt_BR deck no longer throws",
+      "risk_kind": "main-path",
+      "flag": "AHA-49831-pt-br-language",
+      "beyond_unit": "the live response count in a real browser while presenting, with the flag resolved in the session",
+      "steps": [
+        "In the presenter app, open the deck and start presenting the Short Answer slide",
+        "On the audience device, submit a response",
+        "Watch the response count on the presenter screen"
+      ],
+      "expected": "the response count changes from 0 to 1 and the console shows no RangeError: Invalid language tag: pt_BR",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Four runs: the language dropdown step is audited 'no' and the shared account language leaks between runs; budget used"
+  }
+}

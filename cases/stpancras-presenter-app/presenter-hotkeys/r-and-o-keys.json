@@ -15,7 +15,7 @@
   "meta": {
     "area": "presenter hotkeys",
     "short_name": "r and o keys",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7140,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Presenter hotkeys R and O and the cheatsheet (K)",
     "title": "R and O keys and cheatsheet panel",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"R opens the drawer then closes it; the cheatsheet lists 'Feedback and retake panel R' and 'Ask for feedback now O' beside the drawer tab\"",
+    "purpose": "Guards the R and O presenter shortcuts and their cheatsheet entries.",
     "expected": "R opens the drawer then closes it; the cheatsheet lists 'Feedback and retake panel R' and 'Ask for feedback now O' beside the drawer tab",
     "history": [
       {
@@ -51,6 +51,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "The driver cannot press keyboard shortcuts"
   }
 }

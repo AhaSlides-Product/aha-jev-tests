@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "Self-paced pass",
     "title": "Pass player answers without touching live results",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Slides play self-paced; live-only slides are missing; answers do not appear on the presenter canvas or live leaderboard\"",
+    "purpose": "Guards that a self-paced pass player can answer without touching the live results of the presenter.",
     "expected": "Slides play self-paced; live-only slides are missing; answers do not appear on the presenter canvas or live leaderboard",
     "history": [
       {

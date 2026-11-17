@@ -24,7 +24,7 @@
   "meta": {
     "area": "plugin slide",
     "short_name": "a plugin slide receives",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7116,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Plugin slide iframe props",
     "title": "A plugin slide receives the deck's visible teams with colour, size and member counts",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"xprops.presentation.teamData lists the 3 visible teams each with id, name, color and visible, teamCount and teamSize match the deck settings, no member lists are present, and getTeams() returns memberCount 1 for the joined audience's team\"",
+    "purpose": "Guards that a plugin slide gets the deck's visible teams with colour, size and member counts and no member lists.",
     "expected": "xprops.presentation.teamData lists the 3 visible teams each with id, name, color and visible, teamCount and teamSize match the deck settings, no member lists are present, and getTeams() returns memberCount 1 for the joined audience's team",
     "history": [
       {
@@ -63,6 +63,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs browser devtools on the slide iframe (xprops.presentation, xprops.getTeams()) and an audience member joined on a team; the driver only clicks, types, scrolls and reloads"
   }
 }

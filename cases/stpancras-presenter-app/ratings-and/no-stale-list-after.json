@@ -15,7 +15,7 @@
   "meta": {
     "area": "ratings and",
     "short_name": "no stale list after",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7156,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Ratings and comments section, comment list",
     "title": "No stale list after deleting the only comment",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"No list block, All/Yours tools or See all button is shown, and the comment field placeholder reads Be the first to comment (optional)\"",
+    "purpose": "Guards that deleting the only comment leaves no stale comment list after a reload.",
     "expected": "No list block, All/Yours tools or See all button is shown, and the comment field placeholder reads Be the first to comment (optional)",
     "history": [
       {
@@ -53,6 +53,7 @@
       "risk_kind": "state",
       "flag": "PRE-294-slide-type-rating-comments",
       "beyond_unit": "real forum count cache after a delete"
-    }
+    },
+    "skip_reason": "needs an own review with a comment, and posting a comment needs the community-forum sign-in popup and writes to the staging forum, which the driver cannot complete (same as type-ratings/rate-and-comment, #6942)"
   }
 }

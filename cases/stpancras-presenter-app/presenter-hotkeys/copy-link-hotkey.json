@@ -15,7 +15,7 @@
   "meta": {
     "area": "presenter hotkeys",
     "short_name": "copy link hotkey",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7176,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Presenter hotkeys and cheatsheet",
     "title": "Copy link hotkey",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A Link copied. toast appears and the clipboard holds the replay URL\"",
+    "purpose": "Guards the U shortcut copying the replay link from the end-of-session drawer.",
     "expected": "A Link copied. toast appears and the clipboard holds the replay URL",
     "history": [
       {
@@ -54,6 +54,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "The driver cannot press keyboard shortcuts or read the clipboard"
   }
 }

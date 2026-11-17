@@ -15,7 +15,7 @@
   "meta": {
     "area": "ai launcher",
     "short_name": "ai launcher hidden on",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7108,
@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "AI launcher hidden on welcome screen",
     "title": "AI launcher hidden on the welcome screen",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The assistant launcher button is not in the DOM on the welcome screen and is present on Home\"",
+    "purpose": "Guards that the assistant launcher is hidden on the onboarding welcome screen and back on Home.",
     "expected": "The assistant launcher button is not in the DOM on the welcome screen and is present on Home",
     "history": [
       {
@@ -51,6 +51,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a fresh account signed up for each run; the runs are logged in as one fixed account and the new accounts cannot be cleaned up by the JEVT mark."
   }
 }

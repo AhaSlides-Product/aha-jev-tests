@@ -15,7 +15,7 @@
   "meta": {
     "area": "master agent",
     "short_name": "launcher stays on backstage",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7145,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Master Agent launcher and panel on Backstage",
     "title": "Launcher stays on Backstage for a live, taken-over deck",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Master Agent launcher is still visible after load and opens the panel\"",
+    "purpose": "Guards that the Master Agent launcher stays on new-UI Backstage while the deck is live and taken over.",
     "expected": "The Master Agent launcher is still visible after load and opens the panel",
     "history": [
       {
@@ -54,6 +54,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Needs a deck that is live and taken over by this user, then its Backstage address built from the deck id found at run time; the driver cannot compose a URL from a value it read in the editor."
   }
 }

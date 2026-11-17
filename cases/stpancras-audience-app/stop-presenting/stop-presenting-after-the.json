@@ -1,86 +1,87 @@
 {
-  "name": "stop-presenting-after-the",
-  "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
-  "load_ms": 6000,
-  "settle_ms": 800,
-  "dismiss": [
-    "Got it",
-    {
-      "name": "modal-close-button",
-      "url": "/apps/home"
-    }
-  ],
-  "capture": {
-    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
-  },
-  "tabs": {
-    "audience": {
-      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
-      "open": "https://audience.dev.ahaslide.com/{join}"
-    }
-  },
-  "goal": "Starting point: Pro presenter account on staging with a presentation of 2 slides (any type). Flags on: open the presenter app with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment and the audience link with ?unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-50008-end-of-session-drawer:treatment. One phone-sized browser joins at audience.staging.ahaslide.com with the access code. Start every presentation title you create with 'JEVT-1229-MC1'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. Then check that after Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.",
-  "meta": {
-    "area": "stop presenting",
-    "short_name": "stop presenting after the",
-    "status": "draft",
-    "kind": "case",
-    "repo": "stpancras-audience-app",
-    "pr": 1229,
-    "sha": "d1ad406a3d7e7f439fda95b3f6ce023fcf943019",
-    "case_id": "MC-1",
-    "mark": "JEVT-1229-MC1",
-    "priority": "critical",
-    "feature": "Stop presenting on the phone (Session ended block)",
-    "title": "Stop presenting after the drawer already asked for feedback shows Session ended and no second popup",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.\"",
-    "expected": "After Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.",
-    "history": [
-      {
+    "name": "stop-presenting-after-the",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on&unleashOverride=AHA-49953-audience-end-actions:on",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "capture": {
+        "join": "ahaslides\\.com/\\s*([A-Z0-9]{5})\\b"
+    },
+    "tabs": {
+        "audience": {
+            "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+            "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-50008-end-of-session-drawer:on&unleashOverride=AHA-49953-audience-end-actions:on"
+        }
+    },
+    "goal": "Start on the home page. Click 'New presentation', rename it by clicking its name in the editor header and typing 'JEVT-1229-MC1 drawer' then Enter, and add a 'Pick Answer' slide if none exists. Type 'JEVT-1229-MC1 Pick one' as the question and fill the first two answer options with 'Yes' and 'No', marking 'Yes' as the correct answer. Do not add other slides. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page asks for a name: type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab move to the last slide and press next once more so the end-of-session drawer asks the audience for feedback; in the audience tab wait for the Thank you popup, then close it with its close (X) control. Then in the presenter tab stop presenting (confirm 'Stop presenting' if asked). Then check that the audience tab shows the 'Session ended' block and no Thank you popup (nothing with the text 'Thank you' on top of the page).",
+    "meta": {
+        "area": "stop presenting",
+        "short_name": "stop presenting after the",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-audience-app",
         "pr": 1229,
         "sha": "d1ad406a3d7e7f439fda95b3f6ce023fcf943019",
-        "case_id": "MC-1"
-      }
-    ],
-    "source_case": {
-      "id": "MC-1",
-      "priority": "critical",
-      "feature": "Stop presenting on the phone (Session ended block)",
-      "title": "Stop presenting after the drawer already asked for feedback shows Session ended and no second popup",
-      "preconditions": "Pro presenter account on staging with a presentation of 2 slides (any type). Flags on: open the presenter app with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment and the audience link with ?unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-50008-end-of-session-drawer:treatment. One phone-sized browser joins at audience.staging.ahaslide.com with the access code.",
-      "guards": "src/store/modules/end-actions.module.js: endSession skips reopening the popup when skipsShownPopup is set and hasShownFeedbackPopup is true",
-      "risk_kind": "logic",
-      "flag": "AHA-50008-end-of-session-drawer",
-      "beyond_unit": "the real stop signal from the presenter reaching a phone session through the socket, and the popup rendering or not in a real browser",
-      "steps": [
-        {
-          "action": "Presenter app: start presenting and go past the last slide so the end-of-session drawer prompts phones",
-          "data": null,
-          "expected": "the phone shows the Thank you popup"
+        "case_id": "MC-1",
+        "mark": "JEVT-1229-MC1",
+        "priority": "critical",
+        "feature": "Stop presenting on the phone (Session ended block)",
+        "title": "Stop presenting after the drawer already asked for feedback shows Session ended and no second popup",
+        "purpose": "Guards against a second Thank you popup at Stop presenting when the end-of-session drawer already asked for feedback.",
+        "expected": "After Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.",
+        "history": [
+            {
+                "pr": 1229,
+                "sha": "d1ad406a3d7e7f439fda95b3f6ce023fcf943019",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Stop presenting on the phone (Session ended block)",
+            "title": "Stop presenting after the drawer already asked for feedback shows Session ended and no second popup",
+            "preconditions": "Pro presenter account on staging with a presentation of 2 slides (any type). Flags on: open the presenter app with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment and the audience link with ?unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-50008-end-of-session-drawer:treatment. One phone-sized browser joins at audience.staging.ahaslide.com with the access code.",
+            "guards": "src/store/modules/end-actions.module.js: endSession skips reopening the popup when skipsShownPopup is set and hasShownFeedbackPopup is true",
+            "risk_kind": "logic",
+            "flag": "AHA-50008-end-of-session-drawer",
+            "beyond_unit": "the real stop signal from the presenter reaching a phone session through the socket, and the popup rendering or not in a real browser",
+            "steps": [
+                {
+                    "action": "Presenter app: start presenting and go past the last slide so the end-of-session drawer prompts phones",
+                    "data": null,
+                    "expected": "the phone shows the Thank you popup"
+                },
+                {
+                    "action": "Phone: close the popup with the close control or Escape",
+                    "data": null,
+                    "expected": "the popup closes"
+                },
+                {
+                    "action": "Presenter app: press Stop presenting",
+                    "data": null,
+                    "expected": "the phone shows the Session ended block and no Thank you popup"
+                },
+                {
+                    "action": "Phone: tap the button in the Session ended block",
+                    "data": null,
+                    "expected": "the Thank you popup opens"
+                }
+            ],
+            "expected": "After Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
         },
-        {
-          "action": "Phone: close the popup with the close control or Escape",
-          "data": null,
-          "expected": "the popup closes"
-        },
-        {
-          "action": "Presenter app: press Stop presenting",
-          "data": null,
-          "expected": "the phone shows the Session ended block and no Thank you popup"
-        },
-        {
-          "action": "Phone: tap the button in the Session ended block",
-          "data": null,
-          "expected": "the Thank you popup opens"
-        }
-      ],
-      "expected": "After Stop presenting the phone shows the Session ended block and audience-end-actions-popup is absent; after tapping the block button it is present.",
-      "evidence": [
-        "screenshot"
-      ],
-      "needs_human": false,
-      "needs_human_reason": null
+        "skip_reason": "No verdict in 3 runs: the driver cannot reliably move the presenter to the end of the deck and answer the drawer prompt before stopping."
     }
-  }
 }

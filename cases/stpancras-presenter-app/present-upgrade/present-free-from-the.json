@@ -15,7 +15,7 @@
   "meta": {
     "area": "present upgrade",
     "short_name": "present free from the",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7117,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Present upgrade step",
     "title": "Present free from the treatment step",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the step closes and the presenting screen opens at once\"",
+    "purpose": "Guards that Present free on the Before you present step closes it and opens the presenting screen straight away.",
     "expected": "the step closes and the presenting screen opens at once",
     "history": [
       {
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs a Free personal-email account whose signup source is quiz-creator; the QA manual login is Pro yearly, which never gets the present upgrade step, and the shared agent login is revoked"
   }
 }

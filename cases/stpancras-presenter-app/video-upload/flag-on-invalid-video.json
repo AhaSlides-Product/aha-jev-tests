@@ -15,7 +15,7 @@
   "meta": {
     "area": "video upload",
     "short_name": "flag on invalid video",
-    "status": "draft",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7149,
@@ -25,7 +25,7 @@
     "priority": "critical",
     "feature": "Video upload modal (new, flag on only)",
     "title": "Flag on: invalid video is rejected before upload",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The modal shows a type error and no init request is sent\"",
+    "purpose": "Guards that a video of the wrong type is refused in the upload modal before any upload request is sent.",
     "expected": "The modal shows a type error and no init request is sent",
     "history": [
       {
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "needs a file chosen in the upload dialog (a non-MP4) and a plugin that calls openUploadVideoModal; the driver cannot pick files, and the upload endpoints may not exist on staging yet"
   }
 }
