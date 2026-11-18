@@ -1,0 +1,61 @@
+{
+  "name": "paying-pro-owner-switches",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, team owner on a paid Pro plan; flag LAEX-184-team-pro-self-serve-sso forced to treatment. Start every presentation title you create with 'JEVT-7118-MC1'. Steps: 1. Open Team settings and scroll to the SSO section. 2. Click Upgrade to Business. Then check that the browser opens a billing.stripe.com portal URL for the existing subscription, and no POST to the bulk checkout-session endpoint is made.",
+  "meta": {
+    "area": "business checkout",
+    "short_name": "paying pro owner switches",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7118,
+    "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7118-MC1",
+    "priority": "critical",
+    "feature": "Business checkout and plan switch",
+    "title": "Paying Pro owner switches to Business through the Stripe portal",
+    "purpose": "Guards the paying pro owner switches to business through the stripe portal flow: needs a paying pro owner and the real stripe billing portal.",
+    "expected": "The browser opens a billing.stripe.com portal URL for the existing subscription, and no POST to the bulk checkout-session endpoint is made",
+    "history": [
+      {
+        "pr": 7118,
+        "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Business checkout and plan switch",
+      "title": "Paying Pro owner switches to Business through the Stripe portal",
+      "preconditions": "Staging, team owner on a paid Pro plan; flag LAEX-184-team-pro-self-serve-sso forced to treatment",
+      "guards": "src/components-v2/my-team/sso-config/teamProSsoCheckout.js: switchPlan branch calls createBulkPortalUpgradeFlowV4 instead of a new checkout session",
+      "risk_kind": "logic",
+      "flag": "LAEX-184-team-pro-self-serve-sso",
+      "beyond_unit": "real portal-flow endpoint and Stripe portal URL in a real session",
+      "steps": [
+        "Open Team settings and scroll to the SSO section",
+        "Click Upgrade to Business"
+      ],
+      "expected": "The browser opens a billing.stripe.com portal URL for the existing subscription, and no POST to the bulk checkout-session endpoint is made",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a paying Pro owner and the real Stripe billing portal"
+  }
+}

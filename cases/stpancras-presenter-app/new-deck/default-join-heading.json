@@ -1,0 +1,86 @@
+{
+  "name": "default-join-heading",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50025-new-deck-default-heading:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "goal": "The start URL forces the flag 'AHA-50025-new-deck-default-heading' on. Start on the home page and click 'New presentation'; the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7218-MC1 first deck' and press Enter. Open 'Collect audience info' from the join bar settings or the presentation Settings, turn 'Collect audience info' on (if it is already on, leave it on), change the 'Heading' field to 'Old deck heading JEVT-7218-MC1' and click outside the field to save it. Go back to the home page, click 'New presentation' to create a second deck, rename it 'JEVT-7218-MC1 second deck' the same way and open 'Collect audience info' again. Then check that 'Collect audience info' is still on and its 'Heading' field reads 'Welcome to my presentation', not 'Old deck heading JEVT-7218-MC1'.",
+  "meta": {
+    "area": "new deck",
+    "short_name": "default join heading",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7218,
+    "sha": "50d92fd1303c2bebf996efeff060db7364bbad3c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7218-MC1",
+    "priority": "critical",
+    "feature": "New deck participant-info heading",
+    "title": "A new deck starts on the default join-form heading, keeping the remembered Collect audience info toggle, when the flag is on",
+    "purpose": "Guards against a new deck inheriting the previous deck's Collect audience info heading instead of the default heading.",
+    "expected": "The new deck's heading is 'Welcome to my presentation' on the editor and the audience join form, and Collect audience info stays ON",
+    "history": [
+      {
+        "pr": 7218,
+        "sha": "50d92fd1303c2bebf996efeff060db7364bbad3c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "New deck participant-info heading",
+      "title": "A new deck starts on the default join-form heading, keeping the remembered Collect audience info toggle, when the flag is on",
+      "preconditions": "Pro presenter account on staging with no earlier remembered heading; open the presenter editor URL with ?unleashOverride=AHA-50025-new-deck-default-heading:true on the second deck; an audience browser joins at audience.staging.ahaslide.com with the new deck's access code",
+      "guards": "src/vuex/plugins/rememberSetting.plugin.js: withDefaultHeading() replaces the remembered heading on afterCreateNewPresentationAction when canResetRememberedParticipantHeading is on",
+      "risk_kind": "logic",
+      "flag": "AHA-50025-new-deck-default-heading",
+      "beyond_unit": "the real editor, remembered-settings persistence across decks, and the audience join page rendering the heading",
+      "steps": [
+        {
+          "action": "In the presenter app at presenter.staging.ahaslide.com (Pro presenter account), open the editor of a NEW deck, click the **Join** / instruction bar settings, open **Collect audience info** and turn it ON",
+          "data": null,
+          "expected": "The Collect audience info form editor opens with the toggle on"
+        },
+        {
+          "action": "Change the **Heading** field to the text below, then click outside the field to save it",
+          "data": "Old deck heading QA-50025",
+          "expected": "The heading field shows 'Old deck heading QA-50025' and persists after reloading the editor"
+        },
+        {
+          "action": "Go to the presenter home page, click **New presentation** and create a second deck, entering the editor with ?unleashOverride=AHA-50025-new-deck-default-heading:true appended to the URL",
+          "data": null,
+          "expected": "The new deck editor opens"
+        },
+        {
+          "action": "In the new deck, open **Collect audience info**",
+          "data": null,
+          "expected": "The toggle is still ON (remembered) and the Heading field reads 'Welcome to my presentation', not 'Old deck heading QA-50025'"
+        },
+        {
+          "action": "Open audience.staging.ahaslide.com in a second browser and join the new deck with its access code",
+          "data": null,
+          "expected": "The join form heading reads 'Welcome to my presentation', not 'Old deck heading QA-50025'"
+        }
+      ],
+      "expected": "The new deck's heading is 'Welcome to my presentation' on the editor and the audience join form, and Collect audience info stays ON",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven on staging: the run failed at the heading check after 4 of 13 audit steps no; the Collect audience info steps need a goal rewrite"
+  }
+}

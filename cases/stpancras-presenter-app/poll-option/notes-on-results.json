@@ -1,0 +1,84 @@
+{
+  "name": "notes-on-results",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CURE-90-poll-option-notes:enabled",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'CURE-90-poll-option-notes' on. Open My Profile, then 'Advanced settings', and turn 'Notes on poll results' on (if it is already on, leave it on). Open the presentation 'JEVT-7232-MC1 Favourite colour' (a Gen 4 Poll with options Red and Blue and a note on Red) in the editor and click 'Present'. Then check that the note on the Red option is shown under the option on the poll results.",
+  "meta": {
+    "area": "poll option",
+    "short_name": "notes on results",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7232,
+    "sha": "fcac2b5529d14812586ef940bfb7502165cadd62",
+    "case_id": "MC-1",
+    "mark": "JEVT-7232-MC1",
+    "priority": "critical",
+    "feature": "Poll option notes (Gen 4 Poll)",
+    "title": "Turning on Notes on poll results makes the Gen 4 Poll page show option notes",
+    "purpose": "Guards that turning on Notes on poll results makes the Gen 4 Poll page show the option notes while presenting.",
+    "expected": "The Gen 4 Poll results show the note on Red; with the switch off the note is not shown",
+    "history": [
+      {
+        "pr": 7232,
+        "sha": "fcac2b5529d14812586ef940bfb7502165cadd62",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Poll option notes (Gen 4 Poll)",
+      "title": "Turning on Notes on poll results makes the Gen 4 Poll page show option notes",
+      "preconditions": "A Pro presenter account on staging with the flag CURE-90-poll-option-notes enabled (append ?unleashOverride=CURE-90-poll-option-notes:enabled to the presenter editor URL). In the editor create a presentation with one Gen 4 Poll slide titled \"Favourite colour\" (options Red, Blue) and one note on option Red.",
+      "guards": "src/business-logic/user-preferences/settings/pollOptionNotes/ext/lib/withPollOptionNotes.js: page-creator frames now receive preferences.pollOptionNotes",
+      "risk_kind": "main-path",
+      "flag": "CURE-90-poll-option-notes",
+      "beyond_unit": "the real Gen 4 page-creator frame receiving the preference through the live setting hook with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter app, open My Profile, then Advanced settings",
+          "data": null,
+          "expected": "the Notes on poll results switch is visible"
+        },
+        {
+          "action": "Switch Notes on poll results on",
+          "data": null,
+          "expected": "the switch shows on and is still on after reloading the page"
+        },
+        {
+          "action": "Open the presentation Favourite colour in the editor and start presenting",
+          "data": "Favourite colour",
+          "expected": "the Gen 4 Poll slide renders with options Red and Blue"
+        },
+        {
+          "action": "Open browser DevTools Console on the presenter tab",
+          "data": null,
+          "expected": "no console error mentions pollOptionNotes"
+        },
+        {
+          "action": "Read the Red option on the poll results",
+          "data": null,
+          "expected": "the note on Red is shown under the option"
+        }
+      ],
+      "expected": "The Gen 4 Poll results show the note on Red; with the switch off the note is not shown",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Gen 4 Poll slide with a note on option Red, built separately (SLPV-332), which the run cannot create"
+  }
+}

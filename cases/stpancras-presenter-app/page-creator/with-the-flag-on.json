@@ -1,0 +1,57 @@
+{
+  "name": "with-the-flag-on",
+  "meta": {
+    "area": "page creator",
+    "short_name": "with the flag on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7252,
+    "sha": "e7c92d0b5ac90daa4c5d88bb8270edded445ee0c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7252-MC1",
+    "priority": "normal",
+    "feature": "Page-creator slide frames",
+    "title": "With the flag on, opening a deck with a page-creator slide makes one batched strings request",
+    "purpose": "Guards against a deck with a page-creator slide making repeated slide strings requests instead of one batched prefetch.",
+    "expected": "The Network list shows one GET /api/slide/strings?lang=vi&pages=<page id> with status 200 and no further slide/strings request after clicking the slide",
+    "history": [
+      {
+        "pr": 7252,
+        "sha": "e7c92d0b5ac90daa4c5d88bb8270edded445ee0c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an account with a published page-creator slide type, which the automation suite does not have",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Page-creator slide frames",
+      "title": "With the flag on, opening a deck with a page-creator slide makes one batched strings request",
+      "preconditions": "A presenter account on staging with a published page-creator slide type; a presentation with two slides of that type, deck language Vietnamese, presenter language Vietnamese. Open the editor URL with ?unleashOverride=SLPL-2786-central-slide-strings:on appended, with browser devtools Network open and filtered on slide/strings",
+      "guards": "src/features/slide-strings/model/deckPrefetchPlugin.js: one prefetch per deck language and page-type set",
+      "risk_kind": "logic",
+      "flag": "SLPL-2786-central-slide-strings",
+      "beyond_unit": "the real request leaving the browser and the strings prop reaching a live page iframe",
+      "steps": [
+        {
+          "action": "On the presenter editor, open the presentation from the dashboard",
+          "data": null,
+          "expected": "Network shows exactly one GET to /api/slide/strings with lang=vi"
+        },
+        {
+          "action": "In the slide list, click the first page-creator slide",
+          "data": null,
+          "expected": "no new request to /api/slide/strings appears in Network"
+        }
+      ],
+      "expected": "The Network list shows one GET /api/slide/strings?lang=vi&pages=<page id> with status 200 and no further slide/strings request after clicking the slide",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an account with a published page-creator slide type, which the automation suite does not have"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

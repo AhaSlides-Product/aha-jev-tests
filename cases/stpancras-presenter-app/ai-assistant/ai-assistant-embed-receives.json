@@ -1,0 +1,42 @@
+{
+  "name": "ai-assistant-embed-receives",
+  "meta": {
+    "area": "ai assistant",
+    "short_name": "ai assistant embed receives",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7239,
+    "sha": "7571d40c4572a99da538288a6b3d235202599d3f",
+    "case_id": "MC-2",
+    "mark": "JEVT-7239-MC2",
+    "priority": "normal",
+    "feature": "AI assistant panel embed URLs",
+    "title": "AI assistant embed receives lang=br for Português (Brasil)",
+    "purpose": "Guards that the AI assistant embed is told the Brazilian Portuguese language so its UI is not shown in English.",
+    "expected": "The embed iframe src contains lang=br and the assistant UI renders in Brazilian Portuguese, not English.",
+    "history": [
+      {
+        "pr": 7239,
+        "sha": "7571d40c4572a99da538288a6b3d235202599d3f",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs the real hosted chatbot app in a browser; the suite has no pt_BR flag-on session and asserts no lang param on the embed.",
+    "source_case": {
+      "id": "MC-2",
+      "title": "AI assistant embed receives lang=br for Português (Brasil)",
+      "feature": "AI assistant panel embed URLs",
+      "priority": "normal",
+      "needs_human": true,
+      "needs_human_reason": "Needs the real hosted chatbot app in a browser; the suite has no pt_BR flag-on session and asserts no lang param on the embed.",
+      "preconditions": "Signed in to a presenter account on staging with ?unleashOverride=AHA-49831-pt-br-language:on in the URL and the presenter language set to Português (Brasil).",
+      "steps": [
+        "Open a presentation in the editor",
+        "Open the AI assistant panel"
+      ],
+      "expected": "The embed iframe src contains lang=br and the assistant UI renders in Brazilian Portuguese, not English."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

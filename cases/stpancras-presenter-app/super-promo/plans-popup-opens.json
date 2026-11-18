@@ -1,0 +1,60 @@
+{
+  "name": "plans-popup-opens",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment&homeSegment=individual.active",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the 'individual.active' Home segment. Start on the home page and find the super promo banner above the shelves. Click its call-to-action button. The case creates nothing; its mark is JEVT-7147-MC1. Then check that a dialog titled 'Choose a plan' is open with a strip containing '40% off every plan', the 'One-time' tab selected and the 'One-time Small' and 'One-time Pro' cards showing prices.",
+  "meta": {
+    "area": "super promo",
+    "short_name": "plans popup opens",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7147,
+    "sha": "c19c3252a99a4830d63c18ed243e98419c237c93",
+    "case_id": "MC-1",
+    "mark": "JEVT-7147-MC1",
+    "priority": "critical",
+    "feature": "Super promo CTA on Home and Editor",
+    "title": "Super promo CTA on Home opens the Choose a plan pop-up with the 40% strip and One-time selected",
+    "purpose": "Guards that the super promo call to action opens the Choose a plan pop-up with the 40% strip and One-time selected.",
+    "expected": "a dialog titled Choose a plan is visible, the strip text contains 40% off every plan, the One-time tab is selected and the One-time Small and One-time Pro cards show prices",
+    "history": [
+      {
+        "pr": 7147,
+        "sha": "c19c3252a99a4830d63c18ed243e98419c237c93",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Super promo CTA on Home and Editor",
+      "title": "Super promo CTA on Home opens the Choose a plan pop-up with the 40% strip and One-time selected",
+      "preconditions": "Presenter app on staging, signed in, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment, before 6 Dec 2026, with a super promo booked on a route carrying popup=one-time-plans",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: opensOneTimePlans requires an open offer window and the popup=one-time-plans query",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the booked route resolved in a live session, with the lazy modal chunk rendering",
+      "steps": [
+        "Open Home on the presenter app",
+        "Click the super promo CTA"
+      ],
+      "expected": "a dialog titled Choose a plan is visible, the strip text contains 40% off every plan, the One-time tab is selected and the One-time Small and One-time Pro cards show prices",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a super promo booked on a route carrying popup=one-time-plans; the run cannot book one (same blocker as home-super/home-cta-with-popup)"
+  }
+}

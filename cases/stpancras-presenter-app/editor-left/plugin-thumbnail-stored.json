@@ -1,0 +1,40 @@
+{
+  "name": "plugin-thumbnail-stored",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-46720-plugin-slide-thumbnail:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page of a Pro account; the address forces the flag 'AHA-46720-plugin-slide-thumbnail' on. Create a new presentation titled 'JEVT-7226-MC1 thumbnail', then in the editor left panel click 'New slide' and choose 'Content v2' in the slide type popup. Click the Content v2 slide row in the left panel to select it and wait 5 seconds for the canvas to load. Click another slide row, then reload the editor page keeping the same unleashOverride parameter in the address. Then check that the Content v2 row in the left panel shows its stored thumbnail image (an img with data-testid 'editor-side-left-plugin-thumbnail-image' whose src starts with https://) rather than a preview iframe.",
+  "meta": {
+    "area": "editor left",
+    "short_name": "plugin thumbnail stored",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7226,
+    "sha": "a5700b9186fc08f0f930c435a23293d8985a1cb6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7226-MC1",
+    "priority": "critical",
+    "feature": "Editor left panel plugin slide thumbnail",
+    "title": "Selecting a Content v2 slide stores its thumbnail and the left panel shows that image after a reload",
+    "purpose": "Guards that selecting a Content v2 slide stores its thumbnail so the left panel shows the saved image instead of a live preview iframe after a reload.",
+    "expected": "after a reload the Content v2 row shows the stored thumbnail image instead of the preview iframe",
+    "history": [
+      {
+        "pr": 7226,
+        "sha": "a5700b9186fc08f0f930c435a23293d8985a1cb6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Not proven on staging: no verdict; needs the Content v2 plugin build that stores thumbnails deployed on staging"
+  },
+  "assert": "const i=document.querySelector('[data-testid=\"editor-side-left-plugin-thumbnail-image\"]');return !!i&&/^https:\\/\\//.test(i.src||'');"
+}

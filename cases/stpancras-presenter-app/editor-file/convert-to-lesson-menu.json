@@ -1,0 +1,40 @@
+{
+  "name": "convert-to-lesson-menu",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PWRP-45-ppt-addin-legacy-search:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page of a Pro account; the address forces the flag 'PWRP-45-ppt-addin-legacy-search' on. Create a new blank presentation titled 'JEVT-7279-MC3 file menu' and open it in the editor (if the editor address lost the unleashOverride parameter, add ?unleashOverride=PWRP-45-ppt-addin-legacy-search:treatment to it and reload). Click the presentation name in the editor header to open the file menu. Then check that the file menu lists a 'Convert to lesson' entry.",
+  "meta": {
+    "area": "editor file",
+    "short_name": "convert to lesson menu",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7279,
+    "sha": "7c242a0e84b3e25a94ac9b583f0440f35296b2ae",
+    "case_id": "MC-3",
+    "mark": "JEVT-7279-MC3",
+    "priority": "normal",
+    "feature": "Editor file menu: Convert to lesson",
+    "title": "Web editor file menu still lists Convert to lesson while the legacy-search flag is on",
+    "purpose": "Guards that the web editor file menu still offers Convert to lesson while the add-in legacy-search flag is on, since the flag must only hide it inside the PowerPoint add-in.",
+    "expected": "the web editor file menu lists a Convert to lesson entry",
+    "history": [
+      {
+        "pr": 7279,
+        "sha": "7c242a0e84b3e25a94ac9b583f0440f35296b2ae",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Not proven on staging: the goal never opened the file menu (the run only focused the title field); needs the real file menu opener in the goal"
+  },
+  "assert": "return (document.body.innerText||'').includes('Convert to lesson');"
+}

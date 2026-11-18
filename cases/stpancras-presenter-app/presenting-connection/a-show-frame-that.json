@@ -1,0 +1,62 @@
+{
+  "name": "a-show-frame-that",
+  "meta": {
+    "area": "presenting connection",
+    "short_name": "a show frame that",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7273,
+    "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7273-MC1",
+    "priority": "critical",
+    "feature": "Presenting connection banner (PPT add-in show)",
+    "title": "A show frame that connects normally shows no Connecting to server banner when the flag is on",
+    "purpose": "Guards that a show frame that connects normally never flashes the Connecting to server banner when the grace flag is on.",
+    "expected": "No banner at any point from show start to chart draw",
+    "history": [
+      {
+        "pr": 7273,
+        "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint desktop with the add-in; not reachable by a browser script",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenting connection banner (PPT add-in show)",
+      "title": "A show frame that connects normally shows no Connecting to server banner when the flag is on",
+      "preconditions": "PowerPoint desktop with the AhaSlides add-in loaded from the PPT add-in sandbox manifest for PR 7273 (https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-7273/), manifest SourceLocation ending in ?unleashOverride=PWRP-47-ppt-show-connect-grace:on; a Pro presenter account signed in; a deck with at least one slide bound to a chart",
+      "guards": "src/components-v2/presentation-editor/middle/connection/ConnectionStatusBanner.vue: with the flag on, the banner stays hidden until emqxHandshakeSettled is true",
+      "risk_kind": "state",
+      "flag": "PWRP-47-ppt-show-connect-grace",
+      "beyond_unit": "A real PowerPoint slide-show WebView2 frame and a live EMQX handshake timing; unit tests only mock the store",
+      "steps": [
+        {
+          "action": "In PowerPoint, press Slide Show then From Beginning",
+          "data": null,
+          "expected": "The first bound slide appears"
+        },
+        {
+          "action": "Watch the slide for the first 3 seconds",
+          "data": null,
+          "expected": "No Connecting to server text and no Reload button appear"
+        },
+        {
+          "action": "Wait for the chart on the bound slide to draw",
+          "data": null,
+          "expected": "The chart renders and the bottom-right connection indicator stops spinning"
+        }
+      ],
+      "expected": "No banner at any point from show start to chart draw",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint desktop with the add-in; not reachable by a browser script"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "import-lands-on-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account, flag AHA2-184-import-lands-on-slide-1 ON via override. Start every presentation title you create with 'JEVT-7205-MC1'. Steps: 1. [object Object]. 2. [object Object]. Then check that slide 1 is selected and the content tab is not forced open; no console error.",
+  "meta": {
+    "area": "import landing",
+    "short_name": "import lands on slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7205,
+    "sha": "d4d2e86cfa7dad39ab3fa5d7330e99c197aa04c9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7205-MC1",
+    "priority": "medium",
+    "feature": "Import landing in editor",
+    "title": "Import lands on slide 1 with the right panel closed",
+    "purpose": "Guards that after an Import only, the editor opens on slide 1 with the content tab closed while the import-landing flag is on.",
+    "expected": "Slide 1 is selected and the content tab is not forced open; no console error",
+    "history": [
+      {
+        "pr": 7205,
+        "sha": "d4d2e86cfa7dad39ab3fa5d7330e99c197aa04c9",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a local .pptx chosen through a file picker, which the driver cannot drive; the PR only wraps the existing block in runFlagged, so nothing else is visible on the page."
+  }
+}

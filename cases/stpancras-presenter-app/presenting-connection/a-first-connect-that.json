@@ -1,0 +1,57 @@
+{
+  "name": "a-first-connect-that",
+  "meta": {
+    "area": "presenting connection",
+    "short_name": "a first connect that",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7273,
+    "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+    "case_id": "MC-2",
+    "mark": "JEVT-7273-MC2",
+    "priority": "normal",
+    "feature": "Presenting connection banner (PPT add-in show)",
+    "title": "A first connect that fails still shows Connecting to server with Reload when the flag is on",
+    "purpose": "Guards that a failed first connect still shows the Connecting to server banner with Reload within 10 seconds under the grace flag.",
+    "expected": "Banner visible no later than 10 seconds after the show frame loads",
+    "history": [
+      {
+        "pr": 7273,
+        "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint desktop with the add-in and a blocked network",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Presenting connection banner (PPT add-in show)",
+      "title": "A first connect that fails still shows Connecting to server with Reload when the flag is on",
+      "preconditions": "PowerPoint desktop with the AhaSlides add-in loaded from the PPT add-in sandbox manifest for PR 7273 (https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-7273/), manifest SourceLocation ending in ?unleashOverride=PWRP-47-ppt-show-connect-grace:on; a Pro presenter account signed in; a deck with one bound slide; after opening the deck, disconnect the machine from Wi-Fi so the EMQX broker is unreachable",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": "PWRP-47-ppt-show-connect-grace",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "In PowerPoint, press Slide Show then From Beginning",
+          "data": null,
+          "expected": "The first bound slide appears"
+        },
+        {
+          "action": "Wait 12 seconds on the slide",
+          "data": null,
+          "expected": "The Connecting to server banner with a Reload button is visible"
+        }
+      ],
+      "expected": "Banner visible no later than 10 seconds after the show frame loads",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint desktop with the add-in and a blocked network"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

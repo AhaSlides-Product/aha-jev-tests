@@ -1,0 +1,57 @@
+{
+  "name": "the-banner-can-still",
+  "meta": {
+    "area": "presenting connection",
+    "short_name": "the banner can still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7273,
+    "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+    "case_id": "MC-3",
+    "mark": "JEVT-7273-MC3",
+    "priority": "normal",
+    "feature": "Presenting connection banner (PPT add-in show)",
+    "title": "The banner can still flash at show start when the flag is off, as today",
+    "purpose": "Guards that with the grace flag off the show-start banner behaves as it did before the flag.",
+    "expected": "Behaviour matches today: the banner can flash briefly, then clears",
+    "history": [
+      {
+        "pr": 7273,
+        "sha": "9fea3c4d499dc695f6282b404d92eebcaee6461b",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint desktop with the add-in",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Presenting connection banner (PPT add-in show)",
+      "title": "The banner can still flash at show start when the flag is off, as today",
+      "preconditions": "PowerPoint desktop with the AhaSlides add-in loaded from the PPT add-in sandbox manifest for PR 7273 (https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-7273/) with no query string on SourceLocation; a Pro presenter account signed in; a deck with one bound slide",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "In PowerPoint, press Slide Show then From Beginning",
+          "data": null,
+          "expected": "The first bound slide appears"
+        },
+        {
+          "action": "Watch the slide for the first 3 seconds",
+          "data": null,
+          "expected": "Connecting to server may flash, then clears once the broker connects"
+        }
+      ],
+      "expected": "Behaviour matches today: the banner can flash briefly, then clears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint desktop with the add-in"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

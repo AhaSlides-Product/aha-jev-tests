@@ -1,0 +1,62 @@
+{
+  "name": "after-a-powerpoint-cold",
+  "meta": {
+    "area": "home sidebar",
+    "short_name": "after a powerpoint cold",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7276,
+    "sha": "1ad6ab5637e09298fe8b9332094b103f3fbb3e48",
+    "case_id": "MC-1",
+    "mark": "JEVT-7276-MC1",
+    "priority": "critical",
+    "feature": "Home sidebar backdrop (add-in cold start)",
+    "title": "After a PowerPoint cold start with the flag on, the add-in frame shows no grey backdrop and the sidebar stays clickable",
+    "purpose": "Guards that the PowerPoint add-in Home page shows no grey backdrop after a cold start, so the sidebar and assistant launcher stay clickable.",
+    "expected": "On 8 of 8 cold starts the Home page has no .backdrop.show element and the sidebar and assistant launcher are clickable",
+    "history": [
+      {
+        "pr": 7276,
+        "sha": "1ad6ab5637e09298fe8b9332094b103f3fbb3e48",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real PowerPoint desktop cold start; the frame resize cannot be driven from a browser",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home sidebar backdrop (add-in cold start)",
+      "title": "After a PowerPoint cold start with the flag on, the add-in frame shows no grey backdrop and the sidebar stays clickable",
+      "preconditions": "PowerPoint desktop (Windows) with the AhaSlides add-in on a build that includes this PR; a signed-in Pro presenter account; enable the flag PWRP-46-ppt-home-width-resync in Unleash for that account, or open the add-in URL with ?unleashOverride=PWRP-46-ppt-home-width-resync:on",
+      "guards": "src/components-v2/home/Home.vue: windowInnerWidth is resynced from the live window before _setShowSideBar() so isSideBarBackDropVisible matches the sidebar state",
+      "risk_kind": "state",
+      "flag": "PWRP-46-ppt-home-width-resync",
+      "beyond_unit": "A real PowerPoint WebView2 frame that is narrow at first paint and widens while the user request is pending; jsdom cannot reproduce the host resizing the frame",
+      "steps": [
+        {
+          "action": "Fully close PowerPoint, then start it and open the AhaSlides add-in from the ribbon",
+          "data": null,
+          "expected": "The add-in Home page loads"
+        },
+        {
+          "action": "Close PowerPoint and reopen the AhaSlides add-in from the ribbon, then wait for Home to finish loading",
+          "data": "second cold start; do this 8 times in total",
+          "expected": "On every start no grey layer covers the page"
+        },
+        {
+          "action": "Click Shared with me in the sidebar",
+          "data": null,
+          "expected": "The page navigates and the frame is not dimmed"
+        }
+      ],
+      "expected": "On 8 of 8 cold starts the Home page has no .backdrop.show element and the sidebar and assistant launcher are clickable",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real PowerPoint desktop cold start; the frame resize cannot be driven from a browser"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

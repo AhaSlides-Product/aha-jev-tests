@@ -1,0 +1,62 @@
+{
+  "name": "team-member-asks-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, non-owner member of a Free team; flag LAEX-184-team-pro-self-serve-sso forced to treatment. Start every presentation title you create with 'JEVT-7118-MC2'. Steps: 1. Open Team settings and scroll to the SSO section. 2. Click Ask your team owner to upgrade. 3. Reload the page and scroll to the SSO section again. Then check that the ask button is disabled and reads Asked on followed by a date both before and after the reload, and the POST to /api/team-pro-upgrade/owner-ask returns 2xx.",
+  "meta": {
+    "area": "ask team",
+    "short_name": "team member asks the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7118,
+    "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7118-MC2",
+    "priority": "critical",
+    "feature": "Ask team owner to upgrade",
+    "title": "Team member asks the owner to upgrade",
+    "purpose": "Guards the team member asks the owner to upgrade flow: needs a non-owner member account of a free team, which the suite does not have.",
+    "expected": "The ask button is disabled and reads Asked on followed by a date both before and after the reload, and the POST to /api/team-pro-upgrade/owner-ask returns 2xx",
+    "history": [
+      {
+        "pr": 7118,
+        "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Ask team owner to upgrade",
+      "title": "Team member asks the owner to upgrade",
+      "preconditions": "Staging, non-owner member of a Free team; flag LAEX-184-team-pro-self-serve-sso forced to treatment",
+      "guards": "src/components-v2/my-team/TeamSettings.vue: handleTeamProAskOwner and loadTeamProOwnerAsk persist and restore the ask",
+      "risk_kind": "state",
+      "flag": "LAEX-184-team-pro-self-serve-sso",
+      "beyond_unit": "real owner-ask backend persistence across reload",
+      "steps": [
+        "Open Team settings and scroll to the SSO section",
+        "Click Ask your team owner to upgrade",
+        "Reload the page and scroll to the SSO section again"
+      ],
+      "expected": "The ask button is disabled and reads Asked on followed by a date both before and after the reload, and the POST to /api/team-pro-upgrade/owner-ask returns 2xx",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a non-owner member account of a Free team, which the suite does not have"
+  }
+}

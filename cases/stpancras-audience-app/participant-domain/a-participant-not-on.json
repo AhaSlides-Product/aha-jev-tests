@@ -1,0 +1,66 @@
+{
+  "name": "a-participant-not-on",
+  "meta": {
+    "area": "participant domain",
+    "short_name": "a participant not on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1243,
+    "sha": "cfb5efe730842c1ee2a22ec5150f172bb2d07c55",
+    "case_id": "MC-1",
+    "mark": "JEVT-1243-MC1",
+    "priority": "critical",
+    "feature": "Participant domain-restriction gate",
+    "title": "A participant not on the domain allowlist sees one Use another account button and no reactions, pacing nav or chat",
+    "purpose": "Guards that a participant turned away by the domain allowlist sees only one Use another account button and none of the reactions, pacing or chat controls.",
+    "expected": "The screen shows one DS primary button, nothing renders under it, and sign-out completes",
+    "history": [
+      {
+        "pr": 1243,
+        "sha": "cfb5efe730842c1ee2a22ec5150f172bb2d07c55",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a flagged presenter, an allowlisted deck and a signed-in non-allowed participant account",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant domain-restriction gate",
+      "title": "A participant not on the domain allowlist sees one Use another account button and no reactions, pacing nav or chat",
+      "preconditions": "A presenter account, with the editor URL opened with ?unleashOverride=RPRT-622-participant-domain-allowlist:treatment (the flag arm); in the editor add a Content slide and in Presentation settings allow only the domain example.com; start presenting; on the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1243/ join with the access code as a signed-in participant whose email domain is not example.com",
+      "guards": "src/views/Presentation.vue: the v-if on participantAccessDeniedReason that hides the reactions, pacing nav and chat wrapper",
+      "risk_kind": "permission",
+      "flag": "RPRT-622-participant-domain-allowlist",
+      "beyond_unit": "The real sandbox render of the DS button and the absence of every overlay in a signed-in, turned-away browser session, which the unit test (mounted with stubs) does not show",
+      "steps": [
+        {
+          "action": "On the audience sandbox, join with the presentation access code",
+          "data": null,
+          "expected": "The domain-restriction screen appears"
+        },
+        {
+          "action": "Look at the buttons on the screen",
+          "data": null,
+          "expected": "A single primary Use another account button, full width, 48px high"
+        },
+        {
+          "action": "Look under the message",
+          "data": null,
+          "expected": "No reactions bar, no pacing nav, no chat button"
+        },
+        {
+          "action": "Click Use another account",
+          "data": null,
+          "expected": "The button shows its loading state while it signs out"
+        }
+      ],
+      "expected": "The screen shows one DS primary button, nothing renders under it, and sign-out completes",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a flagged presenter, an allowlisted deck and a signed-in non-allowed participant account"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "certificate-modal-close",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/my-files?unleashOverride=AHA-49775-certificate-redesign:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'AHA-49775-certificate-redesign' to treatment. Start on the My Files page. Type a keyword that matches several presentations in the filter box and scroll the list down. Click a certificate card so the certificate modal opens, then close the modal. The case creates nothing; its mark is JEVT-7216-MC1. Then check that the My Files list still shows the same filter keyword and scroll position and the page did not reload.",
+  "meta": {
+    "area": "my files",
+    "short_name": "certificate modal close",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7216,
+    "sha": "f45d28a5cbc73736a3c4eff5d2615dd60b8f2a91",
+    "case_id": "MC-1",
+    "mark": "JEVT-7216-MC1",
+    "priority": "critical",
+    "feature": "My Files certificate modal (embedded page)",
+    "title": "Closing the certificate modal keeps My Files scroll position and filters when the redesign flag is on",
+    "purpose": "Guards against the My Files list losing its filter and scroll position (and reloading) when the certificate modal is closed under the redesign flag.",
+    "expected": "The My Files list keeps the same filter and scroll position and the page does not reload.",
+    "history": [
+      {
+        "pr": 7216,
+        "sha": "f45d28a5cbc73736a3c4eff5d2615dd60b8f2a91",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My Files certificate modal (embedded page)",
+      "title": "Closing the certificate modal keeps My Files scroll position and filters when the redesign flag is on",
+      "preconditions": "A presenter account on staging with enough presentations in My Files to scroll, and at least one certificate; open the presenter app URL with ?unleashOverride=AHA-49775-certificate-redesign:treatment",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: keepFrameForModalParam skips renderZoid when only the certificate param differs and the flag is on",
+      "risk_kind": "logic",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "A unit test sees only the URL comparison; the iframe reload, scroll position and filter state need the real embedded page",
+      "steps": [
+        {
+          "action": "On the presenter app, open My Files with ?unleashOverride=AHA-49775-certificate-redesign:treatment in the URL",
+          "data": null,
+          "expected": "My Files loads"
+        },
+        {
+          "action": "In My Files, type a keyword in the filter and scroll the list down",
+          "data": "any keyword matching several presentations",
+          "expected": "The list stays filtered and scrolled"
+        },
+        {
+          "action": "Open a certificate so the certificate modal shows",
+          "data": null,
+          "expected": "The modal is visible and the address bar gains ?certificate=<id>"
+        },
+        {
+          "action": "Close the certificate modal",
+          "data": null,
+          "expected": "The modal closes"
+        }
+      ],
+      "expected": "The My Files list keeps the same filter and scroll position and the page does not reload.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a certificate in My Files and a scrolled, filtered list; the QA account has no certificate and the run cannot create one"
+  }
+}

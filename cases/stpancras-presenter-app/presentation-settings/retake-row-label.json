@@ -1,0 +1,79 @@
+{
+  "name": "retake-row-label",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-49277-replayable-self-paced:enabled",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flags 'AHA-49118-replay' to treatment and 'AHA-49277-replayable-self-paced' on. Start on the home page and click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7248-MC1 retake row' and press Enter. Click 'Settings' and open the 'Review and retake' tab. Then check that the retake row is labelled 'Allow retakes after the session' with the help line 'After 80% of the presentation, participants can sign in and start a retake.'.",
+  "meta": {
+    "area": "presentation settings",
+    "short_name": "retake row label",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7248,
+    "sha": "8b3e63140929abaf1e5cfb3cdc46901fdd9e2089",
+    "case_id": "MC-1",
+    "mark": "JEVT-7248-MC1",
+    "priority": "normal",
+    "feature": "Presentation settings - Review and retake tab",
+    "title": "Retake row shows the new label and help when the flag is on, and search finds it",
+    "purpose": "Guards that the Review and retake settings row shows the new label and help text when its flag is on.",
+    "expected": "Label and help show the new wording; search finds the row by old and new text",
+    "history": [
+      {
+        "pr": 7248,
+        "sha": "8b3e63140929abaf1e5cfb3cdc46901fdd9e2089",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Presentation settings - Review and retake tab",
+      "title": "Retake row shows the new label and help when the flag is on, and search finds it",
+      "preconditions": "Pro presenter account on staging with a presentation; open the editor URL with ?unleashOverride=AHA-49277-replayable-self-paced:enabled",
+      "guards": "src/features/settings-modal/ui/SettingsReplayTab.vue: canUseRetakeSettingLabel branch of retakeLabel and retakeHelp",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "the real settings modal, flag resolution and search index in the built app",
+      "steps": [
+        {
+          "action": "On the presenter editor, open Settings, then the Review and retake tab",
+          "data": null,
+          "expected": "Row label is \"Allow retakes after the session\""
+        },
+        {
+          "action": "Read the help line under the Retake row",
+          "data": null,
+          "expected": "After 80% of the presentation, participants can sign in and start a retake."
+        },
+        {
+          "action": "Close Settings, reopen it and type in the settings search box",
+          "data": "retake",
+          "expected": "The Retake row is listed"
+        },
+        {
+          "action": "Clear the search box and type the old wording",
+          "data": "Let participants retake",
+          "expected": "The same row is still listed"
+        }
+      ],
+      "expected": "Label and help show the new wording; search finds the row by old and new text",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven on staging: the settings modal backdrop covered the Review tab, and the row label did not match the goal; goal needs the real settings flow"
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot))});return o};const row=all(document).find((e)=>e.getAttribute&&e.getAttribute('data-setting-key')==='replay-retake');const t=row?row.textContent:'';return !!row&&t.includes('Allow retakes after the session')&&t.includes('start a retake.');"
+}

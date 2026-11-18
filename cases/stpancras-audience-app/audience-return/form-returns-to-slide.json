@@ -1,0 +1,87 @@
+{
+  "name": "form-returns-to-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=SYST-1085-audience-follows-presenter:on,AHA-50008-end-of-session-drawer:off"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1236-MC1 form' then Enter. Add four slides of type 'Pick Answer' with the questions 'JEVT-1236-MC1 Q1' to 'JEVT-1236-MC1 Q4', each with the options 'Yes' and 'No'. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Alice' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab move to the last slide (slide 4) with the '>' next arrow in the bottom bar, click 'Get feedback' in the feedback panel on the right, and check the audience tab now shows the feedback form. Then in the presenter tab press the '<' previous arrow once to move to slide 3 and wait 5 seconds. Then check that the audience tab shows the question 'JEVT-1236-MC1 Q3' and not the feedback form.",
+  "meta": {
+    "area": "audience return",
+    "short_name": "form returns to slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1236,
+    "sha": "5d0316205fa28e04baa3f8694044a1395fb1baaa",
+    "case_id": "MC-1",
+    "mark": "JEVT-1236-MC1",
+    "priority": "critical",
+    "feature": "Presenter Get feedback on the audience phone",
+    "title": "Audience on the full-screen feedback form returns to the live slide when the presenter moves to the next slide",
+    "purpose": "Guards against a phone staying on the full-screen feedback form after the presenter moves to another slide.",
+    "expected": "Phone shows slide 3 (not the feedback form) within 5 seconds of the presenter pressing Next",
+    "history": [
+      {
+        "pr": 1236,
+        "sha": "5d0316205fa28e04baa3f8694044a1395fb1baaa",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenter Get feedback on the audience phone",
+      "title": "Audience on the full-screen feedback form returns to the live slide when the presenter moves to the next slide",
+      "preconditions": "Staging. A presenter account with a 4-slide deck (any four slides, e.g. Word Cloud, Pick Answer, Pin on Image, 2x2 Matrix). Flag SYST-1085-audience-follows-presenter on for that account's sessions (enable it in Unleash for staging, or open the audience link with ?unleashOverride=SYST-1085-audience-follows-presenter:treatment). The end-of-session drawer flag AHA-50008-end-of-session-drawer is off for the presenter.",
+      "guards": "src/utils/presenter-feedback-return.utils.js: returnToSlideWhenPresenterMoves replaces the route when $route.name is 'feedback' and the slide id differs from the one remembered at Get feedback",
+      "risk_kind": "logic",
+      "flag": "SYST-1085-audience-follows-presenter",
+      "beyond_unit": "Real presenter-to-audience websocket path and router transition on a phone; unit tests mock both",
+      "steps": [
+        {
+          "action": "Presenter editor: open the deck, press Present and stay on slide 2",
+          "data": null,
+          "expected": "Presenter view shows slide 2"
+        },
+        {
+          "action": "Phone: open the audience link from the presenter join code and enter the name Alice",
+          "data": "Alice",
+          "expected": "Phone shows slide 2"
+        },
+        {
+          "action": "Presenter: press Get feedback",
+          "data": null,
+          "expected": "Phone shows the full-screen feedback form at /feedback"
+        },
+        {
+          "action": "Presenter: press Next to reach slide 3",
+          "data": null,
+          "expected": "Phone leaves /feedback and shows slide 3 within 5 seconds"
+        }
+      ],
+      "expected": "Phone shows slide 3 (not the feedback form) within 5 seconds of the presenter pressing Next",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven on staging: no verdict, the two-tab flow (presenter and audience) did not finish"
+  }
+}

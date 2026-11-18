@@ -1,0 +1,82 @@
+{
+  "name": "leaderboard-shows-scores",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49277-replayable-self-paced:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49277-replayable-self-paced:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1239-MC1 board' then Enter. Add two slides of type 'Pick Answer' with the questions 'JEVT-1239-MC1 Q1' and 'JEVT-1239-MC1 Q2', each with the options 'Yes' and 'No', marking 'Yes' as the correct answer, then add a 'Leaderboard' slide last. In the presentation settings turn on 'Audience pacing' so the audience goes through the slides at its own pace, then close the settings. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Mai' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the audience tab choose 'Yes' on quiz 1 and click 'Submit', go on to quiz 2, choose 'Yes' and click 'Submit', then go on to the leaderboard slide. Then check that the audience leaderboard lists 'Mai' with a score above 0 and does not show the text \"You haven't answered any quiz\".",
+  "meta": {
+    "area": "self paced",
+    "short_name": "leaderboard shows scores",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1239,
+    "sha": "a874dea86f087c289226eda08464cef73e62f245",
+    "case_id": "MC-1",
+    "mark": "JEVT-1239-MC1",
+    "priority": "critical",
+    "feature": "Self-paced leaderboard (replayable self-paced on)",
+    "title": "Self-paced leaderboard shows native-quiz scores with replayable self-paced on",
+    "purpose": "Guards that a self-paced leaderboard lists native quiz scores instead of saying nobody answered a quiz when replayable self-paced is on.",
+    "expected": "The leaderboard lists Mai with the sum of the quiz points and never shows the text You haven't answered any quiz",
+    "history": [
+      {
+        "pr": 1239,
+        "sha": "a874dea86f087c289226eda08464cef73e62f245",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced leaderboard (replayable self-paced on)",
+      "title": "Self-paced leaderboard shows native-quiz scores with replayable self-paced on",
+      "preconditions": "Staging; presenter account in the Unleash staff targeting for AHA-49277-replayable-self-paced (the flag is staff-only); a self-paced presentation with 2 native quiz slides (no scored plugin slide) then a leaderboard slide; the audience joins the self-paced link",
+      "guards": "src/store/modules/leaderboard.module.js: canUseNewLeaderboard returns true when replayableSelfPaced/isOn, skipping the plugin and date gates",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "real self-paced answers read back from the scoreboard route on the audience leaderboard screen",
+      "steps": [
+        {
+          "action": "Audience: open the self-paced link and enter the name in the join form",
+          "data": "Mai",
+          "expected": "Quiz 1 is shown"
+        },
+        {
+          "action": "Audience: pick the correct option on quiz 1, then on quiz 2",
+          "data": null,
+          "expected": "Each quiz shows a result with points earned"
+        },
+        {
+          "action": "Audience: go to the leaderboard slide",
+          "data": null,
+          "expected": "Mai is listed with the sum of the points from both quizzes"
+        }
+      ],
+      "expected": "The leaderboard lists Mai with the sum of the quiz points and never shows the text You haven't answered any quiz",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven on staging: no verdict, the staff-only replayable self-paced flag override may not apply to the QA manual account"
+  }
+}

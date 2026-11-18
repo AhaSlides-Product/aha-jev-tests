@@ -1,0 +1,52 @@
+{
+  "name": "owner-turns-on-sso",
+  "meta": {
+    "area": "sso only",
+    "short_name": "owner turns on sso",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7118,
+    "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+    "case_id": "MC-3",
+    "mark": "JEVT-7118-MC3",
+    "priority": "critical",
+    "feature": "SSO-only sign-in (enforcement)",
+    "title": "Owner turns on SSO-only sign-in",
+    "purpose": "Guards that the owner can turn on SSO-only sign-in and that password login for a non-owner is then refused.",
+    "expected": "The switch is still on after reload, and the password login for the non-owner is refused with the SSO-required prompt",
+    "history": [
+      {
+        "pr": 7118,
+        "sha": "9806877b807e7a5f4aae2c80e41b73aef71f4d7d",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs an SSO-configured team and an IdP sign-in on the claimed domain",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "SSO-only sign-in (enforcement)",
+      "title": "Owner turns on SSO-only sign-in",
+      "preconditions": "Staging, team with SAML saved and a claimed SSO domain, one member already signed in with SSO; flag LAEX-184-team-pro-self-serve-sso forced to treatment",
+      "guards": "src/pages/team/ui/sso-config/TeamSsoEnforcement.vue: confirmEnforce saves enforceSsoLogin only after the confirm modal",
+      "risk_kind": "permission",
+      "flag": "LAEX-184-team-pro-self-serve-sso",
+      "beyond_unit": "real account write and login refusal for a non-owner on the domain",
+      "steps": [
+        "Open Team settings and scroll to the SSO section",
+        "Switch on SSO-only sign-in",
+        "Click Require SSO in the confirm modal",
+        "Reload, then try a password login as a non-owner on the SSO domain"
+      ],
+      "expected": "The switch is still on after reload, and the password login for the non-owner is refused with the SSO-required prompt",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs an SSO-configured team and an IdP sign-in on the claimed domain"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
