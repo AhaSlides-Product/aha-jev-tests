@@ -30,7 +30,7 @@ cases/<product-repo>/<area>/
   <case>.must-fail.json    the same flow with a wrong expectation: must FAIL, or the check proves nothing
 schema/scenario.schema.json   JSON Schema for a case file
 lib/                          marker parsing, conversion, lint rules, run summary
-bin/jev-tests.mjs             the CLI: convert, validate, list, run
+bin/jev-tests.mjs             the CLI: convert, validate, list, run, save-steps
 jev-tests.config.json         run settings for the whole repo (parallel)
 schema/config.schema.json     JSON Schema for jev-tests.config.json
 test/                         unit tests for the toolchain (node:test)
@@ -121,6 +121,15 @@ reports a pass as `pass-unchecked`. Run without it after adding or editing a cas
 
 ```bash
 npm run jev -- --cases-only --out results     # every ready case, no must-fail copies
+```
+
+**Saved steps.** A case runs with an Opus plan of its goal on every run unless it has saved `steps`;
+then the planner is skipped (see CONVENTIONS.md, Saved steps). After a full run, save the plans of
+the pairs that passed:
+
+```bash
+npm run save-steps -- results    # writes `steps` into each passed case and its must-fail copy
+npm run jev -- <those cases> --out results-steps    # rerun: keep the steps only if the pair still passes
 ```
 
 ## Parallel runs

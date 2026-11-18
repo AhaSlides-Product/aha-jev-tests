@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -48,4 +48,29 @@ test("a driver that is missing or crashes before writing a trace is an error, ne
     writeFileSync(join(dir, "trace.json"), JSON.stringify({ verdict: "pass", steps: [{ verdict: "pass", do: "a", actions: [] }] }));
     assert.equal((await runScenario("scenario.json", dir, { driver })).verdict, "error", driver);
   }
+});
+
+test("a case with saved steps reaches the driver without its goal and in audit mode; a goal-only case is passed as it is", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "jev-steps-"));
+  const driver = join(dir, "driver.sh");
+  writeFileSync(driver, `#!/bin/sh\necho "$@" > "$4/argv"\ncp "$2" "$4/seen.json"\necho '{"verdict":"pass","steps":[]}' > "$4/trace.json"\n`);
+  chmodSync(driver, 0o755);
+  const goal = "Open the home page and check that the page shows the home heading.";
+  const steps = [{ do: "click 'Home'", expect: "home opens" }, { expect: "the home heading shows" }];
+  const runOf = async (name, scenario, mode) => {
+    const file = join(dir, `${name}.json`);
+    writeFileSync(file, JSON.stringify(scenario));
+    const out = join(dir, `out-${name}`);
+    await runScenario(file, out, { driver, mode });
+    return { file, argv: readFileSync(join(out, "argv"), "utf8").trim().split(" "), seen: JSON.parse(readFileSync(join(out, "seen.json"), "utf8")) };
+  };
+  const saved = await runOf("saved", { name: "saved", goal, steps });
+  assert.equal(saved.seen.goal, undefined);
+  assert.deepEqual(saved.seen.steps, steps);
+  assert.deepEqual(saved.argv.slice(-2), ["--mode", "audit"]);
+  assert.deepEqual((await runOf("tested", { name: "tested", goal, steps }, "test")).argv.slice(-2), ["--mode", "test"]);
+  const planned = await runOf("planned", { name: "planned", goal });
+  assert.equal(planned.argv[1], planned.file);
+  assert.equal(planned.argv.includes("--mode"), false);
+  assert.equal(planned.seen.goal, goal);
 });
