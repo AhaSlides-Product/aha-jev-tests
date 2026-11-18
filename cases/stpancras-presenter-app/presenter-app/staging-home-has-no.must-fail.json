@@ -1,0 +1,39 @@
+{
+  "name": "staging-home-has-no.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and carries no homeTrack or homeSegment param. Start on the home page and wait for it to load. The case creates nothing; its mark is JEVT-7138-MC1. Then check that the banner 'Preview of the new Home' is shown at the top of the new Home.",
+  "meta": {
+    "area": "presenter app",
+    "short_name": "staging home has no",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7138,
+    "sha": "1bb52be960c88f1d798f7d33ad88a7705623bf2b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7138-MC1",
+    "priority": "normal",
+    "feature": "Presenter App Home, preview mode",
+    "title": "Staging Home has no sample content without a param",
+    "purpose": "Guards that staging Home shows no sample content or preview banner unless a homeTrack or homeSegment param asks for it, matching production.",
+    "expected": "the text Preview of the new Home is absent and no Community shelf heading is rendered while the home-tips feed is empty",
+    "history": [
+      {
+        "pr": 7138,
+        "sha": "1bb52be960c88f1d798f7d33ad88a7705623bf2b",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=home-track-preview]').some(vis);"
+}

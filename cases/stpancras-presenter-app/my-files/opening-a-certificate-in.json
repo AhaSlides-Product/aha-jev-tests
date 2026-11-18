@@ -1,0 +1,88 @@
+{
+  "name": "opening-a-certificate-in",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on dev01 with at least one certificate in My Files. The workspace-app build with workspace-app#361 is deployed on dev01. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7208/?unleashOverride=AHA-49775-certificate-redesign (flag AHA-49775-certificate-redesign, treatment variant) and sign in. Start every presentation title you create with 'JEVT-7208-MC1'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. 5. [object Object]. 6. [object Object]. Then check that after the click on the dimmed area and after Esc, the element with data-testid certificate-modal-scrim is absent from the DOM, and the click on Home in the left nav opens the Home page.",
+  "meta": {
+    "area": "my files",
+    "short_name": "opening a certificate in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7208,
+    "sha": "eca54a11c252d18e70fd1c1b3aeb994cd9aee19e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7208-MC1",
+    "priority": "critical",
+    "feature": "My Files certificate modal scrim",
+    "title": "Opening a certificate in My Files dims the presenter chrome, and closing it removes the dim and unblocks the top bar and left nav",
+    "purpose": "Guards the presenter chrome dimming while a My Files certificate opens.",
+    "expected": "After the click on the dimmed area and after Esc, the element with data-testid certificate-modal-scrim is absent from the DOM, and the click on Home in the left nav opens the Home page.",
+    "history": [
+      {
+        "pr": 7208,
+        "sha": "eca54a11c252d18e70fd1c1b3aeb994cd9aee19e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My Files certificate modal scrim",
+      "title": "Opening a certificate in My Files dims the presenter chrome, and closing it removes the dim and unblocks the top bar and left nav",
+      "preconditions": "Presenter account on dev01 with at least one certificate in My Files. The workspace-app build with workspace-app#361 is deployed on dev01. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7208/?unleashOverride=AHA-49775-certificate-redesign (flag AHA-49775-certificate-redesign, treatment variant) and sign in.",
+      "guards": "src/features/certificate-modal-scrim/model/modal-bridge.js: the scrim is removed on open:false, Esc request and iframe load, so it cannot stay up and block the presenter chrome",
+      "risk_kind": "state",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "real cross-origin postMessage from the My Files iframe and the scrim hole drawn over the real iframe rectangle",
+      "steps": [
+        {
+          "action": "On the presenter page, click My Files in the left nav",
+          "data": null,
+          "expected": "My Files loads inside the iframe"
+        },
+        {
+          "action": "In the My Files iframe, click a certificate card",
+          "data": null,
+          "expected": "The certificate detail modal opens"
+        },
+        {
+          "action": "Look at the presenter top bar and left nav outside the iframe",
+          "data": null,
+          "expected": "The element with data-testid certificate-modal-scrim is present and the top bar and left nav are dimmed"
+        },
+        {
+          "action": "Click the dimmed Home item in the left nav",
+          "data": null,
+          "expected": "The page stays on My Files and the certificate modal closes"
+        },
+        {
+          "action": "In the My Files iframe, click the same certificate card, then press Esc",
+          "data": null,
+          "expected": "The certificate modal closes and the scrim element is absent from the DOM"
+        },
+        {
+          "action": "Click Home in the left nav",
+          "data": null,
+          "expected": "The Home page opens"
+        }
+      ],
+      "expected": "After the click on the dimmed area and after Esc, the element with data-testid certificate-modal-scrim is absent from the DOM, and the click on Home in the left nav opens the Home page.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a certificate in My Files; the QA account has none and the run cannot create one"
+  }
+}

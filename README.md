@@ -188,9 +188,10 @@ MC-2 stays in the repo as `skipped` with that reason, so it is not silently drop
 
 ## Known gaps
 
-- **One login.** The driver's only `auth` is `ahaslides-staging`, the shared agent account on the Free
-  plan. A case that needs a paid feature (for example Hide results) cannot run until the driver gains a
-  second login; such cases are `skipped` with that reason.
+- **Two logins.** `ahaslides-staging` is the shared agent account on the Free plan, a session cookie from SSM
+  (revoked on 16 Nov 2026: every case on it lands on Log in until it is refreshed). `ahaslides-staging-qa-manual`
+  is the QA manual account on Pro, an email and password login (`JEV_QA_MANUAL_EMAIL`/`_PASSWORD`); a case that
+  needs a paid feature uses it. Cases on it are cleaned up with that account's token, not the agent cookie.
 - **No teardown.** A case that changes an account-wide setting leaves it changed; restore it after the
   run (see CONVENTIONS.md, Shared account state).
 - **First run on a new box.** `fleet-jev-browser.sh` installs its node modules on first use; several

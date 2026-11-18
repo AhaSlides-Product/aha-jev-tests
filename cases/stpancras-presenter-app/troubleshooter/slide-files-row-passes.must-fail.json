@@ -1,0 +1,38 @@
+{
+  "name": "slide-files-row-passes.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/slide-types/troubleshoot",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the slide type troubleshooter page. The checks start by themselves: wait a few seconds, then scroll down to the 'Slide type files' row (other rows, such as Browser, do not matter). Do not paste a share link. The case creates nothing; its mark is JEVT-7019-MC1. Then check that the 'Slide type files' row shows Failed with the reason 'Something other than AhaSlides answered'.",
+  "meta": {
+    "area": "troubleshooter",
+    "short_name": "slide files row passes",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7019,
+    "sha": "73edee8001eeaf85bf06dfbd68dd07c2b0035b74",
+    "case_id": "MC-1",
+    "mark": "JEVT-7019-MC1",
+    "priority": "normal",
+    "feature": "Share-link troubleshooter, slide host row",
+    "title": "Troubleshooter passes on a clean network",
+    "purpose": "Guards the slide type troubleshooter passing its slide host check on a clean network.",
+    "expected": "The Slide type files row shows Passed and no SLIDE_HOST_INTERCEPTED reason is displayed.",
+    "history": [
+      {
+        "pr": 7019,
+        "sha": "73edee8001eeaf85bf06dfbd68dd07c2b0035b74",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

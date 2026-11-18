@@ -1,0 +1,57 @@
+{
+  "name": "r-and-o-keys",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account, deck with private feedback on, presenting on the last slide, flag AHA-49118-replay with override ?unleashOverride=AHA-49118-replay:treatment. Start every presentation title you create with 'JEVT-7140-MC3'. Steps: 1. Press R. 2. Press R again. 3. Press K. Then check that R opens the drawer then closes it; the cheatsheet lists 'Feedback and retake panel R' and 'Ask for feedback now O' beside the drawer tab.",
+  "meta": {
+    "area": "presenter hotkeys",
+    "short_name": "r and o keys",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7140,
+    "sha": "28468c3974503fd686b4a7c78d6f97a7782dacc6",
+    "case_id": "MC-3",
+    "mark": "JEVT-7140-MC3",
+    "priority": "normal",
+    "feature": "Presenter hotkeys R and O and the cheatsheet (K)",
+    "title": "R and O keys and cheatsheet panel",
+    "purpose": "Guards the R and O presenter shortcuts and their cheatsheet entries.",
+    "expected": "R opens the drawer then closes it; the cheatsheet lists 'Feedback and retake panel R' and 'Ask for feedback now O' beside the drawer tab",
+    "history": [
+      {
+        "pr": 7140,
+        "sha": "28468c3974503fd686b4a7c78d6f97a7782dacc6",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Presenter hotkeys R and O and the cheatsheet (K)",
+      "title": "R and O keys and cheatsheet panel",
+      "preconditions": "Presenter account, deck with private feedback on, presenting on the last slide, flag AHA-49118-replay with override ?unleashOverride=AHA-49118-replay:treatment",
+      "steps": [
+        "Press R",
+        "Press R again",
+        "Press K"
+      ],
+      "expected": "R opens the drawer then closes it; the cheatsheet lists 'Feedback and retake panel R' and 'Ask for feedback now O' beside the drawer tab",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver cannot press keyboard shortcuts"
+  }
+}

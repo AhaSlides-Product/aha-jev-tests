@@ -1,0 +1,49 @@
+{
+  "name": "show-untagged-add-in",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "show untagged add in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7182,
+    "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+    "case_id": "MC-1",
+    "mark": "JEVT-7182-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in: shown-slide ownership confirm",
+    "title": "Show: untagged add-in slide attributed",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The owning frame publishes the slide; no wrong slide shown and no wrong frame started\"",
+    "expected": "The owning frame publishes the slide; no wrong slide shown and no wrong frame started",
+    "history": [
+      {
+        "pr": 7182,
+        "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Requires PowerPoint desktop; the fleet has no Office host",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in: shown-slide ownership confirm",
+      "title": "Show: untagged add-in slide attributed",
+      "preconditions": "PowerPoint desktop, PR add-in sandbox sideloaded with ?unleashOverride=AHA-48190-ppt-untagged-addin-binding:on; deck with add-in slides whose tags are stripped",
+      "guards": "src/services/office/current-slide.js: untagged branch resolves MINE or OTHER from the exported binding instead of UNKNOWN",
+      "risk_kind": "logic",
+      "flag": "AHA-48190-ppt-untagged-addin-binding",
+      "beyond_unit": "Needs the real PowerPoint desktop host and Slide.exportAsBase64 output",
+      "steps": [
+        "Sideload the PR add-in with the flag forced on",
+        "Start a Slide Show over the deck with stripped tags",
+        "Advance to an untagged add-in slide"
+      ],
+      "expected": "The owning frame publishes the slide; no wrong slide shown and no wrong frame started",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Requires PowerPoint desktop; the fleet has no Office host"
+    }
+  }
+}

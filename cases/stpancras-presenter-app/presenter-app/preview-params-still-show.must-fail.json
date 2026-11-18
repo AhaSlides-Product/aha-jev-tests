@@ -1,0 +1,39 @@
+{
+  "name": "preview-params-still-show.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment&homeTrack=team",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and carries the param homeTrack=team. Start on the home page and wait for it to load. The case creates nothing; its mark is JEVT-7138-MC2. Then check that the text 'Preview of the new Home' is not on the page.",
+  "meta": {
+    "area": "presenter app",
+    "short_name": "preview params still show",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7138,
+    "sha": "1bb52be960c88f1d798f7d33ad88a7705623bf2b",
+    "case_id": "MC-2",
+    "mark": "JEVT-7138-MC2",
+    "priority": "normal",
+    "feature": "Presenter App Home, preview mode",
+    "title": "Preview params still show sample content",
+    "purpose": "Guards that the homeTrack preview param still turns on the preview banner and sample content on staging Home.",
+    "expected": "the text Preview of the new Home is visible and the Community shelf shows sample cards",
+    "history": [
+      {
+        "pr": 7138,
+        "sha": "1bb52be960c88f1d798f7d33ad88a7705623bf2b",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=home-launchpad-shelves]').some(vis)&&all(document,'[data-testid=home-track-preview]').length===0;"
+}

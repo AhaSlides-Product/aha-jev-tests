@@ -1,0 +1,63 @@
+{
+  "name": "plan-card-goes-to",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment&homeSegment=individual.active",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the 'individual.active' Home segment. Start on the home page. The case creates nothing; its mark is JEVT-7139-MC2. Click the call-to-action button of the super promo to open the plan cards, then click the button of the 'One-time Small' card; do not pay for anything. Then check that the page address path is '/apps/upgrade/one-time-medium' and its query does not contain 'popup'.",
+  "meta": {
+    "area": "one time",
+    "short_name": "plan card goes to",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7139,
+    "sha": "391c6bb6532c3dd337b412e1762a5eb76a5587f6",
+    "case_id": "MC-2",
+    "mark": "JEVT-7139-MC2",
+    "priority": "critical",
+    "feature": "One-time plan cards modal",
+    "title": "Plan card goes to its checkout page with the booking query",
+    "purpose": "Guards that choosing a plan card in the super promo pop-up reaches that plan's checkout page and keeps the booking source.",
+    "expected": "the URL path is /apps/upgrade/one-time-medium, its query keeps deepLinkSource and does not contain popup",
+    "history": [
+      {
+        "pr": 7139,
+        "sha": "391c6bb6532c3dd337b412e1762a5eb76a5587f6",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "One-time plan cards modal",
+      "title": "Plan card goes to its checkout page with the booking query",
+      "preconditions": "Fresh Free staging account, opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeSegment=individual.active, a layout file booking a super promo with popup: one-time-plans and a deepLinkSource",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/SuperPromoPlansModal.vue: choose() pushes the plan route",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real router navigation and the upgrade page that loads after it",
+      "steps": [
+        "Open Home with the override and preview params",
+        "Click the super promo CTA",
+        "Click Get One-time Small"
+      ],
+      "expected": "the URL path is /apps/upgrade/one-time-medium, its query keeps deepLinkSource and does not contain popup",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs a booked super promo layout opening the One-time plan card, which the driver cannot set up on the QA manual account."
+  },
+  "assert": "return location.pathname==='/apps/upgrade/one-time-medium'&&!/popup/.test(location.search);"
+}

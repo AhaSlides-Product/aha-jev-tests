@@ -1,0 +1,73 @@
+{
+  "name": "notes-on-poll-results",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=CURE-90-poll-option-notes:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this Account settings page: the address forces the flag 'CURE-90-poll-option-notes' on. Scroll to 'Advanced settings'; in its Presenting group find the switch 'Notes on poll results' and turn it on (if it is already on, leave it on). Wait 3 seconds, reload the page, scroll to 'Advanced settings' again and look at that switch. The case creates nothing; its mark is JEVT-7209-MC1. Then check that the 'Notes on poll results' switch is listed in the Presenting group and is on.",
+  "meta": {
+    "area": "advanced settings",
+    "short_name": "notes on poll results",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7209,
+    "sha": "cbae15e96b71fe871bfb1207480125e943d16444",
+    "case_id": "MC-1",
+    "mark": "JEVT-7209-MC1",
+    "priority": "critical",
+    "feature": "Advanced settings preferences",
+    "title": "Notes on poll results switch appears in Advanced settings with the flag on and stays on after reload",
+    "purpose": "Guards that the Notes on poll results preference is offered in Advanced settings when its flag is on and is kept after a reload.",
+    "expected": "Notes on poll results is listed under Presenting, is off on first view and is on after a reload",
+    "history": [
+      {
+        "pr": 7209,
+        "sha": "cbae15e96b71fe871bfb1207480125e943d16444",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Advanced settings preferences",
+      "title": "Notes on poll results switch appears in Advanced settings with the flag on and stays on after reload",
+      "preconditions": "A Pro presenter account on staging or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7209/). Open the presenter URL with ?unleashOverride=CURE-90-poll-option-notes:on appended so the flag CURE-90-poll-option-notes is on for the session.",
+      "guards": "src/business-logic/user-preferences/settings/pollOptionNotes/index.js: featureFlag CURE-90-poll-option-notes gates the row and the saved value",
+      "risk_kind": "main-path",
+      "flag": "CURE-90-poll-option-notes",
+      "beyond_unit": "the real Advanced settings page rendering the row with the flag resolved in the session, and the value persisting across a reload",
+      "steps": [
+        {
+          "action": "On the presenter home page, click My Profile, then open Advanced settings",
+          "data": null,
+          "expected": "the Presenting group lists Notes on poll results with its switch off"
+        },
+        {
+          "action": "Click the Notes on poll results switch",
+          "data": null,
+          "expected": "the switch shows on"
+        },
+        {
+          "action": "Reload the page with the same ?unleashOverride=CURE-90-poll-option-notes:on, click My Profile, then open Advanced settings",
+          "data": null,
+          "expected": "the Notes on poll results switch is still on"
+        }
+      ],
+      "expected": "Notes on poll results is listed under Presenting, is off on first view and is on after a reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven: the only run was no-verdict/fail on the browser lacking element.checkVisibility before the first step; the Advanced settings scroll was never exercised. Rerun once the pooled browser is fixed."
+  }
+}

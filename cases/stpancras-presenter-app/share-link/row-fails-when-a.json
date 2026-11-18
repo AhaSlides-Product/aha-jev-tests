@@ -1,0 +1,56 @@
+{
+  "name": "row-fails-when-a",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: PR sandbox with *.page.*ahaslides.io routed to a Skyhigh-like stub page (auto-submitting form, then 403). Start every presentation title you create with 'JEVT-7019-MC2'. Steps: 1. Open /slide-types/troubleshoot. 2. Run the checks. Then check that the Slide type files row shows Failed with the reason 'Something other than AhaSlides answered for' the slide host and the fix text asking IT to allow *.page.ahaslides.io.",
+  "meta": {
+    "area": "share link",
+    "short_name": "row fails when a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7019,
+    "sha": "73edee8001eeaf85bf06dfbd68dd07c2b0035b74",
+    "case_id": "MC-2",
+    "mark": "JEVT-7019-MC2",
+    "priority": "normal",
+    "feature": "Share-link troubleshooter, slide host row",
+    "title": "Row fails when a filter stub answers",
+    "purpose": "Guards the troubleshooter failing the slide host row when a web filter answers.",
+    "expected": "The Slide type files row shows Failed with the reason 'Something other than AhaSlides answered for' the slide host and the fix text asking IT to allow *.page.ahaslides.io.",
+    "history": [
+      {
+        "pr": 7019,
+        "sha": "73edee8001eeaf85bf06dfbd68dd07c2b0035b74",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Share-link troubleshooter, slide host row",
+      "title": "Row fails when a filter stub answers",
+      "preconditions": "PR sandbox with *.page.*ahaslides.io routed to a Skyhigh-like stub page (auto-submitting form, then 403).",
+      "steps": [
+        "Open /slide-types/troubleshoot",
+        "Run the checks"
+      ],
+      "expected": "The Slide type files row shows Failed with the reason 'Something other than AhaSlides answered for' the slide host and the fix text asking IT to allow *.page.ahaslides.io.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a network stub routing *.page.*ahaslides.io to a filter page, which a staging run cannot set up"
+  }
+}

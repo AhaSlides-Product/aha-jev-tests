@@ -1,0 +1,60 @@
+{
+  "name": "copy-link-hotkey",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag AHA-50008-end-of-session-drawer on for the presenter account; a Retake-on deck presented to its last slide with the replay QR visible. Start every presentation title you create with 'JEVT-7176-MC3'. Steps: 1. Open the end-of-session drawer with the QR visible. 2. Press U. Then check that A Link copied. toast appears and the clipboard holds the replay URL.",
+  "meta": {
+    "area": "presenter hotkeys",
+    "short_name": "copy link hotkey",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7176,
+    "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+    "case_id": "MC-3",
+    "mark": "JEVT-7176-MC3",
+    "priority": "normal",
+    "feature": "Presenter hotkeys and cheatsheet",
+    "title": "Copy link hotkey",
+    "purpose": "Guards the U shortcut copying the replay link from the end-of-session drawer.",
+    "expected": "A Link copied. toast appears and the clipboard holds the replay URL",
+    "history": [
+      {
+        "pr": 7176,
+        "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Presenter hotkeys and cheatsheet",
+      "title": "Copy link hotkey",
+      "preconditions": "Flag AHA-50008-end-of-session-drawer on for the presenter account; a Retake-on deck presented to its last slide with the replay QR visible",
+      "guards": "src/features/end-of-session-prompts/ui/EndOfSessionPrompter.vue: the U hotkey copies the replay URL only when the retake section and URL exist",
+      "risk_kind": "main-path",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "Clipboard write and toast need a real browser permission context",
+      "steps": [
+        "Open the end-of-session drawer with the QR visible",
+        "Press U"
+      ],
+      "expected": "A Link copied. toast appears and the clipboard holds the replay URL",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver cannot press keyboard shortcuts or read the clipboard"
+  }
+}

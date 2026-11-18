@@ -1,0 +1,62 @@
+{
+  "name": "the-owner-of-a",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, signed in as the account that published a template, with that template's share-code preview link open in the same browser session. Start every presentation title you create with 'JEVT-7172-MC1'. Steps: 1. In the presenter app, open the share-code template preview URL of your own published template. 2. Watch the browser console while it loads. 3. Look for the owner edit action in the preview. Then check that the console shows no 'Cannot read properties of undefined (reading id)' error and the owner edit action is available.",
+  "meta": {
+    "area": "owner edit",
+    "short_name": "the owner of a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7172,
+    "sha": "c7144b40813dbfcbfe4926e906270ff8c0ebe5e9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7172-MC1",
+    "priority": "critical",
+    "feature": "Owner edit rights from template preview",
+    "title": "The owner of a template sees edit rights when opening it from the preview by share code",
+    "purpose": "Guards the owner edit action when opening an own template from its share-code preview.",
+    "expected": "the console shows no 'Cannot read properties of undefined (reading id)' error and the owner edit action is available",
+    "history": [
+      {
+        "pr": 7172,
+        "sha": "c7144b40813dbfcbfe4926e906270ff8c0ebe5e9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Owner edit rights from template preview",
+      "title": "The owner of a template sees edit rights when opening it from the preview by share code",
+      "preconditions": "Staging, signed in as the account that published a template, with that template's share-code preview link open in the same browser session",
+      "guards": "src/components-v2/template/TemplatePreview.vue: owner check +userId === +resp.User?.id before setCanEditPresentation(true)",
+      "risk_kind": "permission",
+      "flag": null,
+      "beyond_unit": "the real by-share-code response shape from general-api in a real signed-in browser session",
+      "steps": [
+        "In the presenter app, open the share-code template preview URL of your own published template",
+        "Watch the browser console while it loads",
+        "Look for the owner edit action in the preview"
+      ],
+      "expected": "the console shows no 'Cannot read properties of undefined (reading id)' error and the owner edit action is available",
+      "evidence": [
+        "console",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a published template with a share code; the driver never clicks Publish"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "pro-shows-and-charges",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free quiz-creator user on a company email on the PR sandbox, flag GRON-200-present-upgrade-step on the treatment arm via ?unleashOverride=GRON-200-present-upgrade-step:treatment, BF discount arm pro_only. Start every presentation title you create with 'JEVT-7130-MC1'. Steps: 1. Open a presentation and click Present. 2. Read the Pro card price. 3. Click Upgrade to Pro. Then check that pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied.",
+  "meta": {
+    "area": "present upgrade",
+    "short_name": "pro shows and charges",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7130,
+    "sha": "46c1f08aa027c33b758f1273eac0a6c2397e5a32",
+    "case_id": "MC-1",
+    "mark": "JEVT-7130-MC1",
+    "priority": "critical",
+    "feature": "Present upgrade step (Black Friday price + CTA)",
+    "title": "Pro shows and charges the Black Friday price",
+    "purpose": "Guards that the Pro card shows the Black Friday price and that Stripe opens at the discounted amount with the promo code applied.",
+    "expected": "Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied",
+    "history": [
+      {
+        "pr": 7130,
+        "sha": "46c1f08aa027c33b758f1273eac0a6c2397e5a32",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present upgrade step (Black Friday price + CTA)",
+      "title": "Pro shows and charges the Black Friday price",
+      "preconditions": "Free quiz-creator user on a company email on the PR sandbox, flag GRON-200-present-upgrade-step on the treatment arm via ?unleashOverride=GRON-200-present-upgrade-step:treatment, BF discount arm pro_only",
+      "guards": "src/features/present-upgrade-step/ui/PresentUpgradeStep.vue: discounted price shown and the campaign promo code minted before checkout opens",
+      "risk_kind": "main-path",
+      "flag": "GRON-200-present-upgrade-step",
+      "beyond_unit": "Real Stripe checkout amount with the minted promotion code applied, and the lineup arm resolved in one live Unleash session",
+      "steps": [
+        "Open a presentation and click Present",
+        "Read the Pro card price",
+        "Click Upgrade to Pro"
+      ],
+      "expected": "Pro reads 168,000 VND per month billed yearly with the Black Friday price: 40% off line; Stripe opens at 2,016,000 VND a year with the BF code applied",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free company-email account with a quiz-creator signup source and a Stripe checkout read; the QA manual login is Pro yearly, which never gets the present upgrade step"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "remove-a-word",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Create a new presentation (click 'New presentation' on the home page; the editor opens straight away, sometimes with the slide-type picker already open). Title it 'JEVT-7115-MC2 Deck'. Give its first slide the type 'Word Cloud' with the question 'JEVT-7115-MC2 One word'. Click 'Present'; the join page of an audience phone opens by itself. On the audience phone type 'alpha' and submit it. On the presenter screen click the word 'alpha' on the canvas (the word offers a small remove or delete control, such as a bin or an x, when it is hovered or clicked) and then click that remove control. Then check that the word 'alpha' is no longer on the presenter canvas.",
+  "meta": {
+    "area": "word cloud",
+    "short_name": "remove a word",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7115,
+    "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+    "case_id": "MC-2",
+    "mark": "JEVT-7115-MC2",
+    "priority": "critical",
+    "feature": "Word Cloud",
+    "title": "Removing a Word Cloud submission sends the host token on the liveproxy DELETE",
+    "purpose": "Guards the presenter removing a submitted word from a live Word Cloud now that the host token is always sent.",
+    "expected": "the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas",
+    "history": [
+      {
+        "pr": 7115,
+        "sha": "826a67a25558131b7b48f7f2f58177fd1943162e",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Word Cloud",
+      "title": "Removing a Word Cloud submission sends the host token on the liveproxy DELETE",
+      "preconditions": "Presenter app sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7115/ , Pro account, a presentation with a Word Cloud slide, an audience tab on the join link that has submitted the word 'alpha'; devtools Network open on the presenter tab.",
+      "guards": "src/api/answer.js: removeWordCloudAnswer always calls sendWithLiveHostToken",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real liveproxy delete and the audience screen dropping the word through the realtime path",
+      "steps": [
+        "Start presenting the Word Cloud slide",
+        "Hover the word 'alpha' on the canvas and click its remove (delete) control",
+        "In devtools Network, select the DELETE request to /api/live/answers/wordcloud"
+      ],
+      "expected": "the DELETE request headers contain a non-empty X-Aha-Host-Token, the response is 200, and the word 'alpha' disappears from the presenter canvas",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The remove control only appears on hover and the driver cannot hover; two runs stopped at the click on the word"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "logo-add-opens-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on. A PNG file under 1 MB is ready on the machine. Start every presentation title you create with 'JEVT-7213-MC3'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. Then check that the Logo row shows the uploaded image instead of the Add button.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "logo add opens the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7213,
+    "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+    "case_id": "MC-3",
+    "mark": "JEVT-7213-MC3",
+    "priority": "normal",
+    "feature": "Brand kit theme editor",
+    "title": "Logo Add opens the upload dialog and the chosen logo shows as an image row",
+    "purpose": "Guards adding a logo from the new brand kit theme panel.",
+    "expected": "The Logo row shows the uploaded image instead of the Add button",
+    "history": [
+      {
+        "pr": 7213,
+        "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Brand kit theme editor",
+      "title": "Logo Add opens the upload dialog and the chosen logo shows as an image row",
+      "preconditions": "Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on. A PNG file under 1 MB is ready on the machine.",
+      "guards": "src/components-v2/brand-kit/BrandThemeDesignEditor.vue: onSettingsImage sets theme.logo and logoThumbnail",
+      "risk_kind": "logic",
+      "flag": "THEM-122-brand-kit-customise",
+      "beyond_unit": "The upload dialog, crop modal and file picker are browser-only.",
+      "steps": [
+        {
+          "action": "On /apps/brand-kit, open the Theme tab and click the Create theme button",
+          "data": null,
+          "expected": "The Create Theme dialog opens"
+        },
+        {
+          "action": "In the Logo row click the Add button",
+          "data": null,
+          "expected": "The upload/library dialog opens"
+        },
+        {
+          "action": "Upload the PNG and confirm the crop",
+          "data": "logo.png",
+          "expected": "The dialog closes"
+        },
+        {
+          "action": "Look at the Logo row",
+          "data": null,
+          "expected": "The Add button is replaced by an image row showing the logo with change and delete actions"
+        }
+      ],
+      "expected": "The Logo row shows the uploaded image instead of the Add button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a file upload, which the driver cannot do"
+  }
+}

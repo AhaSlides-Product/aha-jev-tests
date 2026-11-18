@@ -1,0 +1,72 @@
+{
+  "name": "after-participant-a-logs",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Audience app on the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1225/ with ?unleashOverride=AHA-49277-live-participant-token:enabled, a live presentation with its access code, two signed-in AhaSlides accounts A and B, one shared browser profile. Start every presentation title you create with 'JEVT-1225-MC1'. Steps: 1. In the audience app open the presentation access code and sign in as account A. 2. Open DevTools Application > Local Storage and note the aha-live-token-<presentationId> key. 3. Open the profile menu and click Log out, wait for the reload. 4. Sign in as account B in the same browser and join the same presentation, with DevTools Network open. Then check that after the logout reload the key aha-live-token-<presentationId> is absent and the join sends a POST to /participant-tokens whose body holds only deviceId; the participantId returned differs from account A's.",
+  "meta": {
+    "area": "audience logout",
+    "short_name": "after participant a logs",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1225,
+    "sha": "4bbc62b6cf924756410b993cc2b8282a58484c47",
+    "case_id": "MC-1",
+    "mark": "JEVT-1225-MC1",
+    "priority": "critical",
+    "feature": "Audience logout and sign-in identity",
+    "title": "After participant A logs out, participant B on the same browser joins with a new participant id",
+    "purpose": "Guards that a participant who logs out leaves no live token behind, so the next account on the same browser gets its own participant id.",
+    "expected": "after the logout reload the key aha-live-token-<presentationId> is absent and the join sends a POST to /participant-tokens whose body holds only deviceId; the participantId returned differs from account A's",
+    "history": [
+      {
+        "pr": 1225,
+        "sha": "4bbc62b6cf924756410b993cc2b8282a58484c47",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience logout and sign-in identity",
+      "title": "After participant A logs out, participant B on the same browser joins with a new participant id",
+      "preconditions": "Audience app on the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1225/ with ?unleashOverride=AHA-49277-live-participant-token:enabled, a live presentation with its access code, two signed-in AhaSlides accounts A and B, one shared browser profile",
+      "guards": "src/components/profile/ProfileUser.vue: forgetLiveParticipantToken call in the logout handler",
+      "risk_kind": "state",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "the real browser storage plus the real participant-token mint through the flag-resolved session",
+      "steps": [
+        "In the audience app open the presentation access code and sign in as account A",
+        "Open DevTools Application > Local Storage and note the aha-live-token-<presentationId> key",
+        "Open the profile menu and click Log out, wait for the reload",
+        "Sign in as account B in the same browser and join the same presentation, with DevTools Network open"
+      ],
+      "expected": "after the logout reload the key aha-live-token-<presentationId> is absent and the join sends a POST to /participant-tokens whose body holds only deviceId; the participantId returned differs from account A's",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two signed-in accounts in one browser and reads of Local Storage and the network log, which the driver cannot do"
+  }
+}

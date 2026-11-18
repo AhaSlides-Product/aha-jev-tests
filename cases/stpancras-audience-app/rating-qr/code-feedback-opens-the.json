@@ -1,0 +1,82 @@
+{
+    "name": "code-feedback-opens-the",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Start on the home page. Click 'New presentation', rename it by clicking its name in the editor header and typing 'JEVT-1234-MC2 qr' then Enter, and add a 'Pick Answer' slide if none exists. Type 'JEVT-1234-MC2 Pick one' as the question and fill the first two answer options with 'Yes' and 'No', marking 'Yes' as the correct answer. Do not add other slides. Click 'Present' and wait for the join code. In the audience tab, which opens the rating link of the presentation, wait for the page to load; if it asks for a name, type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'. Then check that the audience tab shows a popup titled 'Rate this presentation' over the presentation and its address no longer ends with '/feedback'.",
+    "meta": {
+        "area": "rating qr",
+        "short_name": "code feedback opens the",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-audience-app",
+        "pr": 1234,
+        "sha": "6023717d219b0e083729a8cd2200cd597108b898",
+        "case_id": "MC-2",
+        "mark": "JEVT-1234-MC2",
+        "priority": "critical",
+        "feature": "Rating QR page opens the rating popup",
+        "title": "/:code/feedback opens the rating popup over the presentation",
+        "purpose": "Guards that the presenter's rating link opens the rating popup for a fresh scanner and replaces the feedback route.",
+        "expected": "Popup opens and the route is replaced with /<code>.",
+        "history": [
+            {
+                "pr": 1234,
+                "sha": "6023717d219b0e083729a8cd2200cd597108b898",
+                "case_id": "MC-2"
+            }
+        ],
+        "source_case": {
+            "id": "MC-2",
+            "priority": "critical",
+            "feature": "Rating QR page opens the rating popup",
+            "title": "/:code/feedback opens the rating popup over the presentation",
+            "preconditions": "Presenter account with a flagged deck, presenting. A fresh browser profile (never joined) opens the presenter's Copy rating link URL /<code>/feedback with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment.",
+            "guards": "src/views/Feedback.vue: openFeedbackPopup commit then router.replace to the presentation route",
+            "risk_kind": "main-path",
+            "flag": "AHA-50008-end-of-session-drawer",
+            "beyond_unit": "Real route redirect for a fresh scanner and the flag evaluating on the deck owner's context.",
+            "steps": [
+                {
+                    "action": "Open the /<code>/feedback URL in a fresh browser",
+                    "data": null,
+                    "expected": "Rating popup 'Rate this presentation' shows over the presentation"
+                },
+                {
+                    "action": "Check the address bar",
+                    "data": null,
+                    "expected": "URL is /<code>, not /<code>/feedback"
+                },
+                {
+                    "action": "Tap a star, then Play again",
+                    "data": "5 of 5",
+                    "expected": "Retake flow starts through the sign-in modal"
+                }
+            ],
+            "expected": "Popup opens and the route is replaced with /<code>.",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "The rating popup did not open in 2 runs with the flag forced by URL override; the flag evaluates on the deck owner context, so the override is not enough."
+    },
+    "tabs": {
+        "audience": {
+            "who": "an audience member on a phone, not logged in, who scans the presenter's rating QR code; it opens on the rating link once the presentation is being presented",
+            "open": "https://audience.dev.ahaslide.com/{join}/feedback?unleashOverride=AHA-50008-end-of-session-drawer:on"
+        }
+    },
+    "capture": {
+        "join": "ahaslides\\.com/\\s*([A-Z0-9]{5})\\b"
+    }
+}

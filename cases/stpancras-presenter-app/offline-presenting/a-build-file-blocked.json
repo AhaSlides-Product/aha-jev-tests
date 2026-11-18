@@ -1,0 +1,79 @@
+{
+  "name": "a-build-file-blocked",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with a presentation. Open the presenter URL with ?unleashOverride=PRE-204-offline-presenting:treatment and let it load once so offline-sw.js registers. Start every presentation title you create with 'JEVT-7210-MC1'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. Then check that after one automatic reload the presenter loads and the Network tab shows exactly one HEAD to the failed chunk URL returning 200.",
+  "meta": {
+    "area": "offline presenting",
+    "short_name": "a build file blocked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7210,
+    "sha": "6cc98ddd4f7f83df5804bffb3042864ba6a7d2ad",
+    "case_id": "MC-1",
+    "mark": "JEVT-7210-MC1",
+    "priority": "critical",
+    "feature": "Offline presenting (service worker)",
+    "title": "A build file blocked at the worker but served by the server removes the worker and reloads the presenter once",
+    "purpose": "Guards that the presenter recovers once, by removing the offline worker and reloading, when the worker cannot fetch a file the server can.",
+    "expected": "After one automatic reload the presenter loads and the Network tab shows exactly one HEAD to the failed chunk URL returning 200",
+    "history": [
+      {
+        "pr": 7210,
+        "sha": "6cc98ddd4f7f83df5804bffb3042864ba6a7d2ad",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Offline presenting (service worker)",
+      "title": "A build file blocked at the worker but served by the server removes the worker and reloads the presenter once",
+      "preconditions": "A Pro presenter account on staging with a presentation. Open the presenter URL with ?unleashOverride=PRE-204-offline-presenting:treatment and let it load once so offline-sw.js registers.",
+      "guards": "src/features/offline-worker-recovery/model/offline-worker-chunk-recovery.js: HEAD probe of the failed file returning 2xx triggers unregister of offline-sw.js plus one reload",
+      "risk_kind": "state",
+      "flag": "PRE-204-offline-presenting",
+      "beyond_unit": "a real service worker controlling a real browser tab with a real failed chunk request",
+      "steps": [
+        {
+          "action": "On the presenter page open devtools Application > Service Workers",
+          "data": null,
+          "expected": "offline-sw.js is listed as activated and controlling the page"
+        },
+        {
+          "action": "Open devtools Network, right-click one /static/js/ chunk request, choose Block request URL and tick Disable cache",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload the presenter page",
+          "data": null,
+          "expected": "the blocked chunk fails, then the page reloads once and loads without the Disconnection modal"
+        },
+        {
+          "action": "Look at the Network tab filtered by Method HEAD",
+          "data": null,
+          "expected": "exactly one HEAD request to the failed chunk URL returned status 200"
+        }
+      ],
+      "expected": "After one automatic reload the presenter loads and the Network tab shows exactly one HEAD to the failed chunk URL returning 200",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs devtools to block one build file, a registered service worker and a read of HEAD requests in the Network tab; the driver cannot do any of these"
+  }
+}

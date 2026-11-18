@@ -1,0 +1,60 @@
+{
+  "name": "new-home-arm-sign",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Sandbox or staging; flag DABM-117-new-home-and-screening overridden to treatment for the new user; fresh email. Start every presentation title you create with 'JEVT-7180-MC1'. Steps: 1. Open / while logged out and land on register with ?redirect=/apps/home. 2. Sign up with a fresh email. Then check that the user lands on /apps/onboarding/welcome and sees the screening questions, not Home.",
+  "meta": {
+    "area": "onboarding screening",
+    "short_name": "new home arm sign",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7180,
+    "sha": "4b81984d9cb87adf45c4515a4378cb74434ea5d9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7180-MC1",
+    "priority": "critical",
+    "feature": "Onboarding screening questions",
+    "title": "New Home arm: sign-up from the home page reaches the screening questions",
+    "purpose": "Guards that signing up from the new Home arm reaches the screening questions instead of Home.",
+    "expected": "The user lands on /apps/onboarding/welcome and sees the screening questions, not Home",
+    "history": [
+      {
+        "pr": 7180,
+        "sha": "4b81984d9cb87adf45c4515a4378cb74434ea5d9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Onboarding screening questions",
+      "title": "New Home arm: sign-up from the home page reaches the screening questions",
+      "preconditions": "Sandbox or staging; flag DABM-117-new-home-and-screening overridden to treatment for the new user; fresh email",
+      "guards": "src/components-v2/auth/RegisterV3.vue: isChosenSignupRedirect with homeIsDefaultLanding decides onboarding vs redirect",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "Real per-user flag load after the register API call, the 2 s race against the Unleash fetch, and the redirect to the onboarding app iframe only happen in a browser",
+      "steps": [
+        "Open / while logged out and land on register with ?redirect=/apps/home",
+        "Sign up with a fresh email"
+      ],
+      "expected": "The user lands on /apps/onboarding/welcome and sees the screening questions, not Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a fresh account signed up for each run, starting logged out; the runs use one fixed logged-in account and the new accounts cannot be cleaned up by the JEVT mark."
+  }
+}

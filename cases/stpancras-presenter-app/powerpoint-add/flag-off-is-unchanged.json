@@ -1,0 +1,48 @@
+{
+  "name": "flag-off-is-unchanged",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "flag off is unchanged",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7182,
+    "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+    "case_id": "MC-3",
+    "mark": "JEVT-7182-MC3",
+    "priority": "normal",
+    "feature": "PowerPoint add-in: flag off path",
+    "title": "Flag off is unchanged",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Behaviour identical to before the PR: no tag writes and no save prompt\"",
+    "expected": "Behaviour identical to before the PR: no tag writes and no save prompt",
+    "history": [
+      {
+        "pr": 7182,
+        "sha": "8f08a57f5acbe904e86f181a0f92c4f75ddf9145",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Requires PowerPoint desktop; the fleet has no Office host",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "PowerPoint add-in: flag off path",
+      "title": "Flag off is unchanged",
+      "preconditions": "Same deck and sideload with ?unleashOverride=AHA-48190-ppt-untagged-addin-binding:off (flag off)",
+      "guards": "src/features/ppt-untagged-addin-binding/model/flag.js: flag off returns undefined and the heal never starts",
+      "risk_kind": "main-path",
+      "flag": "AHA-48190-ppt-untagged-addin-binding",
+      "beyond_unit": "Confirms no export or tag write happens in the real host",
+      "steps": [
+        "Sideload the PR add-in with the flag off",
+        "Repeat the Slide Show and edit view checks"
+      ],
+      "expected": "Behaviour identical to before the PR: no tag writes and no save prompt",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Requires PowerPoint desktop; the fleet has no Office host"
+    }
+  }
+}

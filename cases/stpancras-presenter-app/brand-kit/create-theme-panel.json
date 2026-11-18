@@ -1,0 +1,77 @@
+{
+  "name": "create-theme-panel",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/brand-kit?unleashOverride=THEM-122-brand-kit-customise:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Brand kit page; the address forces the flag 'THEM-122-brand-kit-customise' on. Open the Theme tab if it is not already shown and click 'Create theme'. In the dialog that opens, click the background colour swatch in the right column. Do not save anything. The case creates nothing; its mark is JEVT-7213-MC1. Then check that the dialog 'Create Theme' lists in its right column, from the top, Theme name, Logo, Background image, a background colour, font, text colours and a palette select with a 'Save' button at the bottom, and that the colour picker opened by the swatch is fully expanded.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "create theme panel",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7213,
+    "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+    "case_id": "MC-1",
+    "mark": "JEVT-7213-MC1",
+    "priority": "critical",
+    "feature": "Brand kit theme editor",
+    "title": "Create theme dialog shows the Presentation-style right panel when the flag is on",
+    "purpose": "Guards the Brand kit Create theme dialog showing the same right-hand panel as the presentation theme editor.",
+    "expected": "The dialog right column matches Presentation > Design > Theme editor and the colour picker is not collapsed",
+    "history": [
+      {
+        "pr": 7213,
+        "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Brand kit theme editor",
+      "title": "Create theme dialog shows the Presentation-style right panel when the flag is on",
+      "preconditions": "Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on.",
+      "guards": "src/components-v2/brand-kit/BrandThemeDesignEditor.vue: isSettingsParity renders BrandThemeSettingsPanel instead of the old settings section",
+      "risk_kind": "logic",
+      "flag": "THEM-122-brand-kit-customise",
+      "beyond_unit": "Visual parity of header, radius, backdrop, height and the colour picker rendering on /apps/brand-kit cannot be seen in a jsdom unit test.",
+      "steps": [
+        {
+          "action": "On /apps/brand-kit, open the Theme tab and click the Create theme button",
+          "data": null,
+          "expected": "A dialog titled Create Theme opens with a close (x) button at the top right"
+        },
+        {
+          "action": "In the right column, read the rows from the top",
+          "data": null,
+          "expected": "Rows in order: Theme name, Logo, Background image, background colour, font, text colours, palette select, with Save at the bottom"
+        },
+        {
+          "action": "Click the background colour swatch",
+          "data": null,
+          "expected": "The colour picker opens fully expanded, not collapsed"
+        },
+        {
+          "action": "Click the palette select",
+          "data": null,
+          "expected": "One flat list opens with brand kit palettes first, then the presets"
+        }
+      ],
+      "expected": "The dialog right column matches Presentation > Design > Theme editor and the colour picker is not collapsed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

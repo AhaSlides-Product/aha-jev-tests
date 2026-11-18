@@ -1,0 +1,38 @@
+{
+  "name": "create-theme-panel.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/brand-kit?unleashOverride=THEM-122-brand-kit-customise:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Brand kit page; the address forces the flag 'THEM-122-brand-kit-customise' on. Open the Theme tab if it is not already shown and click 'Create theme'. In the dialog that opens, click the background colour swatch in the right column. Do not save anything. The case creates nothing; its mark is JEVT-7213-MC1. Then check that the dialog 'Create Theme' has no Logo row and no Background image row in its right column and that the colour picker opened by the swatch is collapsed.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "create theme panel",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7213,
+    "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+    "case_id": "MC-1",
+    "mark": "JEVT-7213-MC1",
+    "priority": "critical",
+    "feature": "Brand kit theme editor",
+    "title": "Create theme dialog shows the Presentation-style right panel when the flag is on",
+    "purpose": "Guards the Brand kit Create theme dialog showing the same right-hand panel as the presentation theme editor.",
+    "expected": "The dialog right column matches Presentation > Design > Theme editor and the colour picker is not collapsed",
+    "history": [
+      {
+        "pr": 7213,
+        "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

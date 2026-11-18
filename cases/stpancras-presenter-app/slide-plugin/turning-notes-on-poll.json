@@ -1,0 +1,66 @@
+{
+  "name": "turning-notes-on-poll",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "turning notes on poll",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7209,
+    "sha": "cbae15e96b71fe871bfb1207480125e943d16444",
+    "case_id": "MC-2",
+    "mark": "JEVT-7209-MC2",
+    "priority": "critical",
+    "feature": "Slide plugin iframe props",
+    "title": "Turning Notes on poll results on shows a note field in an open Gen 4 Poll plugin without reloading the editor",
+    "purpose": "Guards that turning Notes on poll results on shows a note field in an open Gen 4 Poll plugin without reloading the editor.",
+    "expected": "A note field shows under each poll option after the switch is turned on and is gone after it is turned off, with no editor reload",
+    "history": [
+      {
+        "pr": 7209,
+        "sha": "cbae15e96b71fe871bfb1207480125e943d16444",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Reads the Gen 4 Poll page from SLPV-332, built separately; only runs where that page is deployed",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide plugin iframe props",
+      "title": "Turning Notes on poll results on shows a note field in an open Gen 4 Poll plugin without reloading the editor",
+      "preconditions": "A Pro presenter account on staging or the PR sandbox. Open the editor URL with ?unleashOverride=CURE-90-poll-option-notes:on appended (flag CURE-90-poll-option-notes), on a presentation that contains a Gen 4 Poll slide from Slide Lab page 541a62661cba32196487bbc7ad6f469b. The Poll Gen 4 page from SLPV-332 must be deployed on that environment. Notes on poll results starts off in My Profile > Advanced settings.",
+      "guards": "src/business-logic/user-preferences/settings/pollOptionNotes/ext/lib/withPollOptionNotes.js: preferences.pollOptionNotes added to currentUser for plugin iframes only",
+      "risk_kind": "state",
+      "flag": "CURE-90-poll-option-notes",
+      "beyond_unit": "the real plugin iframe receiving the pushed prop through the deep watcher without an editor reload",
+      "steps": [
+        {
+          "action": "In the editor tab, click the Gen 4 Poll slide in the slide list",
+          "data": null,
+          "expected": "the right panel loads the plugin config and no note field shows under the poll options"
+        },
+        {
+          "action": "In a second browser tab on the same account, click My Profile, open Advanced settings and click the Notes on poll results switch",
+          "data": null,
+          "expected": "the switch shows on"
+        },
+        {
+          "action": "Switch back to the editor tab without reloading",
+          "data": null,
+          "expected": "a note field shows under each poll option within 5 seconds"
+        },
+        {
+          "action": "In the second tab click the Notes on poll results switch again, then return to the editor tab",
+          "data": null,
+          "expected": "the note fields are gone from the poll options"
+        }
+      ],
+      "expected": "A note field shows under each poll option after the switch is turned on and is gone after it is turned off, with no editor reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Reads the Gen 4 Poll page from SLPV-332, built separately; only runs where that page is deployed"
+    }
+  }
+}

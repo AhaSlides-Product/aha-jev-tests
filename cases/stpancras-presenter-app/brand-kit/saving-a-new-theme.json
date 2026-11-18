@@ -1,0 +1,78 @@
+{
+  "name": "saving-a-new-theme",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on. The account has no theme named Parity-1. Start every presentation title you create with 'JEVT-7213-MC2'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. Then check that A theme named Parity-1 appears in the brand kit themes list.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "saving a new theme",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7213,
+    "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+    "case_id": "MC-2",
+    "mark": "JEVT-7213-MC2",
+    "priority": "critical",
+    "feature": "Brand kit theme editor",
+    "title": "Saving a new theme with a name from the new panel adds it to the brand kit themes list",
+    "purpose": "Guards saving a new brand kit theme from the Presentation-style panel.",
+    "expected": "A theme named Parity-1 appears in the brand kit themes list",
+    "history": [
+      {
+        "pr": 7213,
+        "sha": "eec816244c5ecc92c804c7e3299c6c54d6f23749",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Brand kit theme editor",
+      "title": "Saving a new theme with a name from the new panel adds it to the brand kit themes list",
+      "preconditions": "Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on. The account has no theme named Parity-1.",
+      "guards": "src/components-v2/brand-kit/BrandThemeDesignEditor.vue: saveFromSettings emits saveTheme with the edited theme",
+      "risk_kind": "logic",
+      "flag": "THEM-122-brand-kit-customise",
+      "beyond_unit": "The real POST to /api/presentation-themes and the refreshed list need the live backend.",
+      "steps": [
+        {
+          "action": "On /apps/brand-kit, open the Theme tab and click the Create theme button",
+          "data": null,
+          "expected": "The Create Theme dialog opens"
+        },
+        {
+          "action": "Click the Theme name input and type the name",
+          "data": "Parity-1",
+          "expected": "The input shows Parity-1"
+        },
+        {
+          "action": "Click the Save button at the bottom of the right column",
+          "data": null,
+          "expected": "The dialog closes"
+        },
+        {
+          "action": "Look at the themes list on the Theme tab",
+          "data": null,
+          "expected": "A theme card titled Parity-1 is listed"
+        }
+      ],
+      "expected": "A theme named Parity-1 appears in the brand kit themes list",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Leaves a saved theme on the shared account that the deck cleanup cannot remove"
+  }
+}

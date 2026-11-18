@@ -1,0 +1,69 @@
+{
+  "name": "host-sees-the-pass",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Account on a One-time plan, flag BOO-1456-one-time-pass-activated-notice on for the account, deck presenting. Start every presentation title you create with 'JEVT-7120-MC1'. Steps: 1. Start presenting the deck. 2. Join with 8 audience participants at the same time. Then check that A card titled 'Your one-time pass is now active' is visible bottom-right and its text names a time 24 hours ahead.",
+  "meta": {
+    "area": "one time",
+    "short_name": "host sees the pass",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7120,
+    "sha": "50f717a13315b1513ffb344e68407b6d9679f704",
+    "case_id": "MC-1",
+    "mark": "JEVT-7120-MC1",
+    "priority": "critical",
+    "feature": "One-time plan activation (presenting screen)",
+    "title": "Host sees the pass-activated card",
+    "purpose": "Guards that a host on a One-time plan is told when the one-time pass activates.",
+    "expected": "A card titled 'Your one-time pass is now active' is visible bottom-right and its text names a time 24 hours ahead",
+    "history": [
+      {
+        "pr": 7120,
+        "sha": "50f717a13315b1513ffb344e68407b6d9679f704",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time plan activation (presenting screen)",
+      "title": "Host sees the pass-activated card",
+      "preconditions": "Account on a One-time plan, flag BOO-1456-one-time-pass-activated-notice on for the account, deck presenting",
+      "guards": "src/websocket/subscribers/account.websocket.subscriber.js: handleActiveOneTimePlan shows the notice for the activating one-time host when the flag is on",
+      "risk_kind": "state",
+      "flag": "BOO-1456-one-time-pass-activated-notice",
+      "beyond_unit": "real active-one-time socket event from general-api after 8 live participants join, and the lazy DS notification chunk rendering",
+      "steps": [
+        "Start presenting the deck",
+        "Join with 8 audience participants at the same time"
+      ],
+      "expected": "A card titled 'Your one-time pass is now active' is visible bottom-right and its text names a time 24 hours ahead",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account already on a One-time plan and 8 audience participants joined at once; the QA manual login is Pro yearly."
+  }
+}

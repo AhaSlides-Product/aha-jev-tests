@@ -1,0 +1,57 @@
+{
+  "name": "ai-launcher-hidden-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: New account on the PR sandbox with flag DABM-117-new-home-and-screening forced to treatment and the assistant launcher otherwise enabled. Start every presentation title you create with 'JEVT-7108-MC2'. Steps: 1. Sign up with a new account. 2. Stay on the onboarding welcome screen. 3. Continue to Home. Then check that the assistant launcher button is not in the DOM on the welcome screen and is present on Home.",
+  "meta": {
+    "area": "ai launcher",
+    "short_name": "ai launcher hidden on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7108,
+    "sha": "eb592317e9086816dbe01f4dcc4f2a81c7638271",
+    "case_id": "MC-2",
+    "mark": "JEVT-7108-MC2",
+    "priority": "normal",
+    "feature": "AI launcher hidden on welcome screen",
+    "title": "AI launcher hidden on the welcome screen",
+    "purpose": "Guards that the assistant launcher is hidden on the onboarding welcome screen and back on Home.",
+    "expected": "The assistant launcher button is not in the DOM on the welcome screen and is present on Home",
+    "history": [
+      {
+        "pr": 7108,
+        "sha": "eb592317e9086816dbe01f4dcc4f2a81c7638271",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "AI launcher hidden on welcome screen",
+      "title": "AI launcher hidden on the welcome screen",
+      "preconditions": "New account on the PR sandbox with flag DABM-117-new-home-and-screening forced to treatment and the assistant launcher otherwise enabled",
+      "steps": [
+        "Sign up with a new account",
+        "Stay on the onboarding welcome screen",
+        "Continue to Home"
+      ],
+      "expected": "The assistant launcher button is not in the DOM on the welcome screen and is present on Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a fresh account signed up for each run; the runs are logged in as one fixed account and the new accounts cannot be cleaned up by the JEVT mark."
+  }
+}

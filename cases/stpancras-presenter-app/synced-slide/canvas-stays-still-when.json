@@ -1,0 +1,56 @@
+{
+  "name": "canvas-stays-still-when",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag on via ?unleashOverride=RPRT-698-synced-slide-panel:on; a deck with a synced .pptx slide. Start every presentation title you create with 'JEVT-7171-MC1'. Steps: 1. Select the synced slide. 2. Switch between the Content and Design tabs. Then check that banner keeps its height and the canvas does not move.",
+  "meta": {
+    "area": "synced slide",
+    "short_name": "canvas stays still when",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7171,
+    "sha": "ec88d77e5d3af96027740382f2e6a79a9495be1c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7171-MC1",
+    "priority": "normal",
+    "feature": "Synced slide banner",
+    "title": "Canvas stays still when the panel opens",
+    "purpose": "Guards the canvas against jumping when the synced slide panel switches tabs.",
+    "expected": "Banner keeps its height and the canvas does not move",
+    "history": [
+      {
+        "pr": 7171,
+        "sha": "ec88d77e5d3af96027740382f2e6a79a9495be1c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Synced slide banner",
+      "title": "Canvas stays still when the panel opens",
+      "preconditions": "Flag on via ?unleashOverride=RPRT-698-synced-slide-panel:on; a deck with a synced .pptx slide",
+      "steps": [
+        "Select the synced slide",
+        "Switch between the Content and Design tabs"
+      ],
+      "expected": "Banner keeps its height and the canvas does not move",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a synced .pptx slide, which needs a file upload the driver cannot do"
+  }
+}

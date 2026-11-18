@@ -1,0 +1,71 @@
+{
+  "name": "get-feedback-pushes-form",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the address forces the flag 'AHA-50008-end-of-session-drawer' on. Create a new presentation (click 'New presentation' on the home page; the editor opens straight away, sometimes with the slide-type picker already open). Title it 'JEVT-7176-MC2 Session end' and give its first slide the type 'Poll' (the multiple-choice poll) with the question 'JEVT-7176-MC2 Pick one' and the options 'Yes' and 'No'. If the presentation settings offer 'Retake', turn it on (if it is already on, leave it on), then close the settings dialog or panel with its close button so the editor is fully visible. Click 'Present'; the join page of an audience phone opens by itself. On the presenting screen, you are on the last slide, so the end-of-session drawer is the side panel that opens when you click the tab 'Rate this presentation' on the right edge of the presenting screen. Click the 'Rate this presentation' tab (shown rotated, and in Portuguese as 'Avalie esta apresentação', with a small R key badge) on the right edge of the presenting screen to open the end-of-session drawer and click 'Get feedback'. Then check that the audience phone shows a feedback form asking for a rating and the drawer says 'Phones are asking for a rating. Only you see the answers.'.",
+  "meta": {
+    "area": "session end",
+    "short_name": "get feedback pushes form",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7176,
+    "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+    "case_id": "MC-2",
+    "mark": "JEVT-7176-MC2",
+    "priority": "critical",
+    "feature": "End-of-session drawer (presenter)",
+    "title": "Get feedback pushes the form to phones",
+    "purpose": "Guards the end-of-session drawer Get feedback button still pushing the feedback form to phones.",
+    "expected": "The phone shows the feedback form, the drawer shows Phones are asking for a rating. Only you see the answers., and View feedback opens the report",
+    "history": [
+      {
+        "pr": 7176,
+        "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "End-of-session drawer (presenter)",
+      "title": "Get feedback pushes the form to phones",
+      "preconditions": "Flag AHA-50008-end-of-session-drawer on for the presenter account; a Retake-on deck presented to its last slide; one audience phone joined",
+      "guards": "src/features/end-of-session-prompts/model/feedbackPrompt.js: askForFeedback still dispatches openAudiencePrivateFeedbackAction behind runFlagged with the renamed flag",
+      "risk_kind": "main-path",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "Unit specs mock the store dispatch; only a live session shows the phone receiving the form under the renamed flag",
+      "steps": [
+        "Open the end-of-session drawer",
+        "Click Get feedback",
+        "Watch the audience phone",
+        "Click View feedback in the drawer"
+      ],
+      "expected": "The phone shows the feedback form, the drawer shows Phones are asking for a rating. Only you see the answers., and View feedback opens the report",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The rotated right-edge 'Rate this presentation' tab (labelled in Portuguese on the shared account) cannot be clicked reliably by the driver; three runs stopped at that step"
+  }
+}

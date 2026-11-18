@@ -1,0 +1,70 @@
+{
+  "name": "no-automatic-feedback-push",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the address forces the flag 'AHA-50008-end-of-session-drawer' on. Create a new presentation (click 'New presentation' on the home page; the editor opens straight away, sometimes with the slide-type picker already open). Title it 'JEVT-7176-MC1 Session end' and give its first slide the type 'Poll' (the multiple-choice poll) with the question 'JEVT-7176-MC1 Pick one' and the options 'Yes' and 'No'. If the presentation settings offer 'Retake', turn it on (if it is already on, leave it on), then close the settings dialog or panel with its close button so the editor is fully visible. Click 'Present'; the join page of an audience phone opens by itself. On the presenting screen, you are on the last slide, so the end-of-session drawer is the side panel that opens when you click the tab 'Rate this presentation' on the right edge of the presenting screen. Click the 'Rate this presentation' tab (shown rotated, and in Portuguese as 'Avalie esta apresentação', with a small R key badge) on the right edge of the presenting screen to open the end-of-session drawer and leave it open for 10 seconds without clicking anything in it. Then check that the audience phone stays on the question or its results and shows no feedback form.",
+  "meta": {
+    "area": "session end",
+    "short_name": "no automatic feedback push",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7176,
+    "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+    "case_id": "MC-1",
+    "mark": "JEVT-7176-MC1",
+    "priority": "critical",
+    "feature": "End-of-session drawer (presenter)",
+    "title": "No automatic feedback push at the last slide",
+    "purpose": "Guards that the end-of-session drawer never pushes a feedback form to phones on its own.",
+    "expected": "The audience phone stays on the slide or Session finished screen and no feedback form appears without a click",
+    "history": [
+      {
+        "pr": 7176,
+        "sha": "4af58f22f884b1daece28ad8d41d745ed18d2c10",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "End-of-session drawer (presenter)",
+      "title": "No automatic feedback push at the last slide",
+      "preconditions": "Flag AHA-50008-end-of-session-drawer on for the presenter account; a Retake-on deck with a quiz or poll slide last; one audience phone joined",
+      "guards": "src/features/end-of-session-prompts/ui/EndOfSessionPrompter.vue: the isPanelAvailable watcher that auto-asked after 3s is removed, so no POST open-private-feedback fires without a click",
+      "risk_kind": "state",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "A unit spec asserts the watcher is gone; only a live deck shows the audience phone never being redirected to the feedback form",
+      "steps": [
+        "Present the deck to the last slide",
+        "Leave the end-of-session drawer open for 10 seconds",
+        "Watch the audience phone"
+      ],
+      "expected": "The audience phone stays on the slide or Session finished screen and no feedback form appears without a click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Same rotated right-edge tab step stops the driver (no-verdict on the last run); three attempts used"
+  }
+}

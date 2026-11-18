@@ -1,0 +1,49 @@
+{
+  "name": "company-email-offer-and",
+  "meta": {
+    "area": "present upgrade",
+    "short_name": "company email offer and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7117,
+    "sha": "38d76559e24680731985ea9c56cbcdc8c0d6de14",
+    "case_id": "MC-2",
+    "mark": "JEVT-7117-MC2",
+    "priority": "normal",
+    "feature": "Present upgrade step",
+    "title": "Company-email offer and plans link",
+    "purpose": "Guards that a Free company-email user sees the Essential and Pro offer, no pass card, and a working plans link on the present upgrade step.",
+    "expected": "Essential and Pro cards show, no pass card, and the plans page opens in a new tab",
+    "history": [
+      {
+        "pr": 7117,
+        "sha": "38d76559e24680731985ea9c56cbcdc8c0d6de14",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "no free staging account with a company email domain exists (PR notes the QA company accounts are Pro or Enterprise)",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Present upgrade step",
+      "title": "Company-email offer and plans link",
+      "preconditions": "Free company-email account meeting the eligibility rules, flag GRON-200-present-upgrade-step on the treatment arm via ?unleashOverride=GRON-200-present-upgrade-step:treatment",
+      "guards": "src/features/present-upgrade-step/ui/PresentUpgradeStep.vue: the company-email offer branch (Essential and Pro, plans link)",
+      "risk_kind": "logic",
+      "flag": "GRON-200-present-upgrade-step",
+      "beyond_unit": "the new-tab plans link and real lineup prices in a browser",
+      "steps": [
+        "Click Present",
+        "Check the cards",
+        "Click See Team and Education plans"
+      ],
+      "expected": "Essential and Pro cards show, no pass card, and the plans page opens in a new tab",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "no free staging account with a company email domain exists (PR notes the QA company accounts are Pro or Enterprise)"
+    }
+  }
+}

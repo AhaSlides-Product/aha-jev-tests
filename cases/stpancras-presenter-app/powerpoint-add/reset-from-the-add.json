@@ -1,0 +1,49 @@
+{
+  "name": "reset-from-the-add",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "reset from the add",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7128,
+    "sha": "862b7ef2ab94a754c8d0e0451b88ee9ebd522355",
+    "case_id": "MC-1",
+    "mark": "JEVT-7128-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in canvas menu",
+    "title": "Reset from the add-in menu (flag on)",
+    "purpose": "Guards that Reset results in the PowerPoint add-in menu clears results and reloads every add-in frame without unbinding the slides.",
+    "expected": "Results are cleared, every add-in frame reloads and the slides stay bound to their PowerPoint slides",
+    "history": [
+      {
+        "pr": 7128,
+        "sha": "862b7ef2ab94a754c8d0e0451b88ee9ebd522355",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Runs inside the PowerPoint desktop or web host, which the browser gate cannot drive",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in canvas menu",
+      "title": "Reset from the add-in menu (flag on)",
+      "preconditions": "Flag CURE-92-ppt-addin-reset-results on; PowerPoint add-in bound to a quiz with audience results; Normal view",
+      "guards": "src/components-v2/presentation-editor/middle/PptAddinCanvasMenu.vue: Reset results item renders only when the flag is on",
+      "risk_kind": "main-path",
+      "flag": "CURE-92-ppt-addin-reset-results",
+      "beyond_unit": "The PowerPoint host, Office frame identity and the BroadcastChannel reload across real add-in frames cannot be driven by a unit test.",
+      "steps": [
+        "Open the add-in canvas menu in Normal view",
+        "Click Reset results",
+        "Confirm in the modal"
+      ],
+      "expected": "Results are cleared, every add-in frame reloads and the slides stay bound to their PowerPoint slides",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Runs inside the PowerPoint desktop or web host, which the browser gate cannot drive"
+    }
+  }
+}
