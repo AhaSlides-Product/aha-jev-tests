@@ -58,6 +58,9 @@ test("each convention break is reported with its reason", () => {
     ["must-fail copy forcing another flag", (e) => { e[0].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:on"; e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=other-flag:off"; }, /overrides other flags than its case/],
     ["must-fail copy forcing the flag to another on arm", (e) => { e[0].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:off"; e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=some-flag:on"; }, /sets 'some-flag' to 'on'/],
     ["must-fail copy on another start page", (e) => { e[1].scenario.url = "https://presenter.dev.ahaslide.com/apps/settings"; }, /must-fail copy differs in 'url'/],
+    ["saved steps ending on an action", (e) => { for (const x of e) x.scenario.steps = [{ do: "click 'Home'", expect: "home opens" }]; }, /last saved step has a 'do'/],
+    ["saved steps on the case only", (e) => { e[0].scenario.steps = [{ expect: "home shows" }]; }, /saved steps on only one/],
+    ["must-fail steps that change more than the final expect", (e) => { e[0].scenario.steps = [{ do: "click 'Home'", expect: "home opens" }, { expect: "home shows" }]; e[1].scenario.steps = [{ do: "click 'Help'", expect: "home opens" }, { expect: "home is blank" }]; }, /only the final check's 'expect' may differ/],
     ["mark moved off the origin PR", (e) => { e[0].scenario.meta.mark = "JEVT-8-MC1"; }, /mark should be 'JEVT-7-MC1'/],
   ];
   for (const [label, edit, reason] of cases) {

@@ -6,6 +6,7 @@ import { CONFIG_FILE, configProblems, loadConfig, parallelFor } from "../lib/con
 import { convertCases } from "../lib/convert.mjs";
 import { latestAnalysisComment, parseAnalysisSha, parseManualCases } from "../lib/marker.mjs";
 import { browserLease, caseOutcome, casesOnlyOutcome, fromPr, groupBy, inSlots, runScenario, writeSummary } from "../lib/run.mjs";
+import { stepsToSave, withSteps } from "../lib/steps.mjs";
 import { lintCaseSet, mustFailFile } from "../lib/validate.mjs";
 
 const ORG = "AhaSlides-Product";
@@ -16,7 +17,8 @@ const USAGE = `usage:
   jev-tests validate [<dir|file>...]            (default: cases)
   jev-tests list [<dir|file>...] [--pr <N>]     cases, with every PR they came from
   jev-tests run [<dir|file>...] [--pr <N>] [--cases-only] [--out <dir>] [--mode test|demo] [--parallel <N>]
-      parallelism comes from jev-tests.config.json; --parallel overrides it for one run`;
+      parallelism comes from jev-tests.config.json; --parallel overrides it for one run
+  jev-tests save-steps <results dir>            save the planned steps of every passed pair into its case files`;
 
 function option(args, name, fallback) {
   const i = args.indexOf(name);
@@ -177,7 +179,30 @@ async function run(args) {
   return rows.some((r) => ["fail", "untrustworthy", "no-verdict", "unconfirmed"].includes(r.outcome)) ? 1 : 0;
 }
 
-const COMMANDS = { convert, validate, list, run };
+function traceAt(outDir) {
+  const file = join(outDir, "trace.json");
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+}
+
+function saveSteps(args) {
+  const [dir] = positional(args);
+  if (!dir) throw new Error(USAGE);
+  const rows = JSON.parse(readFileSync(join(dir, "summary.json"), "utf8"));
+  let saved = 0;
+  for (const row of rows) {
+    const found = stepsToSave(row, traceAt);
+    if (found.skip) { console.log(`skip   ${row.case}: ${found.skip}`); continue; }
+    const twin = mustFailFile(row.file);
+    writeScenario(row.file, withSteps(JSON.parse(readFileSync(row.file, "utf8")), found.steps));
+    writeScenario(twin, withSteps(JSON.parse(readFileSync(twin, "utf8")), found.mustFailSteps));
+    console.log(`saved  ${row.case}: ${found.steps.length} steps`);
+    saved += 1;
+  }
+  console.log(`save-steps: ${saved} of ${rows.length} case(s) saved`);
+  return 0;
+}
+
+const COMMANDS = { convert, validate, list, run, "save-steps": saveSteps };
 const [command, ...args] = process.argv.slice(2);
 try {
   if (!COMMANDS[command]) { console.error(USAGE); process.exitCode = 2; } else process.exitCode = await COMMANDS[command](args);

@@ -53,6 +53,7 @@
     "steps": {
       "type": "array",
       "minItems": 1,
+      "description": "Saved steps, written by save-steps from a passed run's plan. When present, run skips the planner and drives these in audit mode; goal stays as the readable intent. The last step only checks (no 'do'). Delete them on both files to re-plan.",
       "items": {
         "type": "object",
         "required": [

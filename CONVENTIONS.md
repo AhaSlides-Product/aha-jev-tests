@@ -107,6 +107,23 @@ summary names it) and the step in `trace.json` before calling it a product bug. 
 modal covering the control (add it to `dismiss`), a label that changed in the product PR, or an
 expectation the analysis worded more strongly than the product behaves.
 
+## Saved steps (lint)
+
+`steps` are the planner's plan of the goal, saved so later runs skip the Opus planning call. Jev
+still executes every step, Opus still gives second opinions and audits once at the end, and an
+`assert` still replaces the model check on the last step.
+
+- **How they are saved.** Run the pair, then `npm run save-steps -- <results dir>`: for each pair whose
+  outcome is `pass`, the case run's planned steps go into the case file, and the same steps go into
+  the must-fail copy with only the final check's `expect` replaced by the must-fail run's own planned
+  one. Rerun the pair and keep the steps only if the case still passes and the must-fail still fails.
+- **How they run.** `run` writes a copy of the case without `goal` into the run folder
+  (`driver-scenario.json`) and runs it in audit mode (unless `--mode` is given). `goal` stays in the
+  file as the readable intent.
+- **The rules.** The last step has no `do`; the must-fail copy's steps equal its case's except the
+  last `expect`; both files have steps or neither.
+- **Re-plan** after changing the goal or when the product flow moved: delete `steps` from both files.
+
 ## Modes
 
 - **audit** (default): cheapest reliable verdict; one planner audit at the end.
