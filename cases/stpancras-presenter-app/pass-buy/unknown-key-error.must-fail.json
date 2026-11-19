@@ -1,6 +1,6 @@
 {
   "name": "unknown-key-error.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/upgrade/pass/nope",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,14 @@
     }
   ],
   "goal": "Start on the pass link for the unknown key 'nope'; wait for the page to settle. Then check that a 'Go to Checkout' button is visible and the page is still on presenter.dev.ahaslide.com. Any title you create starts with 'JEVT-6961-MC2'.",
+  "steps": [
+    {
+      "expect": "The page shows 'Unknown lookupKey: nope' and a 'Go to My Plan' button"
+    },
+    {
+      "expect": "A 'Go to Checkout' button is visible and the page is still on presenter.dev.ahaslide.com"
+    }
+  ],
   "meta": {
     "area": "pass buy",
     "short_name": "unknown key error",

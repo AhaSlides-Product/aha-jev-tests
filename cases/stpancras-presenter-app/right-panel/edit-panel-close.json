@@ -1,6 +1,6 @@
 {
   "name": "edit-panel-close",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,35 @@
     }
   ],
   "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6908-MC1 edit panel' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. In the picker, click the 'Word Cloud' slide type (search for it if it is not in view) so the slide is added and its right panel opens. Click the X close button in the right panel header. Then check that the right panel's X close button is gone and the panel is closed.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, with the name 'My new presentation' in the header"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-6908-MC1 edit panel' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-6908-MC1 edit panel'"
+    },
+    {
+      "do": "If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'",
+      "expect": "The full-screen slide type picker with a 'Search slide types' field is open"
+    },
+    {
+      "do": "Click the 'Word Cloud' slide type (type 'Word Cloud' into 'Search slide types' first if it is not in view)",
+      "expect": "A Word Cloud slide is added and its right panel opens with an X close button in the panel header"
+    },
+    {
+      "do": "Click the X close button in the right panel header",
+      "expect": "The right panel closes"
+    },
+    {
+      "expect": "The right panel's X close button is gone and the panel is closed"
+    }
+  ],
   "meta": {
     "area": "right panel",
     "short_name": "edit panel close",

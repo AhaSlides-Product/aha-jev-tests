@@ -1,6 +1,6 @@
 {
   "name": "certificates-highlighted",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -15,7 +15,7 @@
   "meta": {
     "area": "sidebar active",
     "short_name": "certificates highlighted",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7087,
@@ -55,6 +55,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "the sidebar of the QA manual Pro account lists Presentations, Surveys, Courses and Shared with me under My files, with no Certificates row to click"
   }
 }

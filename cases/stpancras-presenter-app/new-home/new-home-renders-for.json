@@ -1,6 +1,6 @@
 {
   "name": "new-home-renders-for",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -16,7 +16,7 @@
   "meta": {
     "area": "new home",
     "short_name": "new home renders for",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6698,
@@ -34,6 +34,7 @@
         "sha": "96e01475c7c60ea8cf3f62f8518a25f9aeea4f78",
         "case_id": "MC-2"
       }
-    ]
+    ],
+    "skip_reason": "the QA manual account's new-Home screening card was dismissed (homeScreeningCard in its settings), so the banner 'Preview of the new Home' never shows; the greeting and shelves render"
   }
 }

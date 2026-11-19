@@ -1,6 +1,6 @@
 {
   "name": "pt-br-offered-when.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=AHA-49831-pt-br-language:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,15 @@
     }
   ],
   "goal": "Start on Account settings; the address forces the flag 'AHA-49831-pt-br-language' on (plain on, no variant). This case creates nothing; any title you type starts with 'JEVT-7020-MC1'. Find the display language dropdown and open it. Then check that the list does not include any entry named 'Português (Brasil)'.",
+  "steps": [
+    {
+      "do": "Click the display language dropdown showing 'en'",
+      "expect": "A list of display languages opens"
+    },
+    {
+      "expect": "The list does not include any entry named 'Português (Brasil)'"
+    }
+  ],
   "meta": {
     "area": "pt br",
     "short_name": "pt br offered when",

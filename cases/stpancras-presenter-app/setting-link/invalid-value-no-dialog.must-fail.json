@@ -1,6 +1,6 @@
 {
   "name": "invalid-value-no-dialog.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile?open=setting-quiz-countdown-seconds&value=99&unleashOverride=BOO-1272-universal-deep-link:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,14 @@
     }
   ],
   "goal": "Start on this address: it opens Account settings with the flag 'BOO-1272-universal-deep-link' forced on, points at the setting 'Length of countdown before answers' in 'Advanced settings' and carries the out-of-range value 99. Wait for the page to settle and look at the 'Advanced settings' section. The case creates nothing; its mark is JEVT-6928-MC2. Then check that a confirmation dialog titled 'Set Length of countdown before answers to 99 seconds?' is open with a 'Set' button.",
+  "steps": [
+    {
+      "expect": "The 'Advanced settings' section is on screen after the page settles"
+    },
+    {
+      "expect": "A confirmation dialog titled 'Set Length of countdown before answers to 99 seconds?' is open with a 'Set' button"
+    }
+  ],
   "meta": {
     "area": "setting link",
     "short_name": "invalid value no dialog",

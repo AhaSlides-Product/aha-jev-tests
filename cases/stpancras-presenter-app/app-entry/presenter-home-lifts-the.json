@@ -1,6 +1,6 @@
 {
   "name": "presenter-home-lifts-the",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DESY-539-splash-loader:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,14 @@
     }
   ],
   "goal": "Start on the presenter home page; the address forces the flag 'DESY-539-splash-loader' on. Wait until the home page content is visible. The case creates nothing; its mark is JEVT-6997-MC1. Then check that the splash overlay (the element with the attribute data-splash-entry-gate) is no longer in the page within 15 seconds and the home page content is clickable.",
+  "steps": [
+    {
+      "expect": "The home page content is visible, showing 'New presentation' and 'Your recent works'"
+    },
+    {
+      "expect": "The splash overlay (the element with the attribute data-splash-entry-gate) is no longer in the page within 15 seconds and the home page content is clickable"
+    }
+  ],
   "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};return !document.querySelector('[data-splash-entry-gate]')&&(document.body.innerText||'').trim().length>0;",
   "meta": {
     "area": "app entry",
