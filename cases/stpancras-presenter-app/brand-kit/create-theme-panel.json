@@ -12,6 +12,23 @@
     }
   ],
   "goal": "Start on the Brand kit page; the address forces the flag 'THEM-122-brand-kit-customise' on. Open the Theme tab if it is not already shown and click 'Create theme'. In the dialog that opens, click the background colour swatch in the right column. Do not save anything. The case creates nothing; its mark is JEVT-7213-MC1. Then check that the dialog 'Create Theme' lists in its right column, from the top, Theme name, Logo, Background image, a background colour, font, text colours and a palette select with a 'Save' button at the bottom, and that the colour picker opened by the swatch is fully expanded.",
+  "steps": [
+    {
+      "do": "Click the 'Themes' tab",
+      "expect": "The Themes tab is shown with a 'Create theme' button"
+    },
+    {
+      "do": "Click 'Create theme'",
+      "expect": "A dialog 'Create Theme' opens with a right column of theme settings"
+    },
+    {
+      "do": "Click the background colour swatch in the right column of the 'Create Theme' dialog",
+      "expect": "A colour picker opens next to the background colour swatch"
+    },
+    {
+      "expect": "The dialog 'Create Theme' lists in its right column, from the top, Theme name, Logo, Background image, a background colour, font, text colours and a palette select with a 'Save' button at the bottom, and the colour picker opened by the swatch is fully expanded"
+    }
+  ],
   "meta": {
     "area": "brand kit",
     "short_name": "create theme panel",
