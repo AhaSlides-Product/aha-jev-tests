@@ -1,0 +1,83 @@
+{
+  "name": "plain-time-greeting",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the QA manual presenter account, signed in, app language English, on the Presenter Home. Start every presentation title you create with 'JEVT-7303-MC1'. Steps: 1. Read the greeting heading at the top of the Home. 2. Reload the page twice and read the heading after each reload. Then check that every heading is a plain greeting that starts with Good morning, Good afternoon, Good evening, Hello or What do you want to create today, followed by the account name, and never reads Rise and shine or Fresh start.",
+  "steps": [
+    {
+      "expect": "The Home shows a greeting heading at the top, followed by the account name"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Presenter Home loads again with a greeting heading at the top followed by the account name"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Presenter Home loads again with a greeting heading at the top followed by the account name"
+    },
+    {
+      "expect": "Every heading is a plain greeting that starts with Good morning, Good afternoon, Good evening, Hello or What do you want to create today, followed by the account name, and never reads Rise and shine or Fresh start"
+    }
+  ],
+  "meta": {
+    "area": "home greeting",
+    "short_name": "plain time greeting",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7303,
+    "sha": "b1d69bb1569ef84073929a5e388ed57d96fc1383",
+    "case_id": "MC-1",
+    "mark": "JEVT-7303-MC1",
+    "priority": "normal",
+    "feature": "Home greeting",
+    "title": "English Home heading reads one of the three plain morning lines at 09:00",
+    "purpose": "Guards that the Home heading is a plain time-of-day greeting with the account name, not a playful line.",
+    "expected": "the heading reads exactly one of Good morning, <name> / Hello, <name> / What do you want to create today, <name>? and never Rise and shine or Fresh start",
+    "history": [
+      {
+        "pr": 7303,
+        "sha": "b1d69bb1569ef84073929a5e388ed57d96fc1383",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home greeting",
+      "title": "English Home heading reads one of the three plain morning lines at 09:00",
+      "preconditions": "Presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7303/, app language English, device clock set to 09:00, Home opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL.",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "On the sandbox Home page, read the greeting heading at the top",
+          "data": null,
+          "expected": "the heading is visible with the account name filled in"
+        },
+        {
+          "action": "Reload the page three times and read the heading after each reload",
+          "data": null,
+          "expected": "each heading is one of the three morning lines"
+        }
+      ],
+      "expected": "the heading reads exactly one of Good morning, <name> / Hello, <name> / What do you want to create today, <name>? and never Rise and shine or Fresh start",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

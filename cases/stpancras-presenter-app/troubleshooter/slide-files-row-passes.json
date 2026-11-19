@@ -12,6 +12,15 @@
     }
   ],
   "goal": "Start on the slide type troubleshooter page. The checks start by themselves: wait a few seconds, then scroll down to the 'Slide type files' row (other rows, such as Browser, do not matter). Do not paste a share link. The case creates nothing; its mark is JEVT-7019-MC1. Then check that the 'Slide type files' row shows Passed and no reason mentioning 'SLIDE_HOST_INTERCEPTED' or 'Something other than AhaSlides answered' is shown.",
+  "steps": [
+    {
+      "do": "Scroll to 'Slide type files'",
+      "expect": "The 'Slide type files' row is in view"
+    },
+    {
+      "expect": "The 'Slide type files' row shows Passed and no reason mentioning 'SLIDE_HOST_INTERCEPTED' or 'Something other than AhaSlides answered' is shown"
+    }
+  ],
   "meta": {
     "area": "troubleshooter",
     "short_name": "slide files row passes",

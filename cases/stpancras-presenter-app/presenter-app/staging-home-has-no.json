@@ -12,6 +12,14 @@
     }
   ],
   "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and carries no homeTrack or homeSegment param. Start on the home page and wait for it to load. The case creates nothing; its mark is JEVT-7138-MC1. Then check that the new Home shows and the text 'Preview of the new Home' is not on the page.",
+  "steps": [
+    {
+      "expect": "The home page has loaded and shows the 'New presentation' button"
+    },
+    {
+      "expect": "The new Home shows and the text 'Preview of the new Home' is not on the page"
+    }
+  ],
   "meta": {
     "area": "presenter app",
     "short_name": "staging home has no",

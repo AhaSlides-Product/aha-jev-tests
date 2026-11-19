@@ -1,6 +1,6 @@
 {
   "name": "merit-list-no-pills.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CORE-75-fair-picker-short-list:off,SLPL-2196-remove-new-badge:off",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,27 @@
     }
   ],
   "goal": "The start URL forces CORE-75-fair-picker-short-list off and SLPL-2196-remove-new-badge off, so release-guide New pills show. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6957-MC1 merit list' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Then check that no slide type card in the picker shows a 'New' pill.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens, showing the presentation name 'My new presentation' in the header"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-6957-MC1 merit list' into the name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-6957-MC1 merit list'"
+    },
+    {
+      "do": "If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'",
+      "expect": "The full-screen slide type picker is open with a 'Search slide types' field and slide type cards"
+    },
+    {
+      "expect": "No slide type card in the picker shows a 'New' pill"
+    }
+  ],
   "assert": "const all = (root) => { const out = [...root.querySelectorAll('*')]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const els = all(document); const picker = els.some((i) => i.tagName === 'INPUT' && (i.placeholder || '').includes('Search slide types') && vis(i)); return picker && !els.some((e) => vis(e) && !e.children.length && e.textContent.trim() === 'New');",
   "meta": {
     "area": "new slide",

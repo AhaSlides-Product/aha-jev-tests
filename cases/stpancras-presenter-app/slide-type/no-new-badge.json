@@ -1,6 +1,6 @@
 {
   "name": "no-new-badge",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-2196-remove-new-badge:on,CORE-75-fair-picker-short-list:off",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,31 @@
     }
   ],
   "goal": "The start URL forces SLPL-2196-remove-new-badge on and CORE-75-fair-picker-short-list off, so only the badge-removal flag can hide the pills. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6955-MC1 no new badge' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Scroll through the For you list of the picker. Then check that no slide type card in the picker shows a 'New' pill.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens for a new presentation named 'My new presentation', possibly with the slide type picker already open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-6955-MC1 no new badge' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-6955-MC1 no new badge'"
+    },
+    {
+      "do": "If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'",
+      "expect": "The full-screen slide type picker is open with a 'Search slide types' field and a For you list of slide type cards"
+    },
+    {
+      "do": "Scroll through the For you list of the picker to the bottom",
+      "expect": "More slide type cards in the For you list come into view"
+    },
+    {
+      "expect": "No slide type card in the picker shows a 'New' pill"
+    }
+  ],
   "assert": "const all = (root) => { const out = [...root.querySelectorAll('*')]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot)); }); return out; }; const vis = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }; const els = all(document); const picker = els.some((i) => i.tagName === 'INPUT' && (i.placeholder || '').includes('Search slide types') && vis(i)); return picker && !els.some((e) => vis(e) && !e.children.length && e.textContent.trim() === 'New');",
   "meta": {
     "area": "slide type",

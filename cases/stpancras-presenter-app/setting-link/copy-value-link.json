@@ -1,6 +1,6 @@
 {
   "name": "copy-value-link",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=BOO-1272-universal-deep-link:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,19 @@
     }
   ],
   "goal": "Start on this Account settings page; the address forces the flag 'BOO-1272-universal-deep-link' on. Scroll to the 'Advanced settings' section and find the row 'Length of countdown before answers'. Open that row's more-actions menu (the three-dots button on the row) and read its entries. The case creates nothing; its mark is JEVT-6928-MC3. Then check that the menu lists an entry that starts with 'Copy link to set' and ends with the row's current value in seconds, for example 'Copy link to set 10 seconds'.",
+  "steps": [
+    {
+      "do": "Scroll to 'Length of countdown before answers'",
+      "expect": "The 'Advanced settings' section shows the row 'Length of countdown before answers' with a value in seconds and a 'More actions' button"
+    },
+    {
+      "do": "Click the 'More actions' button on the 'Length of countdown before answers' row",
+      "expect": "A menu opens listing the row's actions"
+    },
+    {
+      "expect": "the menu lists an entry that starts with 'Copy link to set' and ends with the row's current value in seconds, for example 'Copy link to set 10 seconds'"
+    }
+  ],
   "meta": {
     "area": "setting link",
     "short_name": "copy value link",

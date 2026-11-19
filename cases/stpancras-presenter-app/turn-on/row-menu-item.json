@@ -1,6 +1,6 @@
 {
   "name": "row-menu-item",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=BOO-1272-universal-deep-link:true",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -15,7 +15,7 @@
   "meta": {
     "area": "turn on",
     "short_name": "row menu item",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6925,
@@ -51,6 +51,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "the Advanced settings page of the QA manual Pro account has no 'Rating scale results in separate rows' row to open a menu on"
   }
 }

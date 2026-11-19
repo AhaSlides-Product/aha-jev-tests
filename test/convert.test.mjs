@@ -47,6 +47,13 @@ test("a converted case runs the case's steps under its cleanup mark and wires th
   assert.equal(scenario.tabs.audience.open, "https://audience.dev.ahaslide.com/{join}");
 });
 
+test("object steps (action plus data) read as text in the goal, never [object Object]", () => {
+  const objectSteps = { ...automatable, steps: [{ action: "Open the Home", data: "https://x.test/home", expected: "it loads" }, { action: "Read the list", data: null, expected: "empty" }] };
+  const [{ scenario }] = convertCases([objectSteps], context);
+  assert.match(scenario.goal, /1\. Open the Home \(https:\/\/x\.test\/home\)\. 2\. Read the list\./);
+  assert.doesNotMatch(scenario.goal, /object Object/);
+});
+
 test("convert drafts a TODO purpose right under the title, the same on the case and its must-fail copy", () => {
   const [caseFile, mustFail] = convertCases([automatable], context);
   const keys = Object.keys(caseFile.scenario.meta);

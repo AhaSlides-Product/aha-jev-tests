@@ -1,6 +1,6 @@
 {
   "name": "ai-impact-row-hidden.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-48108-master-agent-ai-usage:on,AITO-31-hide-profile-ai-impact:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,15 @@
     }
   ],
   "goal": "Start on the Home page (this case creates nothing; any title you type starts with 'JEVT-6890-MC1'); the address forces 'AHA-48108-master-agent-ai-usage' on and 'AITO-31-hide-profile-ai-impact' to treatment. Click the avatar button in the header to open the profile dropdown. Then check that the dropdown contains a row mentioning 'AI impact' above 'Log out'.",
+  "steps": [
+    {
+      "do": "Click the avatar button in the header",
+      "expect": "The profile dropdown opens"
+    },
+    {
+      "expect": "The dropdown contains a row mentioning 'AI impact' above 'Log out'"
+    }
+  ],
   "meta": {
     "area": "profile dropdown",
     "short_name": "ai impact row hidden",

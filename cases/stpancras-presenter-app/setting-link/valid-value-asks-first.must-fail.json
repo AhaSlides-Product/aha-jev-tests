@@ -1,6 +1,6 @@
 {
   "name": "valid-value-asks-first.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile?open=setting-quiz-countdown-seconds&value=10&unleashOverride=BOO-1272-universal-deep-link:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,11 @@
     }
   ],
   "goal": "Start on this address: it opens Account settings with the flag 'BOO-1272-universal-deep-link' forced on, points at the setting 'Length of countdown before answers' in 'Advanced settings' and carries the value 10. Wait for the page to settle and read the dialog that opens; do not click anything in it. The case creates nothing; its mark is JEVT-6928-MC1. Then check that a dialog titled 'Turn on Length of countdown before answers?' is open with only a 'Turn on' button.",
+  "steps": [
+    {
+      "expect": "A dialog titled 'Turn on Length of countdown before answers?' is open with only a 'Turn on' button."
+    }
+  ],
   "meta": {
     "area": "setting link",
     "short_name": "valid value asks first",

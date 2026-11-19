@@ -107,9 +107,13 @@ npm run validate
 # 3. Run them on staging (parallelism from jev-tests.config.json, a pooled browser per case run)
 npm run jev -- --pr 5600 --out results
 
-# 4. Clean up what the run created
-MARK=JEVT-5600 "$FLEET_DIR/bin/jev-browser/cleanup-staging.sh" <ISO start time> --delete
+# 4. Clean up what the run created (cases on the QA manual login; repeat until it prints `matched 0`)
+MARK=JEVT-5600 <sync routine hub>/.fleet/routines/rtn_f14428776b2e480f9ad3/scripts/02-cleanup-qa-manual.sh <ISO start time> --delete
 ```
+
+`cleanup-staging.sh` in fleet-dispatcher cleans up with the shared agent cookie, so it only works for cases
+still on `ahaslides-staging`. The QA manual cleanup script lives in the sync routine's hub
+(`fleet-longbien-automation-test`).
 
 `run` takes folders or files (default `cases`) and `--pr <N>` keeps only the cases that PR produced.
 A `--pr` that is not a number, or a selection with no case in it, exits 1 (`run: no cases selected`)
@@ -124,8 +128,9 @@ npm run jev -- --cases-only --out results     # every ready case, no must-fail c
 ```
 
 **Saved steps.** A case runs with an Opus plan of its goal on every run unless it has saved `steps`;
-then the planner is skipped (see CONVENTIONS.md, Saved steps). After a full run, save the plans of
-the pairs that passed:
+then the planner is skipped (see CONVENTIONS.md, Saved steps). The sync routine saves the steps of
+a new case on its first green run and reruns the pair once with them. To save them by hand after a
+full run, for the pairs that passed:
 
 ```bash
 npm run save-steps -- results    # writes `steps` into each passed case and its must-fail copy
@@ -197,10 +202,12 @@ MC-2 stays in the repo as `skipped` with that reason, so it is not silently drop
 
 ## Known gaps
 
-- **Two logins.** `ahaslides-staging` is the shared agent account on the Free plan, a session cookie from SSM
-  (revoked on 16 Nov 2026: every case on it lands on Log in until it is refreshed). `ahaslides-staging-qa-manual`
-  is the QA manual account on Pro, an email and password login (`JEV_QA_MANUAL_EMAIL`/`_PASSWORD`); a case that
-  needs a paid feature uses it. Cases on it are cleaned up with that account's token, not the agent cookie.
+- **Two logins.** `ahaslides-staging-qa-manual` is the default: the QA manual account on Pro, an email and
+  password login (`JEV_QA_MANUAL_EMAIL`/`_PASSWORD`, in the channel vault). `ahaslides-staging` is the shared
+  agent account on the Free plan, a session cookie from SSM (revoked on 16 Nov 2026: every case on it lands on
+  Log in until it is refreshed); only a case that needs the Free plan stays on it. A check that needs
+  something the QA account lacks (a Free-only screen, a setting row it does not have) stays `skipped` with
+  the reason.
 - **No teardown.** A case that changes an account-wide setting leaves it changed; restore it after the
   run (see CONVENTIONS.md, Shared account state).
 - **First run on a new box.** `fleet-jev-browser.sh` installs its node modules on first use; several

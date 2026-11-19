@@ -1,6 +1,6 @@
 {
   "name": "pick-for-me-inside.must-fail",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-291-generate-one-slide-cta:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,27 @@
     }
   ],
   "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6881-MC1 Pick for me' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open yet, click 'New slide' to open it. Then check that the action is labelled 'Surprise me' and sits outside the 'Search slide types' field, beside it.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-6881-MC1 Pick for me' into the name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-6881-MC1 Pick for me'"
+    },
+    {
+      "do": "If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'",
+      "expect": "The full-screen slide type picker is open with a 'Search slide types' field"
+    },
+    {
+      "expect": "The action is labelled 'Surprise me' and sits outside the 'Search slide types' field, beside it"
+    }
+  ],
   "meta": {
     "area": "pick for",
     "short_name": "pick for me inside",

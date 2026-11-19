@@ -1,6 +1,6 @@
 {
   "name": "live-tips-shelf-on",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-12-community-tips-feed:on",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,19 @@
     }
   ],
   "goal": "The start URL forces PRHO-12-community-tips-feed on. Start on the home page and scroll down through the shelves. Then check that a shelf headed 'AhaSlides community' is visible with a 'Read more posts' link and at least one card showing a like count. Any title you create starts with 'JEVT-7097-MC1'.",
+  "steps": [
+    {
+      "do": "Scroll to 'AhaSlides community'",
+      "expect": "A shelf headed 'AhaSlides community' is visible with a 'Read more posts' link"
+    },
+    {
+      "do": "Scroll to 'Turn your quiz into a race with Bubble Rush'",
+      "expect": "Community post cards by 'The AhaSlides Team' are visible, each showing like and comment counts"
+    },
+    {
+      "expect": "A shelf headed 'AhaSlides community' is visible with a 'Read more posts' link and at least one card showing a like count"
+    }
+  ],
   "meta": {
     "area": "home community",
     "short_name": "live tips shelf on",
