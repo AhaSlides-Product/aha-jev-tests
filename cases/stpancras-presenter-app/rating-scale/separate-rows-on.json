@@ -1,6 +1,6 @@
 {
   "name": "separate-rows-on",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/user-profile",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -15,7 +15,7 @@
   "meta": {
     "area": "rating scale",
     "short_name": "separate rows on",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6800,
@@ -57,7 +57,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "the Advanced settings page of the QA manual Pro account has no 'Rating scale results in separate rows' row (the Presenting group lists other switches), so the step to scroll to it fails"
   },
   "assert": "const all = (root, sel) => { const out = [...root.querySelectorAll(sel)]; root.querySelectorAll('*').forEach((e) => { if (e.shadowRoot) out.push(...all(e.shadowRoot, sel)); }); return out; }; const blocks = all(document, '[data-testid=scale-statement-rows]').filter((b) => b.getBoundingClientRect().width > 300); const labels = (b) => [...b.querySelectorAll('[data-testid=scale-statement-row]')].map((r) => r.textContent.trim()); return blocks.some((b) => { const l = labels(b); return l.length === 3 && ['Content', 'Pace', 'Speaker'].every((s) => l.includes(s)) && [...b.querySelectorAll('[data-testid=scale-statement-row] canvas')].length === 3; });"
 }

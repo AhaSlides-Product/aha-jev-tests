@@ -1,6 +1,6 @@
 {
   "name": "search-filters-more",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-737-workspace-menu:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,23 @@
     }
   ],
   "goal": "Start on the presenter home page; the address forces the flag 'RPRT-737-workspace-menu' to its treatment arm. In the left sidebar open the 'More' menu, click its 'Search' box and type 'zzzz'. The case creates nothing; its mark is JEVT-6998-MC1. Then check that the More menu shows the message 'No results found' and lists no menu items.",
+  "steps": [
+    {
+      "do": "Click 'More' in the left sidebar",
+      "expect": "The More menu opens and shows a 'Search' box with a list of menu items"
+    },
+    {
+      "do": "Click the 'Search' box in the More menu",
+      "expect": "The 'Search' box is focused"
+    },
+    {
+      "do": "Type 'zzzz' into the 'Search' box",
+      "expect": "The 'Search' box shows 'zzzz'"
+    },
+    {
+      "expect": "The More menu shows the message 'No results found' and lists no menu items"
+    }
+  ],
   "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const e=all(document,'[data-testid=\"sidebar-workspace-more-empty\"]');return e.length>0&&/No results found/.test(txt(e[0]));",
   "meta": {
     "area": "more menu",

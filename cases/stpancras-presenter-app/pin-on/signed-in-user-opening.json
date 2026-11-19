@@ -1,6 +1,6 @@
 {
   "name": "signed-in-user-opening",
-  "auth": "ahaslides-staging",
+  "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=pin-on-image-quiz&deepLinkSource=test-pin-on-image-quiz&unleashOverride=slideTypeMarketGen4-Pin-On-Image-Quiz:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
@@ -12,6 +12,11 @@
     }
   ],
   "goal": "Start on this create-blank address; it creates one blank deck and the address forces the flag 'slideTypeMarketGen4-Pin-On-Image-Quiz' to treatment. If a title is asked for, type one starting with 'JEVT-6541-MC1'. Wait for the editor to open. Then check that the editor shows slide 1 as a Pin on Image Quiz slide and no slide-type picker popup is displayed.",
+  "steps": [
+    {
+      "expect": "the editor shows slide 1 as a Pin on Image Quiz slide and no slide-type picker popup is displayed"
+    }
+  ],
   "meta": {
     "area": "pin on",
     "short_name": "signed in user opening",
