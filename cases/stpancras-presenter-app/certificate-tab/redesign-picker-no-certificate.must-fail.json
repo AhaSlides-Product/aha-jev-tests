@@ -1,0 +1,97 @@
+{
+  "name": "redesign-picker-no-certificate.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49775-certificate-redesign to treatment and AHA-49363-live-certificates on. Start on the home page, click 'New presentation', then click the presentation name in the editor header, type 'JEVT-7313-MC2 certificate' and press Enter. Open 'Settings', open its 'Certificate' tab and open the certificate picker. Then check that the picker lists 'Gold award' and 'Platinum award' and no 'No certificate' option and the Certificate tab shows an on/off switch.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with the presentation name shown in the header"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes an editable text field"
+    },
+    {
+      "do": "Type 'JEVT-7313-MC2 certificate' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7313-MC2 certificate'"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The Settings panel opens showing its tabs, including 'Certificate'"
+    },
+    {
+      "do": "Click the 'Certificate' tab",
+      "expect": "The Certificate tab content is shown with a certificate picker"
+    },
+    {
+      "do": "Click the certificate picker",
+      "expect": "The certificate picker opens showing a list of certificate options"
+    },
+    {
+      "expect": "The picker lists 'Gold award' and 'Platinum award' and no 'No certificate' option and the Certificate tab shows an on/off switch"
+    }
+  ],
+  "meta": {
+    "area": "certificate tab",
+    "short_name": "redesign picker no certificate",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7313,
+    "sha": "4090101a65bfcaee8a96f9965f8efac1e9d7a125",
+    "case_id": "MC-2",
+    "mark": "JEVT-7313-MC2",
+    "priority": "normal",
+    "feature": "Certificate tab, redesign arm",
+    "title": "Redesign picker: No certificate",
+    "purpose": "Guards that the redesigned Certificate tab replaces the on/off switch with a picker whose first option is No certificate.",
+    "expected": "Picker lists No certificate, Standard and the Team certificates; no on/off switch shown",
+    "history": [
+      {
+        "pr": 7313,
+        "sha": "4090101a65bfcaee8a96f9965f8efac1e9d7a125",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Certificate tab, redesign arm",
+      "title": "Redesign picker: No certificate",
+      "preconditions": "Team presentation, Pro plan, URL with ?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on",
+      "steps": [
+        {
+          "action": "Open Settings, then the Certificate tab",
+          "data": null,
+          "expected": "The picker shows"
+        },
+        {
+          "action": "Pick a Team certificate in the picker",
+          "data": null,
+          "expected": "The summary and thumbnail show"
+        },
+        {
+          "action": "Pick No certificate in the picker",
+          "data": null,
+          "expected": "The summary hides"
+        }
+      ],
+      "expected": "Picker lists No certificate, Standard and the Team certificates; no on/off switch shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

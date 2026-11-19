@@ -1,0 +1,78 @@
+{
+  "name": "workspace-return-path",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account with the flag 'PLCO-39-present-exit-workspace-return' on and one deck titled 'JEVT-7274-MC1 return path' in My Files. Open the deck from its My Files row, click 'Present', right-click the slide area and choose 'Stop presenting', then click the editor Back arrow. Then check that the page lands on My Files and not on /apps/presentations.",
+  "meta": {
+    "area": "present exit",
+    "short_name": "workspace return path",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7274,
+    "sha": "56eb03077502a22d321a1d33bc6630498cc0c666",
+    "case_id": "MC-1",
+    "mark": "JEVT-7274-MC1",
+    "priority": "critical",
+    "feature": "Present-exit navigation",
+    "title": "Stop presenting keeps the My Files return path",
+    "purpose": "Guards against Stop presenting dropping the My Files return path so the editor Back arrow lands on the legacy presentations page.",
+    "expected": "Lands on My Files, not on /apps/presentations; URL after Stop presenting still holds from=workspace and fromPath",
+    "history": [
+      {
+        "pr": 7274,
+        "sha": "56eb03077502a22d321a1d33bc6630498cc0c666",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present-exit navigation",
+      "title": "Stop presenting keeps the My Files return path",
+      "preconditions": "Flag `PLCO-39-present-exit-workspace-return` ON for the account (on in development, off in production). Presenter account with the workspace My Files menu enabled, one saved deck in My Files. Use the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7274/",
+      "guards": "src/components/presentations/ContextMenu.vue: stopPresenting must spread presentExitQuery (flag-gated withFromQuery) so from=workspace and fromPath survive the route replace",
+      "risk_kind": "logic",
+      "flag": "PLCO-39-present-exit-workspace-return",
+      "beyond_unit": "Real route replace plus the editor Back action resolving to My Files across the embedded workspace app",
+      "steps": [
+        {
+          "action": "My Files: open the deck from its row",
+          "data": null,
+          "expected": "Editor opens, URL contains from=workspace"
+        },
+        {
+          "action": "Editor header: click Present",
+          "data": null,
+          "expected": "Presenting mode starts"
+        },
+        {
+          "action": "Right-click the slide area, choose Stop presenting",
+          "data": null,
+          "expected": "Editor shows, URL still contains from=workspace and fromPath"
+        },
+        {
+          "action": "Click the editor Back arrow",
+          "data": null,
+          "expected": "My Files opens at /apps/addons/aha-workspace, not /apps/presentations"
+        }
+      ],
+      "expected": "Lands on My Files, not on /apps/presentations; URL after Stop presenting still holds from=workspace and fromPath",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The My Files workspace menu is not reachable on staging for the agent accounts, so the from=workspace return path cannot be started"
+  }
+}

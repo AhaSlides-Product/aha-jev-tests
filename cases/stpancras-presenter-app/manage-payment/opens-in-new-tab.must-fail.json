@@ -1,0 +1,40 @@
+{
+  "name": "opens-in-new-tab.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page signed in as a Pro account with an active subscription. Click the avatar menu in the top right, then click 'My Plan'. Click 'Manage payment' once and wait 5 seconds. The case creates nothing; its mark is JEVT-7289-MC1. Then check that the original tab was replaced by a Stripe billing page and no longer shows My Plan.",
+  "meta": {
+    "area": "manage payment",
+    "short_name": "opens in new tab",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7289,
+    "sha": "96c8ac8f338f22dc250fc6fd6fc0d006e73f991d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7289-MC1",
+    "priority": "critical",
+    "feature": "Manage payment on My Plan",
+    "title": "Clicking Manage payment on My Plan opens the Stripe portal in a new tab and leaves My Plan open",
+    "purpose": "Guards that Manage payment opens the Stripe portal in a new tab, so the user keeps My Plan open in the first tab.",
+    "expected": "a new tab on https://billing.stripe.com/ opens and the first tab stays on the My Plan page",
+    "history": [
+      {
+        "pr": 7289,
+        "sha": "96c8ac8f338f22dc250fc6fd6fc0d006e73f991d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "First staging run fail at step: Click 'Manage payment'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "return /(^|\\.)stripe\\.com$/.test(location.hostname);"
+}

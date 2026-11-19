@@ -1,0 +1,52 @@
+{
+  "name": "segment-picker-url.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and carries an empty homeSegment parameter, so the 'Preview of the new Home' box is open. The case creates nothing; its mark is JEVT-7269-MC1. Click the list labelled 'homeSegment', then click the option 'champion_indie_trainer'. Then check that the address contains no homeSegment=champion_indie_trainer and the list still shows nothing picked.",
+  "steps": [
+    {
+      "do": "Click the list labelled 'homeSegment'",
+      "expect": "The 'homeSegment' list opens and shows the option 'champion_indie_trainer'"
+    },
+    {
+      "do": "Click the option 'champion_indie_trainer'",
+      "expect": "The 'homeSegment' list shows 'champion_indie_trainer' as selected"
+    },
+    {
+      "expect": "The address contains no homeSegment=champion_indie_trainer and the list still shows nothing picked"
+    }
+  ],
+  "meta": {
+    "area": "home preview",
+    "short_name": "segment picker url",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7269,
+    "sha": "e322f5436d1dc7553b4d7828ccf346111cedb41c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7269-MC1",
+    "priority": "normal",
+    "feature": "Presenter Home preview box",
+    "title": "Picking champion_indie_trainer in the homeSegment list shows that segment and writes ?homeSegment=champion_indie_trainer into the URL",
+    "purpose": "Guards against the Home preview segment picker not writing the chosen segment into the address, which breaks shareable preview links.",
+    "expected": "The list shows 8 options; after picking champion_indie_trainer the URL reads ?homeSegment=champion_indie_trainer and the list still reads champion_indie_trainer after a refresh",
+    "history": [
+      {
+        "pr": 7269,
+        "sha": "e322f5436d1dc7553b4d7828ccf346111cedb41c",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return !location.search.includes('homeSegment=champion_indie_trainer');"
+}

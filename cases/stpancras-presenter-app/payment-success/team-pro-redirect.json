@@ -1,0 +1,58 @@
+{
+  "name": "team-pro-redirect",
+  "meta": {
+    "area": "payment success",
+    "short_name": "team pro redirect",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7286,
+    "sha": "3308c81710d6911b8869351aa6795040066a2aeb",
+    "case_id": "MC-1",
+    "mark": "JEVT-7286-MC1",
+    "priority": "critical",
+    "feature": "Payment success page",
+    "title": "Buying Team Pro with the flag on moves the buyer from the success page to Team members",
+    "purpose": "Guards that a Team Pro buyer lands on Team members after the success page when the flag is on.",
+    "expected": "the address bar ends on /apps/team/members and the Team members list is visible without any click",
+    "history": [
+      {
+        "pr": 7286,
+        "sha": "3308c81710d6911b8869351aa6795040066a2aeb",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Requires completing a hosted Stripe checkout",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Payment success page",
+      "title": "Buying Team Pro with the flag on moves the buyer from the success page to Team members",
+      "preconditions": "Staging presenter app, Stripe test mode. A presenter account with no paid plan, with the Unleash flag LAEX-184-team-pro-self-serve-sso enabled for that user through Unleash targeting (backend flag, evaluated by general-api, so no query override). general-api PR 3515 deployed to staging.",
+      "guards": "src/pages/billing/lib/nextStep.js: redirect to /apps/team/members only when next=team-members and the plan check confirmed a paid plan",
+      "risk_kind": "main-path",
+      "flag": "LAEX-184-team-pro-self-serve-sso",
+      "beyond_unit": "the real Stripe return URL, the plan check against the backend and the router.replace landing in a browser",
+      "steps": [
+        {
+          "action": "On the staging presenter app, open My Plan and click Upgrade on the Team Pro plan",
+          "data": null,
+          "expected": "the browser lands on checkout.stripe.com showing Team Pro"
+        },
+        {
+          "action": "Pay with the Stripe test card",
+          "data": "4242 4242 4242 4242, any future date, any CVC",
+          "expected": "Stripe redirects back to the AhaSlides success page"
+        }
+      ],
+      "expected": "the address bar ends on /apps/team/members and the Team members list is visible without any click",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires completing a hosted Stripe checkout"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

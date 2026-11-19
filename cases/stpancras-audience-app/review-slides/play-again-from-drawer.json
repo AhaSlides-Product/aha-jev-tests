@@ -1,0 +1,70 @@
+{
+  "name": "play-again-from-drawer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49953-audience-end-actions:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49953-audience-end-actions:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1253-MC2 drawer' then Enter. Add 2 'Pick Answer' slides, turn 'Audience pacing' on and 'Retake' on. Click 'Present', join the audience tab, move to the last slide, tap 'Wrap up' and tap 'Play again' in the drawer footer. Then check that the drawer is gone and the audience is back on the first slide.",
+  "meta": {
+    "area": "review slides",
+    "short_name": "play again from drawer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1253,
+    "sha": "bc8a6023c726b9df6c348f57648d554a7c8029be",
+    "case_id": "MC-2",
+    "mark": "JEVT-1253-MC2",
+    "priority": "critical",
+    "feature": "Review slides / Play again buttons",
+    "title": "Play again from the drawer footer",
+    "purpose": "Guards that Play again in the end drawer footer closes the drawer and restarts the self-paced deck on its first slide.",
+    "expected": "the drawer is gone and the audience is back on the first slide",
+    "history": [
+      {
+        "pr": 1253,
+        "sha": "bc8a6023c726b9df6c348f57648d554a7c8029be",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Review slides / Play again buttons",
+      "title": "Play again from the drawer footer",
+      "preconditions": "Flag AHA-49953-audience-end-actions=on for the audience user (on in staging); a presentation with Play again enabled, at its last slide; self-paced presentation",
+      "guards": "src/components/end-actions/EndActionsPopup.vue: footer Play again @click emits play-again",
+      "risk_kind": "state",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "the drawer footer slot rendering a clickable button that restarts the real session",
+      "steps": [
+        {
+          "action": "Tap Wrap up",
+          "data": null,
+          "expected": "the drawer opens with a Play again button in its footer"
+        },
+        {
+          "action": "Tap Play again in the drawer footer",
+          "data": null,
+          "expected": "the drawer closes"
+        }
+      ],
+      "expected": "the drawer is gone and the audience is back on the first slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a self-paced deck played to its last slide with Play again enabled, beyond the driver 25 action cap"
+  }
+}

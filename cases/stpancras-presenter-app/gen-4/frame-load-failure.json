@@ -1,0 +1,69 @@
+{
+  "name": "frame-load-failure",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging, a presentation with one Gen 4 slide; open the editor URL with ?unleashOverride=AHA-49657-settings-frame-load-status:on; in browser devtools Network, block assets-cdn-public.ahaslides.com/aha-slide-plugin/* before selecting the slide. Start every presentation title you create with 'JEVT-7281-MC1'. Steps: 1. In the editor, select the Gen 4 slide so the Content panel opens. 2. Wait 20 seconds with the tab visible. 3. Unblock the CDN in devtools Network, then click Try again. Then check that after 20 s of visible time the Content panel shows \"This slide could not load.\" with a Try again button instead of an empty panel; Try again with the CDN unblocked loads the settings form and hides the alert.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "frame load failure",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7281,
+    "sha": "2808f45ed2a787cdba93267ca881eaa5b6a5559a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7281-MC1",
+    "priority": "normal",
+    "feature": "Gen 4 slide settings (Content panel)",
+    "title": "Content panel shows \"This slide could not load.\" with Try again when the settings frame never loads, flag on",
+    "purpose": "Guards that the Content panel tells the presenter when a Gen 4 slide settings frame never loads and offers Try again.",
+    "expected": "After 20 s of visible time the Content panel shows \"This slide could not load.\" with a Try again button instead of an empty panel; Try again with the CDN unblocked loads the settings form and hides the alert",
+    "history": [
+      {
+        "pr": 7281,
+        "sha": "2808f45ed2a787cdba93267ca881eaa5b6a5559a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Gen 4 slide settings (Content panel)",
+      "title": "Content panel shows \"This slide could not load.\" with Try again when the settings frame never loads, flag on",
+      "preconditions": "A Pro presenter account on staging, a presentation with one Gen 4 slide; open the editor URL with ?unleashOverride=AHA-49657-settings-frame-load-status:on; in browser devtools Network, block assets-cdn-public.ahaslides.com/aha-slide-plugin/* before selecting the slide",
+      "steps": [
+        {
+          "action": "In the editor, select the Gen 4 slide so the Content panel opens",
+          "data": null,
+          "expected": "The panel starts loading the settings frame"
+        },
+        {
+          "action": "Wait 20 seconds with the tab visible",
+          "data": null,
+          "expected": "An error alert reading \"This slide could not load.\" with a Try again button appears in the Content panel"
+        },
+        {
+          "action": "Unblock the CDN in devtools Network, then click Try again",
+          "data": null,
+          "expected": "The settings form renders and the alert disappears"
+        }
+      ],
+      "expected": "After 20 s of visible time the Content panel shows \"This slide could not load.\" with a Try again button instead of an empty panel; Try again with the CDN unblocked loads the settings form and hides the alert",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the slide plugin CDN blocked in devtools Network, which the driver cannot do"
+  }
+}

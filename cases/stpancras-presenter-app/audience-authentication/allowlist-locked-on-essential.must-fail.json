@@ -1,0 +1,41 @@
+{
+  "name": "allowlist-locked-on-essential.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-776-participant-allowlist-pro-only:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7329-MC1 allowlist' then Enter. Open the presentation settings tab 'Audience authentication' and look at the 'Only allow specific email domains' checkbox. Then check that the checkbox can be ticked and an add-domain row is shown.",
+  "meta": {
+    "area": "audience authentication",
+    "short_name": "allowlist locked on essential",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7329,
+    "sha": "f21af9b487a9ba9594b8b026c15d0055f8aeee9d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7329-MC1",
+    "priority": "normal",
+    "feature": "Audience authentication settings (participant email-domain allowlist)",
+    "title": "Flag on: allowlist locked without the plan benefit",
+    "purpose": "Guards that the participant email-domain allowlist is locked behind an upgrade badge on plans without the benefit.",
+    "expected": "No add-domain row is shown and the checkbox cannot be ticked; with the flag off (no override) the row behaves as today.",
+    "history": [
+      {
+        "pr": 7329,
+        "sha": "f21af9b487a9ba9594b8b026c15d0055f8aeee9d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs an Essential plan account; the QA manual account is Pro yearly"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "header-search-lists",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: desktop PowerPoint with the AhaSlides add-in open and signed in, the flag 'PWRP-45-ppt-addin-legacy-search' on. Any title you create starts with 'JEVT-7275-MC1'. Click the header search box showing 'Search presentations..' and type deck. Then check that results with 'Select presentation' buttons appear within 10 seconds and the loader overlay is gone.",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "header search lists",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7275,
+    "sha": "a6bd2ecd48cd092ff901cdf73f04f8a092835a9e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7275-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in search",
+    "title": "Add-in header search lists presentations instead of hanging",
+    "purpose": "Guards against the PowerPoint add-in header search showing a loader forever instead of the list of presentations.",
+    "expected": "The search box placeholder reads \"Search presentations..\" and the results render within 10 s with \"Select presentation\" buttons; the loader overlay is gone",
+    "history": [
+      {
+        "pr": 7275,
+        "sha": "a6bd2ecd48cd092ff901cdf73f04f8a092835a9e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in search",
+      "title": "Add-in header search lists presentations instead of hanging",
+      "preconditions": "Windows or Mac desktop PowerPoint, AhaSlides add-in open and signed in on an account in the AHA-48595-unified-file-search treatment; PWRP-45-ppt-addin-legacy-search enabled in Unleash for that account (no URL override in the add-in)",
+      "guards": "src/components-v2/template/TemplateSearch.vue: isUnifiedSearch returns false in the add-in when PWRP-45-ppt-addin-legacy-search is on",
+      "risk_kind": "main-path",
+      "flag": "PWRP-45-ppt-addin-legacy-search",
+      "beyond_unit": "the real Office WebView: the unit test mocks the router, so only the add-in host proves the loader no longer hangs and results render",
+      "steps": [
+        {
+          "action": "In the add-in header, click the search box showing \"Search presentations..\" and type deck",
+          "data": "deck",
+          "expected": "no loader overlay remains"
+        },
+        {
+          "action": "Wait up to 10 s and read the list",
+          "data": null,
+          "expected": "only presentations whose names contain deck, each with a \"Select presentation\" button"
+        }
+      ],
+      "expected": "The search box placeholder reads \"Search presentations..\" and the results render within 10 s with \"Select presentation\" buttons; the loader overlay is gone",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Requires PowerPoint desktop; the fleet has no Office host"
+  }
+}

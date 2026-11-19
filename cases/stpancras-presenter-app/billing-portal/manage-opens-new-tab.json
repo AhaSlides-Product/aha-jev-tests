@@ -1,0 +1,56 @@
+{
+  "name": "manage-opens-new-tab",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1498-billing-only-portal:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "goal": "Start on the home page (this run creates no presentation; its mark is JEVT-7285-MC1). Open the account menu in the top-right corner and click 'Billing', then click 'Manage' on the plan card. Then check that a new browser tab opens on billing.stripe.com while the original tab stays on the AhaSlides Billing page.",
+  "meta": {
+    "area": "billing portal",
+    "short_name": "manage opens new tab",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7285,
+    "sha": "b103e62e7f1890bf04837dc559b6dfe479c49a46",
+    "case_id": "MC-1",
+    "mark": "JEVT-7285-MC1",
+    "priority": "normal",
+    "feature": "Billing portal link",
+    "title": "Flag on: Billing link opens the portal in a new tab",
+    "purpose": "Guards that the Billing Manage button opens the Stripe portal in a new tab and leaves the AhaSlides tab in place.",
+    "expected": "The Stripe portal loads in the new tab; the original tab stays on AhaSlides",
+    "history": [
+      {
+        "pr": 7285,
+        "sha": "b103e62e7f1890bf04837dc559b6dfe479c49a46",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Billing portal link",
+      "title": "Flag on: Billing link opens the portal in a new tab",
+      "preconditions": "Paid user with a Stripe subscription; flag BOO-1498-billing-only-portal on via ?unleashOverride=BOO-1498-billing-only-portal:treatment on the page URL",
+      "guards": "src/vuex/actions/pricing.js: runFlagged branch opens the portal in a new tab",
+      "risk_kind": "logic",
+      "flag": "BOO-1498-billing-only-portal",
+      "beyond_unit": "Real popup blocking and tab handling in a browser",
+      "steps": [
+        {
+          "action": "Open the Billing page and click Manage on the plan card",
+          "data": null,
+          "expected": "A new tab opens and loads the Stripe portal"
+        }
+      ],
+      "expected": "The Stripe portal loads in the new tab; the original tab stays on AhaSlides",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run no-verdict; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  }
+}

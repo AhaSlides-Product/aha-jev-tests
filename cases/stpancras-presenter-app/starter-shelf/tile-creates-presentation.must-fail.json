@@ -1,0 +1,60 @@
+{
+  "name": "tile-creates-presentation.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment. Scroll to the section 'Start your next session' and click its first tile. When the editor opens, rename the new presentation to 'JEVT-7298-MC2 starter tile'. Then check that the page is still the presenter home with no editor opened.",
+  "steps": [
+    {
+      "do": "Scroll to 'Start your next session'",
+      "expect": "The 'Start your next session' section is visible with tiles starting with 'Open Ended'"
+    },
+    {
+      "do": "Click the first tile 'Open Ended' in the 'Start your next session' section",
+      "expect": "The presentation editor opens with a new presentation"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The presentation title becomes editable"
+    },
+    {
+      "do": "Replace the title with 'JEVT-7298-MC2 starter tile' and press Enter",
+      "expect": "The presentation title shows 'JEVT-7298-MC2 starter tile'"
+    },
+    {
+      "expect": "The page is still the presenter home with no editor opened"
+    }
+  ],
+  "meta": {
+    "area": "starter shelf",
+    "short_name": "tile creates presentation",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7298,
+    "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+    "case_id": "MC-2",
+    "mark": "JEVT-7298-MC2",
+    "priority": "normal",
+    "feature": "Starter slide types shelf",
+    "title": "Clicking a starter tile creates a presentation holding that slide type",
+    "purpose": "Guards against a Start your next session tile failing to open the editor with a new presentation.",
+    "expected": "The editor opens with a new presentation holding one slide of the clicked tile's slide type",
+    "history": [
+      {
+        "pr": 7298,
+        "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "return location.pathname.indexOf('/apps/home')===0;"
+}

@@ -1,0 +1,41 @@
+{
+  "name": "own-idea-edit-delete.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1248-MC1 ideas' then Enter. Give its first slide the type 'Idea Board' with the title 'JEVT-1248-MC1 Ideas'. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the audience tab open the 'Write response' tab, type 'Red idea' in the response box and click 'Submit'. Then edit that idea, change its text to 'Blue idea' and save it, and open the 'Submitted' tab. Then check that the 'Submitted' tab lists 'Green idea' and does not list 'Blue idea'.",
+  "meta": {
+    "area": "idea board",
+    "short_name": "own idea edit delete",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1248,
+    "sha": "42be202a2cf2a6a85509fbf5e67e71ab69bb90bb",
+    "case_id": "MC-1",
+    "mark": "JEVT-1248-MC1",
+    "priority": "critical",
+    "feature": "Idea Board (audience): list, edit and delete my submissions",
+    "title": "Audience Idea Board lists, edits and deletes own idea through the participant routes",
+    "purpose": "Guards that an audience member can still list and edit their own Idea Board idea after the plugin calls moved to the participant routes.",
+    "expected": "No request to a bare /api/submissions URL is sent from the audience page; the list, PATCH and DELETE calls return 200, the Submitted tab shows Blue idea after the edit and nothing after the delete",
+    "history": [
+      {
+        "pr": 1248,
+        "sha": "42be202a2cf2a6a85509fbf5e67e71ab69bb90bb",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "First staging run fail at step: Click edit on the idea 'Red idea'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  }
+}

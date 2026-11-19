@@ -1,0 +1,40 @@
+{
+  "name": "articles-sidebar-link.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=NAWO-33-library-platform:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag 'NAWO-33-library-platform' to treatment. Start on the Home page and look at the left sidebar; if its 'My Files' group is collapsed, click 'My Files' to expand it. Do not click any file row. The case creates nothing; its mark is JEVT-7326-MC1. Then check that the My Files group has no 'Articles' row.",
+  "meta": {
+    "area": "my files",
+    "short_name": "articles sidebar link",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7326,
+    "sha": "9197e506b937c6e9e8e02342495eb33ed1b6215b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7326-MC1",
+    "priority": "critical",
+    "feature": "My Files sidebar",
+    "title": "Clicking Articles under My Files opens the aha-articles list page",
+    "purpose": "Guards that the Articles entry appears under My Files in the sidebar and links to the aha-articles list when its flag is on.",
+    "expected": "Articles appears after Courses and clicking it lands on /articles/ showing the aha-articles list page",
+    "history": [
+      {
+        "pr": 7326,
+        "sha": "9197e506b937c6e9e8e02342495eb33ed1b6215b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "First staging run fail at step: The My Files group lists an 'Articles' row whose link points to /articles/; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const a=all(document).find((e)=>e.getAttribute&&e.getAttribute('data-testid')==='sidebar-my-files-articles-link');return !a;"
+}

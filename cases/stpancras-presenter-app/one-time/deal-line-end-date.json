@@ -1,0 +1,78 @@
+{
+  "name": "deal-line-end-date",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7250/ with Unleash override DABM-117-new-home-and-screening:treatment (append ?unleashOverride=DABM-117-new-home-and-screening:treatment to the Home URL), and a super promo booked in the home layout whose CTA opens the one-time plans (CTA label 'Get the 24-hour pass'), current date before 1 December 2026 UTC. Start every presentation title you create with 'JEVT-7250-MC1'. Steps: 1. On the sandbox Home page (with the override above) find the super promo banner. 2. Click the Get the 24-hour pass button. 3. Read the deal line above the plan cards. 4. Read the Days / Hours / Minutes / Seconds countdown. Then check that the deal line reads '40% off every plan. Ends 1 December 2026.' and the countdown targets 1 December 2026 23:59:59 UTC.",
+  "meta": {
+    "area": "one time",
+    "short_name": "deal line end date",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7250,
+    "sha": "23bee252fbed3f98b5daae18190d0ea191c76a2e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7250-MC1",
+    "priority": "critical",
+    "feature": "One-time pass pop-up offer window",
+    "title": "The Choose a plan pop-up deal line reads 'Ends 1 December 2026' and the countdown counts down to that date",
+    "purpose": "Guards that the Choose a plan pop-up deal line and countdown use the 1 December 2026 end date.",
+    "expected": "The deal line reads '40% off every plan. Ends 1 December 2026.' and the countdown targets 1 December 2026 23:59:59 UTC.",
+    "history": [
+      {
+        "pr": 7250,
+        "sha": "23bee252fbed3f98b5daae18190d0ea191c76a2e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time pass pop-up offer window",
+      "title": "The Choose a plan pop-up deal line reads 'Ends 1 December 2026' and the countdown counts down to that date",
+      "preconditions": "A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7250/ with Unleash override DABM-117-new-home-and-screening:treatment (append ?unleashOverride=DABM-117-new-home-and-screening:treatment to the Home URL), and a super promo booked in the home layout whose CTA opens the one-time plans (CTA label 'Get the 24-hour pass'), current date before 1 December 2026 UTC.",
+      "guards": "src/features/one-time-pass-cta/model/offerWindow.js: OFFER_ENDS_AT_MS moved from 2026-12-06 to 2026-12-01T23:59:59Z",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real UTC date formatting and live countdown in a browser timezone other than UTC",
+      "steps": [
+        {
+          "action": "On the sandbox Home page (with the override above) find the super promo banner",
+          "data": null,
+          "expected": "the banner shows a CTA button labelled Get the 24-hour pass"
+        },
+        {
+          "action": "Click the Get the 24-hour pass button",
+          "data": null,
+          "expected": "the Choose a plan pop-up opens"
+        },
+        {
+          "action": "Read the deal line above the plan cards",
+          "data": null,
+          "expected": "the line reads '40% off every plan. Ends 1 December 2026.'"
+        },
+        {
+          "action": "Read the Days / Hours / Minutes / Seconds countdown",
+          "data": null,
+          "expected": "Days equals the whole days left until 1 December 2026 23:59:59 UTC, not until 6 December"
+        }
+      ],
+      "expected": "The deal line reads '40% off every plan. Ends 1 December 2026.' and the countdown targets 1 December 2026 23:59:59 UTC.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account and a booked super promo; the QA manual account is Pro yearly"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "finish-card-points-reload.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:on,AHA-49277-live-participant-token:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49118-replay:on,AHA-49277-live-participant-token:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1255-MC2 retake' then Enter. Add 2 'Pick Answer' slides ('2+2?' with options 3 and 4, 4 correct; '3+3?' with options 5 and 6, 6 correct), turn 'Audience pacing' on, open the presentation settings tab 'Review and retake' and switch 'Retake' on. Click 'Present', stop presenting, then open the audience page of the join code signed out. On the 'Session finished' screen click 'Retake', answer 4 and 6 and submit each, then reload the page. Then check that the finish card shows 0 points after the reload.",
+  "meta": {
+    "area": "retake finish",
+    "short_name": "finish card points reload",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1255,
+    "sha": "66889a06d8f4b2c322289045219e4878d9e641c9",
+    "case_id": "MC-2",
+    "mark": "JEVT-1255-MC2",
+    "priority": "critical",
+    "feature": "Retake finish card points",
+    "title": "Retake finish card shows 200 points from the scoreboard after a page reload in the same attempt",
+    "purpose": "Guards against the Retake finish card losing the participant's points after a page reload within the same attempt.",
+    "expected": "The finish card shows 200 points both before and after the reload",
+    "history": [
+      {
+        "pr": 1255,
+        "sha": "66889a06d8f4b2c322289045219e4878d9e641c9",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a self-paced two-quiz deck with Retake on, a finished session, a retake attempt and a reload, beyond the driver 25 action cap"
+  }
+}

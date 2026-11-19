@@ -1,0 +1,69 @@
+{
+  "name": "no-paypal-script",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: a Free presenter account on staging, signed in. Open https://presenter.dev.ahaslide.com/apps/upgrade?paypal=true. Any title you create starts with 'JEVT-7309-MC1'. Then check that no PayPal button, text or logo is visible in the payment section.",
+  "meta": {
+    "area": "upgrade plan",
+    "short_name": "no paypal script",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7309,
+    "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+    "case_id": "MC-1",
+    "mark": "JEVT-7309-MC1",
+    "priority": "normal",
+    "feature": "Upgrade plan checkout",
+    "title": "With the flag on, the upgrade page loads no PayPal script and shows no PayPal button when opened with ?paypal=true",
+    "purpose": "Guards against the PayPal script or button coming back on the upgrade page after PayPal checkout was retired.",
+    "expected": "No request to paypal.com/sdk/js, and no element with PayPal text or logo is visible",
+    "history": [
+      {
+        "pr": 7309,
+        "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Upgrade plan checkout",
+      "title": "With the flag on, the upgrade page loads no PayPal script and shows no PayPal button when opened with ?paypal=true",
+      "preconditions": "A Free presenter account on staging, signed in. Open https://presenter.staging.ahaslide.com/apps/upgrade?paypal=true&unleashOverride=CSOPS-738-paypal-checkout-retired:on",
+      "guards": "src/pages/billing/ui/UpgradePlan.vue: _addPaypalButton early return and isShowPaypalFromCS forced false when canRetirePaypalCheckout",
+      "risk_kind": "logic",
+      "flag": "CSOPS-738-paypal-checkout-retired",
+      "beyond_unit": "the real browser network and rendered DOM with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the upgrade page, open browser devtools Network and filter by paypal",
+          "data": null,
+          "expected": "no request to paypal.com/sdk/js is listed"
+        },
+        {
+          "action": "Look at the payment section of the page",
+          "data": null,
+          "expected": "no PayPal button, no Powered by PayPal logo and no Alternative payment methods block is visible"
+        }
+      ],
+      "expected": "No request to paypal.com/sdk/js, and no element with PayPal text or logo is visible",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free presenter account on the upgrade page; the QA manual account is Pro"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "afternoon-on-tab-return",
+  "meta": {
+    "area": "home greeting",
+    "short_name": "afternoon on tab return",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7303,
+    "sha": "b1d69bb1569ef84073929a5e388ed57d96fc1383",
+    "case_id": "MC-3",
+    "mark": "JEVT-7303-MC3",
+    "priority": "normal",
+    "feature": "Home greeting",
+    "title": "Switching back to the Home tab after 12:00 replaces a morning greeting with an afternoon-fitting one",
+    "purpose": "Guards that returning to the Home tab after noon replaces a morning greeting with one that fits the afternoon.",
+    "expected": "the heading reads Good afternoon, <name> / Hello, <name> / What do you want to create today, <name>? and never Good morning, <name>",
+    "history": [
+      {
+        "pr": 7303,
+        "sha": "b1d69bb1569ef84073929a5e388ed57d96fc1383",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs a device clock change mid-session",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Home greeting",
+      "title": "Switching back to the Home tab after 12:00 replaces a morning greeting with an afternoon-fitting one",
+      "preconditions": "Presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7303/, app language English, device clock set to 11:50, Home opened with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL.",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "On the sandbox Home page, read the greeting heading",
+          "data": null,
+          "expected": "the heading is a morning line"
+        },
+        {
+          "action": "Open a new browser tab so the Home tab is hidden",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Set the device clock to 12:10",
+          "data": "12:10",
+          "expected": null
+        },
+        {
+          "action": "Switch back to the Home tab",
+          "data": null,
+          "expected": "the heading is re-picked"
+        }
+      ],
+      "expected": "the heading reads Good afternoon, <name> / Hello, <name> / What do you want to create today, <name>? and never Good morning, <name>",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a device clock change mid-session"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

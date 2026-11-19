@@ -1,0 +1,94 @@
+{
+  "name": "tile-creates-presentation",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment. Scroll to the section 'Start your next session' and click its first tile. When the editor opens, rename the new presentation to 'JEVT-7298-MC2 starter tile'. Then check that the address path contains /presentation/ and the left slide list shows one slide.",
+  "steps": [
+    {
+      "do": "Scroll to 'Start your next session'",
+      "expect": "The 'Start your next session' section is visible with tiles starting with 'Open Ended'"
+    },
+    {
+      "do": "Click the first tile 'Open Ended' in the 'Start your next session' section",
+      "expect": "The presentation editor opens with a new presentation"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The presentation title becomes editable"
+    },
+    {
+      "do": "Replace the title with 'JEVT-7298-MC2 starter tile' and press Enter",
+      "expect": "The presentation title shows 'JEVT-7298-MC2 starter tile'"
+    },
+    {
+      "expect": "The address path contains /presentation/ and the left slide list shows one slide"
+    }
+  ],
+  "meta": {
+    "area": "starter shelf",
+    "short_name": "tile creates presentation",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7298,
+    "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+    "case_id": "MC-2",
+    "mark": "JEVT-7298-MC2",
+    "priority": "normal",
+    "feature": "Starter slide types shelf",
+    "title": "Clicking a starter tile creates a presentation holding that slide type",
+    "purpose": "Guards against a Start your next session tile failing to open the editor with a new presentation.",
+    "expected": "The editor opens with a new presentation holding one slide of the clicked tile's slide type",
+    "history": [
+      {
+        "pr": 7298,
+        "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Starter slide types shelf",
+      "title": "Clicking a starter tile creates a presentation holding that slide type",
+      "preconditions": "A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7298/, signed in. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeLayoutUrl=<prod layout file> appended.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeStarterSlideTypes.vue: tile click creates a presentation with that slide",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "real presentation creation from the Home tile in a browser",
+      "steps": [
+        {
+          "action": "On the PR sandbox Home page, in the Start your next session section, hover the first tile",
+          "data": null,
+          "expected": "a preview of the slide type appears"
+        },
+        {
+          "action": "Click the first tile",
+          "data": null,
+          "expected": "the editor opens with a new presentation"
+        },
+        {
+          "action": "Open the slide list on the left of the editor",
+          "data": null,
+          "expected": "the list holds one slide of the slide type the tile named"
+        }
+      ],
+      "expected": "The editor opens with a new presentation holding one slide of the clicked tile's slide type",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return /\\/presentation\\//.test(location.pathname);"
+}

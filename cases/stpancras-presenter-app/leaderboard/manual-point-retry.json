@@ -1,0 +1,98 @@
+{
+  "name": "manual-point-retry",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with a Quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, then click Present. One audience browser joins at audience.staging.ahaslide.com with the access code as \"Alice\" and answers option 4. In the presenter, press Next to reach the Leaderboard slide. Open browser devtools on the presenter tab and select the Network panel. Start every presentation title you create with 'JEVT-7258-MC1'. Steps: 1. In the presenter tab Network panel, right-click a request to /api/score and choose Block request URL (or add the pattern */api/score to Network request blocking) (*/api/score). 2. On the Leaderboard slide, hover Alice's row and click the add points button, type the points and click the submit button of the Add manual point popup (50). 3. Remove the /api/score block in the Network panel. 4. In the same popup click the submit button again with the same points (50). 5. In the Network panel open the POST to /api/live/answers/results sent right after the /api/score response, and read its payload. 6. Click the done button of the manual point confirmation popup. Then check that alice's leaderboard row shows her quiz points plus 50 exactly once, and the only bonus POST carries resultId bonus-<id> matching the /api/score response id.",
+  "meta": {
+    "area": "leaderboard",
+    "short_name": "manual point retry",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7258,
+    "sha": "73d350ea2b670da7e16fd4f3931abcbe7806654e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7258-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard manual points",
+    "title": "Retrying a manual point after a failed score write adds the bonus to the leaderboard once, with a bonus-<score id> resultId",
+    "purpose": "Guards that retrying a manual point after a failed score write adds the bonus to the leaderboard once.",
+    "expected": "Alice's leaderboard row shows her quiz points plus 50 exactly once, and the only bonus POST carries resultId bonus-<id> matching the /api/score response id",
+    "history": [
+      {
+        "pr": 7258,
+        "sha": "73d350ea2b670da7e16fd4f3931abcbe7806654e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard manual points",
+      "title": "Retrying a manual point after a failed score write adds the bonus to the leaderboard once, with a bonus-<score id> resultId",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, then click Present. One audience browser joins at audience.staging.ahaslide.com with the access code as \"Alice\" and answers option 4. In the presenter, press Next to reach the Leaderboard slide. Open browser devtools on the presenter tab and select the Network panel.",
+      "guards": "src/api/answer.js: addPoints sends sendBonusResult only after the Scores write resolves, with resultId bonus-<Scores.id>",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real /api/score and live proxy requests and the scoreboard total in a browser",
+      "steps": [
+        {
+          "action": "In the presenter tab Network panel, right-click a request to /api/score and choose Block request URL (or add the pattern */api/score to Network request blocking)",
+          "data": "*/api/score",
+          "expected": "the pattern is listed as blocked"
+        },
+        {
+          "action": "On the Leaderboard slide, hover Alice's row and click the add points button, type the points and click the submit button of the Add manual point popup",
+          "data": "50",
+          "expected": "the POST to /api/score shows status (blocked:devtools) and no POST to /api/live/answers/results is sent"
+        },
+        {
+          "action": "Remove the /api/score block in the Network panel",
+          "data": null,
+          "expected": "the pattern is no longer listed"
+        },
+        {
+          "action": "In the same popup click the submit button again with the same points",
+          "data": "50",
+          "expected": "the POST to /api/score returns 200 and its response body carries an id"
+        },
+        {
+          "action": "In the Network panel open the POST to /api/live/answers/results sent right after the /api/score response, and read its payload",
+          "data": null,
+          "expected": "the payload resultId equals bonus- followed by the id from the /api/score response, and points is 50"
+        },
+        {
+          "action": "Click the done button of the manual point confirmation popup",
+          "data": null,
+          "expected": "Alice's row on the Leaderboard slide shows quiz points plus 50, counted once"
+        }
+      ],
+      "expected": "Alice's leaderboard row shows her quiz points plus 50 exactly once, and the only bonus POST carries resultId bonus-<id> matching the /api/score response id",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a joined audience participant and a devtools network block with a payload read; not drivable"
+  }
+}

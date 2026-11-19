@@ -1,0 +1,97 @@
+{
+  "name": "self-paced-counts",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on staging with the flag 'AHA-49277-replayable-self-paced' on. Create a presentation titled 'JEVT-7301-MC1 self paced counts' with self-paced pacing and Retake on, slide 1 a Poll 'Pick one' with options A and B, slide 2 a Word Cloud 'One word'. An audience member joins with the access code, taps option A and presses Submit, then on slide 2 types hello and presses Submit; the presenter opens Results for each slide and removes the word hello. Then check that the poll results show A=1 and B=0 and the word cloud shows hello once before the removal and nothing after it.",
+  "meta": {
+    "area": "poll results",
+    "short_name": "self paced counts",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7301,
+    "sha": "3dd23cd6de7f7721a2adc252a2a45f2ebeb42423",
+    "case_id": "MC-1",
+    "mark": "JEVT-7301-MC1",
+    "priority": "critical",
+    "feature": "Poll results",
+    "title": "Poll counts and word removal on a replayable self-paced deck follow version 0",
+    "purpose": "Guards against a replayable self-paced deck losing poll and word cloud counts because the presenter reads the wrong slide version.",
+    "expected": "Poll A=1, B=0; word cloud shows hello 1, then empty after removal. Needs backend-live-session #636 deployed for removal to clear version 0.",
+    "history": [
+      {
+        "pr": 7301,
+        "sha": "3dd23cd6de7f7721a2adc252a2a45f2ebeb42423",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Poll results",
+      "title": "Poll counts and word removal on a replayable self-paced deck follow version 0",
+      "preconditions": "Pro presenter account on the PR sandbox presenter.dev.ahaslide.com/sandbox/presenter/pr-7301/. Unleash flag AHA-49277-replayable-self-paced enabled for that account's owner. Deck: self-paced pacing, Retake on, slide 1 Poll 'Pick one' with options A and B, slide 2 Word Cloud 'One word'. Audience joins at the dev audience app with the presentation's access code.",
+      "guards": "src/vuex/modules/live-stats-v2/live-stats.getters.js: countingSlide returns slideVersion sp0 on the root slide when presentation.replayableSelfPaced is on",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "Real kv-sync version 0 topics written by an audience attempt and read back in the presenter browser, plus liveproxy word removal",
+      "steps": [
+        {
+          "action": "Presenter editor on the PR sandbox: open the deck and check the Retake setting",
+          "data": null,
+          "expected": "Retake is on"
+        },
+        {
+          "action": "Audience browser: join with the access code, on slide 1 tap option A and press Submit",
+          "data": null,
+          "expected": "Submission accepted"
+        },
+        {
+          "action": "Presenter: open Results for slide 1",
+          "data": null,
+          "expected": "A shows 1, B shows 0"
+        },
+        {
+          "action": "Audience browser: go to slide 2, type hello and press Submit",
+          "data": "hello",
+          "expected": "Submission accepted"
+        },
+        {
+          "action": "Presenter: open Results for slide 2",
+          "data": null,
+          "expected": "hello shows count 1"
+        },
+        {
+          "action": "Presenter: remove the word hello from the word cloud",
+          "data": null,
+          "expected": "hello disappears and Results shows no words"
+        }
+      ],
+      "expected": "Poll A=1, B=0; word cloud shows hello 1, then empty after removal. Needs backend-live-session #636 deployed for removal to clear version 0.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the PR sandbox, a flag enabled for the account owner and backend-live-session #636 deployed, with two browsers and more than 25 actions; not automatable yet"
+  }
+}

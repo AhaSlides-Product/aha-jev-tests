@@ -1,0 +1,73 @@
+{
+  "name": "popup-close-x",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with a live in-app survey assigned to it; open the staging presenter home with ?unleashOverride=SUR-402-in-app-survey-popup:treatment. Start every presentation title you create with 'JEVT-7256-MC1'. Steps: 1. Open the presenter home page while signed in. 2. Look at the top edge of the popup. 3. Click the close X. Then check that popup keeps its rounded corners, no blank header, X is clickable while the spinner shows and after the survey loads.",
+  "meta": {
+    "area": "in-app",
+    "short_name": "popup close x",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7256,
+    "sha": "9ede99976f577dd59aecc1aa6db71f7d313ba514",
+    "case_id": "MC-1",
+    "mark": "JEVT-7256-MC1",
+    "priority": "normal",
+    "feature": "In-app survey popup",
+    "title": "Survey popup shows the close X floating over the survey with no empty header bar",
+    "purpose": "Guards that the in-app survey popup floats its close X over the survey with no empty header bar.",
+    "expected": "Popup keeps its rounded corners, no blank header, X is clickable while the spinner shows and after the survey loads",
+    "history": [
+      {
+        "pr": 7256,
+        "sha": "9ede99976f577dd59aecc1aa6db71f7d313ba514",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "In-app survey popup",
+      "title": "Survey popup shows the close X floating over the survey with no empty header bar",
+      "preconditions": "A Pro presenter account on staging with a live in-app survey assigned to it; open the staging presenter home with ?unleashOverride=SUR-402-in-app-survey-popup:treatment",
+      "guards": "src/features/in-app-survey-popup/ui/InAppSurveyPopup.vue: close button absolutely positioned, header element removed",
+      "risk_kind": "state",
+      "flag": "SUR-402-in-app-survey-popup",
+      "beyond_unit": "Real rendering of the floating X over the loaded survey iframe and the spinner",
+      "steps": [
+        {
+          "action": "Open the presenter home page while signed in",
+          "data": null,
+          "expected": "The survey popup appears bottom right"
+        },
+        {
+          "action": "Look at the top edge of the popup",
+          "data": null,
+          "expected": "No empty strip; the close X sits 8 px from the top and right over the survey"
+        },
+        {
+          "action": "Click the close X",
+          "data": null,
+          "expected": "The popup closes"
+        }
+      ],
+      "expected": "Popup keeps its rounded corners, no blank header, X is clickable while the spinner shows and after the survey loads",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a live in-app survey assigned to the tester and a variant payload that a case cannot set"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "german-join-notice",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Two accounts on the sandbox: user A (owner, language set to Deutsch in Profile settings) with a presentation \"Notif QA\", and user B. Open the presenter URL with ?unleashOverride=BOO-1194-translated-action-notifications:true. Start every presentation title you create with 'JEVT-7310-MC1'. Steps: 1. As user B, open user A's editor invite link for \"Notif QA\" and accept. 2. As user A, on the Home page, find the What's new card. 3. As user A, click the bell icon in the top bar to open the notification panel. Then check that title and description are in German with user B's name and the role word translated; no placeholder text is visible in either place.",
+  "meta": {
+    "area": "notifications",
+    "short_name": "german join notice",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7310,
+    "sha": "f2fb787ca63fa32eb58d599658526ac0d7425233",
+    "case_id": "MC-1",
+    "mark": "JEVT-7310-MC1",
+    "priority": "critical",
+    "feature": "Notification panel",
+    "title": "Editor-join notification shows in German in the panel and the What's new card when the flag is on",
+    "purpose": "Guards that the editor-join notification is translated in the panel and the What's new card when the flag is on.",
+    "expected": "Title and description are in German with user B's name and the role word translated; no placeholder text is visible in either place",
+    "history": [
+      {
+        "pr": 7310,
+        "sha": "f2fb787ca63fa32eb58d599658526ac0d7425233",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Notification panel",
+      "title": "Editor-join notification shows in German in the panel and the What's new card when the flag is on",
+      "preconditions": "Two accounts on the sandbox: user A (owner, language set to Deutsch in Profile settings) with a presentation \"Notif QA\", and user B. Open the presenter URL with ?unleashOverride=BOO-1194-translated-action-notifications:true.",
+      "guards": "src/entities/notification/lib/notificationText.js: when the flag is on and data.i18n.title exists, title and description are translated via $i18nPresenter.t",
+      "risk_kind": "logic",
+      "flag": "BOO-1194-translated-action-notifications",
+      "beyond_unit": "Real bundle loading in the user's language and the rendering in both the panel and the Home card, with the real backend payload",
+      "steps": [
+        {
+          "action": "As user B, open user A's editor invite link for \"Notif QA\" and accept",
+          "data": null,
+          "expected": "User B is in the presentation"
+        },
+        {
+          "action": "As user A, on the Home page, find the What's new card",
+          "data": null,
+          "expected": "The new notification is listed, in German"
+        },
+        {
+          "action": "As user A, click the bell icon in the top bar to open the notification panel",
+          "data": null,
+          "expected": "The same notification is listed, in German, with user B's name and the role word translated, and no {name} or {role} text"
+        }
+      ],
+      "expected": "Title and description are in German with user B's name and the role word translated; no placeholder text is visible in either place",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two real accounts and a German-language profile"
+  }
+}

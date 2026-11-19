@@ -1,0 +1,41 @@
+{
+  "name": "play-again-keeps-id.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:on,AHA-49277-live-participant-token:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49118-replay:on,AHA-49277-live-participant-token:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1255-MC1 retake' then Enter. Add 2 'Pick Answer' slides ('2+2?' with options 3 and 4, 4 correct; '3+3?' with options 5 and 6, 6 correct), turn 'Audience pacing' on, switch 'Retake' on in the presentation settings tab 'Review and retake'. Click 'Present', stop presenting, then open the audience page of the join code signed out, click 'Retake' on the 'Session finished' screen, answer both slides and click 'Play again' on the finish card. Then check that the finish card is still shown and slide 1 is not shown.",
+  "meta": {
+    "area": "retake player",
+    "short_name": "play again keeps id",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1255,
+    "sha": "66889a06d8f4b2c322289045219e4878d9e641c9",
+    "case_id": "MC-1",
+    "mark": "JEVT-1255-MC1",
+    "priority": "critical",
+    "feature": "Retake player Play again",
+    "title": "Play again in a Retake keeps the same participant id and starts the next attempt on slide 1 without a reload",
+    "purpose": "Guards that Play again in a Retake keeps the participant id and restarts on slide 1 without a page reload.",
+    "expected": "After Play again slide 1 is shown without a page reload and audienceId is still ID-1",
+    "history": [
+      {
+        "pr": 1255,
+        "sha": "66889a06d8f4b2c322289045219e4878d9e641c9",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a self-paced two-quiz deck with Retake on, a finished session and Local Storage reads the driver cannot do, beyond the 25 action cap"
+  }
+}

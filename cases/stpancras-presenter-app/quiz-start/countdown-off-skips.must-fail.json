@@ -1,0 +1,48 @@
+{
+  "name": "countdown-off-skips.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the presenter home page of a Pro account. Create a presentation titled 'JEVT-7267-MC2 no countdown', add a 'Pick Answer' slide with the question '2+2?' and options 3 and 4 (mark 4 correct), and in the right column Settings tab turn 'Countdown before the question' off (if it is already off, leave it off). Click 'Present'; the audience tab joins with the access code as 'Alice'. On the presenter click 'Start' and wait 3 seconds. Then check that the presenter shows countdown numbers 5, 4, 3 and not the question '2+2?'.",
+  "meta": {
+    "area": "quiz start",
+    "short_name": "countdown off skips",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7267,
+    "sha": "b516b3769a412b6d981df96d85e5e0fa5814bf6b",
+    "case_id": "MC-2",
+    "mark": "JEVT-7267-MC2",
+    "priority": "critical",
+    "feature": "Quiz start on the presenter",
+    "title": "A quiz with the countdown switched off goes from the rule screen straight to the question",
+    "purpose": "Guards against a quiz with the countdown switched off still showing countdown numbers after Start.",
+    "expected": "About 3 seconds after Start the presenter shows the question screen directly (no countdown numbers) and Alice can submit",
+    "history": [
+      {
+        "pr": 7267,
+        "sha": "b516b3769a412b6d981df96d85e5e0fa5814bf6b",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "First staging run fail at step: Click 'New slide'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  }
+}

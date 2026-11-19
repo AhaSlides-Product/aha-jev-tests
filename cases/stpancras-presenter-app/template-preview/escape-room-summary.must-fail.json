@@ -1,0 +1,74 @@
+{
+  "name": "escape-room-summary.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-42-escape-room-template-preview:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag PLCO-42-escape-room-template-preview off. Start on the home page, open the Templates library from the sidebar, search 'escape room' and open the first template to see its preview with the Slides list. If the Slides list has no Escape Room slide row, open the next template instead. The case creates nothing; its mark is JEVT-7315-MC1. Then check that the Escape Room row shows a summary line such as '6 rooms, 18 clues, 4-digit door code'.",
+  "meta": {
+    "area": "template preview",
+    "short_name": "escape room summary",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7315,
+    "sha": "6b228f6aef7e31d349edb33d203ac2213a7462ed",
+    "case_id": "MC-1",
+    "mark": "JEVT-7315-MC1",
+    "priority": "critical",
+    "feature": "Escape Room template row (new, flag-gated)",
+    "title": "Escape Room row shows summary and answers in the template preview",
+    "purpose": "Guards that the template preview Slides list describes an Escape Room slide with its room, clue and door code counts when the flag is on.",
+    "expected": "Summary line matches the template's rooms, clues and door code; rooms with no clues are not listed and the rest are numbered from 1; ticked answers match the public template page; without the override no summary or room list appears",
+    "history": [
+      {
+        "pr": 7315,
+        "sha": "6b228f6aef7e31d349edb33d203ac2213a7462ed",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Escape Room template row (new, flag-gated)",
+      "title": "Escape Room row shows summary and answers in the template preview",
+      "preconditions": "Staging or the PR sandbox, any account. A public template that contains an Escape Room slide with several rooms and clues. Flag PLCO-42-escape-room-template-preview turned on in the browser with ?unleashOverride=PLCO-42-escape-room-template-preview:on",
+      "guards": "src/components-v2/template/TemplateSlides.vue: v-if canUseEscapeRoomTemplatePreview && isEscapeRoomSlide(item, marketplaceSlideTypes) picks the Escape Room row instead of the plain row",
+      "risk_kind": "main-path",
+      "flag": "PLCO-42-escape-room-template-preview",
+      "beyond_unit": "Real template data from GET /api/v2/slides/attributes rendered in the real preview popup, and flag resolution through the unleashOverride in a real browser session",
+      "steps": [
+        {
+          "action": "Open the template preview Slides list with the flag override on",
+          "data": null,
+          "expected": "The Escape Room row shows a summary line with room count, clue count and door code length"
+        },
+        {
+          "action": "Open the Escape Room row",
+          "data": null,
+          "expected": "Each room shows thumbnail, name and clue count; each clue shows its question with the correct answer(s) ticked"
+        },
+        {
+          "action": "Reload the page without the override",
+          "data": null,
+          "expected": "The Escape Room slide is a plain title row with no summary"
+        }
+      ],
+      "expected": "Summary line matches the template's rooms, clues and door code; rooms with no clues are not listed and the rest are numbered from 1; ticked answers match the public template page; without the override no summary or room list appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run fail at step: The Slides list has an Escape Room slide row; if it does not, go back and open the next template in the results until one has an Escape Room row; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll(\"*\").forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||\"\";r.querySelectorAll(\"*\").forEach((e)=>{if(e.shadowRoot)s+=\" \"+txt(e.shadowRoot)});return s};return all(document,'[data-testid=escape-room-summary]').some((e)=>/\\d+ rooms?, \\d+ clues?, \\d+-digit door code/.test(e.textContent||''));"
+}

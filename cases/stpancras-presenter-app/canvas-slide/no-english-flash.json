@@ -1,0 +1,61 @@
+{
+  "name": "no-english-flash",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-2786-central-slide-strings:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "goal": "Start on the home page. Open the editor of a presentation titled 'JEVT-7294-MC1 flash' whose language is Vietnamese ('Tiếng Việt') and that has a page-based marketplace slide, then select that slide. Then check that the first visible draw of the slide frame is in Vietnamese with no English text shown first.",
+  "meta": {
+    "area": "canvas slide",
+    "short_name": "no english flash",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7294,
+    "sha": "bfd4af5833fab4b04237cd504e365d8b81e827cf",
+    "case_id": "MC-1",
+    "mark": "JEVT-7294-MC1",
+    "priority": "critical",
+    "feature": "Canvas slide-plugin frame",
+    "title": "No English flash on the canvas frame",
+    "purpose": "Guards against a page-based plugin frame flashing English before its translated strings arrive.",
+    "expected": "The frame's first visible draw is in the deck language; no English text appears first",
+    "history": [
+      {
+        "pr": 7294,
+        "sha": "bfd4af5833fab4b04237cd504e365d8b81e827cf",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Canvas slide-plugin frame",
+      "title": "No English flash on the canvas frame",
+      "preconditions": "Presenter account; override SLPL-2786-central-slide-strings ON via `?unleashOverride=SLPL-2786-central-slide-strings:treatment` on the editor URL; a deck in a non-English language with a page-based marketplace slide",
+      "guards": "src/mixins/slidePluginIframeMixin.js: holdFrameForSlideStrings delays renderZoid until the page's strings arrive",
+      "risk_kind": "logic",
+      "flag": "SLPL-2786-central-slide-strings",
+      "beyond_unit": "First paint of a real cross-origin zoid frame in a browser, which jsdom unit specs cannot observe",
+      "steps": [
+        {
+          "action": "Open the deck in the editor",
+          "data": null,
+          "expected": "The slide list loads"
+        },
+        {
+          "action": "Select the page-based slide",
+          "data": null,
+          "expected": "The canvas frame draws, first visible text already in the deck language"
+        }
+      ],
+      "expected": "The frame's first visible draw is in the deck language; no English text appears first",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A transient first-draw language flash on a page-based plugin frame cannot be judged from text or a screenshot"
+  }
+}

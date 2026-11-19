@@ -1,0 +1,79 @@
+{
+  "name": "get-pro-24-hours",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7250/ with Unleash override DABM-117-new-home-and-screening:treatment (append ?unleashOverride=DABM-117-new-home-and-screening:treatment to the Home URL), and a super promo booked in the home layout whose CTA opens the one-time plans (CTA label 'Get the 24-hour pass'), current date before 1 December 2026 UTC. Start every presentation title you create with 'JEVT-7250-MC2'. Steps: 1. On the sandbox Home page click Get the 24-hour pass to open the Choose a plan pop-up. 2. Read the One-time Pro card feature list. 3. Open browser devtools Network and filter on checkout. 4. Click the Get Pro for 24 hours button on the One-time Pro card. Then check that the One-time Pro card lists Reports and analytics and Custom branding, and Get Pro for 24 hours opens the Stripe checkout page for One-time Pro.",
+  "meta": {
+    "area": "one time",
+    "short_name": "get pro 24 hours",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7250,
+    "sha": "23bee252fbed3f98b5daae18190d0ea191c76a2e",
+    "case_id": "MC-2",
+    "mark": "JEVT-7250-MC2",
+    "priority": "critical",
+    "feature": "One-time pass plan cards",
+    "title": "Clicking Get Pro for 24 hours on the DS plan card still starts the One-time Pro checkout",
+    "purpose": "Guards that Get Pro for 24 hours on the new plan card still starts the One-time Pro checkout.",
+    "expected": "The One-time Pro card lists Reports and analytics and Custom branding, and Get Pro for 24 hours opens the Stripe checkout page for One-time Pro.",
+    "history": [
+      {
+        "pr": 7250,
+        "sha": "23bee252fbed3f98b5daae18190d0ea191c76a2e",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "One-time pass plan cards",
+      "title": "Clicking Get Pro for 24 hours on the DS plan card still starts the One-time Pro checkout",
+      "preconditions": "A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7250/ with Unleash override DABM-117-new-home-and-screening:treatment (append ?unleashOverride=DABM-117-new-home-and-screening:treatment to the Home URL), and a super promo booked in the home layout whose CTA opens the one-time plans (CTA label 'Get the 24-hour pass'), current date before 1 December 2026 UTC.",
+      "guards": "src/features/one-time-pass-cta/ui/OneTimePassPlanCards.vue: plan cards re-wrapped in aha-card, Get button and v-aha-emit-action moved inside the card body",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real aha-card component (stubbed in the unit test) rendering the button clickable and the checkout request leaving the browser",
+      "steps": [
+        {
+          "action": "On the sandbox Home page click Get the 24-hour pass to open the Choose a plan pop-up",
+          "data": null,
+          "expected": "the pop-up shows the One-time tab with Essential and Pro cards of equal height"
+        },
+        {
+          "action": "Read the One-time Pro card feature list",
+          "data": null,
+          "expected": "the list reads: Up to 1,000 participants; Every slide type and feature; Reports and analytics; Custom branding; Your 24 hours start when 4 or more people join"
+        },
+        {
+          "action": "Open browser devtools Network and filter on checkout",
+          "data": null,
+          "expected": "the Network list is empty"
+        },
+        {
+          "action": "Click the Get Pro for 24 hours button on the One-time Pro card",
+          "data": null,
+          "expected": "a checkout request is sent and the browser navigates to the Stripe checkout page for One-time Pro"
+        }
+      ],
+      "expected": "The One-time Pro card lists Reports and analytics and Custom branding, and Get Pro for 24 hours opens the Stripe checkout page for One-time Pro.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account and a booked super promo; the QA manual account is Pro yearly"
+  }
+}

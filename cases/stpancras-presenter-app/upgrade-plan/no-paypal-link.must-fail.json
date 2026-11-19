@@ -1,0 +1,39 @@
+{
+  "name": "no-paypal-link.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: a Free presenter account on staging, signed in, on https://presenter.dev.ahaslide.com/apps/upgrade. Any title you create starts with 'JEVT-7309-MC2'. Choose the Pro plan, click 'Upgrade', enter the declined test card (4000 0000 0000 0002, expiry 12/34, CVC 123) and click the purchase button. Then check that the card error box is shown and an element with data-testid my-plan-upgrade-plan-paypal-link exists.",
+  "meta": {
+    "area": "upgrade plan",
+    "short_name": "no paypal link",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7309,
+    "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+    "case_id": "MC-2",
+    "mark": "JEVT-7309-MC2",
+    "priority": "normal",
+    "feature": "Upgrade plan checkout",
+    "title": "With the flag on, a declined card does not show the You can also pay with PayPal link",
+    "purpose": "Guards against the You can also pay with PayPal link reappearing after a declined card.",
+    "expected": "The card error box is shown and no element with data-testid my-plan-upgrade-plan-paypal-link exists",
+    "history": [
+      {
+        "pr": 7309,
+        "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a Free presenter account and a card payment attempt; a human step"
+  }
+}

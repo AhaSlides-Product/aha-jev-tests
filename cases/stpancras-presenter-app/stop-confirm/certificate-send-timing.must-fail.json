@@ -1,0 +1,39 @@
+{
+  "name": "certificate-send-timing.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging with the flag 'AHA-49775-certificate-redesign' on (add ?unleashOverride=AHA-49775-certificate-redesign:treatment to the editor URL) and a deck titled 'JEVT-7322-MC1 stop confirm' with a certificate applied and send results set to after review. Start presenting, then click 'Stop presenting'. Then check that the confirm dialog names a send timing of 1 hour and Stop takes more than 10 seconds.",
+  "meta": {
+    "area": "stop confirm",
+    "short_name": "certificate send timing",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7322,
+    "sha": "8124a464546eea43eac9fb1440545523ee8797f6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7322-MC1",
+    "priority": "critical",
+    "feature": "Stop presenting confirm (live certificates)",
+    "title": "Flag on, certificate without sendMode falls back to deck setting",
+    "purpose": "Guards against the Stop presenting confirm hanging or naming the wrong certificate send timing when the certificate carries none.",
+    "expected": "Dialog states the deck's stored send timing (after review); Stop completes within 2 s",
+    "history": [
+      {
+        "pr": 7322,
+        "sha": "8124a464546eea43eac9fb1440545523ee8797f6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a live certificate applied to a deck with a send timing set up first, which cannot be done in the 25 action limit"
+  }
+}
