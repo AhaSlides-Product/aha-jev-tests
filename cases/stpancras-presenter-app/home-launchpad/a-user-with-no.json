@@ -12,6 +12,22 @@
     }
   ],
   "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment. Start on the home page, wait for it to load, then scroll slowly to the bottom of the page. The case creates nothing; its mark is JEVT-7127-MC1. Then check that the page shows the 'AhaSlides community' shelf and, anywhere on the page, no promoted card (a large dismissible card with a call-to-action button) and no shelf of slide types.",
+  "steps": [
+    {
+      "expect": "The home page has loaded, showing the greeting, the 'New presentation' button and the 'Your recent works' list"
+    },
+    {
+      "do": "Scroll to 'AhaSlides community'",
+      "expect": "The 'AhaSlides community' shelf is in view with its 'Read more posts' link"
+    },
+    {
+      "do": "Scroll slowly to the bottom of the page",
+      "expect": "The bottom of the home page is in view, below the community posts"
+    },
+    {
+      "expect": "The page shows the 'AhaSlides community' shelf and, anywhere on the page, no promoted card (a large dismissible card with a call-to-action button) and no shelf of slide types"
+    }
+  ],
   "meta": {
     "area": "home launchpad",
     "short_name": "a user with no",

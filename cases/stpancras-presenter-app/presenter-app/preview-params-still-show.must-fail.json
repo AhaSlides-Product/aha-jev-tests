@@ -12,6 +12,14 @@
     }
   ],
   "goal": "The start URL forces the flag 'DABM-117-new-home-and-screening' to treatment and carries the param homeTrack=team. Start on the home page and wait for it to load. The case creates nothing; its mark is JEVT-7138-MC2. Then check that the text 'Preview of the new Home' is not on the page.",
+  "steps": [
+    {
+      "expect": "The Home page has loaded and shows the 'New presentation' button"
+    },
+    {
+      "expect": "The text 'Preview of the new Home' is not on the page"
+    }
+  ],
   "meta": {
     "area": "presenter app",
     "short_name": "preview params still show",
