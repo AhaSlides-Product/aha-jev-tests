@@ -1,0 +1,68 @@
+{
+  "name": "signup-attribution",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag PLCO-43-demo-signup-attribution ON for the tester (Unleash override), logged out, on the PR sandbox. Start every presentation title you create with 'JEVT-7319-MC1'. Steps: 1. Open /demo?sourcePresentation=<id>&signupSource=quiz-creator&signupContent=demo-test (signupSource=quiz-creator, signupContent=demo-test). 2. Click Sign up in the Demo Mode header. Then check that URL is /pages/register?source=quiz-creator&medium=demo&campaign=demo&content=demo-test&code=<shareCode>; with the flag OFF it is source=demo and content=header.",
+  "meta": {
+    "area": "demo mode",
+    "short_name": "signup attribution",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7319,
+    "sha": "21a3658d906a3aedb6f89632d36e728f6ae98468",
+    "case_id": "MC-1",
+    "mark": "JEVT-7319-MC1",
+    "priority": "critical",
+    "feature": "Demo Mode header Sign up",
+    "title": "Demo header Sign up carries signupSource and signupContent into the Register URL",
+    "purpose": "Guards that the Demo Mode header Sign up link credits the registration to the signupSource and signupContent of the demo link.",
+    "expected": "URL is /pages/register?source=quiz-creator&medium=demo&campaign=demo&content=demo-test&code=<shareCode>; with the flag OFF it is source=demo and content=header",
+    "history": [
+      {
+        "pr": 7319,
+        "sha": "21a3658d906a3aedb6f89632d36e728f6ae98468",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Demo Mode header Sign up",
+      "title": "Demo header Sign up carries signupSource and signupContent into the Register URL",
+      "preconditions": "Flag PLCO-43-demo-signup-attribution ON for the tester (Unleash override), logged out, on the PR sandbox",
+      "guards": "src/components-v2/presentation-editor/demo-mode/SignUpCTAHeader.vue: runFlagged wraps the Register query with withDemoSignupAttribution",
+      "risk_kind": "logic",
+      "flag": "PLCO-43-demo-signup-attribution",
+      "beyond_unit": "The unit spec only calls the helper; it cannot see that DemoPage captures the params, that sessionStorage survives the /demo to editor redirect, or that the header button uses the result",
+      "steps": [
+        {
+          "action": "Open /demo?sourcePresentation=<id>&signupSource=quiz-creator&signupContent=demo-test",
+          "data": "signupSource=quiz-creator, signupContent=demo-test",
+          "expected": "The demo deck loads"
+        },
+        {
+          "action": "Click Sign up in the Demo Mode header",
+          "data": null,
+          "expected": "Register page opens with source=quiz-creator and content=demo-test in the URL"
+        }
+      ],
+      "expected": "URL is /pages/register?source=quiz-creator&medium=demo&campaign=demo&content=demo-test&code=<shareCode>; with the flag OFF it is source=demo and content=header",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a logged-out session and a demo source presentation id, which one agent login cannot provide in a single run"
+  }
+}

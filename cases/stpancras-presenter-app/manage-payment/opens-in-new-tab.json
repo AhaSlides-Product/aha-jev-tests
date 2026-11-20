@@ -1,0 +1,79 @@
+{
+  "name": "opens-in-new-tab",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page signed in as a Pro account with an active subscription. Click the avatar menu in the top right, then click 'My Plan'. Click 'Manage payment' once and wait 5 seconds. The case creates nothing; its mark is JEVT-7289-MC1. Then check that the original tab is still on the My Plan page showing the 'Manage payment' button, not replaced by a Stripe page.",
+  "meta": {
+    "area": "manage payment",
+    "short_name": "opens in new tab",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7289,
+    "sha": "96c8ac8f338f22dc250fc6fd6fc0d006e73f991d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7289-MC1",
+    "priority": "critical",
+    "feature": "Manage payment on My Plan",
+    "title": "Clicking Manage payment on My Plan opens the Stripe portal in a new tab and leaves My Plan open",
+    "purpose": "Guards that Manage payment opens the Stripe portal in a new tab, so the user keeps My Plan open in the first tab.",
+    "expected": "a new tab on https://billing.stripe.com/ opens and the first tab stays on the My Plan page",
+    "history": [
+      {
+        "pr": 7289,
+        "sha": "96c8ac8f338f22dc250fc6fd6fc0d006e73f991d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Manage payment on My Plan",
+      "title": "Clicking Manage payment on My Plan opens the Stripe portal in a new tab and leaves My Plan open",
+      "preconditions": "A Pro presenter account on staging that has a Stripe customer (an active paid subscription). Sign in at presenter.staging.ahaslide.com in Chrome with pop-ups allowed for the site. No feature flag is needed: the new-tab behaviour is always on.",
+      "guards": "src/vuex/actions/pricing.js: createCustomerPortalAction returns openCustomerPortalInNewTab when payload.isUpdatingPlan is not set",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "a real second browser tab landing on the live Stripe portal, with the popup blocker and the real portal session",
+      "steps": [
+        {
+          "action": "On presenter.staging.ahaslide.com, open the avatar menu in the top right and click My Plan",
+          "data": null,
+          "expected": "the My Plan page shows the Pro plan under Current plan"
+        },
+        {
+          "action": "Click the Manage payment button at the bottom of the plan section, once",
+          "data": null,
+          "expected": "a second browser tab opens"
+        },
+        {
+          "action": "Look at the address bar of the second tab",
+          "data": null,
+          "expected": "the address starts with https://billing.stripe.com/"
+        },
+        {
+          "action": "Switch back to the first tab",
+          "data": null,
+          "expected": "the first tab is still on the My Plan route and shows the Manage payment button enabled"
+        }
+      ],
+      "expected": "a new tab on https://billing.stripe.com/ opens and the first tab stays on the My Plan page",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "First staging run fail at step: Click 'Manage payment'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "return !/(^|\\.)stripe\\.com$/.test(location.hostname)&&/Manage payment/.test(document.body.innerText);"
+}

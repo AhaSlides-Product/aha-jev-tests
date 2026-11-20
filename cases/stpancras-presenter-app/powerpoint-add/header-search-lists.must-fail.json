@@ -1,0 +1,39 @@
+{
+  "name": "header-search-lists.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: desktop PowerPoint with the AhaSlides add-in open and signed in, the flag 'PWRP-45-ppt-addin-legacy-search' on. Any title you create starts with 'JEVT-7275-MC1'. Click the header search box showing 'Search presentations..' and type deck. Then check that the loader overlay is still showing after 10 seconds and no 'Select presentation' button appears.",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "header search lists",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7275,
+    "sha": "a6bd2ecd48cd092ff901cdf73f04f8a092835a9e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7275-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in search",
+    "title": "Add-in header search lists presentations instead of hanging",
+    "purpose": "Guards against the PowerPoint add-in header search showing a loader forever instead of the list of presentations.",
+    "expected": "The search box placeholder reads \"Search presentations..\" and the results render within 10 s with \"Select presentation\" buttons; the loader overlay is gone",
+    "history": [
+      {
+        "pr": 7275,
+        "sha": "a6bd2ecd48cd092ff901cdf73f04f8a092835a9e",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Requires PowerPoint desktop; the fleet has no Office host"
+  }
+}

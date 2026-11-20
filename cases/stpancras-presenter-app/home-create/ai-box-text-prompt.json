@@ -1,0 +1,69 @@
+{
+  "name": "ai-box-text-prompt",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,MSTR-96-master-agent-only:on,AHA-47691-master-agent-editor:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the new Home and the Master Agent flags on. Start on the home page, click the 'Create with AI' box, type 'open my Hanoi quiz' and click its send button. The case creates nothing; its mark is JEVT-7259-MC1. Then check that the address stays on the Home page and the Master Agent panel shows 'open my Hanoi quiz' as a sent message.",
+  "meta": {
+    "area": "home create",
+    "short_name": "ai box text prompt",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7259,
+    "sha": "441ea8e4a9b2fba15ad8e6e98adda7dc43e6929f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7259-MC1",
+    "priority": "critical",
+    "feature": "Home Create with AI submit",
+    "title": "Text-only Home prompt goes to the Master Agent and Home stays put",
+    "purpose": "Guards that a text-only prompt in the new Home Create with AI box goes to the Master Agent on Home instead of creating a presentation.",
+    "expected": "URL stays on Home, no new presentation in Your recent works, Master Agent replies to the prompt",
+    "history": [
+      {
+        "pr": 7259,
+        "sha": "441ea8e4a9b2fba15ad8e6e98adda7dc43e6929f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home Create with AI submit",
+      "title": "Text-only Home prompt goes to the Master Agent and Home stays put",
+      "preconditions": "Pro presenter account on staging with On-demand AI on. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment,MSTR-96-master-agent-only appended (master agent editor treatment also on)",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: !hasFile && canUseMasterAgentOnly branch in onCreateWithAI",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "The docked Master Agent panel opening on Home and replying needs the real store, bridge and chatbot backend",
+      "steps": [
+        {
+          "action": "Home > Create with AI box: type the prompt",
+          "data": "open my Hanoi quiz",
+          "expected": "The text appears in the box"
+        },
+        {
+          "action": "Click the send button in the Create with AI box",
+          "data": null,
+          "expected": "The Master Agent panel docks on Home and shows the prompt as a sent message"
+        }
+      ],
+      "expected": "URL stays on Home, no new presentation in Your recent works, Master Agent replies to the prompt",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run fail at step: Click the 'Create a new presentation with AI prompt' box; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll(\"*\").forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||\"\";r.querySelectorAll(\"*\").forEach((e)=>{if(e.shadowRoot)s+=\" \"+txt(e.shadowRoot)});return s};return location.pathname.startsWith('/apps/home')&&txt(document.body).includes('open my Hanoi quiz');"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "play-again-before-rating.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-50008-end-of-session-drawer:on,AHA-49953-audience-end-actions:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1241-MC1 end' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1241-MC1 Pick one' and the options 'Yes' and 'No'. If the presentation settings offer 'Retake', turn it on (if it is already on, leave it on), then close the settings. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab stop presenting (press Escape or the exit control, then confirm 'Stop presenting' if asked) and switch to the audience tab, where the end-of-session popup opens. Do not tap any star. Then check that the audience popup shows no 'Play again' button while no star has been tapped.",
+  "meta": {
+    "area": "end popup",
+    "short_name": "play again before rating",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1241,
+    "sha": "0cff8be7c845f705402ad6f454477ca6256c5dbd",
+    "case_id": "MC-1",
+    "mark": "JEVT-1241-MC1",
+    "priority": "critical",
+    "feature": "End-of-session popup",
+    "title": "Play again is offered before rating",
+    "purpose": "Guards that Play again is offered in the end-of-session popup straight away, without waiting for a rating.",
+    "expected": "Play again is visible before rating and after rating; the Rate it to get a link line never appears; heading reads Give feedback then Thanks for your feedback",
+    "history": [
+      {
+        "pr": 1241,
+        "sha": "0cff8be7c845f705402ad6f454477ca6256c5dbd",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

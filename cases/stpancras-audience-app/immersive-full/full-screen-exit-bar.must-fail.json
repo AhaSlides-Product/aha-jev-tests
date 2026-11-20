@@ -1,0 +1,46 @@
+{
+  "name": "full-screen-exit-bar.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-47835-immersive-fullscreen:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-47835-immersive-fullscreen:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1257-MC1 immersive' then Enter. Give its first slide the immersive slide type 'Quiz Battle'. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the audience tab click the 'Full screen' button at the slide's top-right corner, then press the Esc key. Then check that, after Esc, the 'Exit full screen' top bar is still visible and the 'Full screen' button is hidden.",
+  "meta": {
+    "area": "immersive full",
+    "short_name": "full screen exit bar",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1257,
+    "sha": "0119a6be0485a8c4dc2d398f5842ecee7e912334",
+    "case_id": "MC-1",
+    "mark": "JEVT-1257-MC1",
+    "priority": "critical",
+    "feature": "Immersive full screen control",
+    "title": "Clicking Full screen shows the Exit full screen top bar with an Esc chip and Esc leaves full screen",
+    "purpose": "Guards that the immersive Full screen control shows an Exit full screen top bar with an Esc chip and that Esc returns focus to the Full screen button.",
+    "expected": "Full screen shows the top bar with Exit full screen and the Esc chip; Esc returns to the labelled Full screen button with focus on it",
+    "history": [
+      {
+        "pr": 1257,
+        "sha": "0119a6be0485a8c4dc2d398f5842ecee7e912334",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 1249,
+        "sha": "85ea850a7ea40f931fd78b244c0924b1fbb69666",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a self-paced immersive marketplace slide (Quiz Battle) and the browser Fullscreen API, beyond the driver 25 action cap"
+  }
+}

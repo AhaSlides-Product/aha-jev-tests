@@ -1,0 +1,68 @@
+{
+  "name": "first-clue-flag",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the PR sandbox opened with ?unleashOverride=ESRO-488-escape-room-first-clue-ab:true; a deck with an Escape Room slide. Start every presentation title you create with 'JEVT-7271-MC1'. Steps: 1. Open the deck in the editor. 2. Present the Escape Room slide. Then check that the first clue shows the flag-on arm instead of the default arm.",
+  "meta": {
+    "area": "escape room",
+    "short_name": "first clue flag",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7271,
+    "sha": "35c22831386ff7b5eabd26a58abcac3b9000f91a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7271-MC1",
+    "priority": "critical",
+    "feature": "Escape Room first-clue A/B",
+    "title": "Escape Room receives the first-clue flag when it is on",
+    "purpose": "Guards that the Escape Room slide receives the first-clue A/B flag so its first clue follows the flag arm.",
+    "expected": "The first clue shows the flag-on arm instead of the default arm",
+    "history": [
+      {
+        "pr": 7271,
+        "sha": "35c22831386ff7b5eabd26a58abcac3b9000f91a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Escape Room first-clue A/B",
+      "title": "Escape Room receives the first-clue flag when it is on",
+      "preconditions": "Presenter account on the PR sandbox opened with ?unleashOverride=ESRO-488-escape-room-first-clue-ab:true; a deck with an Escape Room slide",
+      "guards": "src/mixins/slidePluginIframeMixin.js: CUSTOM_SLIDE_TYPE_FLAGS now forwards ESRO-488-escape-room-first-clue-ab to custom slide types",
+      "risk_kind": "state",
+      "flag": "ESRO-488-escape-room-first-clue-ab",
+      "beyond_unit": "The flag value reaching the real Escape Room iframe and changing the first clue shown, which a unit test on the allow-list cannot see",
+      "steps": [
+        {
+          "action": "Open the deck in the editor",
+          "data": null,
+          "expected": "The Escape Room slide shows"
+        },
+        {
+          "action": "Present the Escape Room slide",
+          "data": null,
+          "expected": "The first clue appears with the flag-on arm"
+        }
+      ],
+      "expected": "The first clue shows the flag-on arm instead of the default arm",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the flag arm is applied inside the Escape Room slide page and the PR names no visible difference a browser check can read"
+  }
+}

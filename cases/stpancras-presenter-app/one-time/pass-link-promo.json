@@ -1,0 +1,62 @@
+{
+  "name": "pass-link-promo",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/upgrade/pass/ahaslides-one-time-event-pass-20261111?promo=one_time_pass_30",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the pass buy link with the promo 'one_time_pass_30'; wait for the redirect to the Stripe checkout page and for it to finish loading. Do not click Pay or any payment button and do not type card details. The case creates nothing; its mark is JEVT-7195-MC1. Then check that the Stripe checkout page order summary shows a 30% discount line.",
+  "meta": {
+    "area": "one time",
+    "short_name": "pass link promo",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7195,
+    "sha": "30384e9708e34f09ce12185dcda287d3d8b05b33",
+    "case_id": "MC-1",
+    "mark": "JEVT-7195-MC1",
+    "priority": "critical",
+    "feature": "One-time pass buy link",
+    "title": "Pass link with ?promo=one_time_pass_30 opens Stripe checkout with the 30% discount applied",
+    "purpose": "Guards that a one-time pass buy link carrying ?promo= still reaches the Stripe checkout page with the 30% discount applied.",
+    "expected": "the Stripe order summary shows a 30% discount line and a total lower than the same link opened without ?promo=; the success URL carries no promo param",
+    "history": [
+      {
+        "pr": 7195,
+        "sha": "30384e9708e34f09ce12185dcda287d3d8b05b33",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time pass buy link",
+      "title": "Pass link with ?promo=one_time_pass_30 opens Stripe checkout with the 30% discount applied",
+      "preconditions": "A signed-in Free-plan account on the presenter app (staging or dev), with stpancras-general-api#3468 deployed there so the one_time_pass_30 campaign is allowed",
+      "guards": "src/pages/billing/ui/BuyPassCheckout.vue: the promo mint followed by the promotionCode sent to checkout",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real generate-promo-code call and the Stripe hosted page showing the discount",
+      "steps": [
+        "In the presenter app, open /apps/upgrade/pass/ahaslides-one-time-event-pass-20261111?promo=one_time_pass_30",
+        "Wait for the redirect to the Stripe checkout page",
+        "Read the order summary on the Stripe page"
+      ],
+      "expected": "the Stripe order summary shows a 30% discount line and a total lower than the same link opened without ?promo=; the success URL carries no promo param",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven on staging: the QA manual account already has a subscription, so the pass link shows 'You already have a subscription'; needs a Free account"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "wrap-up-drawer-closes",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49953-audience-end-actions:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49953-audience-end-actions:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1250-MC1 wrap' then Enter. Give its first slide the type 'Pick Answer' with the question 'JEVT-1250-MC1 Pick one' and the options 'Yes' and 'No'. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). The deck has one slide, so the audience is past 80% of it and the footer shows a 'Wrap up' button: tap 'Wrap up' so the end drawer opens, then close the drawer (tap the gap above it, or its close control). Then check that the 'Wrap up' button is visible again in the audience tab and the end drawer is no longer open.",
+  "meta": {
+    "area": "wrap up",
+    "short_name": "wrap up drawer closes",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1250,
+    "sha": "9b2f19eee4fb52e60ec127d80a8c1d16a6026bd7",
+    "case_id": "MC-1",
+    "mark": "JEVT-1250-MC1",
+    "priority": "critical",
+    "feature": "Audience footer end actions",
+    "title": "Wrap up opens the sheet and hides the footer",
+    "purpose": "Guards that the Wrap up drawer closes cleanly and brings the footer Wrap up button back instead of leaving a stale or hidden footer.",
+    "expected": "Footer hidden while the sheet is open and back after closing; no duplicated block behind the sheet",
+    "history": [
+      {
+        "pr": 1250,
+        "sha": "9b2f19eee4fb52e60ec127d80a8c1d16a6026bd7",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 1253,
+        "sha": "bc8a6023c726b9df6c348f57648d554a7c8029be",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience footer end actions",
+      "title": "Wrap up opens the sheet and hides the footer",
+      "preconditions": "Flag AHA-49953-audience-end-actions on via audience URL with ?unleashOverride=AHA-49953-audience-end-actions:treatment; presentation with 5+ slides; phone viewport; presenter in presenting mode",
+      "guards": "src/components/end-actions/EndActions.vue: footer and ended block hide while isPopupOpen",
+      "risk_kind": "state",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "Real phone layout and stacking of the sheet over the footer, which Jest stubs",
+      "steps": [
+        {
+          "action": "Audience: advance to 80% of the deck",
+          "data": null,
+          "expected": "Footer shows one Wrap up button, no Play again, Review slides or Give feedback"
+        },
+        {
+          "action": "Tap Wrap up",
+          "data": null,
+          "expected": "Sheet opens with stars, Play again and Review slides; footer hidden"
+        },
+        {
+          "action": "Close the sheet",
+          "data": null,
+          "expected": "Footer with Wrap up returns"
+        }
+      ],
+      "expected": "Footer hidden while the sheet is open and back after closing; no duplicated block behind the sheet",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run fail at step: Click 'Wrap up'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  }
+}

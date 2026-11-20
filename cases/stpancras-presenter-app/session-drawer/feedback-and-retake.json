@@ -1,0 +1,40 @@
+{
+  "name": "feedback-and-retake",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page of a Pro account; the address forces the flag 'AHA-50008-end-of-session-drawer' on. Create a new presentation titled 'JEVT-7257-MC1 drawer' with one Poll slide asking 'Favourite colour'. In the editor, add ?unleashOverride=AHA-49118-replay:treatment as well if the address lost the overrides, and reload. Open the presentation settings, tick private feedback and turn on 'Allow retakes after the session', then close the settings. Click 'Present', advance past the last slide to end the session so the end-of-session drawer opens. Then check that the drawer heading reads 'Give feedback' with the caption 'Scan to give feedback and get the link to retake this presentation.'.",
+  "meta": {
+    "area": "session drawer",
+    "short_name": "feedback and retake",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7257,
+    "sha": "564a33dcb06e0d2f1673096ec22a94c401d151dd",
+    "case_id": "MC-1",
+    "mark": "JEVT-7257-MC1",
+    "priority": "critical",
+    "feature": "End-of-session drawer",
+    "title": "Feedback and retake both on shows the Give feedback drawer with a QR to the feedback page",
+    "purpose": "Guards that the end-of-session drawer reads Give feedback with its combined caption when both private feedback and Allow retakes are on.",
+    "expected": "the drawer heading reads Give feedback with the caption Scan to give feedback and get the link to retake this presentation.",
+    "history": [
+      {
+        "pr": 7257,
+        "sha": "564a33dcb06e0d2f1673096ec22a94c401d151dd",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Not proven on staging: the run could not tick 'Private feedback' in the settings modal"
+  },
+  "assert": "const t=(document.body.innerText||'');return t.includes('Give feedback')&&t.includes('Scan to give feedback and get the link to retake this presentation.');"
+}

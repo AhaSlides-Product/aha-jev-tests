@@ -1,0 +1,77 @@
+{
+  "name": "view-more-my-files.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces DABM-117-new-home-and-screening to treatment so the new Home shows. Start on the home page and scroll to the shelf headed 'Your recent works'. If the shelf is missing because the account has no presentation, click 'New presentation', click the presentation name in the editor header, type 'JEVT-7287-MC1 recent' and press Enter, then go back to the home page. Click 'View more' on the shelf. Then check that the address path starts with /apps/presentations.",
+  "steps": [
+    {
+      "do": "Scroll to 'Your recent works'",
+      "expect": "The shelf headed 'Your recent works' is visible with a 'View more' link and recent presentations"
+    },
+    {
+      "do": "Click 'View more'",
+      "expect": "The page navigates to the workspace listing of presentations"
+    },
+    {
+      "expect": "The address path starts with /apps/presentations"
+    }
+  ],
+  "meta": {
+    "area": "home recent",
+    "short_name": "view more my files",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7287,
+    "sha": "368d5c66bc74b5d07723bf97d4c4726deae21138",
+    "case_id": "MC-1",
+    "mark": "JEVT-7287-MC1",
+    "priority": "normal",
+    "feature": "Home recent works View more",
+    "title": "View more on Your recent works opens My Files in the workspace app",
+    "purpose": "Guards that View more on the Your recent works shelf opens My Files in the workspace app instead of the old presentations list.",
+    "expected": "The URL path starts with /apps/addons/aha-workspace/ and the My Files page renders; it is not /apps/presentations",
+    "history": [
+      {
+        "pr": 7287,
+        "sha": "368d5c66bc74b5d07723bf97d4c4726deae21138",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home recent works View more",
+      "title": "View more on Your recent works opens My Files in the workspace app",
+      "preconditions": "Free or Pro presenter account on staging with at least 1 presentation. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment so the new Home renders.",
+      "steps": [
+        {
+          "action": "On the presenter app Home (staging), scroll to the Your recent works shelf",
+          "data": null,
+          "expected": "The shelf lists the recent presentation cards"
+        },
+        {
+          "action": "Click View more on the Your recent works shelf",
+          "data": null,
+          "expected": "The page navigates to My Files"
+        }
+      ],
+      "expected": "The URL path starts with /apps/addons/aha-workspace/ and the My Files page renders; it is not /apps/presentations",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname.startsWith('/apps/presentations');"
+}

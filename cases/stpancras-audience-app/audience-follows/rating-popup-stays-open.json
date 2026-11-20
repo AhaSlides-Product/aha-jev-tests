@@ -1,0 +1,85 @@
+{
+  "name": "rating-popup-stays-open",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=SYST-1085-audience-follows-presenter:treatment,AHA-50008-end-of-session-drawer:treatment"
+    }
+  },
+  "goal": "Start on the home page and create a presentation named 'JEVT-1254-MC1 follow' with 5 Word Cloud slides titled Slide 1 to Slide 5, and turn on its end-of-session feedback. Click 'Present', join the audience tab as 'Alice' using the audience URL with ?unleashOverride=SYST-1085-audience-follows-presenter:treatment,AHA-50008-end-of-session-drawer:treatment. In the presenter tab press Next until Slide 4 is shown, in the audience tab open the menu drawer and tap 'Give feedback', then press Next in the presenter tab to reach Slide 5. Then check that the audience rating popup is still visible with its 'Play again' button after the presenter moves to Slide 5.",
+  "meta": {
+    "area": "audience follows",
+    "short_name": "rating popup stays open",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1254,
+    "sha": "b940569ffea0332491a644431e2c83108e201772",
+    "case_id": "MC-1",
+    "mark": "JEVT-1254-MC1",
+    "priority": "critical",
+    "feature": "Audience follows presenter after feedback",
+    "title": "Rating popup stays open on the phone when the presenter moves from slide 4 to slide 5 of 5",
+    "purpose": "Guards against the audience rating popup closing at 80% of the deck, which would strand phones without a way into Play again.",
+    "expected": "After the presenter moves to Slide 5, the audience rating popup is still visible with its Play again button",
+    "history": [
+      {
+        "pr": 1254,
+        "sha": "b940569ffea0332491a644431e2c83108e201772",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience follows presenter after feedback",
+      "title": "Rating popup stays open on the phone when the presenter moves from slide 4 to slide 5 of 5",
+      "preconditions": "A Pro presenter account on staging and a second browser for the audience. In the editor create a presentation with 5 slides (5 Word Cloud slides titled Slide 1 to Slide 5) and turn on its end-of-session feedback. Start presenting, then in the audience browser open audience.staging.ahaslide.com/<access code>?unleashOverride=SYST-1085-audience-follows-presenter:treatment&unleashOverride=AHA-50008-end-of-session-drawer:treatment and join as Alice.",
+      "guards": "src/utils/presenter-feedback-return.utils.js: isBeforeEndOfSessionPoint decides whether returnToSlideWhenPresenterMoves closes the rating popup",
+      "risk_kind": "logic",
+      "flag": "SYST-1085-audience-follows-presenter",
+      "beyond_unit": "real presenter-to-audience websocket message and the popup rendering in the audience browser",
+      "steps": [
+        {
+          "action": "On the presenter screen press Next until the presenter is on Slide 4 (80% of 5 slides)",
+          "data": null,
+          "expected": "the audience browser shows Slide 4"
+        },
+        {
+          "action": "In the audience browser open the menu drawer and tap Give feedback",
+          "data": null,
+          "expected": "the rating popup opens over the slide with five rating stars"
+        },
+        {
+          "action": "On the presenter screen press Next to move to Slide 5",
+          "data": null,
+          "expected": "the presenter shows Slide 5"
+        },
+        {
+          "action": "Look at the audience browser",
+          "data": null,
+          "expected": "the rating popup is still open and Slide 5 is behind it"
+        },
+        {
+          "action": "In the audience browser tap the Play again button in the popup",
+          "data": null,
+          "expected": "the audience browser leaves the popup and starts the Play again flow"
+        }
+      ],
+      "expected": "After the presenter moves to Slide 5, the audience rating popup is still visible with its Play again button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a 5 slide deck, two browsers and presenter moves from slide 4 to 5, beyond the driver 25 action cap"
+  }
+}

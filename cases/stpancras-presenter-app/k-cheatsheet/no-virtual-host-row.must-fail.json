@@ -1,0 +1,40 @@
+{
+  "name": "no-virtual-host-row.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7267-MC1 cheatsheet' into the name box and press Enter. If the full-screen slide type picker is not open, click 'New slide'; add a 'Pick answer' slide (type the question '2+2?' and options '3' and '4'; if that type is not offered, any slide type will do). Click 'Present', then press the K key once. Then check that the shortcut cheatsheet opened by K lists the 'Show / Hide QR Code' shortcut and also has a 'Start virtual host' row.",
+  "meta": {
+    "area": "k cheatsheet",
+    "short_name": "no virtual host row",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7267,
+    "sha": "b516b3769a412b6d981df96d85e5e0fa5814bf6b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7267-MC1",
+    "priority": "critical",
+    "feature": "K cheatsheet and presenter hotkeys",
+    "title": "Pressing K while presenting shows the shortcut cheatsheet with no Start virtual host row, and pressing V does nothing",
+    "purpose": "Guards that the K shortcut cheatsheet no longer lists a Start virtual host row after the virtual host revert.",
+    "expected": "The cheatsheet overlay opens and closes on K, lists no virtual host row, and V triggers nothing",
+    "history": [
+      {
+        "pr": 7267,
+        "sha": "b516b3769a412b6d981df96d85e5e0fa5814bf6b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "First staging run fail at step: Click 'Not now'; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  },
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot));});return o;};const t=document.body.textContent;const hasRow=/Show \\/ Hide QR Code/.test(t);const host=/Start virtual host/.test(t);return hasRow&&host;"
+}

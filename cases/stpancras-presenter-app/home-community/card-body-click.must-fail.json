@@ -1,0 +1,78 @@
+{
+  "name": "card-body-click.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces DABM-117-new-home-and-screening to treatment so the new Home shows. Start on the home page and scroll to the shelf headed 'AhaSlides community'. Click the middle of a blog article card (not a video card), away from its title text; it opens in a new browser tab. The case creates nothing; its mark is JEVT-7263-MC1. Then check that the address of the new tab starts with https://ahaslides.com/pricing/.",
+  "meta": {
+    "area": "home community",
+    "short_name": "card body click",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7263,
+    "sha": "9c2c952c53ab35b3becd619fa20b1bf1c8f690f7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7263-MC1",
+    "priority": "critical",
+    "feature": "Home community shelf cards",
+    "title": "Clicking the body of a community blog card opens the blog page in a new tab",
+    "purpose": "Guards that a community blog card on the new Home opens its blog page when clicked anywhere on the card, not only on its title.",
+    "expected": "the new tab URL starts with https://ahaslides.com/blog/ for both the click and the Enter key",
+    "history": [
+      {
+        "pr": 7263,
+        "sha": "9c2c952c53ab35b3becd619fa20b1bf1c8f690f7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home community shelf cards",
+      "title": "Clicking the body of a community blog card opens the blog page in a new tab",
+      "preconditions": "A Pro presenter account on staging, signed in. Open https://presenter.staging.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment so the new Home renders with the community shelf.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeCommunityPost.vue: whole card is one interactive aha-card that emits open-card on click, Enter and Space",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "a real click and Enter on the rendered card opening a new browser tab, with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter Home page, scroll to the AhaSlides community shelf",
+          "data": null,
+          "expected": "the shelf shows at least one blog card"
+        },
+        {
+          "action": "Click the body of a blog card, away from the title text",
+          "data": null,
+          "expected": "a new browser tab opens"
+        },
+        {
+          "action": "Read the address bar of the new tab",
+          "data": null,
+          "expected": "the URL starts with https://ahaslides.com/blog/"
+        },
+        {
+          "action": "Return to the Home tab, press Tab until a community card is focused, then press Enter",
+          "data": null,
+          "expected": "a new browser tab opens with the same blog page"
+        }
+      ],
+      "expected": "the new tab URL starts with https://ahaslides.com/blog/ for both the click and the Enter key",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run no-verdict; goal needs rework against the live page before it can be ready, not confirmed as a product bug"
+  }
+}

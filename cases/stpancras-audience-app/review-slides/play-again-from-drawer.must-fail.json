@@ -1,0 +1,41 @@
+{
+  "name": "play-again-from-drawer.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49953-audience-end-actions:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49953-audience-end-actions:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1253-MC2 drawer' then Enter. Add 2 'Pick Answer' slides, turn 'Audience pacing' on and 'Retake' on. Click 'Present', join the audience tab, move to the last slide, tap 'Wrap up' and tap 'Play again' in the drawer footer. Then check that the drawer is still open and the audience is still on the last slide.",
+  "meta": {
+    "area": "review slides",
+    "short_name": "play again from drawer",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1253,
+    "sha": "bc8a6023c726b9df6c348f57648d554a7c8029be",
+    "case_id": "MC-2",
+    "mark": "JEVT-1253-MC2",
+    "priority": "critical",
+    "feature": "Review slides / Play again buttons",
+    "title": "Play again from the drawer footer",
+    "purpose": "Guards that Play again in the end drawer footer closes the drawer and restarts the self-paced deck on its first slide.",
+    "expected": "the drawer is gone and the audience is back on the first slide",
+    "history": [
+      {
+        "pr": 1253,
+        "sha": "bc8a6023c726b9df6c348f57648d554a7c8029be",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a self-paced deck played to its last slide with Play again enabled, beyond the driver 25 action cap"
+  }
+}

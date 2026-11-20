@@ -1,0 +1,73 @@
+{
+  "name": "next-session-shelf",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7298/. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeLayoutUrl=<prod layout file> appended, because the dev layout file lists sections explicitly and omits slide-types. Start every presentation title you create with 'JEVT-7298-MC1'. Steps: 1. On the PR sandbox Home page with the override above, scroll below the screening question. 2. Count the tiles in the Start your next session section. 3. Scroll further down the Home page. Then check that the section title reads Start your next session, it holds 10 tiles, and it sits between the screening question and the community shelf.",
+  "meta": {
+    "area": "new home",
+    "short_name": "next session shelf",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7298,
+    "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+    "case_id": "MC-1",
+    "mark": "JEVT-7298-MC1",
+    "priority": "critical",
+    "feature": "New Home launchpad shelves",
+    "title": "Start your next session shelf shows 10 tiles between the screening question and the community shelf",
+    "purpose": "Guards that the Start your next session shelf shows 10 slide-type tiles between the screening question and the community shelf.",
+    "expected": "The section title reads Start your next session, it holds 10 tiles, and it sits between the screening question and the community shelf",
+    "history": [
+      {
+        "pr": 7298,
+        "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "New Home launchpad shelves",
+      "title": "Start your next session shelf shows 10 tiles between the screening question and the community shelf",
+      "preconditions": "A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7298/. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeLayoutUrl=<prod layout file> appended, because the dev layout file lists sections explicitly and omits slide-types.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeLayout.js: slide-types section in the code-default layout for every track",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the section rendered in the real Home page with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the PR sandbox Home page with the override above, scroll below the screening question",
+          "data": null,
+          "expected": "a section titled Start your next session is visible"
+        },
+        {
+          "action": "Count the tiles in the Start your next session section",
+          "data": null,
+          "expected": "10 tiles"
+        },
+        {
+          "action": "Scroll further down the Home page",
+          "data": null,
+          "expected": "the community shelf appears below the Start your next session section"
+        }
+      ],
+      "expected": "The section title reads Start your next session, it holds 10 tiles, and it sits between the screening question and the community shelf",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The dev layout file omits the slide-types section; the case needs the prod layout file URL (homeLayoutUrl), which the driver cannot obtain"
+  }
+}

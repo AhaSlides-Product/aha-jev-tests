@@ -1,0 +1,62 @@
+{
+  "name": "blocked-frame-reported",
+  "meta": {
+    "area": "sentry reporting",
+    "short_name": "blocked frame reported",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1252,
+    "sha": "58cdfd08ed94e5a7233c73664c39c7a42fb92a00",
+    "case_id": "MC-1",
+    "mark": "JEVT-1252-MC1",
+    "priority": "normal",
+    "feature": "Sentry reporting of plugin load failure",
+    "title": "Blocked plugin frame is reported to Sentry",
+    "purpose": "Guards that a blocked plugin frame is reported to Sentry with its context and shows the participant no error.",
+    "expected": "Sentry message 'Audience slide plugin iframe failed to load' with reason network-blocked and extras deckId, slideId, slideType, url; no error shown to the participant",
+    "history": [
+      {
+        "pr": 1252,
+        "sha": "58cdfd08ed94e5a7233c73664c39c7a42fb92a00",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs devtools network blocking and Sentry access",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Sentry reporting of plugin load failure",
+      "title": "Blocked plugin frame is reported to Sentry",
+      "preconditions": "Sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1252/; a live Content v2 slide; Unleash flag CUII-225-audience-plugin-load-watchdog on for the audience app; browser devtools able to block the plugin origin",
+      "guards": "src/utils/pluginLoadWatchdog.js: watchPluginLoad timeout and probe classification",
+      "risk_kind": "logic",
+      "flag": "CUII-225-audience-plugin-load-watchdog",
+      "beyond_unit": "The real cross-origin iframe, a blocked network and the Sentry transport cannot be simulated in a unit test",
+      "steps": [
+        {
+          "action": "Open the audience join page and join the live deck",
+          "data": "join code",
+          "expected": "The Content v2 slide appears"
+        },
+        {
+          "action": "Reload with the plugin origin blocked in devtools and keep the tab visible",
+          "data": null,
+          "expected": "The slide stays blank"
+        },
+        {
+          "action": "Wait 20 seconds",
+          "data": null,
+          "expected": "Sentry receives the failure event"
+        }
+      ],
+      "expected": "Sentry message 'Audience slide plugin iframe failed to load' with reason network-blocked and extras deckId, slideId, slideType, url; no error shown to the participant",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs devtools network blocking and Sentry access"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

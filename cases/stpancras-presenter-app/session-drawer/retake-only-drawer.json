@@ -1,0 +1,40 @@
+{
+  "name": "retake-only-drawer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page of a Pro account; the address forces the flag 'AHA-50008-end-of-session-drawer' on. Create a new presentation titled 'JEVT-7257-MC2 drawer' with one Poll slide asking 'Favourite colour'. In the editor, add ?unleashOverride=AHA-49118-replay:treatment as well if the address lost the overrides, and reload. Open the presentation settings, untick private feedback and turn on 'Allow retakes after the session', then close the settings. Click 'Present', advance past the last slide to end the session so the end-of-session drawer opens. Then check that the drawer heading reads 'Retake' with the caption 'Scan to retake this presentation.'.",
+  "meta": {
+    "area": "session drawer",
+    "short_name": "retake only drawer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7257,
+    "sha": "564a33dcb06e0d2f1673096ec22a94c401d151dd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7257-MC2",
+    "priority": "critical",
+    "feature": "End-of-session drawer",
+    "title": "Retake only shows the Retake drawer with a QR to the replay share URL",
+    "purpose": "Guards that the end-of-session drawer still opens, reading Retake, when only Allow retakes is on and private feedback is off.",
+    "expected": "the drawer heading reads Retake with the caption Scan to retake this presentation.",
+    "history": [
+      {
+        "pr": 7257,
+        "sha": "564a33dcb06e0d2f1673096ec22a94c401d151dd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Not proven on staging: the run could not untick 'Private feedback' in the settings modal"
+  },
+  "assert": "const t=(document.body.innerText||'');return t.includes('Scan to retake this presentation.')&&!t.includes('Scan to give feedback');"
+}

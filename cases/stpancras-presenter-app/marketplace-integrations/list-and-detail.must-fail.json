@@ -1,0 +1,39 @@
+{
+  "name": "list-and-detail.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/marketplace",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Marketplace page of a Pro account at /apps/marketplace. The case creates nothing; its mark is JEVT-7240-MC1. Wait until at least one integration card is visible, then click the first integration card. Then check that the address path stays exactly /apps/marketplace and no detail view opens.",
+  "meta": {
+    "area": "marketplace integrations",
+    "short_name": "list and detail",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7240,
+    "sha": "4ed3924b3de1c1f9b2bc16b9ba74ae08cc3a0105",
+    "case_id": "MC-1",
+    "mark": "JEVT-7240-MC1",
+    "priority": "normal",
+    "feature": "Marketplace / Integrations page",
+    "title": "Marketplace page renders its integration list after the file move",
+    "purpose": "Guards that the Marketplace list and detail routes still load after the Integrations page component was moved.",
+    "expected": "the Marketplace list and detail routes both render content",
+    "history": [
+      {
+        "pr": 7240,
+        "sha": "4ed3924b3de1c1f9b2bc16b9ba74ae08cc3a0105",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return /^\\/apps\\/marketplace\\/?$/.test(location.pathname);"
+}

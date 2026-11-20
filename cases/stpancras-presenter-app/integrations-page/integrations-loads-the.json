@@ -1,0 +1,42 @@
+{
+  "name": "integrations-loads-the",
+  "meta": {
+    "area": "integrations page",
+    "short_name": "integrations loads the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7239,
+    "sha": "7571d40c4572a99da538288a6b3d235202599d3f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7239-MC1",
+    "priority": "normal",
+    "feature": "Integrations page (/apps/marketplace), marketplace iframe URL",
+    "title": "Integrations loads the marketplace for Português (Brasil)",
+    "purpose": "Guards that Integrations loads the Portuguese marketplace page for Português (Brasil) instead of the audience enter-access-code screen.",
+    "expected": "The marketplace page for Portuguese is shown, not the audience enter-access-code screen; the iframe src contains /pt/marketplace-presenter/.",
+    "history": [
+      {
+        "pr": 7239,
+        "sha": "7571d40c4572a99da538288a6b3d235202599d3f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the real hosted marketplace iframe in a browser; the suite has no Integrations page object or flag-on pt_BR session.",
+    "source_case": {
+      "id": "MC-1",
+      "title": "Integrations loads the marketplace for Português (Brasil)",
+      "feature": "Integrations page (/apps/marketplace), marketplace iframe URL",
+      "priority": "normal",
+      "needs_human": true,
+      "needs_human_reason": "Needs the real hosted marketplace iframe in a browser; the suite has no Integrations page object or flag-on pt_BR session.",
+      "preconditions": "Signed in to a presenter account on staging with ?unleashOverride=AHA-49831-pt-br-language:on in the URL and the presenter language set to Português (Brasil).",
+      "steps": [
+        "Open Integrations from the presenter app",
+        "Wait for the embedded marketplace to load"
+      ],
+      "expected": "The marketplace page for Portuguese is shown, not the audience enter-access-code screen; the iframe src contains /pt/marketplace-presenter/."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

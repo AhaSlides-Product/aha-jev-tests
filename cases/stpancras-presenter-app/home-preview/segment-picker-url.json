@@ -1,0 +1,96 @@
+{
+  "name": "segment-picker-url",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and carries an empty homeSegment parameter, so the 'Preview of the new Home' box is open. The case creates nothing; its mark is JEVT-7269-MC1. Click the list labelled 'homeSegment', then click the option 'champion_indie_trainer'. Then check that the address contains homeSegment=champion_indie_trainer.",
+  "steps": [
+    {
+      "do": "Click the list labelled 'homeSegment'",
+      "expect": "The 'homeSegment' list opens and shows the option 'champion_indie_trainer'"
+    },
+    {
+      "do": "Click the option 'champion_indie_trainer'",
+      "expect": "The 'homeSegment' list shows 'champion_indie_trainer' as selected"
+    },
+    {
+      "expect": "The address contains homeSegment=champion_indie_trainer"
+    }
+  ],
+  "meta": {
+    "area": "home preview",
+    "short_name": "segment picker url",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7269,
+    "sha": "e322f5436d1dc7553b4d7828ccf346111cedb41c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7269-MC1",
+    "priority": "normal",
+    "feature": "Presenter Home preview box",
+    "title": "Picking champion_indie_trainer in the homeSegment list shows that segment and writes ?homeSegment=champion_indie_trainer into the URL",
+    "purpose": "Guards against the Home preview segment picker not writing the chosen segment into the address, which breaks shareable preview links.",
+    "expected": "The list shows 8 options; after picking champion_indie_trainer the URL reads ?homeSegment=champion_indie_trainer and the list still reads champion_indie_trainer after a refresh",
+    "history": [
+      {
+        "pr": 7269,
+        "sha": "e322f5436d1dc7553b4d7828ccf346111cedb41c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Presenter Home preview box",
+      "title": "Picking champion_indie_trainer in the homeSegment list shows that segment and writes ?homeSegment=champion_indie_trainer into the URL",
+      "preconditions": "A presenter account on staging that is served the new Home (the DABM-117 launchpad Home: the page shows the Create area and Your recent works). Sign in at presenter.staging.ahaslide.com in a desktop Chrome window at 1280px wide.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: onPreviewSegmentChange() and replacePreviewQuery() writing ?homeSegment=",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real router.replace URL and a browser refresh keeping the pick",
+      "steps": [
+        {
+          "action": "In the browser address bar open the Presenter Home with the empty preview parameter",
+          "data": "https://presenter.staging.ahaslide.com/apps/home?homeSegment=",
+          "expected": "the preview box (data-testid home-track-preview) shows with the segment list labelled homeSegment and nothing picked"
+        },
+        {
+          "action": "Click the segment list, which is labelled homeSegment",
+          "data": null,
+          "expected": "the list shows 8 options, each shown by its raw id, e.g. champion_indie_trainer"
+        },
+        {
+          "action": "Click the option champion_indie_trainer",
+          "data": "champion_indie_trainer",
+          "expected": "the list now reads champion_indie_trainer"
+        },
+        {
+          "action": "Read the address bar",
+          "data": null,
+          "expected": "the URL query is homeSegment=champion_indie_trainer and the page did not reload to the sign-in page"
+        },
+        {
+          "action": "Press F5 to refresh the page",
+          "data": null,
+          "expected": "after the reload the segment list still reads champion_indie_trainer"
+        }
+      ],
+      "expected": "The list shows 8 options; after picking champion_indie_trainer the URL reads ?homeSegment=champion_indie_trainer and the list still reads champion_indie_trainer after a refresh",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.search.includes('homeSegment=champion_indie_trainer');"
+}

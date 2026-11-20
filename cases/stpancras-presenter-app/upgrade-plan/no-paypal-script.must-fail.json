@@ -1,0 +1,39 @@
+{
+  "name": "no-paypal-script.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: a Free presenter account on staging, signed in. Open https://presenter.dev.ahaslide.com/apps/upgrade?paypal=true. Any title you create starts with 'JEVT-7309-MC1'. Then check that a PayPal button is visible in the payment section.",
+  "meta": {
+    "area": "upgrade plan",
+    "short_name": "no paypal script",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7309,
+    "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+    "case_id": "MC-1",
+    "mark": "JEVT-7309-MC1",
+    "priority": "normal",
+    "feature": "Upgrade plan checkout",
+    "title": "With the flag on, the upgrade page loads no PayPal script and shows no PayPal button when opened with ?paypal=true",
+    "purpose": "Guards against the PayPal script or button coming back on the upgrade page after PayPal checkout was retired.",
+    "expected": "No request to paypal.com/sdk/js, and no element with PayPal text or logo is visible",
+    "history": [
+      {
+        "pr": 7309,
+        "sha": "ac3184208e229f6bb74a166110a6b84ef7ae7c69",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a Free presenter account on the upgrade page; the QA manual account is Pro"
+  }
+}

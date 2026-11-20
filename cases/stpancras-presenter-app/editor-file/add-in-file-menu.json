@@ -1,0 +1,57 @@
+{
+  "name": "add-in-file-menu",
+  "meta": {
+    "area": "editor file",
+    "short_name": "add in file menu",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7279,
+    "sha": "7c242a0e84b3e25a94ac9b583f0440f35296b2ae",
+    "case_id": "MC-1",
+    "mark": "JEVT-7279-MC1",
+    "priority": "normal",
+    "feature": "Editor file menu: Convert to lesson",
+    "title": "Add-in file menu has no Convert to lesson entry while the legacy-search flag is on",
+    "purpose": "Guards that the PowerPoint add-in file menu hides Convert to lesson while the legacy-search flag is on, because the course editor never loads inside the add-in frame.",
+    "expected": "the add-in file menu lists no Convert to lesson entry",
+    "history": [
+      {
+        "pr": 7279,
+        "sha": "7c242a0e84b3e25a94ac9b583f0440f35296b2ae",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the PowerPoint add-in host with the old header (no slide-tag API), which a plain browser cannot reproduce",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Editor file menu: Convert to lesson",
+      "title": "Add-in file menu has no Convert to lesson entry while the legacy-search flag is on",
+      "preconditions": "A Pro presenter account on the dev environment, signed in inside the PPT add-in sandbox at https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-7279/ on a host that shows the old header. Open the sandbox URL with ?unleashOverride=PWRP-45-ppt-addin-legacy-search:treatment appended.",
+      "guards": "src/components-v2/presentation-editor/editor-header/PresentationNameMenu.vue: canConvertToLesson returns false in the add-in under PWRP-45-ppt-addin-legacy-search",
+      "risk_kind": "main-path",
+      "flag": "PWRP-45-ppt-addin-legacy-search",
+      "beyond_unit": "the real add-in host rendering the old header with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "In the PPT add-in editor, click the presentation name to open the file menu",
+          "data": null,
+          "expected": "the file menu opens"
+        },
+        {
+          "action": "Look through the file menu entries for Convert to lesson",
+          "data": null,
+          "expected": "no Convert to lesson entry is listed and no discovery dot shows beside the presentation name"
+        }
+      ],
+      "expected": "the add-in file menu lists no Convert to lesson entry",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the PowerPoint add-in host with the old header (no slide-tag API), which a plain browser cannot reproduce"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
