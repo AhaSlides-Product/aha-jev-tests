@@ -1,0 +1,92 @@
+{
+  "name": "team-play-leaderboard-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with a Quiz slide \"2+2?\" (options 3 and 4, option 4 correct) followed by a Leaderboard slide. In presentation Settings turn on Play as teams and set up two teams named \"Red\" and \"Blue\". Open the presenter URL with ?unleashOverride=AHA-42758-new-leaderboard:treatment appended. Two audience browsers join at audience.staging.ahaslide.com with the presentation's access code, Alice in team Red and Bob in team Blue. Start every presentation title you create with 'JEVT-7334-MC1'. Steps: 1. On the presenter, click Present from the first slide. 2. In the Alice audience browser tap option 4 and click Submit (option 4). 3. In the Bob audience browser tap option 3 and click Submit (option 3). 4. On the presenter, press Next to reach the Leaderboard slide. Then check that the Leaderboard slide shows a team row named Red ranked above a team row named Blue, and no team row has a blank name.",
+  "meta": {
+    "area": "leaderboard slide",
+    "short_name": "team play leaderboard slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7334,
+    "sha": "797e6f4a053a12666227c61101eaed679263dc5f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7334-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard slide, team play",
+    "title": "Team play leaderboard slide lists team names Red and Blue instead of blank rows",
+    "purpose": "Guards against team play leaderboard rows showing blank team names instead of Red and Blue.",
+    "expected": "the Leaderboard slide shows a team row named Red ranked above a team row named Blue, and no team row has a blank name",
+    "history": [
+      {
+        "pr": 7334,
+        "sha": "797e6f4a053a12666227c61101eaed679263dc5f",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7340,
+        "sha": "65317d7cd7d1c0f17278f514e83379c578292787",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard slide, team play",
+      "title": "Team play leaderboard slide lists team names Red and Blue instead of blank rows",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Quiz slide \"2+2?\" (options 3 and 4, option 4 correct) followed by a Leaderboard slide. In presentation Settings turn on Play as teams and set up two teams named \"Red\" and \"Blue\". Open the presenter URL with ?unleashOverride=AHA-42758-new-leaderboard:treatment appended. Two audience browsers join at audience.staging.ahaslide.com with the presentation's access code, Alice in team Red and Bob in team Blue.",
+      "guards": "src/vuex/modules/leaderboard.module.js: fetchLeaderboardSlideAction fills a blank team name from presentation.teamData before the board is committed",
+      "risk_kind": "data",
+      "flag": "AHA-42758-new-leaderboard",
+      "beyond_unit": "real aha-sync team rows with name empty rendered on the live leaderboard slide",
+      "steps": [
+        {
+          "action": "On the presenter, click Present from the first slide",
+          "data": null,
+          "expected": "the audience browsers show the join screen then the quiz question"
+        },
+        {
+          "action": "In the Alice audience browser tap option 4 and click Submit",
+          "data": "option 4",
+          "expected": "Alice sees her answer submitted"
+        },
+        {
+          "action": "In the Bob audience browser tap option 3 and click Submit",
+          "data": "option 3",
+          "expected": "Bob sees his answer submitted"
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "the Leaderboard slide lists two team rows, Red above Blue, each with a non-empty name"
+        }
+      ],
+      "expected": "the Leaderboard slide shows a team row named Red ranked above a team row named Blue, and no team row has a blank name",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team play quiz with two teams and two audience browsers answering in turn, which is more than the 25 actions one case may take"
+  }
+}

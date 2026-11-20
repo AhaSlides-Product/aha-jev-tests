@@ -1,0 +1,83 @@
+{
+  "name": "escape-room-title-click",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, a Pro presenter account, flag PLCO-42-escape-room-template-preview forced on for that account in Unleash. Open Templates, pick the Escape Room template and open its details (preview). Start every presentation title you create with 'JEVT-7332-MC1'. Steps: 1. In the template preview, click the title of slide 1 (Escape Room). 2. Interact with the Escape Room until it leaves its start screen. 3. Click the title of the same slide again. 4. Look at the slide. 5. Click the title of slide 2. Then check that the shown slide does not blank or reload and keeps its progress; navigating to another slide still works. With the flag off the slide reloads from its start (old behaviour).",
+  "meta": {
+    "area": "template preview",
+    "short_name": "escape room title click",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7332,
+    "sha": "c61906a54532145c619081b8ee81b6edf84761e0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7332-MC1",
+    "priority": "normal",
+    "feature": "Template preview slide navigation",
+    "title": "Clicking the title of the slide already shown keeps an Escape Room template slide running instead of restarting it",
+    "purpose": "Guards clicking the title of the slide already shown in the Escape Room preview not reloading it and losing the player progress.",
+    "expected": "The shown slide does not blank or reload and keeps its progress; navigating to another slide still works. With the flag off the slide reloads from its start (old behaviour)",
+    "history": [
+      {
+        "pr": 7332,
+        "sha": "c61906a54532145c619081b8ee81b6edf84761e0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Template preview slide navigation",
+      "title": "Clicking the title of the slide already shown keeps an Escape Room template slide running instead of restarting it",
+      "preconditions": "Staging, a Pro presenter account, flag PLCO-42-escape-room-template-preview forced on for that account in Unleash. Open Templates, pick the Escape Room template and open its details (preview)",
+      "guards": "src/components-v2/presentation-editor/PresentationSharingView.vue: goToTemplatePreviewSlide returns early when the requested id equals the active slide and the flag is on",
+      "risk_kind": "logic",
+      "flag": "PLCO-42-escape-room-template-preview",
+      "beyond_unit": "The unit spec mocks the postMessage and EventBus; only the real shared-template iframe shows whether the Escape Room slide actually keeps its state instead of remounting",
+      "steps": [
+        {
+          "action": "In the template preview, click the title of slide 1 (Escape Room)",
+          "data": null,
+          "expected": "The slide shows"
+        },
+        {
+          "action": "Interact with the Escape Room until it leaves its start screen",
+          "data": null,
+          "expected": "Progress is visible"
+        },
+        {
+          "action": "Click the title of the same slide again",
+          "data": null,
+          "expected": "The question and answer area folds away"
+        },
+        {
+          "action": "Look at the slide",
+          "data": null,
+          "expected": "It still shows the progress from the earlier step and did not blank or reload"
+        },
+        {
+          "action": "Click the title of slide 2",
+          "data": null,
+          "expected": "Slide 2 shows"
+        }
+      ],
+      "expected": "The shown slide does not blank or reload and keeps its progress; navigating to another slide still works. With the flag off the slide reloads from its start (old behaviour)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Judging that the Escape Room keeps its in-game progress needs reading state inside the embedded game, which the driver cannot do."
+  }
+}

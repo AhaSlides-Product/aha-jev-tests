@@ -1,0 +1,73 @@
+{
+  "name": "admin-grant-unlocks-controls",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: On the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7308/ (staging backend), sign in as the owner of a team whose account has the Admin controls entitlement granted from the back-office (a staff user grants it in the admin panel) and has no SSO grant. Reach the treatment arm by adding ?unleashOverride=BACK-19-enterprise-feature-grants:treatment to the URL. Start every presentation title you create with 'JEVT-7308-MC1'. Steps: 1. On the presenter app, open Team settings at /apps/team/settings?unleashOverride=BACK-19-enterprise-feature-grants:treatment. 2. Look at the Admin controls section. 3. Look at the SSO settings area. Then check that the Admin controls section is usable with no paywall, and the SSO area shows the locked state with the request prompt.",
+  "meta": {
+    "area": "team settings",
+    "short_name": "admin grant unlocks controls",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7308,
+    "sha": "5a6d0d34681dca1cf4b54658fbcfc15572d91a1f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7308-MC1",
+    "priority": "critical",
+    "feature": "Team settings - Admin controls paywall / SSO lock",
+    "title": "Team owner with the Admin controls grant sees Team settings without the paywall, and SSO stays locked until the SSO grant exists",
+    "purpose": "Guards a team with a back-office Admin controls grant using that section freely while SSO stays locked until it is granted.",
+    "expected": "The Admin controls section is usable with no paywall, and the SSO area shows the locked state with the request prompt",
+    "history": [
+      {
+        "pr": 7308,
+        "sha": "5a6d0d34681dca1cf4b54658fbcfc15572d91a1f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team settings - Admin controls paywall / SSO lock",
+      "title": "Team owner with the Admin controls grant sees Team settings without the paywall, and SSO stays locked until the SSO grant exists",
+      "preconditions": "On the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7308/ (staging backend), sign in as the owner of a team whose account has the Admin controls entitlement granted from the back-office (a staff user grants it in the admin panel) and has no SSO grant. Reach the treatment arm by adding ?unleashOverride=BACK-19-enterprise-feature-grants:treatment to the URL",
+      "guards": "src/components-v2/my-team/TeamSettings.vue: isPaywallEnabled returns false when canUseEnterpriseFeatureGrants and planBenefit.teamWorkCollaboration.adminControls",
+      "risk_kind": "permission",
+      "flag": "BACK-19-enterprise-feature-grants",
+      "beyond_unit": "the real back-office grant reaching the entitlement in a signed-in session, with the flag resolved by override",
+      "steps": [
+        {
+          "action": "On the presenter app, open Team settings at /apps/team/settings?unleashOverride=BACK-19-enterprise-feature-grants:treatment",
+          "data": null,
+          "expected": "the page loads with no error toast"
+        },
+        {
+          "action": "Look at the Admin controls section",
+          "data": null,
+          "expected": "no crown and no upgrade banner is shown on it"
+        },
+        {
+          "action": "Look at the SSO settings area",
+          "data": null,
+          "expected": "the SSO area shows its locked state with the SSO request prompt"
+        }
+      ],
+      "expected": "The Admin controls section is usable with no paywall, and the SSO area shows the locked state with the request prompt",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team whose Admin controls entitlement a staff user granted in the back-office, which the QA manual account does not have."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "autolink-confirm-modal",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CUII-201-editor-autolink-skip-markup:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag CUII-201-editor-autolink-skip-markup on; keep that parameter on the editor URL if it is dropped. Click 'New presentation'. Rename it: click its name in the editor header, type 'JEVT-7359-MC1 pasted link' and press Enter. Click 'New slide' and pick the 'Content' slide. Set its heading to 'Pasted link', click at the end of its paragraph and type 'Read https://example.com/pasted-link ' (a typed link is autolinked like a pasted one). Click outside the text block, then click 'Present' in the top bar and click the link in the paragraph. Then check that a confirm-link modal opens showing https://example.com/pasted-link and no new tab opens until its link is clicked.",
+  "meta": {
+    "area": "editor links",
+    "short_name": "autolink confirm modal",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7359,
+    "sha": "3a2a9bbabab11847c8b94fe652e055ba386a541d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7359-MC1",
+    "priority": "critical",
+    "feature": "Open-link confirm modal while presenting",
+    "title": "A URL pasted into a content slide paragraph opens the confirm-link modal when clicked while presenting",
+    "purpose": "Guards a link typed or pasted into editor text still opening the confirm-link modal when clicked while presenting.",
+    "expected": "The confirm-link modal opens showing https://example.com/pasted-link and no new tab opens until its link is clicked",
+    "history": [
+      {
+        "pr": 7359,
+        "sha": "3a2a9bbabab11847c8b94fe652e055ba386a541d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Open-link confirm modal while presenting",
+      "title": "A URL pasted into a content slide paragraph opens the confirm-link modal when clicked while presenting",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Content slide (heading \"Pasted link\", paragraph \"Read this\"). Open the editor URL with ?unleashOverride=CUII-201-editor-autolink-skip-markup:on appended. Copy https://example.com/pasted-link to the clipboard.",
+      "guards": "src/utils/autoLink.js: autoLinkEditorHtmlSkippingMarkup adds text-hyper-link to kept anchors",
+      "risk_kind": "logic",
+      "flag": "CUII-201-editor-autolink-skip-markup",
+      "beyond_unit": "real TinyMCE paste autolink and the presenting click handler opening the modal",
+      "steps": [
+        {
+          "action": "In the presenter editor on the Content slide, click at the end of the paragraph Read this",
+          "data": null,
+          "expected": "the text cursor is in the paragraph"
+        },
+        {
+          "action": "Paste the clipboard with Ctrl+V (Cmd+V on Mac)",
+          "data": "https://example.com/pasted-link",
+          "expected": "the paragraph reads Read this https://example.com/pasted-link and the URL is underlined as a link"
+        },
+        {
+          "action": "Click outside the text block",
+          "data": null,
+          "expected": "the slide saves"
+        },
+        {
+          "action": "Reload the page and click Present in the top bar",
+          "data": null,
+          "expected": "the presenting view opens on the Content slide"
+        },
+        {
+          "action": "Click the link https://example.com/pasted-link in the paragraph",
+          "data": null,
+          "expected": "a modal opens showing https://example.com/pasted-link"
+        }
+      ],
+      "expected": "The confirm-link modal opens showing https://example.com/pasted-link and no new tab opens until its link is clicked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed after 'New presentation': the editor URL did not keep the unleashOverride, so the flag arm is unproven; the goal needs reworking."
+  }
+}

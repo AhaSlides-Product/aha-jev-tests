@@ -1,0 +1,83 @@
+{
+  "name": "home-spotlight-banner-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging. A super promo booked for that account with template spotlight_dark_v1, at least one highlight naming a one-time plan, a CTA route with popup 'one-time-plans', and an offer window still open. Open https://presenter.staging.ahaslide.com/home?unleashOverride=DABM-117-new-home-and-screening:treatment in a fresh browser profile so no earlier close is stored. Start every presentation title you create with 'JEVT-7306-MC1'. Steps: 1. On the presenter Home page, look at the top promo area. 2. Read the badge, title, detail and highlight labels. 3. Click the banner body (not the CTA button). 4. Close the popup, reload Home, then click the banner close (x) button. 5. Reload Home. Then check that the spotlight banner shows the booked copy and sale prices, opens the one-time pass popup, and its close button only hides the banner and stays hidden after reload.",
+  "meta": {
+    "area": "home super",
+    "short_name": "home spotlight banner shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7306,
+    "sha": "86ca95b80de30bc98f6433c7e11e290fd9bfb798",
+    "case_id": "MC-1",
+    "mark": "JEVT-7306-MC1",
+    "priority": "critical",
+    "feature": "Home super-promo banner",
+    "title": "Home spotlight banner shows the booked copy and sale prices, and its CTA opens the one-time pass popup",
+    "purpose": "Guards against the spotlight super promo banner showing the wrong copy or prices, or reappearing after the user closes it.",
+    "expected": "The spotlight banner shows the booked copy and sale prices, opens the one-time pass popup, and its close button only hides the banner and stays hidden after reload",
+    "history": [
+      {
+        "pr": 7306,
+        "sha": "86ca95b80de30bc98f6433c7e11e290fd9bfb798",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home super-promo banner",
+      "title": "Home spotlight banner shows the booked copy and sale prices, and its CTA opens the one-time pass popup",
+      "preconditions": "A Pro presenter account on staging. A super promo booked for that account with template spotlight_dark_v1, at least one highlight naming a one-time plan, a CTA route with popup 'one-time-plans', and an offer window still open. Open https://presenter.staging.ahaslide.com/home?unleashOverride=DABM-117-new-home-and-screening:treatment in a fresh browser profile so no earlier close is stored.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeSuperPromo.vue: v-if isSpotlight chooses SuperPromoSpotlight over the aha-alert path",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "Unit specs mount the component with mocked passes; this checks the real flag resolution, the real served one-time prices and the popup opening in a real browser",
+      "steps": [
+        {
+          "action": "On the presenter Home page, look at the top promo area",
+          "data": null,
+          "expected": "A dark spotlight banner shows, not the aha-alert promo"
+        },
+        {
+          "action": "Read the badge, title, detail and highlight labels",
+          "data": null,
+          "expected": "Each matches the booking card; highlights with a plan show a price with the original struck through when discounted"
+        },
+        {
+          "action": "Click the banner body (not the CTA button)",
+          "data": null,
+          "expected": "The one-time pass popup opens"
+        },
+        {
+          "action": "Close the popup, reload Home, then click the banner close (x) button",
+          "data": null,
+          "expected": "The banner disappears and the popup does not open"
+        },
+        {
+          "action": "Reload Home",
+          "data": null,
+          "expected": "The banner stays hidden"
+        }
+      ],
+      "expected": "The spotlight banner shows the booked copy and sale prices, opens the one-time pass popup, and its close button only hides the banner and stays hidden after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a spotlight_dark_v1 super promo booked for the account with an open offer window, which the QA manual account does not have and the fleet cannot book"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "cloud-options-still-show",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-642-import-sync-slides-tab:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page with 'RPRT-642-import-sync-slides-tab' forced to treatment. The case creates nothing; its mark is JEVT-7347-MC1. Click 'Import' and look under 'Choose a file from:'. Then check that a cloud source such as Google Drive is listed under 'Choose a file from:'.",
+  "steps": [
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens showing 'Choose a file from:' with a list of file sources"
+    },
+    {
+      "expect": "A cloud source such as Google Drive is listed under 'Choose a file from:'"
+    }
+  ],
+  "meta": {
+    "area": "import modal",
+    "short_name": "cloud options still show",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7347,
+    "sha": "c7de1e29778b6f0ab8dad5b857e3f27e5afe5872",
+    "case_id": "MC-1",
+    "mark": "JEVT-7347-MC1",
+    "priority": "normal",
+    "feature": "Import modal, Sync slides tab",
+    "title": "Cloud options still show on the treatment arm",
+    "purpose": "Guards against the flagged Sync slides pane hiding the cloud import sources, which would stop users importing from Google Drive.",
+    "expected": "At least one cloud source option (such as Google Drive) is listed under Choose a file from: and responds to a click",
+    "history": [
+      {
+        "pr": 7347,
+        "sha": "c7de1e29778b6f0ab8dad5b857e3f27e5afe5872",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Import modal, Sync slides tab",
+      "title": "Cloud options still show on the treatment arm",
+      "preconditions": "Presenter account on staging; flag RPRT-642-import-sync-slides-tab forced to the treatment arm by opening the page with ?unleashOverride=RPRT-642-import-sync-slides-tab:treatment",
+      "guards": "src/components-v2/ai-chatbot/modals/UploadModalV2.vue: ImportCloudSyncOptions renders only while the flag gate reads the flag as on",
+      "risk_kind": "logic",
+      "flag": "RPRT-642-import-sync-slides-tab",
+      "beyond_unit": "The gate reads the flag from the store; only the real treatment session shows whether the options still render",
+      "steps": [
+        {
+          "action": "Open Home and click Import",
+          "data": null,
+          "expected": "The Import modal opens on the Sync slides tab"
+        },
+        {
+          "action": "Look at the options under 'Choose a file from:'",
+          "data": null,
+          "expected": "Cloud source options are listed and clickable"
+        }
+      ],
+      "expected": "At least one cloud source option (such as Google Drive) is listed under Choose a file from: and responds to a click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return /choose a file from/i.test(document.body.innerText) && /google drive|onedrive|dropbox/i.test(document.body.innerText);"
+}

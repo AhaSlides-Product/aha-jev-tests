@@ -1,0 +1,73 @@
+{
+  "name": "plugin-slides-render-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presentation with an Idea Board, Pin on Image and Ranking slide; its share link. Start every presentation title you create with 'JEVT-7352-MC1'. Steps: 1. Open the share link's /slide/ URL for the Idea Board slide. 2. Open the share link's /slide/ URL for the Pin on Image slide. 3. Open the share link's /slide/ URL for the Ranking slide. Then check that each slide shows its title and plugin frame; no console error holdFrameForSlideStrings is not a function.",
+  "meta": {
+    "area": "read only",
+    "short_name": "plugin slides render on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7352,
+    "sha": "5ad88848350c4f0cac927e735cd506191515cd38",
+    "case_id": "MC-1",
+    "mark": "JEVT-7352-MC1",
+    "priority": "critical",
+    "feature": "Read-only slide view, plugin slides",
+    "title": "Plugin slides render on the read-only view",
+    "purpose": "Guards the read-only slide view drawing Idea Board, Pin on Image and Ranking plugin slides instead of throwing on a missing stub method.",
+    "expected": "Each slide shows its title and plugin frame; no console error holdFrameForSlideStrings is not a function",
+    "history": [
+      {
+        "pr": 7352,
+        "sha": "5ad88848350c4f0cac927e735cd506191515cd38",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Read-only slide view, plugin slides",
+      "title": "Plugin slides render on the read-only view",
+      "preconditions": "A presentation with an Idea Board, Pin on Image and Ranking slide; its share link",
+      "guards": "src/stubs/mixins/slidePluginIframeMixin.js: holdFrameForSlideStrings() stub returns null so the iframe embed draws immediately",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "A unit test cannot see the read-only build alias wiring or the real plugin iframe loading in the browser",
+      "steps": [
+        {
+          "action": "Open the share link's /slide/ URL for the Idea Board slide",
+          "data": null,
+          "expected": "Slide loads"
+        },
+        {
+          "action": "Open the share link's /slide/ URL for the Pin on Image slide",
+          "data": null,
+          "expected": "Slide loads with its plugin frame"
+        },
+        {
+          "action": "Open the share link's /slide/ URL for the Ranking slide",
+          "data": null,
+          "expected": "Slide loads with its plugin frame"
+        }
+      ],
+      "expected": "Each slide shows its title and plugin frame; no console error holdFrameForSlideStrings is not a function",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs three plugin slides built and their share-link /slide/ pages opened, and the failure is a console error the driver cannot read."
+  }
+}

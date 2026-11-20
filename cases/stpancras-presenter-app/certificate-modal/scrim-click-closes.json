@@ -1,0 +1,79 @@
+{
+  "name": "scrim-click-closes",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?certificate&unleashOverride=AHA-49775-certificate-redesign:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page with the certificate modal open over a dark scrim; the address carries ?certificate and forces 'AHA-49775-certificate-redesign' to treatment. The case creates nothing; its mark is JEVT-7366-MC3. Click once on the dark scrim outside the modal, then wait 2 seconds. Then check that the certificate modal is gone and the address no longer has a certificate parameter.",
+  "meta": {
+    "area": "certificate modal",
+    "short_name": "scrim click closes",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7366,
+    "sha": "fcfc5cf20c580370bb22611a307671ae216b7fe9",
+    "case_id": "MC-3",
+    "mark": "JEVT-7366-MC3",
+    "priority": "normal",
+    "feature": "Certificate modal scrim",
+    "title": "Clicking the scrim of the certificate modal closes it in one action and removes ?certificate from the URL",
+    "purpose": "Guards against a scrim click leaving the certificate modal open or ?certificate stuck in the address, which traps the user on the page.",
+    "expected": "one scrim click or one Esc press closes the modal and the URL has no certificate parameter",
+    "history": [
+      {
+        "pr": 7366,
+        "sha": "fcfc5cf20c580370bb22611a307671ae216b7fe9",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Certificate modal scrim",
+      "title": "Clicking the scrim of the certificate modal closes it in one action and removes ?certificate from the URL",
+      "preconditions": "A Pro presenter account on staging. Open https://presenter.staging.ahaslide.com/?unleashOverride=AHA-49775-certificate-redesign:treatment on a 1440px wide window, then open My Files and choose a presentation so the certificate modal can be reached from the workspace frame.",
+      "guards": "src/features/certificate-modal-scrim/ui/CertificateModalScrim.vue: dropModalParam and forceClose after 800 ms without an ack",
+      "risk_kind": "state",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real iframe handshake and the router URL after the scrim click",
+      "steps": [
+        {
+          "action": "On the presenter home page, append ?certificate to the URL and press Enter",
+          "data": "?certificate",
+          "expected": "the certificate modal opens over a dark scrim"
+        },
+        {
+          "action": "Click once on the dark scrim outside the modal",
+          "data": null,
+          "expected": "within 2 seconds the modal is gone"
+        },
+        {
+          "action": "Read the browser address bar",
+          "data": null,
+          "expected": "the URL no longer contains certificate"
+        },
+        {
+          "action": "Open the certificate modal again with ?certificate, then press Esc",
+          "data": "?certificate",
+          "expected": "the modal closes and the URL no longer contains certificate"
+        }
+      ],
+      "expected": "one scrim click or one Esc press closes the modal and the URL has no certificate parameter",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed at the start: the certificate modal was not open over a scrim from the start URL; the goal needs a way to open it."
+  },
+  "assert": "return !new URLSearchParams(location.search).has('certificate');"
+}

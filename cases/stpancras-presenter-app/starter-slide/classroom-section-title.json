@@ -1,0 +1,68 @@
+{
+  "name": "classroom-section-title",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A fresh Free presenter account that has not answered the Home screening question, on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7298/. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeLayoutUrl=<prod layout file> appended. Start every presentation title you create with 'JEVT-7298-MC3'. Steps: 1. On the PR sandbox Home page, in the first screening question choose Classroom and confirm (Classroom). 2. Read the title of the starter slide-type section. Then check that the starter section is titled Start your next class and not Start your next session.",
+  "meta": {
+    "area": "starter slide",
+    "short_name": "classroom section title",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7298,
+    "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+    "case_id": "MC-3",
+    "mark": "JEVT-7298-MC3",
+    "priority": "normal",
+    "feature": "Starter slide types shelf",
+    "title": "Individual who picked Classroom in the screening question sees Start your next class",
+    "purpose": "Guards the Home starter section being titled for a class when a new user picks Classroom in the screening question.",
+    "expected": "The starter section is titled Start your next class and not Start your next session",
+    "history": [
+      {
+        "pr": 7298,
+        "sha": "ac2901dbd80643fe111ade6dffdb876b5e797287",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Starter slide types shelf",
+      "title": "Individual who picked Classroom in the screening question sees Start your next class",
+      "preconditions": "A fresh Free presenter account that has not answered the Home screening question, on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7298/. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment&homeLayoutUrl=<prod layout file> appended.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSampleCards.js: class title on the individual shelf when Q1 includes Classroom",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the screening answer flowing into the rendered shelf title in a real session",
+      "steps": [
+        {
+          "action": "On the PR sandbox Home page, in the first screening question choose Classroom and confirm",
+          "data": "Classroom",
+          "expected": "the Home shelves render"
+        },
+        {
+          "action": "Read the title of the starter slide-type section",
+          "data": null,
+          "expected": "the title reads Start your next class"
+        }
+      ],
+      "expected": "The starter section is titled Start your next class and not Start your next session",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a fresh Free account that has not answered the Home screening question; the QA manual account is Pro yearly."
+  }
+}

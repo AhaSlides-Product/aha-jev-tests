@@ -1,0 +1,69 @@
+{
+  "name": "articles-entry-opens-inside",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=NAWO-33-library-platform:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag NAWO-33-library-platform to treatment. Start on the Home page and look at the left sidebar; if its 'My Files' group is collapsed, click 'My Files' to expand it. Click 'Articles'. The case creates nothing; its mark is JEVT-7354-MC1. Then check that the address bar stays on presenter.dev.ahaslide.com with 'articles' in its path.",
+  "assert": "return location.hostname === 'presenter.dev.ahaslide.com' && /articles/i.test(location.pathname);",
+  "meta": {
+    "area": "my files",
+    "short_name": "articles entry opens inside",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7354,
+    "sha": "9fa247d6d502d536fe8e75255b940f8d3e91b49b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7354-MC1",
+    "priority": "critical",
+    "feature": "My Files sidebar Articles entry",
+    "title": "Articles entry opens inside the shell",
+    "purpose": "Guards the Articles entry under My Files opening the embedded articles app inside the presenter shell rather than leaving it.",
+    "expected": "URL stays in the presenter shell, the articles app renders, the sidebar Articles row is highlighted and the My Files header is not",
+    "history": [
+      {
+        "pr": 7354,
+        "sha": "9fa247d6d502d536fe8e75255b940f8d3e91b49b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My Files sidebar Articles entry",
+      "title": "Articles entry opens inside the shell",
+      "preconditions": "Account on a plan that shows My Files; NAWO-33-library-platform ON via ?unleashOverride=NAWO-33-library-platform:treatment on the sandbox URL",
+      "guards": "src/components-v2/common/sidebar/SideBar.vue: canUseArticlesMenu router-link to myFilesArticlesRoute",
+      "risk_kind": "logic",
+      "flag": "NAWO-33-library-platform",
+      "beyond_unit": "The embedded aha-articles app actually mounts and the active highlight follows the real route",
+      "steps": [
+        {
+          "action": "Open the presenter home and expand My Files in the sidebar",
+          "data": null,
+          "expected": "Articles is listed"
+        },
+        {
+          "action": "Click Articles",
+          "data": null,
+          "expected": "Page loads without a full reload and the articles app renders in the shell"
+        }
+      ],
+      "expected": "URL stays in the presenter shell, the articles app renders, the sidebar Articles row is highlighted and the My Files header is not",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed: no Articles row was found under My files for the QA manual account (the flag may be off for it); the goal needs reworking."
+  }
+}

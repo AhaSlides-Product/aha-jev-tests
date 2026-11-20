@@ -1,0 +1,78 @@
+{
+  "name": "auto-assign-teams-defaults",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-43163-auto-assign-teams-opt-in:on,AHA-43163-auto-assign-teams-default:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flags AHA-43163-auto-assign-teams-opt-in and AHA-43163-auto-assign-teams-default on. Click 'New presentation'. Rename it: click its name in the editor header, type 'JEVT-7373-MC1 auto assign' and press Enter. Click 'New slide' and add a 'Multiple choice' quiz slide. Open 'Settings' in the editor header, open the general quiz settings, turn on 'Play as teams' (if it is already on, leave it on) and click 'Set up'. Read the 'Auto-assign teams' toggle in the set-up dialog without changing it. Then check that the 'Auto-assign teams' toggle is off.",
+  "meta": {
+    "area": "play as",
+    "short_name": "auto assign teams defaults",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7373,
+    "sha": "4caf7fcd55ba81aff4905bd6b53b21f8bd46331f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7373-MC1",
+    "priority": "normal",
+    "feature": "Play as teams set up (Auto-assign teams toggle default)",
+    "title": "Auto-assign teams defaults OFF when unset with the opt-in flag ON",
+    "purpose": "Guards a never-set Auto-assign teams value reading as off for users on the opt-in flag, so teams are not auto-assigned by surprise.",
+    "expected": "Auto-assign teams toggle reads OFF on first open, then ON after being turned on and saved",
+    "history": [
+      {
+        "pr": 7373,
+        "sha": "4caf7fcd55ba81aff4905bd6b53b21f8bd46331f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Play as teams set up (Auto-assign teams toggle default)",
+      "title": "Auto-assign teams defaults OFF when unset with the opt-in flag ON",
+      "preconditions": "Pro account, presentation with a quiz slide whose Auto-assign teams value was never set; flag AHA-43163-auto-assign-teams-opt-in ON (and AHA-43163-auto-assign-teams-default ON) in Unleash for that user",
+      "guards": "src/vuex/modules/featureToggles.module.js: isAutoAssignTeamsDefaultOn = canAutoAssignTeamsDefaultOn && !opt-in flag",
+      "risk_kind": "logic",
+      "flag": "AHA-43163-auto-assign-teams-opt-in",
+      "beyond_unit": "Real Unleash flag resolution and the persisted value read through the real settings API and Team set up UI",
+      "steps": [
+        {
+          "action": "Open Settings > General quiz settings in the editor",
+          "data": null,
+          "expected": "General quiz settings visible"
+        },
+        {
+          "action": "Turn on Play as teams and click Set up",
+          "data": null,
+          "expected": "Team set up view opens"
+        },
+        {
+          "action": "Read the Auto-assign teams toggle",
+          "data": null,
+          "expected": "Toggle is visible and OFF"
+        },
+        {
+          "action": "Turn the toggle ON, save, reopen Set up",
+          "data": null,
+          "expected": "Toggle stays ON"
+        }
+      ],
+      "expected": "Auto-assign teams toggle reads OFF on first open, then ON after being turned on and saved",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed picking a slide type from the New slide picker; the goal needs reworking."
+  }
+}

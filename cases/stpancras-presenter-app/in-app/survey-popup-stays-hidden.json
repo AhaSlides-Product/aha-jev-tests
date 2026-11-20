@@ -1,0 +1,78 @@
+{
+  "name": "survey-popup-stays-hidden",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with the SUR-402-in-app-survey-popup flag payload targeting /home with a delay of 5 seconds. Open https://staging.ahaslides.com/home?unleashOverride=SUR-402-in-app-survey-popup:treatment. DevTools open on the Network tab and the Console. Start every presentation title you create with 'JEVT-7311-MC1'. Steps: 1. On the presenter home page /home, wait 6 seconds. 2. In DevTools Elements, find the element [data-testid=\"in-app-survey-popup\"]. 3. In the Console choose the survey iframe as the context and enter parent.postMessage({ type: 'aha-survey:ready' }, '*') ({ type: 'aha-survey:ready' }). 4. In the Network tab, filter by mixpanel (mixpanel). Then check that the popup is invisible until the ready message, then shows once; exactly one in_app_survey_popup_shown event and no in_app_survey_popup_ready_timeout event.",
+  "meta": {
+    "area": "in app",
+    "short_name": "survey popup stays hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7311,
+    "sha": "7b9c2dbce26b88849a5586f0a16b1b69fb1d26c2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7311-MC1",
+    "priority": "critical",
+    "feature": "In-app survey popup",
+    "title": "Survey popup stays hidden until the survey posts ready, then appears and counts as shown",
+    "purpose": "Guards against an empty survey popup showing before the survey is ready, or being counted as shown when it never appeared.",
+    "expected": "The popup is invisible until the ready message, then shows once; exactly one in_app_survey_popup_shown event and no in_app_survey_popup_ready_timeout event.",
+    "history": [
+      {
+        "pr": 7311,
+        "sha": "7b9c2dbce26b88849a5586f0a16b1b69fb1d26c2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "In-app survey popup",
+      "title": "Survey popup stays hidden until the survey posts ready, then appears and counts as shown",
+      "preconditions": "A presenter account on staging with the SUR-402-in-app-survey-popup flag payload targeting /home with a delay of 5 seconds. Open https://staging.ahaslides.com/home?unleashOverride=SUR-402-in-app-survey-popup:treatment. DevTools open on the Network tab and the Console.",
+      "guards": "src/features/in-app-survey-popup/ui/InAppSurveyPopup.vue: popup hidden (isReady false) until the aha-survey:ready message, then reveal() tracks shown",
+      "risk_kind": "main-path",
+      "flag": "SUR-402-in-app-survey-popup",
+      "beyond_unit": "the real cross-origin survey iframe posting ready, with the flag resolved in a live session",
+      "steps": [
+        {
+          "action": "On the presenter home page /home, wait 6 seconds",
+          "data": null,
+          "expected": "no popup, empty box or spinner is visible in the bottom-right corner"
+        },
+        {
+          "action": "In DevTools Elements, find the element [data-testid=\"in-app-survey-popup\"]",
+          "data": null,
+          "expected": "it has aria-hidden=\"true\""
+        },
+        {
+          "action": "In the Console choose the survey iframe as the context and enter parent.postMessage({ type: 'aha-survey:ready' }, '*')",
+          "data": "{ type: 'aha-survey:ready' }",
+          "expected": "the popup appears with the survey inside"
+        },
+        {
+          "action": "In the Network tab, filter by mixpanel",
+          "data": "mixpanel",
+          "expected": "one in_app_survey_popup_shown event was sent"
+        }
+      ],
+      "expected": "The popup is invisible until the ready message, then shows once; exactly one in_app_survey_popup_shown event and no in_app_survey_popup_ready_timeout event.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "needs the SUR-402 survey flag payload targeting /home and a console postMessage from the survey iframe plus Mixpanel network inspection, none of which the driver can do"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "a-mistyped-gift-code",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A signed-in Free presenter account on staging. Open the transition URL with ?unleashOverride=GRON-182-bf-gift-codes:on appended (flag GRON-182-bf-gift-codes). Browser devtools Network tab open. Start every presentation title you create with 'JEVT-7292-MC1'. Steps: 1. In the browser, open https://staging.ahaslides.com/apps/stripe-transition with the query below (plan=pro-yearly&promotion_code=GIFTZZZZ9999&promo_campaign=black_friday_2026_yearly&unleashOverride=GRON-182-bf-gift-codes:on). 2. In devtools Network, filter by check-promotion. 3. In devtools Network, filter by checkout and open the checkout POST body. Then check that the browser lands on checkout.stripe.com with the Black Friday campaign discount applied and no error toast.",
+  "meta": {
+    "area": "gift code",
+    "short_name": "a mistyped gift code",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7292,
+    "sha": "c3939bb86f2dca62c6edbccfcc1c3302ad121c4b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7292-MC1",
+    "priority": "critical",
+    "feature": "Gift code checkout fallback",
+    "title": "A mistyped gift code on the transition link reaches Stripe checkout with the campaign code, not the typed code",
+    "purpose": "Guards against a mistyped gift code blocking checkout instead of falling back to the campaign discount code.",
+    "expected": "the browser lands on checkout.stripe.com with the Black Friday campaign discount applied and no error toast",
+    "history": [
+      {
+        "pr": 7292,
+        "sha": "c3939bb86f2dca62c6edbccfcc1c3302ad121c4b",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7361,
+        "sha": "72129908eaddb091ec8cec567160f6bc5f3ce878",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gift code checkout fallback",
+      "title": "A mistyped gift code on the transition link reaches Stripe checkout with the campaign code, not the typed code",
+      "preconditions": "A signed-in Free presenter account on staging. Open the transition URL with ?unleashOverride=GRON-182-bf-gift-codes:on appended (flag GRON-182-bf-gift-codes). Browser devtools Network tab open.",
+      "guards": "src/features/gift-code-campaign-fallback/model/giftCodeCampaignFallback.js: isCodeKnownBad branch that mints the campaign code before checkout",
+      "risk_kind": "logic",
+      "flag": "GRON-182-bf-gift-codes",
+      "beyond_unit": "the real check-promotion and checkout calls ending at hosted Stripe checkout",
+      "steps": [
+        {
+          "action": "In the browser, open https://staging.ahaslides.com/apps/stripe-transition with the query below",
+          "data": "plan=pro-yearly&promotion_code=GIFTZZZZ9999&promo_campaign=black_friday_2026_yearly&unleashOverride=GRON-182-bf-gift-codes:on",
+          "expected": "the page redirects and no error toast appears"
+        },
+        {
+          "action": "In devtools Network, filter by check-promotion",
+          "data": null,
+          "expected": "one POST returns 200 with valid false"
+        },
+        {
+          "action": "In devtools Network, filter by checkout and open the checkout POST body",
+          "data": null,
+          "expected": "promotionCode in the body is not GIFTZZZZ9999"
+        }
+      ],
+      "expected": "the browser lands on checkout.stripe.com with the Black Friday campaign discount applied and no error toast",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account to start a Stripe checkout and inspects devtools network calls; the QA manual account is Pro yearly and the flow ends at hosted Stripe checkout"
+  }
+}

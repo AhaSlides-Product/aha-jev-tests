@@ -1,0 +1,74 @@
+{
+  "name": "onboarding-qualify-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, team owner account on a team that does not qualify under LAEX-158 (fewer than the required members). Flag LAEX-158-admin-controls-qualified-unlock on and LAEX-302-qualify-by-onboarding on for that account in Unleash (staging). Start every presentation title you create with 'JEVT-7325-MC1'. Steps: 1. Sign in, open Team, then Settings (/apps/team/settings). 2. Click a locked admin control, for example the AI preferences toggle. 3. Read the popup headline and the note under it. 4. Click the Request access button. Then check that headline reads Qualify with one onboarding; note reads Attend one 1-hour onboarding with us, with at least 3 people from your team, and you qualify. Select Request access and we will arrange a time.; Talk to us is not shown.",
+  "meta": {
+    "area": "team settings",
+    "short_name": "onboarding qualify popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7325,
+    "sha": "56dd579b37e15f2114ed7eb9c8bf2c09c067c2e1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7325-MC1",
+    "priority": "normal",
+    "feature": "Team settings - Unlock admin controls popup",
+    "title": "Admin controls popup shows the onboarding path for a non-qualifying team when the flag is on",
+    "purpose": "Guards the locked admin controls popup offering the one-onboarding qualification route instead of a bare Talk to us.",
+    "expected": "Headline reads Qualify with one onboarding; note reads Attend one 1-hour onboarding with us, with at least 3 people from your team, and you qualify. Select Request access and we will arrange a time.; Talk to us is not shown.",
+    "history": [
+      {
+        "pr": 7325,
+        "sha": "56dd579b37e15f2114ed7eb9c8bf2c09c067c2e1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Team settings - Unlock admin controls popup",
+      "title": "Admin controls popup shows the onboarding path for a non-qualifying team when the flag is on",
+      "preconditions": "Staging, team owner account on a team that does not qualify under LAEX-158 (fewer than the required members). Flag LAEX-158-admin-controls-qualified-unlock on and LAEX-302-qualify-by-onboarding on for that account in Unleash (staging).",
+      "steps": [
+        {
+          "action": "Sign in, open Team, then Settings (/apps/team/settings)",
+          "data": null,
+          "expected": "The Team settings page loads"
+        },
+        {
+          "action": "Click a locked admin control, for example the AI preferences toggle",
+          "data": null,
+          "expected": "The Unlock admin controls popup opens"
+        },
+        {
+          "action": "Read the popup headline and the note under it",
+          "data": null,
+          "expected": "Headline is Qualify with one onboarding and the note is the 1-hour onboarding text"
+        },
+        {
+          "action": "Click the Request access button",
+          "data": null,
+          "expected": "The request is sent and the confirmation toast appears"
+        }
+      ],
+      "expected": "Headline reads Qualify with one onboarding; note reads Attend one 1-hour onboarding with us, with at least 3 people from your team, and you qualify. Select Request access and we will arrange a time.; Talk to us is not shown.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the owner of a team that does not qualify for admin controls; the QA manual account is a personal Pro yearly account."
+  }
+}

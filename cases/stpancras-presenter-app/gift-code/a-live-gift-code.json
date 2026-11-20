@@ -1,0 +1,58 @@
+{
+  "name": "a-live-gift-code",
+  "meta": {
+    "area": "gift code",
+    "short_name": "a live gift code",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7292,
+    "sha": "c3939bb86f2dca62c6edbccfcc1c3302ad121c4b",
+    "case_id": "MC-2",
+    "mark": "JEVT-7292-MC2",
+    "priority": "critical",
+    "feature": "Gift code checkout fallback",
+    "title": "A live gift code that checkout refuses is retried once with the campaign code",
+    "purpose": "Guards against a live gift code that checkout refuses leaving the buyer stuck instead of retrying once with the campaign code.",
+    "expected": "the browser lands on checkout.stripe.com with the campaign discount applied and no error toast",
+    "history": [
+      {
+        "pr": 7292,
+        "sha": "c3939bb86f2dca62c6edbccfcc1c3302ad121c4b",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a live gift code issued to another customer, which only a paid buyer account can produce, and ends at hosted Stripe checkout",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Gift code checkout fallback",
+      "title": "A live gift code that checkout refuses is retried once with the campaign code",
+      "preconditions": "A signed-in Free presenter account on staging that has never paid, and a live gift code issued to a different customer so checkout refuses it. Open the transition URL with ?unleashOverride=GRON-182-bf-gift-codes:on appended (flag GRON-182-bf-gift-codes).",
+      "guards": "src/features/gift-code-campaign-fallback/model/giftCodeCampaignFallback.js: GIFT_CODE_REFUSALS match in checkoutWithCampaignFallback that mints and retries",
+      "risk_kind": "logic",
+      "flag": "GRON-182-bf-gift-codes",
+      "beyond_unit": "the real 400 refusal from general-api and the retry ending at hosted Stripe checkout",
+      "steps": [
+        {
+          "action": "In the browser, open https://staging.ahaslides.com/apps/stripe-transition with the query below",
+          "data": "plan=pro-yearly&promotion_code=<live gift code>&promo_campaign=black_friday_2026_yearly&unleashOverride=GRON-182-bf-gift-codes:on",
+          "expected": "the page redirects and no error toast appears"
+        },
+        {
+          "action": "In devtools Network, filter by checkout",
+          "data": null,
+          "expected": "two POSTs: the first with the gift code returns 400, the second with the campaign code returns a sessionUrl"
+        }
+      ],
+      "expected": "the browser lands on checkout.stripe.com with the campaign discount applied and no error toast",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a live gift code issued to another customer, which only a paid buyer account can produce"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
