@@ -1,0 +1,67 @@
+{
+  "name": "a-retake-on-the",
+  "meta": {
+    "area": "retake finish",
+    "short_name": "a retake on the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1285,
+    "sha": "56203325992a2fa521843698470495d5ee509b1c",
+    "case_id": "MC-1",
+    "mark": "JEVT-1285-MC1",
+    "priority": "critical",
+    "feature": "Retake finish card and Play again",
+    "title": "A Retake on the original reaches the finish card with Play again after the last slide",
+    "purpose": "Guards against a Retake not reaching the finish card with Play again.",
+    "expected": "The Retake finish card renders with a Play again button; clicking Play again starts a new attempt on slide 1; exactly one aha-replay-finished message reaches the Learn parent frame",
+    "history": [
+      {
+        "pr": 1285,
+        "sha": "56203325992a2fa521843698470495d5ee509b1c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a Learn-issued replayTicket and the Learn parent frame, which only a Learn session can create",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake finish card and Play again",
+      "title": "A Retake on the original reaches the finish card with Play again after the last slide",
+      "preconditions": "Staging. Pro presenter account; a self-paced presentation (Audience pacing on) of 2 slides: a Poll \"Pick one\" (options A, B) then a Word cloud. Open the editor with ?unleashOverride=AHA-49118-replay:treatment, Settings > Review and retake tab on. Learn-framed Retake link for that presentation with retake=1 and a replayTicket issued by Learn (cannot be minted from the audience app alone).",
+      "guards": "src/App.vue: RetakeEndAction v-if isReplayableSelfPaced && !isRetakePlayer, so ReplayRoot mounts for a Retake player",
+      "risk_kind": "main-path",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real ReplayRoot finish card, Next enabling and the Learn parent-frame post in a browser",
+      "steps": [
+        {
+          "action": "Open the Retake link in a fresh browser context on learn.ahaslide.com",
+          "data": "retake=1 and replayTicket from Learn",
+          "expected": "slide 1 \"Pick one\" shows"
+        },
+        {
+          "action": "On slide 1 vote A and press Next",
+          "data": "A",
+          "expected": "slide 2 (Word cloud) shows"
+        },
+        {
+          "action": "On the Word cloud type an answer and submit",
+          "data": "hello",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "On the last slide look at the Next control",
+          "data": null,
+          "expected": "Next is enabled or the Retake finish card is already displayed"
+        }
+      ],
+      "expected": "The Retake finish card renders with a Play again button; clicking Play again starts a new attempt on slide 1; exactly one aha-replay-finished message reaches the Learn parent frame",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a Learn-issued replayTicket and the Learn parent frame, which only a Learn session can create"
+    }
+  }
+}

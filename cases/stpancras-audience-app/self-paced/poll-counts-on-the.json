@@ -1,0 +1,97 @@
+{
+  "name": "poll-counts-on-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging with release flag AHA-49277-replayable-self-paced reached via ?unleashOverride=AHA-49277-replayable-self-paced:treatment appended to the editor URL; general-api#3574 deployed on the target environment. A deck with one Multiple Choice poll slide titled \"Colour?\" with options Red, Blue, Green, self-paced mode turned on in the presentation settings. Start every presentation title you create with 'JEVT-1288-MC1'. Steps: 1. On the presenter editor, click Present to start the self-paced session. 2. In browser A open audience.staging.ahaslide.com, enter the access code, tap option Red and click Submit (Red). 3. On the presentation list, right-click the deck, click Reset results and confirm. 4. Open the presentation with ?unleashOverride=AHA-49277-replayable-self-paced:treatment and click Present. 5. In browser B (a new participant) enter the access code, tap option Green and click Submit (Green). 6. On browser B read the result counts for Red, Blue and Green. Then check that browser B shows Red 1, Blue 0, Green 1.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "poll counts on the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1288,
+    "sha": "7541c9b78b072f0bc482beae36f94d8475441fe0",
+    "case_id": "MC-1",
+    "mark": "JEVT-1288-MC1",
+    "priority": "critical",
+    "feature": "Self-paced poll option counts",
+    "title": "Poll counts on the audience screen keep earlier plays after Reset Results in self-paced mode",
+    "purpose": "Guards against poll counts reading zero under the root option after Reset Results.",
+    "expected": "Browser B shows Red 1, Blue 0, Green 1",
+    "history": [
+      {
+        "pr": 1288,
+        "sha": "7541c9b78b072f0bc482beae36f94d8475441fe0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced poll option counts",
+      "title": "Poll counts on the audience screen keep earlier plays after Reset Results in self-paced mode",
+      "preconditions": "Presenter account on staging with release flag AHA-49277-replayable-self-paced reached via ?unleashOverride=AHA-49277-replayable-self-paced:treatment appended to the editor URL; general-api#3574 deployed on the target environment. A deck with one Multiple Choice poll slide titled \"Colour?\" with options Red, Blue, Green, self-paced mode turned on in the presentation settings.",
+      "guards": "src/components/MultipleChoice.vue: numberOfAnswerForOption reads countingOptionId(option) so a reset clone is counted under its root option in self-paced play",
+      "risk_kind": "data",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "real Reset Results cloning option ids and the audience count read through the live backend",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present to start the self-paced session",
+          "data": null,
+          "expected": "the audience access code shows"
+        },
+        {
+          "action": "In browser A open audience.staging.ahaslide.com, enter the access code, tap option Red and click Submit",
+          "data": "Red",
+          "expected": "browser A shows the vote as submitted"
+        },
+        {
+          "action": "On the presentation list, right-click the deck, click Reset results and confirm",
+          "data": null,
+          "expected": "the reset confirmation toast shows"
+        },
+        {
+          "action": "Open the presentation with ?unleashOverride=AHA-49277-replayable-self-paced:treatment and click Present",
+          "data": null,
+          "expected": "the audience access code shows"
+        },
+        {
+          "action": "In browser B (a new participant) enter the access code, tap option Green and click Submit",
+          "data": "Green",
+          "expected": "browser B shows the vote as submitted"
+        },
+        {
+          "action": "On browser B read the result counts for Red, Blue and Green",
+          "data": null,
+          "expected": "Red 1, Blue 0, Green 1"
+        }
+      ],
+      "expected": "Browser B shows Red 1, Blue 0, Green 1",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a deployed general-api change plus a presenter and an audience session at once"
+  }
+}

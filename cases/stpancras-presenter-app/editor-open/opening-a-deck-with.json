@@ -1,0 +1,68 @@
+{
+  "name": "opening-a-deck-with",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account; flag `PRE-334-batch-slide-saves` ON (enabled on staging at 100%; on a page URL add `?unleashOverride=PRE-334-batch-slide-saves:treatment` if it is off); a deck with a Content slide holding an image block whose signed URL has expired (an old deck, or an imported PDF/PPT) open in the editor. Start every presentation title you create with 'JEVT-7277-MC2'. Steps: 1. Open the deck in the editor. 2. Reload the editor and present the deck. Then check that every content slide image renders after reload and while presenting; a failed batch request does not stop the editor loading.",
+  "meta": {
+    "area": "editor open",
+    "short_name": "opening a deck with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7277,
+    "sha": "f5031dda7a38d92f481ab58491e7f8ec3cc7df1c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7277-MC2",
+    "priority": "critical",
+    "feature": "Editor-open canvas block saves",
+    "title": "Opening a deck with expired content slide images re-saves blocks in one batch",
+    "purpose": "Guards against a deck with an expired image URL failing to open in the editor.",
+    "expected": "Every content slide image renders after reload and while presenting; a failed batch request does not stop the editor loading",
+    "history": [
+      {
+        "pr": 7277,
+        "sha": "f5031dda7a38d92f481ab58491e7f8ec3cc7df1c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Editor-open canvas block saves",
+      "title": "Opening a deck with expired content slide images re-saves blocks in one batch",
+      "preconditions": "Pro account; flag `PRE-334-batch-slide-saves` ON (enabled on staging at 100%; on a page URL add `?unleashOverride=PRE-334-batch-slide-saves:treatment` if it is off); a deck with a Content slide holding an image block whose signed URL has expired (an old deck, or an imported PDF/PPT) open in the editor",
+      "guards": "src/utils/renderCanvasBlocksUtils.js: the batched loader collects re-signed blocks and sends one batch-update-canvas-blocks request",
+      "risk_kind": "data",
+      "flag": "PRE-334-batch-slide-saves",
+      "beyond_unit": "The re-signed image URLs surviving the server write and rendering on reload, which needs real storage and general-api.",
+      "steps": [
+        {
+          "action": "Open the deck in the editor",
+          "data": null,
+          "expected": "Content slide images render and one POST to /api/slide/batch-update-canvas-blocks is sent, not one PUT per slide"
+        },
+        {
+          "action": "Reload the editor and present the deck",
+          "data": null,
+          "expected": "Images on every content slide still render in the editor and when presenting"
+        }
+      ],
+      "expected": "Every content slide image renders after reload and while presenting; a failed batch request does not stop the editor loading",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an old deck with an expired signed image URL, which no fresh staging deck has"
+  }
+}

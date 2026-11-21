@@ -1,0 +1,68 @@
+{
+  "name": "folder-presenter-s-own",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Two AhaSlides accounts on staging: owner A (Pro) and invitee B. A creates a shared folder with one presentation and invites B with role Presenter. B opens the presentation from that folder on presenter.staging.ahaslide.com with ?unleashOverride=AHA-35166-invite-to-folder:treatment. Start every presentation title you create with 'JEVT-7375-MC1'. Steps: 1. As B on the presenter app, open the folder's presentation from the folder list. 2. Hover B's own avatar in the editor header. Then check that the tooltip reads \"<B's name> (you) \u00b7 Presenter\" and does not contain the word Editor.",
+  "meta": {
+    "area": "editor header",
+    "short_name": "folder presenter s own",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7375,
+    "sha": "8e02c0ef54c53277312c15da4b9c10af233a25a9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7375-MC1",
+    "priority": "normal",
+    "feature": "Editor header collaborators list",
+    "title": "Folder Presenter's own avatar tooltip reads Presenter on their own copy",
+    "purpose": "Guards against the editor tooltip hiding the Presenter role on a presenter's own copy.",
+    "expected": "The tooltip reads \"<B's name> (you) \u00b7 Presenter\" and does not contain the word Editor",
+    "history": [
+      {
+        "pr": 7375,
+        "sha": "8e02c0ef54c53277312c15da4b9c10af233a25a9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Editor header collaborators list",
+      "title": "Folder Presenter's own avatar tooltip reads Presenter on their own copy",
+      "preconditions": "Two AhaSlides accounts on staging: owner A (Pro) and invitee B. A creates a shared folder with one presentation and invites B with role Presenter. B opens the presentation from that folder on presenter.staging.ahaslide.com with ?unleashOverride=AHA-35166-invite-to-folder:treatment",
+      "guards": "src/business-logic/presenter-copy.js: collaboratorRoleLabelKey returns the Presenter key on a presenter's own copy",
+      "risk_kind": "logic",
+      "flag": "AHA-35166-invite-to-folder",
+      "beyond_unit": "the real redirect to the presenter copy and the rendered tooltip text in the editor header",
+      "steps": [
+        {
+          "action": "As B on the presenter app, open the folder's presentation from the folder list",
+          "data": null,
+          "expected": "B lands in their own presenter copy in the editor"
+        },
+        {
+          "action": "Hover B's own avatar in the editor header",
+          "data": null,
+          "expected": "A tooltip appears reading B's name followed by (you) and Presenter"
+        }
+      ],
+      "expected": "The tooltip reads \"<B's name> (you) \u00b7 Presenter\" and does not contain the word Editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs two accounts (a folder owner and an invitee), which the driver's single login lacks"
+  }
+}

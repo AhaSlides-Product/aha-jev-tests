@@ -1,0 +1,106 @@
+{
+  "name": "after-play-again-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with a Poll slide \"Favourite colour\" (options Red, Blue) then an Open-ended slide \"Why?\", turn on self-paced and Retake (Review and Retake tab), and publish. Audience opens the link with ?unleashOverride=AHA-49118-replay:treatment appended. Start every presentation title you create with 'JEVT-1289-MC1'. Steps: 1. Audience: open the self-paced link and join (name Alice). 2. Click the option Red. 3. Click Next, type in the Open-ended slide and submit (Fun). 4. Click Next on each remaining slide until the finish card shows, then click the Play again button on the finish card. 5. Go to the Poll slide. 6. Reload the page and go to the Poll slide. 7. Click the option Blue. 8. Go to the Open-ended slide. Then check that poll is votable again in attempt 2 (also after reload); the Open-ended slide stays answered.",
+  "meta": {
+    "area": "replayable self",
+    "short_name": "after play again a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1289,
+    "sha": "ee95ca9ba1dcd98361c7a77e1c1cc861c9971dcb",
+    "case_id": "MC-1",
+    "mark": "JEVT-1289-MC1",
+    "priority": "critical",
+    "feature": "Replayable self-paced play (Play again / Retake)",
+    "title": "After Play again, a poll in the new attempt can be voted on again, and an open-ended answer stays submitted",
+    "purpose": "Guards against Play again keeping old answers, so a replayer sees slides as already answered.",
+    "expected": "Poll is votable again in attempt 2 (also after reload); the Open-ended slide stays answered",
+    "history": [
+      {
+        "pr": 1289,
+        "sha": "ee95ca9ba1dcd98361c7a77e1c1cc861c9971dcb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Replayable self-paced play (Play again / Retake)",
+      "title": "After Play again, a poll in the new attempt can be voted on again, and an open-ended answer stays submitted",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Poll slide \"Favourite colour\" (options Red, Blue) then an Open-ended slide \"Why?\", turn on self-paced and Retake (Review and Retake tab), and publish. Audience opens the link with ?unleashOverride=AHA-49118-replay:treatment appended",
+      "guards": "src/store/modules/replayable-self-paced.module.js: restartAttemptAction clears answeredSlides for poll, scale and word cloud but keeps open-ended and ideas",
+      "risk_kind": "logic",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real localStorage answered map surviving a reload and the poll option state rendered in the browser",
+      "steps": [
+        {
+          "action": "Audience: open the self-paced link and join",
+          "data": "name Alice",
+          "expected": "the Poll slide Favourite colour shows"
+        },
+        {
+          "action": "Click the option Red",
+          "data": null,
+          "expected": "Red is marked and the vote is sent"
+        },
+        {
+          "action": "Click Next, type in the Open-ended slide and submit",
+          "data": "Fun",
+          "expected": "the answer is shown as submitted"
+        },
+        {
+          "action": "Click Next on each remaining slide until the finish card shows, then click the Play again button on the finish card",
+          "data": null,
+          "expected": "the first slide shows"
+        },
+        {
+          "action": "Go to the Poll slide",
+          "data": null,
+          "expected": "both options are enabled and no 'You have already answered this question' message shows"
+        },
+        {
+          "action": "Reload the page and go to the Poll slide",
+          "data": null,
+          "expected": "the options are still enabled"
+        },
+        {
+          "action": "Click the option Blue",
+          "data": null,
+          "expected": "Blue is marked and the vote is sent"
+        },
+        {
+          "action": "Go to the Open-ended slide",
+          "data": null,
+          "expected": "it still shows the submitted answer Fun"
+        }
+      ],
+      "expected": "Poll is votable again in attempt 2 (also after reload); the Open-ended slide stays answered",
+      "needs_human": false,
+      "evidence": [
+        "screenshot"
+      ]
+    },
+    "skip_reason": "needs a published self-paced deck with Retake built in the editor, then a separate audience session: over the driver's 25-action cap and two browsers"
+  }
+}

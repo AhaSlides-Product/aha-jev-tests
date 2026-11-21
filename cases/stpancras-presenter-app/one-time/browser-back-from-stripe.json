@@ -1,0 +1,68 @@
+{
+  "name": "browser-back-from-stripe",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on staging with an eligible one-time pass; open https://presenter.staging.ahaslide.com/?unleashOverride=DABM-117-new-home-and-screening:treatment so the new Home is on. Start every presentation title you create with 'JEVT-7353-MC1'. Steps: 1. On Home, click the one-time pass card and choose a pass plan to reach /apps/upgrade/pass/<price>. 2. On the Stripe page, click the browser Back button. Then check that the tab lands on Home (path /), no \"Loading...\" text remains and the URL is not /apps/upgrade/pass/<price>.",
+  "meta": {
+    "area": "one time",
+    "short_name": "browser back from stripe",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7353,
+    "sha": "5d82bcb084958049912234c4cc218de8ebfcc1bf",
+    "case_id": "MC-1",
+    "mark": "JEVT-7353-MC1",
+    "priority": "critical",
+    "feature": "One-time pass checkout Back",
+    "title": "Browser Back from Stripe pass checkout returns to Home instead of \"Loading...\"",
+    "purpose": "Guards against browser Back from the Stripe page leaving the one-time pass flow broken.",
+    "expected": "The tab lands on Home (path /), no \"Loading...\" text remains and the URL is not /apps/upgrade/pass/<price>",
+    "history": [
+      {
+        "pr": 7353,
+        "sha": "5d82bcb084958049912234c4cc218de8ebfcc1bf",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "One-time pass checkout Back",
+      "title": "Browser Back from Stripe pass checkout returns to Home instead of \"Loading...\"",
+      "preconditions": "Presenter account on staging with an eligible one-time pass; open https://presenter.staging.ahaslide.com/?unleashOverride=DABM-117-new-home-and-screening:treatment so the new Home is on",
+      "guards": "src/features/one-time-pass-plan/model/checkoutBack.js: bfcache restore or back_forward reload while one-time-pass-checkout-pending is set clears the flag and replaces the route with Home",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "real Stripe redirect plus browser bfcache restore, which a unit test cannot trigger",
+      "steps": [
+        {
+          "action": "On Home, click the one-time pass card and choose a pass plan to reach /apps/upgrade/pass/<price>",
+          "data": null,
+          "expected": "The checkout page shows and redirects to Stripe"
+        },
+        {
+          "action": "On the Stripe page, click the browser Back button",
+          "data": null,
+          "expected": "The tab returns to the AhaSlides origin"
+        }
+      ],
+      "expected": "The tab lands on Home (path /), no \"Loading...\" text remains and the URL is not /apps/upgrade/pass/<price>",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the hosted Stripe checkout page, which the driver never drives"
+  }
+}
