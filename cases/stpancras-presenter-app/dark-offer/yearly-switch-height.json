@@ -1,0 +1,88 @@
+{
+  "name": "yearly-switch-height",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on staging, 14 or more days since sign-up, with a super promo booking running. On a desktop-width window open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7346/apps/home?homeSegment=individual.active&unleashOverride=DABM-117-new-home-and-screening:treatment and sign in. Start every presentation title you create with 'JEVT-7346-MC1'. Steps: 1. On the Home page, click the Get it now button on the super promo banner. 2. Open devtools Elements and read the height of the pop-up box (data-testid starting feature-upgrade-modal-). 3. Click Yearly in the One-time/Yearly switch (Yearly). 4. Read the pop-up box height again in devtools Elements. 5. Press Tab from the Yearly switch through the pop-up. 6. Click the Get button of a Yearly plan card. Then check that the pop-up height is the same on both panels, the hidden panel cannot take focus, and the Yearly Get button starts checkout for the yearly plan.",
+  "meta": {
+    "area": "dark offer",
+    "short_name": "yearly switch height",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7346,
+    "sha": "509bbf55ad1a9e589b5771d405c50223d6f65a0b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7346-MC1",
+    "priority": "critical",
+    "feature": "Dark offer pop-up (one-time pass cards)",
+    "title": "Switching One-time to Yearly keeps the offer pop-up height and the Yearly Get button still starts checkout",
+    "purpose": "Guards against the offer pop-up changing height or leaving the hidden panel focusable when the One-time and Yearly switch is toggled.",
+    "expected": "the pop-up height is the same on both panels, the hidden panel cannot take focus, and the Yearly Get button starts checkout for the yearly plan",
+    "history": [
+      {
+        "pr": 7346,
+        "sha": "509bbf55ad1a9e589b5771d405c50223d6f65a0b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Dark offer pop-up (one-time pass cards)",
+      "title": "Switching One-time to Yearly keeps the offer pop-up height and the Yearly Get button still starts checkout",
+      "preconditions": "A Free presenter account on staging, 14 or more days since sign-up, with a super promo booking running. On a desktop-width window open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7346/apps/home?homeSegment=individual.active&unleashOverride=DABM-117-new-home-and-screening:treatment and sign in.",
+      "guards": "src/features/one-time-pass-cta/ui/OneTimePassPlanCards.vue: the inert and aria-hidden state of the inactive panel in the stacked panels",
+      "risk_kind": "state",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "real browser layout height and inert focus handling when switching panels",
+      "steps": [
+        {
+          "action": "On the Home page, click the Get it now button on the super promo banner",
+          "data": null,
+          "expected": "the dark offer pop-up opens showing the One-time panel"
+        },
+        {
+          "action": "Open devtools Elements and read the height of the pop-up box (data-testid starting feature-upgrade-modal-)",
+          "data": null,
+          "expected": "a height in pixels is shown; write it down as H1"
+        },
+        {
+          "action": "Click Yearly in the One-time/Yearly switch",
+          "data": "Yearly",
+          "expected": "the Yearly panel is visible and the One-time panel is hidden"
+        },
+        {
+          "action": "Read the pop-up box height again in devtools Elements",
+          "data": null,
+          "expected": "the height equals H1 and the pop-up top edge is at the same position"
+        },
+        {
+          "action": "Press Tab from the Yearly switch through the pop-up",
+          "data": null,
+          "expected": "focus lands on Yearly panel buttons only, never on an element with data-testid one-time-pass-cards-hidden-panel"
+        },
+        {
+          "action": "Click the Get button of a Yearly plan card",
+          "data": null,
+          "expected": "the browser navigates to checkout for that yearly plan"
+        }
+      ],
+      "expected": "the pop-up height is the same on both panels, the hidden panel cannot take focus, and the Yearly Get button starts checkout for the yearly plan",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account at least 14 days old with a running super promo booking, and ends at a real checkout; the QA manual account is Pro yearly"
+  }
+}

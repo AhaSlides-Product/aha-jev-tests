@@ -1,0 +1,77 @@
+{
+  "name": "attempt-taker-stays-out",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro account; quiz deck presenting live with one live participant; flag AHA-49277-replayable-self-paced on via ?unleashOverride=AHA-49277-replayable-self-paced:treatment on the audience URL. Start every presentation title you create with 'JEVT-1290-MC1'. Steps: 1. Presenter: open the quiz lobby. 2. Second browser: open the audience link as a Retake attempt-taker and join with a name (Second Learner). Then check that presenter lobby and N players ready show only the live participant.",
+  "meta": {
+    "area": "presenter live",
+    "short_name": "attempt taker stays out",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1290,
+    "sha": "326469ffbf25d3eaf94f40103349fb1729d90d69",
+    "case_id": "MC-1",
+    "mark": "JEVT-1290-MC1",
+    "priority": "critical",
+    "feature": "Presenter live lobby",
+    "title": "Attempt-taker stays out of the live lobby",
+    "purpose": "Guards the live lobby counting only live participants, not self-paced attempt-takers.",
+    "expected": "Presenter lobby and N players ready show only the live participant",
+    "history": [
+      {
+        "pr": 1290,
+        "sha": "326469ffbf25d3eaf94f40103349fb1729d90d69",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenter live lobby",
+      "title": "Attempt-taker stays out of the live lobby",
+      "preconditions": "Pro account; quiz deck presenting live with one live participant; flag AHA-49277-replayable-self-paced on via ?unleashOverride=AHA-49277-replayable-self-paced:treatment on the audience URL",
+      "guards": "src/store/actions/audienceId.js: audienceJoinPresentationAction returns null when replayableSelfPaced/isOn",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "The presenter lobby list and players-ready count fed by the websocket uO event across two live browsers",
+      "steps": [
+        {
+          "action": "Presenter: open the quiz lobby",
+          "data": null,
+          "expected": "Live participant is listed"
+        },
+        {
+          "action": "Second browser: open the audience link as a Retake attempt-taker and join with a name",
+          "data": "Second Learner",
+          "expected": "Attempt starts"
+        }
+      ],
+      "expected": "Presenter lobby and N players ready show only the live participant",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second isolated browser session joining as a Retake attempt-taker next to a live participant; one Jev browser profile shares the participant cookie"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "my-plan-shows-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account that bought a one-time pass in VND (record has currency VND, amount 360000); open https://presenter.staging.ahaslide.com/apps/billing/my-plan. Start every presentation title you create with 'JEVT-7353-MC3'. Steps: 1. Open the account menu and click My plan. 2. Read the one-time cost line in the current plan section. Then check that the line reads \"One-time cost: 360,000 VND\" and does not read \"0 USD\".",
+  "meta": {
+    "area": "my plan",
+    "short_name": "my plan shows a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7353,
+    "sha": "5d82bcb084958049912234c4cc218de8ebfcc1bf",
+    "case_id": "MC-3",
+    "mark": "JEVT-7353-MC3",
+    "priority": "critical",
+    "feature": "My plan current-plan section",
+    "title": "My plan shows a one-time pass price in the currency paid",
+    "purpose": "Guards against My plan showing the wrong one-time pass cost in VND.",
+    "expected": "The line reads \"One-time cost: 360,000 VND\" and does not read \"0 USD\"",
+    "history": [
+      {
+        "pr": 7353,
+        "sha": "5d82bcb084958049912234c4cc218de8ebfcc1bf",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "My plan current-plan section",
+      "title": "My plan shows a one-time pass price in the currency paid",
+      "preconditions": "Account that bought a one-time pass in VND (record has currency VND, amount 360000); open https://presenter.staging.ahaslide.com/apps/billing/my-plan",
+      "guards": "src/pages/billing/ui/CurrentPlanSection.vue: plan.isOneTimePass && data.oneTime.currency branch of the one-time cost line",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "real my-plan API payload rendered for a real pass purchase",
+      "steps": [
+        {
+          "action": "Open the account menu and click My plan",
+          "data": null,
+          "expected": "The current plan section loads"
+        },
+        {
+          "action": "Read the one-time cost line in the current plan section",
+          "data": null,
+          "expected": "The line reads One-time cost: 360,000 VND"
+        }
+      ],
+      "expected": "The line reads \"One-time cost: 360,000 VND\" and does not read \"0 USD\"",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an account that bought a one-time pass in VND, which the QA account is not"
+  }
+}

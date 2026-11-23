@@ -1,0 +1,72 @@
+{
+  "name": "shape-menu-opens-above",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page with 'BOO-1210-new-design-system-2026' forced on. Create a new presentation named 'JEVT-7338-MC1 shape menu' and add a Freestyle slide. Click the freestyle slide in the left slide list, click 'Shape' in the toolbar, then click the first shape in the open menu. Then check that one new shape appears on the slide canvas.",
+  "meta": {
+    "area": "freestyle slide",
+    "short_name": "shape menu opens above",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7338,
+    "sha": "1f2baca3eeba8fe2c86730dbaed4b956a3a2e5d3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7338-MC1",
+    "priority": "critical",
+    "feature": "Freestyle slide toolbar: Shape menu",
+    "title": "Shape menu opens above the slide and a shape can be picked on a freestyle slide",
+    "purpose": "Guards against the Shape menu opening behind the slide canvas, which leaves its items unclickable in the design-system editor.",
+    "expected": "the shape menu is fully visible and clickable in front of the slide, and one new shape element is on the canvas",
+    "history": [
+      {
+        "pr": 7338,
+        "sha": "1f2baca3eeba8fe2c86730dbaed4b956a3a2e5d3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Freestyle slide toolbar: Shape menu",
+      "title": "Shape menu opens above the slide and a shape can be picked on a freestyle slide",
+      "preconditions": "A presenter account on staging with a presentation containing one freestyle slide (in the editor click Add slide, choose the freestyle slide type). Open the editor URL with ?unleashOverride=BOO-1210-new-design-system-2026:true appended.",
+      "guards": "src/components-v2/presentation-editor/middle/ds/ContentSlideToolbarDS.vue: z-[4] on the #shape-trigger wrapper under BOO-1210-new-design-system-2026",
+      "risk_kind": "main-path",
+      "flag": "BOO-1210-new-design-system-2026",
+      "beyond_unit": "real stacking order of the dropdown against the slide canvas in a browser, with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter editor, click the freestyle slide in the left slide list",
+          "data": null,
+          "expected": "the design-system toolbar above the canvas shows Shape and Emoji buttons"
+        },
+        {
+          "action": "Click Shape in the toolbar",
+          "data": null,
+          "expected": "the shape menu opens and its items are visible in front of the slide canvas, not hidden behind it"
+        },
+        {
+          "action": "Click the first shape in the open menu",
+          "data": null,
+          "expected": "a new shape element appears on the slide canvas"
+        }
+      ],
+      "expected": "the shape menu is fully visible and clickable in front of the slide, and one new shape element is on the canvas",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "First staging run failed picking the Freestyle slide type (the picker showed 'See all 19'); the goal needs reworking."
+  }
+}

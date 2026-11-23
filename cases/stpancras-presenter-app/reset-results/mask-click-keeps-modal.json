@@ -1,0 +1,74 @@
+{
+  "name": "mask-click-keeps-modal",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CORE-68-editor-ds-polish:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag CORE-68-editor-ds-polish to treatment. Click 'New presentation'. Rename it: click its name in the editor header, type 'JEVT-7202-MC2 reset mask' and press Enter. Click 'Reset results' (it may sit in a menu in the editor header). In the dialog that opens, click the dimmed area outside the dialog. Then check that the reset dialog with its 'Cancel' and 'Reset' buttons is still open.",
+  "assert": "const all=(root,sel)=>{const out=[...root.querySelectorAll(sel)];root.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)out.push(...all(e.shadowRoot,sel));});return out;};const vis=(e)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;};return all(document,'[data-testid=editor-modal-clear-data-modal]').some(vis);",
+  "meta": {
+    "area": "reset results",
+    "short_name": "mask click keeps modal",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7202,
+    "sha": "9ce55126e31ec516387eeb74b7a59f8b4daadee5",
+    "case_id": "MC-2",
+    "mark": "JEVT-7202-MC2",
+    "priority": "normal",
+    "feature": "Reset results",
+    "title": "Treatment: reset results confirm",
+    "purpose": "Guards the redesigned reset-results dialog staying open when its backdrop is clicked, so results are only cleared or kept deliberately.",
+    "expected": "Modal closes only via Cancel or Reset; results cleared",
+    "history": [
+      {
+        "pr": 7202,
+        "sha": "9ce55126e31ec516387eeb74b7a59f8b4daadee5",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Reset results",
+      "title": "Treatment: reset results confirm",
+      "preconditions": "Pro account; presentation opened with the sandbox or staging URL plus ?unleashOverride=CORE-68-editor-ds-polish:treatment; a presentation that has collected results",
+      "guards": "src/features/editor-ds-polish/ui/ClearDataDS.vue: mask click must not close",
+      "risk_kind": "logic",
+      "flag": "CORE-68-editor-ds-polish",
+      "beyond_unit": "Overlay mask behaviour is visual",
+      "steps": [
+        {
+          "action": "Click Reset results",
+          "data": null,
+          "expected": "DS modal opens"
+        },
+        {
+          "action": "Click the mask",
+          "data": null,
+          "expected": "Modal stays open"
+        },
+        {
+          "action": "Click Reset",
+          "data": null,
+          "expected": "Results cleared"
+        }
+      ],
+      "expected": "Modal closes only via Cancel or Reset; results cleared",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed: the editor header has a 'Results' button, not the menu the goal names; the goal needs reworking."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "after-reset-results-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A staff presenter account on dev01 staging with general-api#3574 deployed. In the editor create a Poll slide \"Colour?\" with options Red and Blue, switch the presentation to self-paced, and open the presenter URL with ?unleashOverride=AHA-49277-replayable-self-paced:enabled appended. Start every presentation title you create with 'JEVT-7380-MC1'. Steps: 1. On the audience site open the presentation's access code in a second browser (access code from the presenter). 2. Tap Red and Submit (Red). 3. In the presenter presentation list right-click the presentation and choose Reset Results. 4. Open the presentation in presenting mode again with the same flag override. 5. On the audience browser tap Blue and Submit (Blue). Then check that the poll reads Blue 1 and Red 0 after the reset and the new vote.",
+  "meta": {
+    "area": "reset results",
+    "short_name": "after reset results on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7380,
+    "sha": "0963510eb521a7c4e85f863459a68605820f29b5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7380-MC1",
+    "priority": "critical",
+    "feature": "Reset Results on a self-paced deck",
+    "title": "After Reset Results on a self-paced deck the Poll slide counts a new vote under the root option",
+    "purpose": "Guards against Reset Results leaving old poll counts on a self-paced deck.",
+    "expected": "the poll reads Blue 1 and Red 0 after the reset and the new vote",
+    "history": [
+      {
+        "pr": 7380,
+        "sha": "0963510eb521a7c4e85f863459a68605820f29b5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reset Results on a self-paced deck",
+      "title": "After Reset Results on a self-paced deck the Poll slide counts a new vote under the root option",
+      "preconditions": "A staff presenter account on dev01 staging with general-api#3574 deployed. In the editor create a Poll slide \"Colour?\" with options Red and Blue, switch the presentation to self-paced, and open the presenter URL with ?unleashOverride=AHA-49277-replayable-self-paced:enabled appended.",
+      "guards": "src/vuex/modules/live-stats-v2/live-stats.getters.js: countingOptionId returns rootSlideOptionId under isReplayableSelfPaced",
+      "risk_kind": "data",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "real Reset Results ids from the backend and the live self-paced counts in a browser",
+      "steps": [
+        {
+          "action": "On the audience site open the presentation's access code in a second browser",
+          "data": "access code from the presenter",
+          "expected": "the Poll slide Colour? shows Red and Blue"
+        },
+        {
+          "action": "Tap Red and Submit",
+          "data": "Red",
+          "expected": "the presenter poll shows Red 1"
+        },
+        {
+          "action": "In the presenter presentation list right-click the presentation and choose Reset Results",
+          "data": null,
+          "expected": "the Reset Results confirmation closes"
+        },
+        {
+          "action": "Open the presentation in presenting mode again with the same flag override",
+          "data": null,
+          "expected": "the poll shows Red 0 and Blue 0"
+        },
+        {
+          "action": "On the audience browser tap Blue and Submit",
+          "data": "Blue",
+          "expected": "the presenter poll shows Blue 1 and Red 0"
+        }
+      ],
+      "expected": "the poll reads Blue 1 and Red 0 after the reset and the new vote",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a staff account, a deployed general-api change and a second audience session"
+  }
+}

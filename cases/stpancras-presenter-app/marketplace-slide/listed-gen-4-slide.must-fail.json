@@ -1,0 +1,39 @@
+{
+  "name": "listed-gen-4-slide.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging presenter account; override SLPV-372-main-domain-slide-pages to enabled by adding ?unleashOverride=SLPV-372-main-domain-slide-pages:enabled to the editor URL; terraform#1069 proxy deployed to staging. Start every presentation title you create with 'JEVT-7388-MC1'. Steps: 1. Open the editor and add a Pick Answer slide. 2. Open DevTools Network and filter for the slide iframe. Then check that TODO: write an expectation that contradicts \"The listed slide renders and is editable, and no frame loads from page.staging.ahaslides.io\".",
+  "meta": {
+    "area": "marketplace slide",
+    "short_name": "listed gen 4 slide",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7388,
+    "sha": "2368b52c0d112fba605b68df95f71684468afb8d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7388-MC1",
+    "priority": "critical",
+    "feature": "Marketplace slide-type list",
+    "title": "Listed Gen 4 slide loads from the main domain with the flag on",
+    "purpose": "Guards listed Gen 4 slides still rendering and editing once their pages are hosted on the main domain.",
+    "expected": "The listed slide renders and is editable, and no frame loads from page.staging.ahaslides.io",
+    "history": [
+      {
+        "pr": 7388,
+        "sha": "2368b52c0d112fba605b68df95f71684468afb8d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs DevTools network inspection of the slide iframe host and the terraform proxy; the Jev driver cannot read frame origins"
+  }
+}

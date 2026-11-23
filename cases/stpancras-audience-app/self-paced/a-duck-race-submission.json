@@ -1,0 +1,88 @@
+{
+  "name": "a-duck-race-submission",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on the sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1282/ with @aha/api 1.5.0 published and slide-type-creator bumped. In the presenter editor create a presentation with one Duck Race slide (marketplace plugin), turn on Self-paced in the presentation settings, then use Reset copy so a reset copy exists. Open the audience link with ?unleashOverride=AHA-49277-replayable-self-paced:treatment appended and join with the name \"Alice\". Open browser devtools Network and filter `submissions`. Start every presentation title you create with 'JEVT-1282-MC1'. Steps: 1. On the audience page of the reset copy, wait for the Duck Race slide to render inside the plugin frame. 2. In the Duck Race frame, pick a duck design and click the submit button (any design). 3. In devtools Network, select that POST and open Request Headers. 4. On the presenter, open the Results view of the reset copy attempt for Alice. Then check that the submission POST returns 202 with both token headers and Alice's submission appears in the attempt on the root slide at version 0.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "a duck race submission",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1282,
+    "sha": "744cae0d36b69a469d28a320978d8a7aa101f695",
+    "case_id": "MC-1",
+    "mark": "JEVT-1282-MC1",
+    "priority": "critical",
+    "feature": "Self-paced submission write (Gen 3 plugins)",
+    "title": "A duck-race submission on a reset-copy self-paced deck is forwarded by the host and lands in the attempt (202)",
+    "purpose": "Guards against Duck Race self-paced submissions being lost after a Reset copy.",
+    "expected": "the submission POST returns 202 with both token headers and Alice's submission appears in the attempt on the root slide at version 0",
+    "history": [
+      {
+        "pr": 1282,
+        "sha": "744cae0d36b69a469d28a320978d8a7aa101f695",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced submission write (Gen 3 plugins)",
+      "title": "A duck-race submission on a reset-copy self-paced deck is forwarded by the host and lands in the attempt (202)",
+      "preconditions": "Presenter account on the sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1282/ with @aha/api 1.5.0 published and slide-type-creator bumped. In the presenter editor create a presentation with one Duck Race slide (marketplace plugin), turn on Self-paced in the presentation settings, then use Reset copy so a reset copy exists. Open the audience link with ?unleashOverride=AHA-49277-replayable-self-paced:treatment appended and join with the name \"Alice\". Open browser devtools Network and filter `submissions`.",
+      "guards": "src/components/types/SlidePluginMixin.js: readLiveFetchSubmission and the LIVE_FETCH_SUBMISSIONS_PATH branch of readLiveFetchRequest under the self-paced bridge",
+      "risk_kind": "data",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "the real frame to host to liveproxy round trip with the attempt's participant token, and where liveproxy files the row",
+      "steps": [
+        {
+          "action": "On the audience page of the reset copy, wait for the Duck Race slide to render inside the plugin frame",
+          "data": null,
+          "expected": "the Duck Race slide shows the design picker for Alice"
+        },
+        {
+          "action": "In the Duck Race frame, pick a duck design and click the submit button",
+          "data": "any design",
+          "expected": "a POST to /api/live/submissions?slide_type=marketplace/duck-race returns status 202 and the frame leaves the waiting state"
+        },
+        {
+          "action": "In devtools Network, select that POST and open Request Headers",
+          "data": null,
+          "expected": "the request carries X-Aha-Participant-Token and X-Aha-Slide-Scope-Token headers"
+        },
+        {
+          "action": "On the presenter, open the Results view of the reset copy attempt for Alice",
+          "data": null,
+          "expected": "Alice's duck submission is listed in the attempt on the root slide at version 0"
+        }
+      ],
+      "expected": "the submission POST returns 202 with both token headers and Alice's submission appears in the attempt on the root slide at version 0",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a PR sandbox with a marketplace plugin build and a Reset copy: a setup the driver cannot build"
+  }
+}

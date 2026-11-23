@@ -1,0 +1,72 @@
+{
+  "name": "ctrl-v-with-an",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging. In the presenter editor create a new presentation and add a Content slide. Open the editor URL with ?unleashOverride=CURE-98-paste-external-image so the flag is on. Copy an image from outside AhaSlides: open any PNG image in another browser tab, right-click it and choose Copy image. Start every presentation title you create with 'JEVT-7363-MC1'. Steps: 1. On the presenter editor, click an empty area of the Content slide canvas so no text block is being edited. 2. Press Ctrl+V (Cmd+V on Mac). 3. Press Ctrl+Z (Cmd+Z on Mac). 4. Press Ctrl+Shift+Z (Cmd+Shift+Z on Mac). Then check that exactly one Image block holding the pasted picture is on the slide after Ctrl+V, Ctrl+Z removes it and redo restores it.",
+  "meta": {
+    "area": "paste image",
+    "short_name": "ctrl v with an",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7363,
+    "sha": "e0faf88cf9cc1189275c7e07b406f0101f670533",
+    "case_id": "MC-1",
+    "mark": "JEVT-7363-MC1",
+    "priority": "critical",
+    "feature": "Paste image onto a Content slide",
+    "title": "Ctrl+V with an outside image on the clipboard adds an Image block to the Content slide",
+    "purpose": "Guards against pasting an outside image onto a Content slide doing nothing.",
+    "expected": "Exactly one Image block holding the pasted picture is on the slide after Ctrl+V, Ctrl+Z removes it and redo restores it",
+    "history": [
+      {
+        "pr": 7363,
+        "sha": "e0faf88cf9cc1189275c7e07b406f0101f670533",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "title": "Ctrl+V with an outside image on the clipboard adds an Image block to the Content slide",
+      "feature": "Paste image onto a Content slide",
+      "priority": "critical",
+      "needs_human": false,
+      "preconditions": "A Pro presenter account on staging. In the presenter editor create a new presentation and add a Content slide. Open the editor URL with ?unleashOverride=CURE-98-paste-external-image so the flag is on. Copy an image from outside AhaSlides: open any PNG image in another browser tab, right-click it and choose Copy image.",
+      "steps": [
+        {
+          "action": "On the presenter editor, click an empty area of the Content slide canvas so no text block is being edited"
+        },
+        {
+          "action": "Press Ctrl+V (Cmd+V on Mac)",
+          "expected": "A new Image block appears on the Content slide showing the copied picture"
+        },
+        {
+          "action": "Press Ctrl+Z (Cmd+Z on Mac)",
+          "expected": "The Image block disappears from the Content slide"
+        },
+        {
+          "action": "Press Ctrl+Shift+Z (Cmd+Shift+Z on Mac)",
+          "expected": "The Image block returns"
+        }
+      ],
+      "expected": "Exactly one Image block holding the pasted picture is on the slide after Ctrl+V, Ctrl+Z removes it and redo restores it",
+      "guards": "src/features/paste-external-image/ui/PasteExternalImage.vue: onPaste creates an image block only when getClipboardImageFile finds a PNG, JPEG, GIF or WebP file",
+      "risk_kind": "main-path",
+      "flag": "CURE-98-paste-external-image",
+      "beyond_unit": "The unit spec only covers the clipboard picker; the real keydown/paste event order, the upload and the block creation need a live editor",
+      "evidence": [
+        "screenshot"
+      ]
+    },
+    "skip_reason": "needs a real system clipboard image and a Ctrl+V the driver cannot send"
+  }
+}

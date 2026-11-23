@@ -1,0 +1,87 @@
+{
+  "name": "music-toggle-fullscreen",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Flag AHA-47835-immersive-fullscreen on via ?unleashOverride=AHA-47835-immersive-fullscreen:treatment on the audience URL; an immersive slide with music whose slide page ships setImmersiveMusicControl. Start every presentation title you create with 'JEVT-1269-MC1'. Steps: 1. Join as audience and open the immersive slide. 2. Enter full screen. 3. Tap the music icon. 4. Tap the music icon again. Then check that toggle state, icon, label and audible music always agree.",
+  "meta": {
+    "area": "immersive full",
+    "short_name": "music toggle fullscreen",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1269,
+    "sha": "a1b16d5860385306912e5e4f5d2a8ea5b5dd6a2f",
+    "case_id": "MC-1",
+    "mark": "JEVT-1269-MC1",
+    "priority": "critical",
+    "feature": "Immersive full-screen bar",
+    "title": "Music toggle mutes and unmutes in full screen",
+    "purpose": "Guards that the full-screen music toggle, its icon, its label and the audible music always agree.",
+    "expected": "Toggle state, icon, label and audible music always agree",
+    "history": [
+      {
+        "pr": 1269,
+        "sha": "a1b16d5860385306912e5e4f5d2a8ea5b5dd6a2f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Immersive full-screen bar",
+      "title": "Music toggle mutes and unmutes in full screen",
+      "preconditions": "Flag AHA-47835-immersive-fullscreen on via ?unleashOverride=AHA-47835-immersive-fullscreen:treatment on the audience URL; an immersive slide with music whose slide page ships setImmersiveMusicControl",
+      "guards": "src/components/types/ImmersiveFullscreenControl.vue: toggle flips muted and pushes immersiveMusicControl",
+      "risk_kind": "logic",
+      "flag": "AHA-47835-immersive-fullscreen",
+      "beyond_unit": "Real slide page audio stops and starts across the zoid boundary",
+      "steps": [
+        {
+          "action": "Join as audience and open the immersive slide",
+          "data": null,
+          "expected": "Slide loads"
+        },
+        {
+          "action": "Enter full screen",
+          "data": null,
+          "expected": "Top bar shows music icon at the start corner and Exit full screen at the end"
+        },
+        {
+          "action": "Tap the music icon",
+          "data": null,
+          "expected": "Music stops, icon flips to slashed note, tooltip reads Turn music on"
+        },
+        {
+          "action": "Tap the music icon again",
+          "data": null,
+          "expected": "Music resumes, tooltip reads Turn music off"
+        }
+      ],
+      "expected": "Toggle state, icon, label and audible music always agree",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a self-paced immersive marketplace slide with music, the browser Fullscreen API and audible audio, beyond the driver"
+  }
+}

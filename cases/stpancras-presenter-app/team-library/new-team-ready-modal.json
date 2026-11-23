@@ -1,0 +1,73 @@
+{
+  "name": "new-team-ready-modal",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on the PR sandbox that owns no team (a team owner sees a refusal dialog instead). Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7220/ signed in, with ?unleashOverride=LAEX-191-team-library:treatment appended to the URL. The backend must return teamLibraryArm \"treatment\" for the new team (general-api #3480 deployed on that environment). Start every presentation title you create with 'JEVT-7220-MC1'. Steps: 1. On the Home page, click the + button at the bottom of the workspace bar (tooltip Create a team). 2. Type the team name in the team name field of the Create a team modal and click the create button (Library QA 1). 3. Click Open Team library in the Your team is ready modal. Then check that the treatment modal replaces the old \"Your team is ready!\" modal and Open Team library lands on /apps/addons/aha-workspace/team-library.",
+  "meta": {
+    "area": "team library",
+    "short_name": "new team ready modal",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7220,
+    "sha": "fa4f380b35ea62ee407a4032ad2ef8f1c3157d95",
+    "case_id": "MC-1",
+    "mark": "JEVT-7220-MC1",
+    "priority": "critical",
+    "feature": "Team library ready modal",
+    "title": "Creating a team from the Home workspace bar on the treatment arm shows the intro line, then the Team library ready modal",
+    "purpose": "Guards the new-team flow showing the Team library ready modal that opens the library instead of the old success modal.",
+    "expected": "The treatment modal replaces the old \"Your team is ready!\" modal and Open Team library lands on /apps/addons/aha-workspace/team-library",
+    "history": [
+      {
+        "pr": 7220,
+        "sha": "fa4f380b35ea62ee407a4032ad2ef8f1c3157d95",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team library ready modal",
+      "title": "Creating a team from the Home workspace bar on the treatment arm shows the intro line, then the Team library ready modal",
+      "preconditions": "A Free presenter account on the PR sandbox that owns no team (a team owner sees a refusal dialog instead). Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7220/ signed in, with ?unleashOverride=LAEX-191-team-library:treatment appended to the URL. The backend must return teamLibraryArm \"treatment\" for the new team (general-api #3480 deployed on that environment).",
+      "guards": "src/components-v2/modals/CreateNewTeam.vue: isTeamLibraryTreatmentAccount(account) sets teamLibraryReadyAccount instead of the old success modal",
+      "risk_kind": "logic",
+      "flag": "LAEX-191-team-library",
+      "beyond_unit": "the real create-team response carrying teamLibraryArm and the DS modal rendering in a browser",
+      "steps": [
+        {
+          "action": "On the Home page, click the + button at the bottom of the workspace bar (tooltip Create a team)",
+          "data": null,
+          "expected": "the Create a team modal opens and shows the line \"Your team gets a shared Team library. Everything your team creates goes there.\" under the name field"
+        },
+        {
+          "action": "Type the team name in the team name field of the Create a team modal and click the create button",
+          "data": "Library QA 1",
+          "expected": "a modal headed Your team is ready shows the copy \"Your Team library is ready. Invite teammates so you all work from the same place.\" with the buttons Open Team library and Invite teammates, and no Got it! button"
+        },
+        {
+          "action": "Click Open Team library in the Your team is ready modal",
+          "data": null,
+          "expected": "the browser URL path becomes /apps/addons/aha-workspace/team-library and the modal closes"
+        }
+      ],
+      "expected": "The treatment modal replaces the old \"Your team is ready!\" modal and Open Team library lands on /apps/addons/aha-workspace/team-library",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account that owns no team, on a PR sandbox with the treatment backend deployed; the QA manual account is Pro yearly."
+  }
+}

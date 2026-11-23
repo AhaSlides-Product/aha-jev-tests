@@ -1,0 +1,48 @@
+{
+  "name": "cloud-options-still-show.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-642-import-sync-slides-tab:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page with 'RPRT-642-import-sync-slides-tab' forced off. The case creates nothing; its mark is JEVT-7347-MC1. Click 'Import' and look under 'Choose a file from:'. Then check that a cloud source such as Google Drive is listed under 'Choose a file from:'.",
+  "steps": [
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens showing 'Choose a file from:' with a list of file sources"
+    },
+    {
+      "expect": "a cloud source such as Google Drive is listed under 'Choose a file from:'"
+    }
+  ],
+  "meta": {
+    "area": "import modal",
+    "short_name": "cloud options still show",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7347,
+    "sha": "c7de1e29778b6f0ab8dad5b857e3f27e5afe5872",
+    "case_id": "MC-1",
+    "mark": "JEVT-7347-MC1",
+    "priority": "normal",
+    "feature": "Import modal, Sync slides tab",
+    "title": "Cloud options still show on the treatment arm",
+    "purpose": "Guards against the flagged Sync slides pane hiding the cloud import sources, which would stop users importing from Google Drive.",
+    "expected": "At least one cloud source option (such as Google Drive) is listed under Choose a file from: and responds to a click",
+    "history": [
+      {
+        "pr": 7347,
+        "sha": "c7de1e29778b6f0ab8dad5b857e3f27e5afe5872",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return /choose a file from/i.test(document.body.innerText) && /google drive|onedrive|dropbox/i.test(document.body.innerText);"
+}

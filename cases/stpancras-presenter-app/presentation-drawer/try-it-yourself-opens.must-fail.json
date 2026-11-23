@@ -1,0 +1,39 @@
+{
+  "name": "try-it-yourself-opens.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:enabled",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7387-MC1 try it' into the name box and press Enter. Add a Multiple Choice slide (click 'New slide' if the picker is not open, then choose 'Multiple Choice'). Open the presentation drawer, then click 'Try it yourself' in it. Then check that a 'Couldn't open the preview' error card appears in the drawer.",
+  "meta": {
+    "area": "presentation drawer",
+    "short_name": "try it yourself opens",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7387,
+    "sha": "6c7043ff88f495a6c2259ac59a29a363a4d3317c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7387-MC1",
+    "priority": "normal",
+    "feature": "Presentation drawer - Try it yourself",
+    "title": "Try it yourself opens the audience page in a new tab with no error card",
+    "purpose": "Guards the drawer Try it yourself button opening the preview instead of showing an error card.",
+    "expected": "A 'Couldn't open the preview' error card appears in the drawer",
+    "history": [
+      {
+        "pr": 7387,
+        "sha": "6c7043ff88f495a6c2259ac59a29a363a4d3317c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "First run failed at the slide picker (a blank second slide was added, the drawer was never reached); goal needs refining by hand before it is ready"
+  }
+}

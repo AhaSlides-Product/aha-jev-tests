@@ -1,0 +1,73 @@
+{
+  "name": "burst-typing-sync",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging. Open the presenter editor at presenter.staging.ahaslide.com with ?unleashOverride=PRE-340-gen4-iframe-batching:true appended to the editor URL. In the editor add a new slide of the Gen 4 page-creator type from the slide-type picker, with the default heading left in place. Start every presentation title you create with 'JEVT-7345-MC1'. Steps: 1. In the presenter editor, click the heading on the slide canvas and type the text (Regression burst test, typed in under 1 s). 2. Wait 2 s, then look at the settings panel on the right of the editor. 3. Reload the editor page keeping ?unleashOverride=PRE-340-gen4-iframe-batching:true on the URL. Then check that the canvas heading and the settings panel both read Regression burst test with no missing or repeated characters, before and after reload.",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "burst typing sync",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7345,
+    "sha": "19f2707d57d1c7a8a818f1058e999217435bdeb4",
+    "case_id": "MC-1",
+    "mark": "JEVT-7345-MC1",
+    "priority": "critical",
+    "feature": "Slide-plugin frame prop pushes",
+    "title": "Typing a burst of text into a Gen 4 slide leaves the canvas and settings frames on the last text typed",
+    "purpose": "Guards fast typing on a Gen 4 slide ending with the latest text in both the canvas and the settings panel, with no dropped or repeated characters.",
+    "expected": "the canvas heading and the settings panel both read Regression burst test with no missing or repeated characters, before and after reload",
+    "history": [
+      {
+        "pr": 7345,
+        "sha": "19f2707d57d1c7a8a818f1058e999217435bdeb4",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide-plugin frame prop pushes",
+      "title": "Typing a burst of text into a Gen 4 slide leaves the canvas and settings frames on the last text typed",
+      "preconditions": "A Pro presenter account on staging. Open the presenter editor at presenter.staging.ahaslide.com with ?unleashOverride=PRE-340-gen4-iframe-batching:true appended to the editor URL. In the editor add a new slide of the Gen 4 page-creator type from the slide-type picker, with the default heading left in place.",
+      "guards": "src/features/gen4-iframe-batching/model/prop-batcher.js: PropBatch.flush sends the latest queued slide value once per 50 ms window",
+      "risk_kind": "state",
+      "flag": "PRE-340-gen4-iframe-batching",
+      "beyond_unit": "the real zoid frame receiving the batched updateProps and rendering the final text in a browser",
+      "steps": [
+        {
+          "action": "In the presenter editor, click the heading on the slide canvas and type the text",
+          "data": "Regression burst test, typed in under 1 s",
+          "expected": "the heading text appears on the canvas"
+        },
+        {
+          "action": "Wait 2 s, then look at the settings panel on the right of the editor",
+          "data": null,
+          "expected": "the settings frame shows the heading Regression burst test"
+        },
+        {
+          "action": "Reload the editor page keeping ?unleashOverride=PRE-340-gen4-iframe-batching:true on the URL",
+          "data": null,
+          "expected": "the canvas heading reads Regression burst test"
+        }
+      ],
+      "expected": "the canvas heading and the settings panel both read Regression burst test with no missing or repeated characters, before and after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The failure needs text typed in under a second into a Gen 4 page-creator slide, and the driver cannot control typing speed."
+  }
+}

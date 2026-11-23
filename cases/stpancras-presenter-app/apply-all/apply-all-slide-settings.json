@@ -1,0 +1,78 @@
+{
+  "name": "apply-all-slide-settings",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account; flag `PRE-334-batch-slide-saves` ON (enabled on staging at 100%; on a page URL add `?unleashOverride=PRE-334-batch-slide-saves:treatment` if it is off); a deck with 3+ quiz slides (Pick answer) open in the editor. Start every presentation title you create with 'JEVT-7277-MC1'. Steps: 1. Editor > Content tab > set Time limit to 30 seconds, open the more-actions menu next to it and choose Apply to all slides (30). 2. Editor > Content tab > tick Hide results, open its more-actions menu and choose Apply to all slides. 3. Editor > Content tab > tick Show in percentage, open its more-actions menu and choose Apply to all slides. 4. Reload the editor and open each slide. Then check that all applicable slides show the applied value after a reload; no error toast; each Apply to all produced exactly one batch-update-settings request.",
+  "meta": {
+    "area": "apply all",
+    "short_name": "apply all slide settings",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7277,
+    "sha": "f5031dda7a38d92f481ab58491e7f8ec3cc7df1c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7277-MC1",
+    "priority": "critical",
+    "feature": "Apply-all slide settings",
+    "title": "Apply all slide settings saves every slide in one batch call",
+    "purpose": "Guards against Apply to all slides losing a setting on some slides in the batched save.",
+    "expected": "All applicable slides show the applied value after a reload; no error toast; each Apply to all produced exactly one batch-update-settings request",
+    "history": [
+      {
+        "pr": 7277,
+        "sha": "f5031dda7a38d92f481ab58491e7f8ec3cc7df1c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Apply-all slide settings",
+      "title": "Apply all slide settings saves every slide in one batch call",
+      "preconditions": "Pro account; flag `PRE-334-batch-slide-saves` ON (enabled on staging at 100%; on a page URL add `?unleashOverride=PRE-334-batch-slide-saves:treatment` if it is off); a deck with 3+ quiz slides (Pick answer) open in the editor",
+      "guards": "src/features/batch-slide-saves/model/batchSlideSaves.js: flag on sends one batch-update-settings request with the non-empty settings, flag off keeps the per-slide saves",
+      "risk_kind": "data",
+      "flag": "PRE-334-batch-slide-saves",
+      "beyond_unit": "The real general-api batch-update-settings route accepting the payload and persisting every slide, which the mocked unit tests cannot see.",
+      "steps": [
+        {
+          "action": "Editor > Content tab > set Time limit to 30 seconds, open the more-actions menu next to it and choose Apply to all slides",
+          "data": "30",
+          "expected": "A single POST to /api/slide/batch-update-settings in the network panel and no error toast"
+        },
+        {
+          "action": "Editor > Content tab > tick Hide results, open its more-actions menu and choose Apply to all slides",
+          "data": null,
+          "expected": "One batch-update-settings request and no error toast"
+        },
+        {
+          "action": "Editor > Content tab > tick Show in percentage, open its more-actions menu and choose Apply to all slides",
+          "data": null,
+          "expected": "One batch-update-settings request and no error toast"
+        },
+        {
+          "action": "Reload the editor and open each slide",
+          "data": null,
+          "expected": "Every slide shows the applied values (30 seconds time limit etc.)"
+        }
+      ],
+      "expected": "All applicable slides show the applied value after a reload; no error toast; each Apply to all produced exactly one batch-update-settings request",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a 3-slide quiz deck built and three Apply to all actions, and a network request count: over the driver's 25-action cap"
+  }
+}

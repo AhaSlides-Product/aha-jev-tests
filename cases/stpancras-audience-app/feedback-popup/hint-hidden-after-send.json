@@ -1,0 +1,79 @@
+{
+  "name": "hint-hidden-after-send",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-50008-end-of-session-drawer:on,AHA-49953-audience-end-actions:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1267-MC2 feedback' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1267-MC2 Pick one' and the options 'Yes' and 'No'. If the presentation settings offer 'Retake', turn it on (if it is already on, leave it on), then close the settings. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab stop presenting (press Escape or the exit control, then confirm 'Stop presenting' if asked) and switch to the audience tab, where the end-of-session popup opens with the heading 'Give feedback'. Tap the 4th star, type 'Great session' in the comment box and click 'Send'. Then check that the audience popup shows only its heading and a 'Play again' button, with no helper line and no empty gap between them.",
+  "meta": {
+    "area": "feedback popup",
+    "short_name": "hint hidden after send",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1267,
+    "sha": "58bc84e05e6413e68b080ea1bd0cc089bc86f336",
+    "case_id": "MC-2",
+    "mark": "JEVT-1267-MC2",
+    "priority": "normal",
+    "feature": "End-of-session sheet (Wrap up)",
+    "title": "After sending feedback the empty body is hidden, leaving heading and Play again",
+    "purpose": "Guards against an empty gap in the end popup after feedback is sent, where the helper line must disappear and leave only the heading and Play again.",
+    "expected": "The sheet shows only the heading and Play again; the helper line is gone and no empty container is left between them",
+    "history": [
+      {
+        "pr": 1267,
+        "sha": "58bc84e05e6413e68b080ea1bd0cc089bc86f336",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "End-of-session sheet (Wrap up)",
+      "title": "After sending feedback the empty body is hidden, leaving heading and Play again",
+      "preconditions": "Staging, Give feedback on, audience joined at audience.staging.ahaslide.com/sandbox/audience/pr-1267/ with the presentation's access code; flag AHA-49953-audience-end-actions is ON for staging, no override needed",
+      "steps": [
+        {
+          "action": "On the audience tab, tap Wrap up",
+          "data": null,
+          "expected": "The end sheet opens"
+        },
+        {
+          "action": "Tap the 4 of 5 star",
+          "data": null,
+          "expected": "The status reads \"Thanks for rating\""
+        },
+        {
+          "action": "Type in the comment box and tap Send",
+          "data": "Great session",
+          "expected": "The comment box closes"
+        }
+      ],
+      "expected": "The sheet shows only the heading and Play again; the helper line is gone and no empty container is left between them",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First staging run failed at the Escape step that should stop presenting; the goal needs reworking against the live page before the case can be trusted."
+  },
+  "assert": "const all=(root,sel)=>{const out=[...root.querySelectorAll(sel)];root.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)out.push(...all(e.shadowRoot,sel));});return out;};return all(document,'.end-actions-popup__drawer--bodyless').length>0&&all(document,'[data-testid=audience-end-actions-hint]').length===0;"
+}

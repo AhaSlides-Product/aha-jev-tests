@@ -1,0 +1,82 @@
+{
+  "name": "music-toggle-hidden",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Flag AHA-47835-immersive-fullscreen on via ?unleashOverride=AHA-47835-immersive-fullscreen:treatment on the audience URL; one immersive slide without music and one with music. Start every presentation title you create with 'JEVT-1269-MC2'. Steps: 1. Open the immersive slide without music in full screen. 2. Move to the slide with music. 3. Move away from it. Then check that toggle only while the current slide reports available.",
+  "meta": {
+    "area": "immersive full",
+    "short_name": "music toggle hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1269,
+    "sha": "a1b16d5860385306912e5e4f5d2a8ea5b5dd6a2f",
+    "case_id": "MC-2",
+    "mark": "JEVT-1269-MC2",
+    "priority": "normal",
+    "feature": "Immersive full-screen bar",
+    "title": "Toggle hidden when it does not apply",
+    "purpose": "Guards that the music toggle appears only on an immersive slide that has music and resets when the slide changes.",
+    "expected": "Toggle only while the current slide reports available",
+    "history": [
+      {
+        "pr": 1269,
+        "sha": "a1b16d5860385306912e5e4f5d2a8ea5b5dd6a2f",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Immersive full-screen bar",
+      "title": "Toggle hidden when it does not apply",
+      "preconditions": "Flag AHA-47835-immersive-fullscreen on via ?unleashOverride=AHA-47835-immersive-fullscreen:treatment on the audience URL; one immersive slide without music and one with music",
+      "guards": "src/components/types/SlidePluginContent.vue: per-slide state reset, shown only while available",
+      "risk_kind": "logic",
+      "flag": "AHA-47835-immersive-fullscreen",
+      "beyond_unit": "Slide change in a real presentation resets host state",
+      "steps": [
+        {
+          "action": "Open the immersive slide without music in full screen",
+          "data": null,
+          "expected": "No music icon"
+        },
+        {
+          "action": "Move to the slide with music",
+          "data": null,
+          "expected": "Music icon appears"
+        },
+        {
+          "action": "Move away from it",
+          "data": null,
+          "expected": "Icon disappears and state resets"
+        }
+      ],
+      "expected": "Toggle only while the current slide reports available",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two self-paced immersive marketplace slides (one with music) and the browser Fullscreen API, beyond the driver"
+  }
+}
