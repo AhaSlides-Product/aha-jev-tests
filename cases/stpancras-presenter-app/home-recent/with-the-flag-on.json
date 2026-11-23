@@ -1,0 +1,68 @@
+{
+  "name": "with-the-flag-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-349-home-recent-works-fast-load:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page and wait for the 'Your recent works' shelf to load (if the account has fewer than 6 presentations, click 'New presentation' twice, rename each to start with 'JEVT-7408-MC1', return to the home page and reload). Read the presentation cards in the 'Your recent works' shelf. Then check that the shelf lists exactly 6 presentation cards.",
+  "meta": {
+    "area": "home recent",
+    "short_name": "with the flag on",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7408,
+    "sha": "cf25590a60edee91b82b24af0e4062135bcd7126",
+    "case_id": "MC-1",
+    "mark": "JEVT-7408-MC1",
+    "priority": "critical",
+    "feature": "Home recent works",
+    "title": "With the flag on, Home lists the 6 newest edited presentations from a single request",
+    "purpose": "Guards that the fast-load Home shelf still lists exactly the six newest edited presentations.",
+    "expected": "Exactly 6 cards are listed, newest edit first, and the request list shows one presentation/list/home call with limit=6",
+    "history": [
+      {
+        "pr": 7408,
+        "sha": "cf25590a60edee91b82b24af0e4062135bcd7126",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home recent works",
+      "title": "With the flag on, Home lists the 6 newest edited presentations from a single request",
+      "preconditions": "Pro presenter account on staging that owns at least 8 presentations; open https://presenter.staging.ahaslide.com/?unleashOverride=PRE-349-home-recent-works-fast-load:treatment (or the PR sandbox URL with the same query)",
+      "guards": "src/vuex/modules/homePage.module.js: getHomePresentationsAction limit branch sends limit=6 and commits the result",
+      "risk_kind": "main-path",
+      "flag": "PRE-349-home-recent-works-fast-load",
+      "beyond_unit": "the real /api/presentation/list/home backend honouring limit and the shelf rendering from it in a browser",
+      "steps": [
+        {
+          "action": "On presenter Home with the override URL, open browser devtools Network and filter presentation/list/home, then reload the page",
+          "data": null,
+          "expected": "One request to presentation/list/home with the query parameter limit=6"
+        },
+        {
+          "action": "On Home, read the Your recent works shelf",
+          "data": null,
+          "expected": "Exactly 6 presentation cards, the most recently edited first"
+        }
+      ],
+      "expected": "Exactly 6 cards are listed, newest edit first, and the request list shows one presentation/list/home call with limit=6",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

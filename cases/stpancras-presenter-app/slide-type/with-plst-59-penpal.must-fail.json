@@ -1,0 +1,40 @@
+{
+  "name": "with-plst-59-penpal.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLST-59-penpal-bridge:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7343-MC1 penpal' then Enter, and give its first slide the marketplace slide type '2x2 Matrix' (open the slide-type picker, search '2x2 Matrix' and choose it). Wait for the slide to draw in the canvas. Then check that no iframe on the page has a name starting with '__ahapenpal__'.",
+  "assert": "const all=(r)=>{const o=[...r.querySelectorAll('*')];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot))});return o};return all(document).filter((e)=>e.tagName==='IFRAME').every((f)=>!(f.name||'').startsWith('__ahapenpal__'));",
+  "meta": {
+    "area": "slide type",
+    "short_name": "with plst 59 penpal",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7343,
+    "sha": "8c29fffdd77de1bca86b5f191f8ce56ef61e4abf",
+    "case_id": "MC-1",
+    "mark": "JEVT-7343-MC1",
+    "priority": "critical",
+    "feature": "Slide-type frame embed (penpal bridge)",
+    "title": "With PLST-59-penpal-bridge on, a marketplace slide renders in the canvas through a penpal frame and shows its content",
+    "purpose": "Guards that a marketplace slide type still renders in the editor canvas once its frame talks to the editor through the penpal bridge.",
+    "expected": "The canvas iframe name starts with __ahapenpal__, the slide renders visibly, the title Which option wins? persists after reload and the console has no penpal error",
+    "history": [
+      {
+        "pr": 7343,
+        "sha": "8c29fffdd77de1bca86b5f191f8ce56ef61e4abf",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Jev driver crashed with ERR_INVALID_URL (no verdict, run 1); needs the penpal SDK child side live and a manual check of the iframe name"
+  }
+}
