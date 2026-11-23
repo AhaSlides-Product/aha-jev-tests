@@ -21,7 +21,7 @@
     }
   },
   "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7400-MC1 quiz' then Enter, and give its first slide the type 'Quiz' (the newer quiz slide type if the picker offers two) with the question 'JEVT-7400-MC1 2+2?' and the options '3' and '4', marking '4' as correct. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the audience tab choose '4' and submit. In the presenter tab stop presenting (press Escape or the exit control, then confirm 'Stop presenting' if asked). Go to the home page, open the menu of the presentation 'JEVT-7400-MC1 quiz' in the presentation list and choose 'Reset results', confirming if asked. Open 'Reports' from the left menu, open the session of that presentation and click the 'Slides' tab. Then check that the preview of the '2+2?' card shows the response '4' with 1 response and the text 'No responses yet' is not on the page.",
-  "assert": "const t=document.body.innerText||'';return !t.includes('No responses yet');",
+  "assert": "const t=document.body.innerText||'';return t.includes('2+2?')&&!t.includes('No responses yet');",
   "meta": {
     "area": "session report",
     "short_name": "old session slides tab",
@@ -36,7 +36,7 @@
     "feature": "Session Report - Slides tab previews",
     "title": "Old session Slides tab preview shows the original Gen 4 quiz responses after Reset results",
     "purpose": "Guards that an old session's Slides tab still previews its original quiz responses after the presentation's results were reset.",
-    "expected": "The Slides tab preview of the old session shows the 2 original responses instead of No responses yet",
+    "expected": "The Slides tab preview of the old session shows the original response (4, 1 response) instead of No responses yet",
     "history": [
       {
         "pr": 7400,

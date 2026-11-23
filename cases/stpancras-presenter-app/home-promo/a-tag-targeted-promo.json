@@ -13,7 +13,7 @@
     "priority": "normal",
     "feature": "Home promo card selection",
     "title": "A tag-targeted promo card shows on Home only when its tag matches",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The promo card is visible with signupSource:add_in and absent with signupSource:web\"",
+    "purpose": "Guards that a Home promo card with a tag target shows only for users whose tag matches, so a mismatched signup source never sees it.",
     "expected": "The promo card is visible with signupSource:add_in and absent with signupSource:web",
     "history": [
       {

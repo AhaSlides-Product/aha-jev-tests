@@ -36,7 +36,7 @@
     "feature": "Report Overview card for plugin slides (share view)",
     "title": "After Reset results, the report Overview card shows the Idea Board responses instead of No responses yet",
     "purpose": "Guards that the report Overview still shows a session's Idea Board responses after the presentation's results were reset.",
-    "expected": "the Overview card shows the idea Offsite and the text No responses yet is not on the page",
+    "expected": "the Overview card shows the idea Team lunch and the text No responses yet is not on the page",
     "history": [
       {
         "pr": 7404,
