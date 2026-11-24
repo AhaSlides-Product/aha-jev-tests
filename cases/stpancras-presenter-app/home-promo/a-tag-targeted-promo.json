@@ -1,0 +1,56 @@
+{
+  "name": "a-tag-targeted-promo",
+  "meta": {
+    "area": "home promo",
+    "short_name": "a tag targeted promo",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7302,
+    "sha": "30c9c505185fb3f19281f17f45a19d739ce42380",
+    "case_id": "MC-1",
+    "mark": "JEVT-7302-MC1",
+    "priority": "normal",
+    "feature": "Home promo card selection",
+    "title": "A tag-targeted promo card shows on Home only when its tag matches",
+    "purpose": "Guards that a Home promo card with a tag target shows only for users whose tag matches, so a mismatched signup source never sees it.",
+    "expected": "The promo card is visible with signupSource:add_in and absent with signupSource:web",
+    "history": [
+      {
+        "pr": 7302,
+        "sha": "30c9c505185fb3f19281f17f45a19d739ce42380",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a hosted layout file carrying a tag-targeted card, which no published booking has yet",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home promo card selection",
+      "title": "A tag-targeted promo card shows on Home only when its tag matches",
+      "preconditions": "PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7302/, signed in as a Free presenter account; a layout file at an https URL with one promo card whose target is segments [\"individual.free_new\"] and tags {\"signupSource\": [\"add_in\"]}; open Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment",
+      "guards": "homePromos.js: selectHomePromo tag filter",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "real Home render of userTrack.tags wiring through HomeLaunchpadShelves.vue",
+      "steps": [
+        {
+          "action": "On the PR sandbox open /apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment&homeSegment=individual.free_new&homeTags=signupSource:add_in&homeLayoutUrl=<layout url>",
+          "data": null,
+          "expected": "A promo card is visible below the launchpad"
+        },
+        {
+          "action": "Change the homeTags parameter to signupSource:web and reload the page",
+          "data": null,
+          "expected": "No promo card is shown"
+        }
+      ],
+      "expected": "The promo card is visible with signupSource:add_in and absent with signupSource:web",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a hosted layout file carrying a tag-targeted card, which no published booking has yet"
+    }
+  }
+}
