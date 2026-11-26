@@ -83,5 +83,6 @@
         "case_id": "MC-1"
       }
     ]
-  }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const on=(e)=>e.checked!==undefined&&e.checked!==null?!!e.checked:e.hasAttribute('checked');const sw=(t)=>all(document,'[data-testid='+t+']').filter(vis)[0];const a=sw('presentation-settings-audience-feedback-switch');return !!a&&on(a);"
 }

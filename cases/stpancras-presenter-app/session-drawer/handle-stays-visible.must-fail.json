@@ -34,5 +34,6 @@
         "case_id": "MC-1"
       }
     ]
-  }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const h=all(document,'[data-testid=editor-middle-feedback-panel-collapsed-button]').filter(vis);const arrow=all(document,'[data-testid=editor-middle-feedback-panel-collapse-button]').filter(vis);return h.length===0;"
 }
