@@ -24,7 +24,7 @@
   "meta": {
     "area": "home referral",
     "short_name": "open referral from link",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7425,
@@ -76,7 +76,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "With the widget check added, the case fails: the referral widget does not open for the QA manual Pro login (it needs a referred account). The earlier pass only checked the address."
   },
-  "assert": "return !location.search.includes('openReferral') && location.pathname==='/apps/home';"
+  "assert": "const g=document.querySelector('.gift'); return !!g && g.getClientRects().length>0 && !location.search.includes('openReferral') && location.pathname==='/apps/home';"
 }

@@ -15,7 +15,7 @@
   "meta": {
     "area": "join form",
     "short_name": "login switch off persists",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7417,
@@ -78,6 +78,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "One green run only; reruns failed or crashed the driver, so the check is not stable enough to run daily."
   }
 }
