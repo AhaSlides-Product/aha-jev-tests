@@ -1,0 +1,67 @@
+{
+  "name": "pdf-to-slide-type",
+  "meta": {
+    "area": "slide import",
+    "short_name": "pdf to slide type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7467,
+    "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7467-MC1",
+    "priority": "critical",
+    "feature": "PPT/PPTX/PDF import for slide types",
+    "title": "Slide type imports a PDF through the Import slides window and gets one image per page without changing the deck",
+    "purpose": "Guards that a PDF imported into a slide type becomes its page images without adding slides to the deck.",
+    "expected": "The slide type holds 3 images matching PDF pages 1 to 3; the presentation still has 1 slide after reload and no new presentation exists",
+    "history": [
+      {
+        "pr": 7467,
+        "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a slide type build that calls openImportSlidesModal and a PDF file upload.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PPT/PPTX/PDF import for slide types",
+      "title": "Slide type imports a PDF through the Import slides window and gets one image per page without changing the deck",
+      "preconditions": "Staging presenter account that owns a presentation with 1 slide; open that presentation's editor on staging (or the PR sandbox) with ?unleashOverride=PLST-60-slide-plugin-import-slides added to the URL; the selected slide uses a slide type whose settings panel calls openImportSlidesModal (an Ask on Slide build that includes document import); a 3-page PDF under 50 MB on disk",
+      "guards": "src/features/slide-plugin-import-slides/api/importChannel.js: upload carries the dedicated socket id and no presentationId, so the editor socket never inserts the pages as slides",
+      "risk_kind": "data",
+      "flag": "PLST-60-slide-plugin-import-slides",
+      "beyond_unit": "real conversion over a second socket from the plugin iframe request, and the open deck left unchanged",
+      "steps": [
+        {
+          "action": "Reload the editor, select the slide-type slide, then in its settings panel click the slide type's document import button",
+          "data": null,
+          "expected": "An 'Import slides' window opens with one drop zone showing 'Up to 50 MB and 100 slides', with no tabs, plus Google Drive and OneDrive buttons"
+        },
+        {
+          "action": "Click the drop zone and choose the PDF in the file picker",
+          "data": "3-page PDF",
+          "expected": "The window shows 'Uploading...' and 'It might take a while to finish.', with no 'close this pop-up' link"
+        },
+        {
+          "action": "Wait for the window to close",
+          "data": null,
+          "expected": "No import options window appears and the slide type shows 3 page images in page order"
+        },
+        {
+          "action": "Look at the slide list in the left column, reload the editor, then look again and open the presentation list",
+          "data": null,
+          "expected": "The presentation still has 1 slide and no new presentation is listed"
+        }
+      ],
+      "expected": "The slide type holds 3 images matching PDF pages 1 to 3; the presentation still has 1 slide after reload and no new presentation exists",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a slide type build that calls openImportSlidesModal"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

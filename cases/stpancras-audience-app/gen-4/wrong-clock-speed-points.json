@@ -1,0 +1,76 @@
+{
+  "name": "wrong-clock-speed-points",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "wrong clock speed points",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1315,
+    "sha": "b8bfbe850d8fd0b1235936d8c44ebb4cc44b4832",
+    "case_id": "MC-1",
+    "mark": "JEVT-1315-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 quiz speed points",
+    "title": "With both clock flags on, a phone with a wrong clock still scores speed points by real answer time",
+    "purpose": "Guards that a phone with a wrong system clock still scores Gen 4 quiz speed points by its real answer time.",
+    "expected": "Alice and Bob, who answered at the same moment, both score Correct with points no more than 5 apart, although phone B's clock is 20 seconds ahead",
+    "history": [
+      {
+        "pr": 1315,
+        "sha": "b8bfbe850d8fd0b1235936d8c44ebb4cc44b4832",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a device system clock changed by hand and an Unleash flag switched on",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 4 quiz speed points",
+      "title": "With both clock flags on, a phone with a wrong clock still scores speed points by real answer time",
+      "preconditions": "Staging. First create or switch on both flags AHA-50070-host-clock-offset and AHA-50070-single-clock-speed-points in the Unleash development environment (AHA-50070-host-clock-offset did not exist when this was analysed). A Pro presenter account; in the editor create a presentation with one Gen 4 True or False quiz slide, correct answer True, time limit 30 seconds, faster answers get more points switched on. Two phones: phone A with automatic time on; phone B with automatic time off and the clock set 20 seconds ahead in the phone's date and time settings. Both are used to join at audience.staging.ahaslide.com after the clock change.",
+      "guards": "src/components/types/SlidePluginMixin.js: slidePluginServerClockOffset sends -state.offsetTime only when AHA-50070-host-clock-offset is on and the offset is finite and non-zero",
+      "risk_kind": "logic",
+      "flag": "AHA-50070-host-clock-offset",
+      "beyond_unit": "Real offset sign and delivery across the host app and plugin iframe, and the score computed from it on a phone with a skewed clock",
+      "steps": [
+        {
+          "action": "On the presenter app, open the presentation and click Present",
+          "data": null,
+          "expected": "The quiz slide shows with its access code"
+        },
+        {
+          "action": "On phone A, open audience.staging.ahaslide.com, enter the access code and join",
+          "data": "name Alice",
+          "expected": "Alice is on the quiz lobby"
+        },
+        {
+          "action": "On phone B, open audience.staging.ahaslide.com, enter the access code and join",
+          "data": "name Bob",
+          "expected": "Bob is on the quiz lobby"
+        },
+        {
+          "action": "On the presenter screen, click the button that starts the quiz",
+          "data": null,
+          "expected": "Both phones show the True and False cards with the countdown running"
+        },
+        {
+          "action": "About 10 seconds into the countdown, tap True on phone A and phone B at the same moment",
+          "data": "True",
+          "expected": "Both answers are accepted"
+        },
+        {
+          "action": "Wait for the countdown to reach zero and read the points on each phone",
+          "data": null,
+          "expected": "Alice and Bob both show Correct and their points differ by no more than 5"
+        }
+      ],
+      "expected": "Alice and Bob, who answered at the same moment, both score Correct with points no more than 5 apart, although phone B's clock is 20 seconds ahead",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a device system clock changed by hand and an Unleash flag switched on"
+    }
+  }
+}

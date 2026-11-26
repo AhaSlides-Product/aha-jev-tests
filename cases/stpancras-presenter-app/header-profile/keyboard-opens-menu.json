@@ -1,0 +1,88 @@
+{
+  "name": "keyboard-opens-menu",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Any presenter account signed in on a desktop-width browser (at least 1024px wide). Open the sandbox home page with the flag on: https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7463/apps/home?unleashOverride=RPRT-811-profile-trigger-states:on. Start every presentation title you create with 'JEVT-7463-MC1'. Steps: 1. On the presenter home page, press Tab until the avatar at the top right is focused. 2. Press Enter. 3. Press Esc. 4. Press Space. 5. Press Tab until focus leaves the menu. 6. Click the avatar, then click Log out with the mouse. Then check that every step shows its stated result; the mouse click on Log out is not swallowed by the focus-out handler.",
+  "meta": {
+    "area": "header profile",
+    "short_name": "keyboard opens menu",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7463,
+    "sha": "7d4345b44eb6c6f8e81d5ec149724de21ded6867",
+    "case_id": "MC-1",
+    "mark": "JEVT-7463-MC1",
+    "priority": "critical",
+    "feature": "Header profile menu",
+    "title": "Tabbing to the avatar, pressing Enter opens the profile menu, Esc closes it and Tab out of the menu closes it",
+    "purpose": "Guards keyboard access to the header profile menu without swallowing a mouse click on its rows.",
+    "expected": "Every step shows its stated result; the mouse click on Log out is not swallowed by the focus-out handler",
+    "history": [
+      {
+        "pr": 7463,
+        "sha": "7d4345b44eb6c6f8e81d5ec149724de21ded6867",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Header profile menu",
+      "title": "Tabbing to the avatar, pressing Enter opens the profile menu, Esc closes it and Tab out of the menu closes it",
+      "preconditions": "Any presenter account signed in on a desktop-width browser (at least 1024px wide). Open the sandbox home page with the flag on: https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7463/apps/home?unleashOverride=RPRT-811-profile-trigger-states:on",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: onProfileFocusOut closes the menu only when focus moves outside the dropdown, so a mouse click on a menu row must still go through",
+      "risk_kind": "logic",
+      "flag": "RPRT-811-profile-trigger-states",
+      "beyond_unit": "Real browser focus order and the focusout relatedTarget value, which the jsdom unit test does not reproduce",
+      "steps": [
+        {
+          "action": "On the presenter home page, press Tab until the avatar at the top right is focused",
+          "data": null,
+          "expected": "A 2px pink focus ring shows around the avatar"
+        },
+        {
+          "action": "Press Enter",
+          "data": null,
+          "expected": "The profile menu opens and the avatar shows a 2px darker pink edge with a light pink fill"
+        },
+        {
+          "action": "Press Esc",
+          "data": null,
+          "expected": "The menu closes and the avatar keeps the focus ring"
+        },
+        {
+          "action": "Press Space",
+          "data": null,
+          "expected": "The profile menu opens again"
+        },
+        {
+          "action": "Press Tab until focus leaves the menu",
+          "data": null,
+          "expected": "The menu closes and the open edge and fill are removed"
+        },
+        {
+          "action": "Click the avatar, then click Log out with the mouse",
+          "data": null,
+          "expected": "The session ends and the sign-in page shows"
+        }
+      ],
+      "expected": "Every step shows its stated result; the mouse click on Log out is not swallowed by the focus-out handler",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs keyboard Tab, Enter, Esc and Space presses; the Jev driver only clicks, types into fields and scrolls."
+  }
+}

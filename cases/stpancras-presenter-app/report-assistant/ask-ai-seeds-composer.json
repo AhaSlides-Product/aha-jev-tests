@@ -1,0 +1,74 @@
+{
+  "name": "ask-ai-seeds-composer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/report/overview?unleashOverride=AHA-47691-master-agent-editor:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL opens the reports overview and forces AHA-47691-master-agent-editor to treatment. Click the 'Ask AhaSlides AI' button on the reports page. Do not type or send anything in the panel that opens. The case creates nothing; its mark is JEVT-6988-MC3. Then check that the page is still the reports overview and the docked assistant panel is open with 'I have a question about my reports:' in its message box, unsent.",
+  "meta": {
+    "area": "report assistant",
+    "short_name": "ask ai seeds composer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6988,
+    "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+    "case_id": "MC-3",
+    "mark": "JEVT-6988-MC3",
+    "priority": "critical",
+    "feature": "Report hand-off to the master agent",
+    "title": "Ask AI inside the session report opens a new tab that ends on the presenter report with the master agent seeded",
+    "purpose": "Guards that Ask AI in a session report's AI insights opens a new tab that lands on the presenter report with the master agent panel open and the report question pre-filled, not sent.",
+    "expected": "The new tab shows the presenter report for <idB> with the master agent panel open and the report question unsent",
+    "history": [
+      {
+        "pr": 6988,
+        "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Report hand-off to the master agent",
+      "title": "Ask AI inside the session report opens a new tab that ends on the presenter report with the master agent seeded",
+      "preconditions": "A Pro presenter account on staging with the app language set to English. The master agent panel is on: append ?unleashOverride=AHA-47691-master-agent-editor:treatment to the first presenter URL (use & if the URL already has a query). In the editor create a presentation named \"Report Ask AI B\" with one Poll slide \"Favourite colour\" (options Red, Blue), start presenting, join as audience with the access code, vote Red, then end the session. Note the presentation id from the editor URL (<idB>). The aha-chatbot-app build with PR 684 is deployed on the host the report's Ask AI button opens.",
+      "guards": "src/mixins/openAssistantQuery.mixin.js: report value accepted from the redirected report-agent URL",
+      "risk_kind": "main-path",
+      "flag": "AHA-47691-master-agent-editor",
+      "beyond_unit": "the redirect across the report app, chatbot app and presenter, including sign-in on the landing host",
+      "steps": [
+        {
+          "action": "On the presenter app, open /apps/report/<idB>?unleashOverride=AHA-47691-master-agent-editor:treatment",
+          "data": "<idB>",
+          "expected": "the session report loads"
+        },
+        {
+          "action": "In the AI insights area of the report, click Ask AI (or Ask more)",
+          "data": null,
+          "expected": "a new tab opens and ends on a presenter URL whose path is /apps/report/<idB>"
+        },
+        {
+          "action": "In the new tab, read the docked assistant panel",
+          "data": null,
+          "expected": "the panel is open and its message box holds I have a question about this report: unsent"
+        }
+      ],
+      "expected": "The new tab shows the presenter report for <idB> with the master agent panel open and the report question unsent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an ended session with AI insights and a new-tab hand-off through the chatbot app with sign-in on the landing host; the reports overview 'Ask AhaSlides AI' button only reopens the last conversation (2 runs failed), and MC-1 already guards the openAssistant=report seeding"
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};return all(document,'textarea,input,[contenteditable=true]').some((e)=>((e.value!==undefined?e.value:e.textContent)||'').includes('I have a question about my reports:'));"
+}

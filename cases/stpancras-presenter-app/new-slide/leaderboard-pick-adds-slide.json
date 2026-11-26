@@ -1,0 +1,102 @@
+{
+  "name": "leaderboard-pick-adds-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3368-native-leaderboard-in-picker:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7434-MC2 pick' into the name box and press Enter. If the slide-type picker is not open, click 'New slide' in the left column. Type 'leader' in the picker's search field and click the result named exactly 'Leaderboard' (not 'Themed leaderboard'). Then check that the picker has closed, a Leaderboard slide is selected in the left slide list and the canvas shows a leaderboard with no error.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name becomes an editable name box"
+    },
+    {
+      "do": "Type 'JEVT-7434-MC2 pick' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7434-MC2 pick'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide' in the left column",
+      "expect": "The slide-type picker is open with a search field"
+    },
+    {
+      "do": "Type 'leader' in the picker's search field",
+      "expect": "The picker shows search results including 'Leaderboard' and 'Themed leaderboard'"
+    },
+    {
+      "do": "Click the result named exactly 'Leaderboard'",
+      "expect": "The picker closes and a Leaderboard slide is added"
+    },
+    {
+      "expect": "The picker has closed, a Leaderboard slide is selected in the left slide list and the canvas shows a leaderboard with no error"
+    }
+  ],
+  "meta": {
+    "area": "new slide",
+    "short_name": "leaderboard pick adds slide",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7434,
+    "sha": "beda51c95e434ecdbb9eb76f51b8ea9c9a5749dd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7434-MC2",
+    "priority": "normal",
+    "feature": "Slide type picker - Leaderboard entry",
+    "title": "Picking Leaderboard in the New slide picker adds a Leaderboard slide to the deck",
+    "purpose": "Guards that picking Leaderboard in the New slide picker adds a working native Leaderboard slide.",
+    "expected": "A single Leaderboard slide is added after choosing Leaderboard from the picker, with no console or UI error.",
+    "history": [
+      {
+        "pr": 7434,
+        "sha": "beda51c95e434ecdbb9eb76f51b8ea9c9a5749dd",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide type picker - Leaderboard entry",
+      "title": "Picking Leaderboard in the New slide picker adds a Leaderboard slide to the deck",
+      "preconditions": "Pro presenter account on staging. Open the presenter editor for a presentation containing one Quiz slide (add a Multiple choice quiz slide with the question '2+2?' and options 3 and 4 if none exists), with ?unleashOverride=SLPL-3368-native-leaderboard-in-picker appended to the URL.",
+      "steps": [
+        {
+          "action": "On the presenter editor, click **New slide** in the left column to open the slide type picker",
+          "data": null,
+          "expected": "The picker opens"
+        },
+        {
+          "action": "Click the **Leaderboard** entry in the Quiz section",
+          "data": null,
+          "expected": "The picker closes"
+        },
+        {
+          "action": "Look at the left column slide list",
+          "data": null,
+          "expected": "One new slide of type Leaderboard is added and selected, and the slide count has grown by 1"
+        },
+        {
+          "action": "Look at the main canvas",
+          "data": null,
+          "expected": "The leaderboard slide renders with its title and no error"
+        }
+      ],
+      "expected": "A single Leaderboard slide is added after choosing Leaderboard from the picker, with no console or UI error.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

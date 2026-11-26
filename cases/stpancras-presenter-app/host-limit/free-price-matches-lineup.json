@@ -1,0 +1,74 @@
+{
+  "name": "free-price-matches-lineup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, a Free plan presenter account with one presentation containing one slide. Flag release-BOO-1560-host-limit-lineup-price on (add ?unleashOverride=release-BOO-1560-host-limit-lineup-price:on to the editor URL). The lineup response serves an essential yearly price. Start every presentation title you create with 'JEVT-7506-MC1'. Steps: 1. Open the presentation in the editor with DevTools Network open and the flag override on the URL. 2. In the response, read products > essential > prices > yearly: currencySymbol and unitAmount. 3. Read the line under the slide canvas that starts with the Free host limit. Then check that the link under the canvas shows the lineup symbol and the yearly total divided by 12.",
+  "meta": {
+    "area": "host limit",
+    "short_name": "free price matches lineup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7506,
+    "sha": "a2c527d3efec74f05a7c4844c96156bfe94b8c76",
+    "case_id": "MC-1",
+    "mark": "JEVT-7506-MC1",
+    "priority": "critical",
+    "feature": "Editor host-limit upgrade line",
+    "title": "Free editor price matches the pricing lineup",
+    "purpose": "Guards that the Free host-limit line under the editor canvas shows the pricing lineup's yearly price per month.",
+    "expected": "The link under the canvas shows the lineup symbol and the yearly total divided by 12",
+    "history": [
+      {
+        "pr": 7506,
+        "sha": "a2c527d3efec74f05a7c4844c96156bfe94b8c76",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor host-limit upgrade line",
+      "title": "Free editor price matches the pricing lineup",
+      "preconditions": "Staging, a Free plan presenter account with one presentation containing one slide. Flag release-BOO-1560-host-limit-lineup-price on (add ?unleashOverride=release-BOO-1560-host-limit-lineup-price:on to the editor URL). The lineup response serves an essential yearly price.",
+      "guards": "src/components-v2/presentation-editor/middle/MiddleYouCanHostUpTo.vue: lineupFromPrice reads the essential yearly lineup price when the flag is on",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1560-host-limit-lineup-price",
+      "beyond_unit": "The unit spec stubs the store; only a real editor load proves the lineup is fetched and reaches this line",
+      "steps": [
+        {
+          "action": "Open the presentation in the editor with DevTools Network open and the flag override on the URL",
+          "data": null,
+          "expected": "The request /api/pricing/lineup returns 200"
+        },
+        {
+          "action": "In the response, read products > essential > prices > yearly: currencySymbol and unitAmount",
+          "data": null,
+          "expected": "Both values are present (staging VN viewer: symbol ₫, unitAmount 2400000)"
+        },
+        {
+          "action": "Read the line under the slide canvas that starts with the Free host limit",
+          "data": null,
+          "expected": "It shows 'Upgrade from just' followed by currencySymbol and unitAmount divided by 12 (divide by 100 first for USD); staging VN viewer: ₫200,000"
+        }
+      ],
+      "expected": "The link under the canvas shows the lineup symbol and the yearly total divided by 12",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Free-plan screen: no Free staging login exists (the QA manual and ahaslides-staging logins are both Pro yearly), and the check reads the /api/pricing/lineup response."
+  }
+}

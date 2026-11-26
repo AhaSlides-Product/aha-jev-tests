@@ -1,0 +1,126 @@
+{
+  "name": "official-create-tile",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=THEM-180-official-tab-create-tile:on,THEM-146-theme-create-menu:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7421-MC1 tile' into the name box and press Enter. Give the first slide a content: if the slide-type picker is not open click 'New slide' in the left column, choose the type 'Heading' and type 'JEVT-7421-MC1 tile' as its heading. In the right column click 'Design', then 'Themes' if there is such a sub-tab, then the tab 'AhaSlides'. Click the first tile of the AhaSlides theme grid (a 'Create theme' tile with a plus icon); a small menu opens: click 'Create theme' in it. Do not save anything. Then check that a 'Create Theme' editor is open, showing a 'Theme name' field and a 'Logo' row.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens showing the presentation name 'My new presentation' in the header, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7421-MC1 tile' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7421-MC1 tile'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide' in the left column",
+      "expect": "The slide-type picker is open, showing the slide type 'Heading'"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "A Heading slide is shown in the editor with an empty heading field"
+    },
+    {
+      "do": "Type 'JEVT-7421-MC1 tile' as the heading of the slide",
+      "expect": "The slide heading shows 'JEVT-7421-MC1 tile'"
+    },
+    {
+      "do": "Click 'Design' in the right column",
+      "expect": "The Design panel is shown in the right column"
+    },
+    {
+      "do": "Click 'Themes' if there is such a sub-tab in the Design panel",
+      "expect": "The theme tabs are shown, including the tab 'AhaSlides'"
+    },
+    {
+      "do": "Click the tab 'AhaSlides'",
+      "expect": "The AhaSlides theme grid is shown, with a first tile 'Create theme' with a plus icon"
+    },
+    {
+      "do": "Click the first tile 'Create theme' with the plus icon in the AhaSlides theme grid",
+      "expect": "A small menu opens showing 'Create theme'"
+    },
+    {
+      "do": "Click 'Create theme' in the small menu",
+      "expect": "A 'Create Theme' editor opens"
+    },
+    {
+      "expect": "A 'Create Theme' editor is open, showing a 'Theme name' field and a 'Logo' row"
+    }
+  ],
+  "meta": {
+    "area": "themes panel",
+    "short_name": "official create tile",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7421,
+    "sha": "c00c377ff3428b4d65ddaab320b2528fcc1d62d0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7421-MC1",
+    "priority": "critical",
+    "feature": "Themes panel - AhaSlides tab",
+    "title": "Clicking the first tile on the AhaSlides tab with the create menu opens the theme editor",
+    "purpose": "Guards the Create theme tile at the start of the AhaSlides themes tab opening the theme editor.",
+    "expected": "The theme editor modal is open from the AhaSlides tab, showing the name input and Add logo",
+    "history": [
+      {
+        "pr": 7421,
+        "sha": "c00c377ff3428b4d65ddaab320b2528fcc1d62d0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Themes panel - AhaSlides tab",
+      "title": "Clicking the first tile on the AhaSlides tab with the create menu opens the theme editor",
+      "preconditions": "A Free presenter account on staging that owns no custom themes and is in no team with shared themes. Create a presentation with one Poll slide. Open the editor URL with ?unleashOverride=THEM-180-official-tab-create-tile:on,THEM-146-theme-create-menu:treatment appended, then reload.",
+      "guards": "src/components-v2/presentation-editor/side-right/right-nav/ThemePanelTabs.vue: the ThemeCreateMenuTile branch under canUseOfficialTabCreateTile && canUseThemeCreateMenu on the official tab",
+      "risk_kind": "logic",
+      "flag": "THEM-180-official-tab-create-tile",
+      "beyond_unit": "the unit test mocks getVariant to null, so the menu-tile arm and the real editor modal opening from the official tab are never rendered",
+      "steps": [
+        {
+          "action": "In the editor right nav click Design, then the Themes sub-tab",
+          "data": null,
+          "expected": "the AhaSlides tab is the active tab"
+        },
+        {
+          "action": "Look at the first tile of the AhaSlides tab grid",
+          "data": null,
+          "expected": "a Create theme tile with a plus icon is first, before the first official theme"
+        },
+        {
+          "action": "Click the Create theme tile",
+          "data": null,
+          "expected": "a menu opens listing Create theme and Create with AI"
+        },
+        {
+          "action": "Click Create theme in the menu",
+          "data": null,
+          "expected": "the theme editor modal opens with a theme name input and Add logo"
+        }
+      ],
+      "expected": "The theme editor modal is open from the AhaSlides tab, showing the name input and Add logo",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "team-themes-share-grid",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on a team on staging that has an even number of own themes and at least one theme shared by a teammate. Open the editor on the sandbox with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL. Start every presentation title you create with 'JEVT-7468-MC1'. Steps: 1. In the editor right-hand panel, click Design, then Themes. 2. Click the My themes tab. 3. Scroll to the last own theme. Then check that the grid has no empty cell between the last own theme and the first team theme.",
+  "meta": {
+    "area": "themes panel",
+    "short_name": "team themes share grid",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7468,
+    "sha": "0dfc726ffa1d4cb47a2a550f2e12cae5adaa0162",
+    "case_id": "MC-1",
+    "mark": "JEVT-7468-MC1",
+    "priority": "critical",
+    "feature": "Themes panel - My themes tab",
+    "title": "Team themes sit in the same grid as My themes with no empty cell",
+    "purpose": "Guards that team themes fill the same My themes grid, so no empty cell sits between own and team themes.",
+    "expected": "The grid has no empty cell between the last own theme and the first team theme",
+    "history": [
+      {
+        "pr": 7468,
+        "sha": "0dfc726ffa1d4cb47a2a550f2e12cae5adaa0162",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Themes panel - My themes tab",
+      "title": "Team themes sit in the same grid as My themes with no empty cell",
+      "preconditions": "A presenter account on a team on staging that has an even number of own themes and at least one theme shared by a teammate. Open the editor on the sandbox with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL.",
+      "guards": "src/components-v2/presentation-editor/side-right/right-nav/ThemePanelTabs.vue: singleThemeGrid renders team themes in the draggable #footer slot",
+      "risk_kind": "main-path",
+      "flag": "THEM-183-my-themes-single-grid",
+      "beyond_unit": "real browser grid layout, where the gap between two grids looked like a missing card",
+      "steps": [
+        {
+          "action": "In the editor right-hand panel, click Design, then Themes",
+          "data": null,
+          "expected": "the Themes panel opens"
+        },
+        {
+          "action": "Click the My themes tab",
+          "data": null,
+          "expected": "the Create tile and own themes show in a two-column grid"
+        },
+        {
+          "action": "Scroll to the last own theme",
+          "data": null,
+          "expected": "the first team theme sits to its right in the same row, with no empty slot"
+        }
+      ],
+      "expected": "The grid has no empty cell between the last own theme and the first team theme",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A layout check (no empty grid cell) that page text cannot judge, and it needs a teammate-shared theme on the account."
+  }
+}

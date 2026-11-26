@@ -1,0 +1,67 @@
+{
+  "name": "team-join-teams-off",
+  "meta": {
+    "area": "slide type",
+    "short_name": "team join teams off",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1312,
+    "sha": "42163a49ba24ba4d36e024224a4a3c678e73bbc6",
+    "case_id": "MC-2",
+    "mark": "JEVT-1312-MC2",
+    "priority": "critical",
+    "feature": "Slide type team join with Play as teams off",
+    "title": "A slide type joins a deck team while Play as teams is off and native quiz results stay individual",
+    "purpose": "Guards that a slide type can put a participant in a deck team while Play as teams is off, and native quiz results stay individual.",
+    "expected": "The join succeeds with the chosen team and the following quiz shows an individual result and no team panel",
+    "history": [
+      {
+        "pr": 1312,
+        "sha": "42163a49ba24ba4d36e024224a4a3c678e73bbc6",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a published slide type that calls joinGame with a teamId, which the suite and staging fixtures do not provide",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide type team join with Play as teams off",
+      "title": "A slide type joins a deck team while Play as teams is off and native quiz results stay individual",
+      "preconditions": "A presenter account in the AhaSliders segment on staging, with a presentation holding a slide type that calls joinGame with a teamId, followed by a Pick Answer slide titled 2+2 (options 3 and 4, 4 correct). The deck has teams configured and Play as teams is off. Flag PLST-57-slide-type-team-play=on (staging Unleash development environment, 100%). Present the deck and join one audience browser with the access code.",
+      "guards": "src/widgets/slide/ui/SlidePluginMixin.js: isTeamPlay in joinGame when teamPlay is off, the flag is on and a teamId is given",
+      "risk_kind": "logic",
+      "flag": "PLST-57-slide-type-team-play",
+      "beyond_unit": "the real iframe SDK call, the backend team check and the native quiz screens that follow in the same session",
+      "steps": [
+        {
+          "action": "On the audience slide type screen, enter the name, pick the first team and confirm the join",
+          "data": "Alice",
+          "expected": "the slide type shows Alice as joined in that team; the checkQuizTeamMember request returns 200"
+        },
+        {
+          "action": "On the presenter, press Next to reach the 2+2 slide and start the quiz",
+          "data": null,
+          "expected": "the audience sees options 3 and 4 and no team picker"
+        },
+        {
+          "action": "On the audience, tap option 4 and submit",
+          "data": "4",
+          "expected": null
+        },
+        {
+          "action": "On the presenter, end the quiz",
+          "data": null,
+          "expected": "the audience sees an individual Correct result with points and no team result panel"
+        }
+      ],
+      "expected": "The join succeeds with the chosen team and the following quiz shows an individual result and no team panel",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a published slide type that calls joinGame with a teamId, which the suite and staging fixtures do not provide"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "drive-pdf-import",
+  "meta": {
+    "area": "slide import",
+    "short_name": "drive pdf import",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7467,
+    "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+    "case_id": "MC-3",
+    "mark": "JEVT-7467-MC3",
+    "priority": "critical",
+    "feature": "Google Drive / OneDrive in the slide-type import",
+    "title": "Slide type imports a Google Drive PDF through the Import slides window and gets one image per page without changing the deck",
+    "purpose": "Guards that a Google Drive PDF imported into a slide type becomes its page images without adding slides to the deck.",
+    "expected": "The slide type holds 3 images matching the Drive PDF pages; the deck still has 1 slide and no new presentation exists",
+    "history": [
+      {
+        "pr": 7467,
+        "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs a slide type build that calls openImportSlidesModal and a real Google sign-in.",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Google Drive / OneDrive in the slide-type import",
+      "title": "Slide type imports a Google Drive PDF through the Import slides window and gets one image per page without changing the deck",
+      "preconditions": "Staging presenter account that owns a presentation with 1 slide; open that presentation's editor on staging (or the PR sandbox) with ?unleashOverride=PLST-60-slide-plugin-import-slides added to the URL; the selected slide uses a slide type whose settings panel calls openImportSlidesModal (an Ask on Slide build that includes document import); a Google account whose Google Drive holds a 3-page PDF under 50 MB",
+      "guards": "src/features/slide-plugin-import-slides/api/importChannel.js: convertCloudFile posts the picked file with the dedicated socket id and no presentationId, so the editor socket never inserts the pages as slides",
+      "risk_kind": "data",
+      "flag": "PLST-60-slide-plugin-import-slides",
+      "beyond_unit": "real Google Drive picker, server-side fetch with the picker token, and conversion over the second socket",
+      "steps": [
+        {
+          "action": "Reload the editor, select the slide-type slide, then in its settings panel click the slide type's document import button",
+          "data": null,
+          "expected": "The window shows the drop zone plus Google Drive and OneDrive buttons"
+        },
+        {
+          "action": "Click Google Drive, sign in if asked, and pick the PDF",
+          "data": "3-page PDF in Google Drive",
+          "expected": "The window shows 'Uploading...'"
+        },
+        {
+          "action": "Wait for the window to close",
+          "data": null,
+          "expected": "No import options window appears and the slide type shows 3 page images in page order"
+        },
+        {
+          "action": "Reload the editor and open the presentation list",
+          "data": null,
+          "expected": "The presentation still has 1 slide and no new presentation is listed"
+        }
+      ],
+      "expected": "The slide type holds 3 images matching the Drive PDF pages; the deck still has 1 slide and no new presentation exists",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a slide type build that calls openImportSlidesModal and a real Google sign-in"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

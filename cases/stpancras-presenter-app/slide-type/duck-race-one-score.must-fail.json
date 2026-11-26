@@ -1,0 +1,40 @@
+{
+  "name": "duck-race-one-score.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-unified-slide-type-reviews:on,scalable-slide-type-picker:treatment,PRE-294-slide-type-rating-comments:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces release-unified-slide-type-reviews on, the new slide-type picker and slide type ratings. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7493-MC1 duck race' then Enter. Click 'New slide' to open the slide-type picker (skip this if it is already open), find 'Duck Race' (type 'Duck Race' in the picker search box if it is not in view) and hover its card so the preview card shows its rating, then click 'View details' on that preview card (if the preview card closed, hover the Duck Race card again first). The Duck Race details view opens with a Rating row near the top; no scrolling is needed. Then check that every rating shown in the Duck Race details view reads the old blended score, a like as 5 stars and a dislike as 1 star (4.4 for 26 likes and 5 dislikes).",
+  "meta": {
+    "area": "slide type",
+    "short_name": "duck race one score",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7493,
+    "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+    "case_id": "MC-1",
+    "mark": "JEVT-7493-MC1",
+    "priority": "critical",
+    "feature": "Slide type ratings",
+    "title": "Duck Race shows one likes-over-votes score on the picker preview card, details header and ratings section",
+    "purpose": "Guards that Duck Race's rating in the slide-type details reads likes divided by votes times 5, the same number the community page shows, not the old blended score.",
+    "expected": "The preview card, details header and Ratings and comments section all show Duck Race's likes / (likes + dislikes) x 5 to one decimal, with the same count",
+    "history": [
+      {
+        "pr": 7493,
+        "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The flow reaches the Duck Race details and the screenshot shows 4.2 (31), the likes-over-votes score, but the scripted assert never returned true in 3 runs on 26 Nov 2026 (likely a second hidden details body or the sync ratings request failing inside the page); the assert needs a debug pass before this case can be ready."
+  },
+  "assert": "var x=new XMLHttpRequest();x.open('GET','https://community-api-staging.ahaslides.io/slide-types/ratings?ids=marketplace/duck-race',false);x.send();var e=JSON.parse(x.responseText)['marketplace/duck-race'];var v=e.likes+e.dislikes;if(!v)return false;var want=(Math.round((e.likes*5+e.dislikes)/v*10)/10).toFixed(1);var count='('+(e.ratingCount==null?v:e.ratingCount)+')';var body=document.querySelector('[data-testid=slide-type-details-body]');if(!body||!/Duck Race/i.test(body.innerText))return false;var els=Array.prototype.filter.call(body.querySelectorAll('[data-testid=slide-type-community-rating]'),function(n){var c=n.querySelector('.slide-type-rating__count');return c&&c.textContent.trim()===count;});return els.length>0&&els.every(function(n){var s=n.querySelector('.slide-type-rating__score');return s&&s.textContent.trim()===want;});"
+}

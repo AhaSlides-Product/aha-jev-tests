@@ -1,0 +1,78 @@
+{
+  "name": "details-show-chip-tags",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3367-picker-search-ranking:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces SLPL-3367-picker-search-ranking on. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7469-MC2 tags' then Enter. If the slide-type picker is not open, click 'New slide' in the left column. Type 'Split the Points' in the picker's search field, then open the details panel of 'Split the Points' (the panel headed 'Split the Points' with Rating, Developer and Category; if the slide gets added instead, that panel may still open). Scroll the details panel to the bottom. Then check that the details panel shows none of the tags 'Prioritise', 'Decision making', 'Strategy' or 'Meeting' anywhere.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "details show chip tags",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7469,
+    "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+    "case_id": "MC-2",
+    "mark": "JEVT-7469-MC2",
+    "priority": "normal",
+    "feature": "Slide type details tags",
+    "title": "Split the Points details panel shows only platform chip tags, not Prioritise, Decision making, Strategy or Meeting",
+    "purpose": "Guards that the slide type details panel shows only platform chip tags, not the search-only tags.",
+    "expected": "the Tags section of Split the Points lists none of Prioritise, Decision making, Strategy or Meeting",
+    "history": [
+      {
+        "pr": 7469,
+        "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide type details tags",
+      "title": "Split the Points details panel shows only platform chip tags, not Prioritise, Decision making, Strategy or Meeting",
+      "preconditions": "A presenter account on staging that can open the editor. Open any presentation in the editor at app.staging.ahaslides.com with ?unleashOverride=SLPL-3367-picker-search-ranking:true appended to the editor URL. No other data is needed.",
+      "guards": "src/components-v2/presentation-editor/slide-type-details/SlideTypeDetailsModal.vue: chipTagsOnly filter on details.tags",
+      "risk_kind": "data",
+      "flag": "SLPL-3367-picker-search-ranking",
+      "beyond_unit": "the real served catalogue tags rendered as aha-tag items in the details panel",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left column",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "Type the query into the picker search field",
+          "data": "Split the Points",
+          "expected": "Split the Points is listed"
+        },
+        {
+          "action": "Open the details panel of Split the Points",
+          "data": null,
+          "expected": "the details panel opens"
+        },
+        {
+          "action": "Read the Tags section of the details panel",
+          "data": null,
+          "expected": "none of the tags Prioritise, Decision making, Strategy or Meeting is shown"
+        }
+      ],
+      "expected": "the Tags section of Split the Points lists none of Prioritise, Decision making, Strategy or Meeting",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The Jev driver crashes (TypeError: Invalid URL in snapshot, a visible iframe with an empty URL) right after searching the slide-type picker with the flag on, twice in a row; rerun once the driver skips frames with no URL."
+  }
+}

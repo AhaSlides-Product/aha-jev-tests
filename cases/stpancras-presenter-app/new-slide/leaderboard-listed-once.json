@@ -1,0 +1,73 @@
+{
+  "name": "leaderboard-listed-once",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3368-native-leaderboard-in-picker:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7434-MC1 picker' into the name box and press Enter. If the slide-type picker is not open, click 'New slide' in the left column. Do not scroll the picker. Type 'leader' in the picker's search field. Then check that the search results hold exactly one entry named 'Leaderboard' and one named 'Themed leaderboard'.",
+  "meta": {
+    "area": "new slide",
+    "short_name": "leaderboard listed once",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7434,
+    "sha": "beda51c95e434ecdbb9eb76f51b8ea9c9a5749dd",
+    "case_id": "MC-1",
+    "mark": "JEVT-7434-MC1",
+    "priority": "normal",
+    "feature": "Slide type picker - Leaderboard entry",
+    "title": "Leaderboard is listed once in the New slide picker, after Themed leaderboard, when the flag is on",
+    "purpose": "Guards that the native Leaderboard type is listed exactly once in the New slide picker, next to Themed leaderboard.",
+    "expected": "With the flag on, the picker lists Leaderboard exactly once, directly after Themed leaderboard, and search for 'leader' finds it.",
+    "history": [
+      {
+        "pr": 7434,
+        "sha": "beda51c95e434ecdbb9eb76f51b8ea9c9a5749dd",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide type picker - Leaderboard entry",
+      "title": "Leaderboard is listed once in the New slide picker, after Themed leaderboard, when the flag is on",
+      "preconditions": "Pro presenter account on staging. Open the presenter editor at the sandbox or staging URL for any presentation with at least one slide, with ?unleashOverride=SLPL-3368-native-leaderboard-in-picker appended to the URL (the flag is also 100% on in the development environment).",
+      "steps": [
+        {
+          "action": "On the presenter editor, click **New slide** in the left column to open the slide type picker",
+          "data": null,
+          "expected": "The picker opens with the Quiz, Unscored and Content sections"
+        },
+        {
+          "action": "In the Quiz section, find the entry named **Themed leaderboard**",
+          "data": null,
+          "expected": "A **Leaderboard** entry sits directly after it with the leaderboard icon"
+        },
+        {
+          "action": "Type **leader** in the picker search box",
+          "data": "leader",
+          "expected": "Exactly one **Leaderboard** entry is listed, plus Themed leaderboard"
+        },
+        {
+          "action": "Hover the **Leaderboard** entry",
+          "data": null,
+          "expected": "The hover card shows the description 'Reveal the winner of the Quiz by adding a leaderboard after the last question.' and an icon"
+        }
+      ],
+      "expected": "With the flag on, the picker lists Leaderboard exactly once, directly after Themed leaderboard, and search for 'leader' finds it.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

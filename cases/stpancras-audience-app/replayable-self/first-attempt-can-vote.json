@@ -1,0 +1,83 @@
+{
+  "name": "first-attempt-can-vote",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1332-MC2 self paced' then Enter, and give its first slide the type 'Poll' with the question 'JEVT-1332-MC2 Favourite colour' and the options 'Red' and 'Blue'. Open 'Settings', open its 'Collect audience info' tab and turn off 'Ask participants for info before they join' (if it is already off, leave it off). Open its 'Who takes the lead' tab and click the 'Audience (self-paced)' option card itself (not its 'More info' link) so it shows as selected, then close the settings. Click 'Present' and wait for the join code. In the audience tab (a new visitor, not logged in) join the presentation: if it asks for a name type 'Jev newcomer' and confirm. Wait for the poll options to appear, then select 'Blue' and submit the vote. Then check that the audience tab shows the Blue vote as submitted and does not show 'Something went wrong, please try again'.",
+  "meta": {
+    "area": "replayable self",
+    "short_name": "first attempt can vote",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1332,
+    "sha": "6bf1ad95ba50045be8b6e2fd2f3945b68e65515f",
+    "case_id": "MC-2",
+    "mark": "JEVT-1332-MC2",
+    "priority": "critical",
+    "feature": "Replayable self-paced attempt start",
+    "title": "A first-time anonymous learner opens a replayable self-paced deck, gets one attempt and can vote",
+    "purpose": "Guards that a first-time anonymous learner can open a replayable self-paced deck and vote, without Something went wrong.",
+    "expected": "The deck loads without the text Something went wrong, please try again, the attempt start returns 2xx and the Blue vote is accepted",
+    "history": [
+      {
+        "pr": 1332,
+        "sha": "6bf1ad95ba50045be8b6e2fd2f3945b68e65515f",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Replayable self-paced attempt start",
+      "title": "A first-time anonymous learner opens a replayable self-paced deck, gets one attempt and can vote",
+      "preconditions": "Staging. A presenter account with an @ahaslides.com email (both flags are on through their Unleash targeting, the staff segment on the deck creator's email; AHA-49277-replayable-self-paced and AHA-49277-live-participant-token need no URL override). Create a NEW presentation with one Poll slide \"Favourite colour\" (options Red, Blue); in the editor open the presentation settings, tab Who takes the lead, select Audience (self-paced), then copy the audience link from Share. A fresh browser profile that is signed out of AhaSlides.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: startAttemptAction awaits ensureParticipantTokenFor before starting the attempt",
+      "risk_kind": "main-path",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "the real attempt start against general-api with the flags resolved in the session; the automated report seed that walks this path is skipped on staging",
+      "steps": [
+        {
+          "action": "Open devtools Network, then open the audience link, enter the name in the join form if shown and submit",
+          "data": "name: Newcomer",
+          "expected": "the Poll slide Favourite colour with Red and Blue is shown"
+        },
+        {
+          "action": "In Network, inspect the self-paced attempt start request",
+          "data": null,
+          "expected": "it carries the X-Aha-Participant-Token header and returns 2xx"
+        },
+        {
+          "action": "Select Blue and submit the vote",
+          "data": "Blue",
+          "expected": "the vote is accepted by a 2xx request and the slide shows it as submitted"
+        }
+      ],
+      "expected": "The deck loads without the text Something went wrong, please try again, the attempt start returns 2xx and the Blue vote is accepted",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the driver cannot select the 'Audience (self-paced)' option card in 'Who takes the lead' (it clicks 'More info' or times out behind the modal header), and with the info form on the audience poll showed no options (3 runs: driver crash, stuck on the join form, stuck on the self-paced card)"
+  }
+}

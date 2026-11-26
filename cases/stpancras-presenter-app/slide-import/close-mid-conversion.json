@@ -1,0 +1,67 @@
+{
+  "name": "close-mid-conversion",
+  "meta": {
+    "area": "slide import",
+    "short_name": "close mid conversion",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7467,
+    "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7467-MC2",
+    "priority": "critical",
+    "feature": "PPT/PPTX/PDF import for slide types",
+    "title": "Closing the Import slides window during conversion adds no slides and no page images",
+    "purpose": "Guards that closing the Import slides window mid-conversion adds no slides and no page images.",
+    "expected": "After closing mid-conversion the presentation still has 1 slide and the slide type has no imported images",
+    "history": [
+      {
+        "pr": 7467,
+        "sha": "5006d4b2ee35a9af48a87fe0c7a4f0028ad5b03d",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a slide type build that calls openImportSlidesModal and a PDF file upload.",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PPT/PPTX/PDF import for slide types",
+      "title": "Closing the Import slides window during conversion adds no slides and no page images",
+      "preconditions": "Staging presenter account that owns a presentation with 1 slide; open that presentation's editor on staging (or the PR sandbox) with ?unleashOverride=PLST-60-slide-plugin-import-slides added to the URL; the selected slide uses a slide type whose settings panel calls openImportSlidesModal (an Ask on Slide build that includes document import); a PDF of about 60 pages under 50 MB on disk",
+      "guards": "src/features/slide-plugin-import-slides/ui/SlidePluginImportSlides.vue: cancel() aborts the running conversion, so a late server result is ignored",
+      "risk_kind": "data",
+      "flag": "PLST-60-slide-plugin-import-slides",
+      "beyond_unit": "the real server keeps converting after the window closes, and its late result must not reach the open deck",
+      "steps": [
+        {
+          "action": "Reload the editor, select the slide-type slide, then in its settings panel click the slide type's document import button",
+          "data": null,
+          "expected": "An 'Import slides' window opens"
+        },
+        {
+          "action": "Click the drop zone and choose the PDF in the file picker",
+          "data": "60-page PDF",
+          "expected": "The window shows 'Uploading...'"
+        },
+        {
+          "action": "While 'Uploading...' is still shown, click the window's close (X) button",
+          "data": null,
+          "expected": "The window closes and the slide type receives no page images"
+        },
+        {
+          "action": "Wait 2 minutes, reload the editor and look at the slide list in the left column",
+          "data": null,
+          "expected": "The presentation still has 1 slide and the slide type has no imported images"
+        }
+      ],
+      "expected": "After closing mid-conversion the presentation still has 1 slide and the slide type has no imported images",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a slide type build that calls openImportSlidesModal"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

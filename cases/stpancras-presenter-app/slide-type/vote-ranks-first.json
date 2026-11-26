@@ -1,0 +1,116 @@
+{
+  "name": "vote-ranks-first",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3367-picker-search-ranking:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces SLPL-3367-picker-search-ranking on. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7469-MC1 search' then Enter. If the slide-type picker is not open, click 'New slide' in the left column. Type 'Vote' in the picker's search field. Then check that the first slide type in the search results is the one named exactly 'Vote'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes an editable text field"
+    },
+    {
+      "do": "Type 'JEVT-7469-MC1 search' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7469-MC1 search'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide' in the left column",
+      "expect": "The slide-type picker is open with a search field"
+    },
+    {
+      "do": "Type 'Vote' in the picker's search field",
+      "expect": "The picker shows search results for 'Vote'"
+    },
+    {
+      "expect": "The first slide type in the search results is the one named exactly 'Vote'"
+    }
+  ],
+  "meta": {
+    "area": "slide type",
+    "short_name": "vote ranks first",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7469,
+    "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+    "case_id": "MC-1",
+    "mark": "JEVT-7469-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker search ranking",
+    "title": "Searching Vote in the slide picker lists the Vote type first, ahead of types matched only by a non-chip tag",
+    "purpose": "Guards that a slide type whose name matches the search ranks above types matched only by a non-chip tag.",
+    "expected": "Vote is the first result for the query Vote, and Poll v3 is listed below it",
+    "history": [
+      {
+        "pr": 7469,
+        "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7433,
+        "sha": "e1eeb8a3d8d64e99efb9e91a71f2e51f28f6fbe3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker search ranking",
+      "title": "Searching Vote in the slide picker lists the Vote type first, ahead of types matched only by a non-chip tag",
+      "preconditions": "A presenter account on staging that can open the editor. Open any presentation in the editor at app.staging.ahaslides.com with ?unleashOverride=SLPL-3367-picker-search-ranking:true appended to the editor URL. No other data is needed.",
+      "guards": "src/features/slide-type-search-ranking/lib/rankSearchSections.js: tier order where a non-chip tag match ranks below name, chip tag, description and category matches",
+      "risk_kind": "logic",
+      "flag": "SLPL-3367-picker-search-ranking",
+      "beyond_unit": "the live catalogue tags served by /api/slide-types in a real browser session with the flag resolved",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left column",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "Click the search field at the top of the picker and type the query",
+          "data": "Vote",
+          "expected": "the results list updates"
+        },
+        {
+          "action": "Read the first result in the list",
+          "data": null,
+          "expected": "the first result is the type named Vote"
+        },
+        {
+          "action": "Scroll the results list to find Poll v3",
+          "data": null,
+          "expected": "Poll v3 appears below Vote, because it matches only through the non-chip tag Vote"
+        }
+      ],
+      "expected": "Vote is the first result for the query Vote, and Poll v3 is listed below it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

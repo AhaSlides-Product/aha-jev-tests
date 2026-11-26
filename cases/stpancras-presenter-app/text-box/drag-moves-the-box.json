@@ -1,0 +1,68 @@
+{
+  "name": "drag-moves-the-box",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on staging. Open a presentation with a Content slide whose text box holds \"Hello world\". Open the editor URL with ?unleashOverride=AHA-50030-type-to-edit-text-block:on appended. Start every presentation title you create with 'JEVT-7452-MC2'. Steps: 1. On the presenter editor canvas, click an empty area outside every text box. 2. Press the mouse on the word world, drag 100px to the right and release (100px right). Then check that the box sits about 100px further right and no caret or text toolbar is shown.",
+  "meta": {
+    "area": "text box",
+    "short_name": "drag moves the box",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7452,
+    "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7452-MC2",
+    "priority": "critical",
+    "feature": "Box select / drag / delete on Content slides",
+    "title": "Dragging a text box by its text moves the box and does not enter edit mode",
+    "purpose": "Guards that dragging a text box by its text still moves the box and does not start text editing.",
+    "expected": "The box sits about 100px further right and no caret or text toolbar is shown",
+    "history": [
+      {
+        "pr": 7452,
+        "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Box select / drag / delete on Content slides",
+      "title": "Dragging a text box by its text moves the box and does not enter edit mode",
+      "preconditions": "Presenter account on staging. Open a presentation with a Content slide whose text box holds \"Hello world\". Open the editor URL with ?unleashOverride=AHA-50030-type-to-edit-text-block:on appended.",
+      "guards": "src/components-v2/presentation-editor/freestyle/MoveableBlockEditor.v3.vue: onClick after a Moveable drag must not start text editing",
+      "risk_kind": "logic",
+      "flag": "AHA-50030-type-to-edit-text-block",
+      "beyond_unit": "real Moveable drag events and click suppression in the browser",
+      "steps": [
+        {
+          "action": "On the presenter editor canvas, click an empty area outside every text box",
+          "data": null,
+          "expected": "no text box shows selection handles"
+        },
+        {
+          "action": "Press the mouse on the word world, drag 100px to the right and release",
+          "data": "100px right",
+          "expected": "the box has moved to the right"
+        }
+      ],
+      "expected": "The box sits about 100px further right and no caret or text toolbar is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a 100px mouse drag that starts on the text; the Jev driver has no drag action."
+  }
+}

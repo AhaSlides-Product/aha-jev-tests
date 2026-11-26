@@ -1,0 +1,77 @@
+{
+  "name": "setteams-keeps-individual",
+  "meta": {
+    "area": "plugin slide",
+    "short_name": "setteams keeps individual",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7419,
+    "sha": "80947da026a049832890189db32639d658e99972",
+    "case_id": "MC-1",
+    "mark": "JEVT-7419-MC1",
+    "priority": "critical",
+    "feature": "Slide-type team SDK (setTeams)",
+    "title": "setTeams on a deck with team play off keeps the session individual",
+    "purpose": "Guards that a Gen4 slide calling setTeams on a deck with team play off keeps the session individual.",
+    "expected": "After setTeams the deck keeps teamPlay=false: toggle OFF after reload, no team picker on join, individual leaderboard",
+    "history": [
+      {
+        "pr": 7419,
+        "sha": "80947da026a049832890189db32639d658e99972",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a Gen4 slide type that calls setTeams; no such plugin is known on staging for automation.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide-type team SDK (setTeams)",
+      "title": "setTeams on a deck with team play off keeps the session individual",
+      "preconditions": "Pro (team-play plan) presenter on staging; PLST-57-slide-type-team-play on for the account (?unleashOverride=PLST-57-slide-type-team-play:true); a deck with Play as Teams OFF in Quiz settings containing a Gen4 slide type that calls setTeams with 2 teams (Lions, Tigers), followed by a quiz slide and a Leaderboard slide; one audience phone",
+      "guards": "src/mixins/slidePluginIframeMixin.js: setTeams fields object no longer sets teamPlay true",
+      "risk_kind": "data",
+      "flag": "PLST-57-slide-type-team-play",
+      "beyond_unit": "the unit spec mocks the API; only a real save, reload and the presentation-update broadcast to the audience app show teamPlay stays false end to end",
+      "steps": [
+        {
+          "action": "Editor: open the Gen4 slide so it calls setTeams",
+          "data": "teams: Lions, Tigers",
+          "expected": "no error from the slide"
+        },
+        {
+          "action": "Editor header: open Quiz settings",
+          "data": null,
+          "expected": "Play as Teams toggle is OFF"
+        },
+        {
+          "action": "Reload the editor and reopen Quiz settings",
+          "data": null,
+          "expected": "Play as Teams toggle is still OFF"
+        },
+        {
+          "action": "Click Present; on the phone open the join link",
+          "data": null,
+          "expected": "join form shows name only, no team picker"
+        },
+        {
+          "action": "Phone: tap an answer on the quiz slide",
+          "data": "any option",
+          "expected": "answer submitted"
+        },
+        {
+          "action": "Presenter: click Next to the Leaderboard slide",
+          "data": null,
+          "expected": "individual leaderboard with player names, no team rows"
+        }
+      ],
+      "expected": "After setTeams the deck keeps teamPlay=false: toggle OFF after reload, no team picker on join, individual leaderboard",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a Gen4 slide type that calls setTeams; no such plugin is known on staging for automation"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

@@ -1,0 +1,68 @@
+{
+  "name": "keep-original-restores",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: As MC-1. Start every presentation title you create with 'JEVT-7201-MC2'. Steps: 1. Import as editable slides and click Preview on the banner (pptx with a distinct theme). 2. Click Keep original, then reload the editor. Then check that keep original reverts the deck to its previous look and it persists.",
+  "meta": {
+    "area": "imported theme",
+    "short_name": "keep original restores",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7201,
+    "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+    "case_id": "MC-2",
+    "mark": "JEVT-7201-MC2",
+    "priority": "high",
+    "feature": "Imported theme banner (new)",
+    "title": "Keep original restores the deck's previous look",
+    "purpose": "Guards that Keep original after previewing an imported theme puts the deck back to its previous look, also after a reload.",
+    "expected": "Keep original reverts the deck to its previous look and it persists",
+    "history": [
+      {
+        "pr": 7201,
+        "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Imported theme banner (new)",
+      "title": "Keep original restores the deck's previous look",
+      "preconditions": "As MC-1",
+      "guards": "src/features/brand-kit-from-import/model/deckLook.js: the look read before the import is written back attribute by attribute",
+      "risk_kind": "data-integrity",
+      "flag": "THEM-173-brand-kit-from-import",
+      "beyond_unit": "Needs the real theme PATCH round-trip and a reload to prove the restored look persisted",
+      "steps": [
+        {
+          "action": "Import as editable slides and click Preview on the banner",
+          "data": "pptx with a distinct theme",
+          "expected": "The imported theme shows"
+        },
+        {
+          "action": "Click Keep original, then reload the editor",
+          "data": "",
+          "expected": "The deck shows its previous look after the reload and the banner is gone"
+        }
+      ],
+      "expected": "Keep original reverts the deck to its previous look and it persists",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a .pptx file uploaded through Import as editable slides; the driver cannot upload a file"
+  }
+}

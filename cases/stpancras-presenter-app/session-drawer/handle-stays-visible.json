@@ -1,0 +1,78 @@
+{
+  "name": "handle-stays-visible",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7422-MC1 drawer' into the name box and press Enter. Give the first slide a content: if the slide-type picker is not open click 'New slide' in the left column, choose the type 'Heading' and type 'JEVT-7422-MC1 end' as its heading. Click 'Present' and wait for the presenting screen. A dark vertical tab with an 'R' key chip appears at the right edge of the slide (its label may be in another language, such as 'Give feedback', 'Retake' or 'Enviar feedback'). If no dark panel with a QR code is open next to it, click that tab once; never click it a second time. Then check that the dark panel with the QR code is open and the dark tab is still visible on its left edge.",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const h=all(document,'[data-testid=editor-middle-feedback-panel-collapsed-button]').filter(vis);const arrow=all(document,'[data-testid=editor-middle-feedback-panel-collapse-button]').filter(vis);return h.length>0&&h.some((e)=>e.getAttribute('aria-expanded')==='true')&&arrow.length===0;",
+  "meta": {
+    "area": "session drawer",
+    "short_name": "handle stays visible",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7422,
+    "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7422-MC1",
+    "priority": "critical",
+    "feature": "End-of-session feedback drawer handle",
+    "title": "Clicking the handle on the open end-of-session drawer collapses it and the handle stays visible",
+    "purpose": "Guards that the end-of-session drawer tab stays visible on the open drawer so the presenter can collapse it.",
+    "expected": "The drawer collapses on one click of the handle, the handle never disappears, and its tooltip alternates between Collapse (R) and Give feedback (R)",
+    "history": [
+      {
+        "pr": 7422,
+        "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "End-of-session feedback drawer handle",
+      "title": "Clicking the handle on the open end-of-session drawer collapses it and the handle stays visible",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Word Cloud slide titled \"Colours\" and Private feedback switched on in the presentation settings. Open the editor URL with ?unleashOverride=AHA-50008-end-of-session-drawer:treatment appended, click Present, and move to the last slide so the end-of-session drawer opens (it also opens when you press R).",
+      "guards": "src/components-v2/presentation-editor/middle/SlideWrapper.vue: isShowingFeedbackCollapseButton returns true while the drawer is open under the end-of-session flag",
+      "risk_kind": "state",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "the real 0.5s slide of the handle against the drawer edge and the keyboard focus ring in a browser",
+      "steps": [
+        {
+          "action": "On the presenter view, with the end-of-session drawer open, look at the drawer's left edge",
+          "data": null,
+          "expected": "the dark side tab (chevron, Give feedback, R chip) is visible attached to the drawer's left edge, and the drawer's own small arrow is not shown"
+        },
+        {
+          "action": "Hover the dark side tab",
+          "data": null,
+          "expected": "the tooltip reads Collapse (R)"
+        },
+        {
+          "action": "Click the dark side tab",
+          "data": null,
+          "expected": "the drawer slides out, the tab stays visible at the right edge of the screen and the tooltip now reads Give feedback (R)"
+        },
+        {
+          "action": "Click the dark side tab again",
+          "data": null,
+          "expected": "the drawer opens and the tab sits on the drawer's left edge with aria-expanded true"
+        }
+      ],
+      "expected": "The drawer collapses on one click of the handle, the handle never disappears, and its tooltip alternates between Collapse (R) and Give feedback (R)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

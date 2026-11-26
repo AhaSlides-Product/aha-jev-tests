@@ -1,0 +1,47 @@
+{
+  "name": "open-assistant-link-seeds.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/report/overview?openAssistant=report&unleashOverride=AHA-47691-master-agent-editor:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL opens the reports overview with openAssistant=report and forces AHA-47691-master-agent-editor to treatment. Wait for the page and the docked AI assistant panel to settle; do not type or send anything. The case creates nothing; its mark is JEVT-6988-MC1. Then check that the docked assistant panel is open and its message box holds 'I have a question about this report:' unsent.",
+  "steps": [
+    {
+      "expect": "The reports overview is shown with the docked AI assistant panel open"
+    },
+    {
+      "expect": "The docked assistant panel is open and its message box holds 'I have a question about this report:' unsent"
+    }
+  ],
+  "meta": {
+    "area": "report assistant",
+    "short_name": "open assistant link seeds",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6988,
+    "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+    "case_id": "MC-1",
+    "mark": "JEVT-6988-MC1",
+    "priority": "critical",
+    "feature": "Report hand-off to the master agent",
+    "title": "Opening a report link with openAssistant=report docks the master agent with the report question pre-filled and not sent",
+    "purpose": "Guards that a retired report-agent link (?openAssistant=report) opens the master agent panel with the report question pre-filled, not sent.",
+    "expected": "The docked panel is open on /apps/report/<idB> with I have a question about this report: unsent in its message box",
+    "history": [
+      {
+        "pr": 6988,
+        "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};return all(document,'textarea,input,[contenteditable=true]').some((e)=>((e.value!==undefined?e.value:e.textContent)||'').includes('I have a question about this report:'));"
+}

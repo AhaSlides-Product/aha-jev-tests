@@ -1,0 +1,68 @@
+{
+  "name": "no-code-stops-checkout",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account, dev or sandbox build, on an environment where promo campaign christmas_2026_pro_20 does not exist yet (the human go-live step has not run). No flag. Start every presentation title you create with 'JEVT-7341-MC3'. Steps: 1. Open /apps/upgrade/pass/ followed by the yearly lookup key with the query promo=christmas_2026_pro_20. 2. Wait 5 seconds. Then check that the page shows We could not apply your Christmas discount, so we have not started checkout. Try again in a moment. and the URL stays on /apps/upgrade/pass/.",
+  "meta": {
+    "area": "christmas pro",
+    "short_name": "no code stops checkout",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7341,
+    "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+    "case_id": "MC-3",
+    "mark": "JEVT-7341-MC3",
+    "priority": "critical",
+    "feature": "Christmas Pro pop-up and checkout hand-off",
+    "title": "Checkout stops instead of charging full price when no code is issued",
+    "purpose": "Guards that the Christmas checkout stops with a message instead of charging full price when no promo code was issued.",
+    "expected": "The page shows We could not apply your Christmas discount, so we have not started checkout. Try again in a moment. and the URL stays on /apps/upgrade/pass/.",
+    "history": [
+      {
+        "pr": 7341,
+        "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Christmas Pro pop-up and checkout hand-off",
+      "title": "Checkout stops instead of charging full price when no code is issued",
+      "preconditions": "Free account, dev or sandbox build, on an environment where promo campaign christmas_2026_pro_20 does not exist yet (the human go-live step has not run). No flag.",
+      "guards": "src/pages/billing/ui/BuyPassCheckout.vue: startChristmasCheckout stops with an error when fetchCampaignPromoCodeAction returns no code",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "The real general-api refusal for a missing campaign and the page staying on the checkout route without a Stripe redirect",
+      "steps": [
+        {
+          "action": "Open /apps/upgrade/pass/ followed by the yearly lookup key with the query promo=christmas_2026_pro_20",
+          "data": null,
+          "expected": "The pass checkout page loads"
+        },
+        {
+          "action": "Wait 5 seconds",
+          "data": null,
+          "expected": "The browser does not redirect to Stripe"
+        }
+      ],
+      "expected": "The page shows We could not apply your Christmas discount, so we have not started checkout. Try again in a moment. and the URL stays on /apps/upgrade/pass/.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account on an environment where promo campaign christmas_2026_pro_20 does not exist; the QA manual login is Pro yearly and the campaign is created by a human go-live step"
+  }
+}

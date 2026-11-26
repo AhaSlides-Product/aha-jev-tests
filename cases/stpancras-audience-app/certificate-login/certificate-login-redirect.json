@@ -1,0 +1,78 @@
+{
+  "name": "certificate-login-redirect",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an anonymous visitor who is not logged in; it opens the presentation's join link once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on"
+    }
+  },
+  "goal": "The start URL forces AHA-49775-certificate-redesign to treatment and AHA-49363-live-certificates on. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1335-MC3 login' then Enter, and give its first slide the type 'Poll' with the question 'JEVT-1335-MC3 Favourite colour' and the options 'Red' and 'Blue'. Open 'Settings', open its 'Certificate' tab, open the certificate picker and choose 'Standard'. Then open the 'Participant access' tab and look at it without clicking: the certificate already selects 'Participants must log in to join' and greys the options out. Close the settings. Click 'Present' and wait for the join code. Open the audience tab (a visitor who is not logged in) and wait about 10 seconds without clicking anything. Then check that the audience tab is on the AhaSlides log-in page and its address carries msgKey=loginToGetCertificate.",
+  "meta": {
+    "area": "certificate login",
+    "short_name": "certificate login redirect",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1335,
+    "sha": "2f9359eaf04312338b6b00b5ca0240edaeb78c8a",
+    "case_id": "MC-3",
+    "mark": "JEVT-1335-MC3",
+    "priority": "critical",
+    "feature": "Certificate login wall",
+    "title": "A certificate deck sends an anonymous visitor to the certificate log-in page with its title",
+    "purpose": "Guards that an anonymous visitor of a login-required certificate deck is sent straight to the certificate log-in page instead of the deck.",
+    "expected": "/pages/login opens with msgKey=loginToGetCertificate and title=Colour expert",
+    "history": [
+      {
+        "pr": 1335,
+        "sha": "2f9359eaf04312338b6b00b5ca0240edaeb78c8a",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Certificate login wall",
+      "title": "A certificate deck sends an anonymous visitor to the certificate log-in page with its title",
+      "preconditions": "A staging presenter account whose editor settings show the Participant verification section. Create a presentation named \"Login wall check\" with one Multiple choice slide titled \"Favourite colour\" (options Red, Blue), open the presentation settings, expand Participant verification and tick Require participants to log in. Press Present and note the access code. Open the presentation settings Certificate tab, switch on Give participants a certificate and set Title to \"Colour expert\". Staging serves AHA-49363-live-certificates and AHA-49775-certificate-redesign:treatment to everyone through Unleash targeting (read 2026-11-26). Use a fresh private browser window that is not signed in.",
+      "guards": "src/views/Presentation.vue: isLiveCertificateOn in getLoginRedirectUrl, now read from the joined presentation",
+      "risk_kind": "logic",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real audience-data response carries liveCertificateEnabled, liveCertificateTitle and name into the redirect",
+      "steps": [
+        {
+          "action": "In the private window, open audience.staging.ahaslide.com/<access code>",
+          "data": "the noted access code",
+          "expected": "the browser lands on the presenter /pages/login page"
+        },
+        {
+          "action": "Read the query string in the address bar",
+          "data": null,
+          "expected": "it contains msgKey=loginToGetCertificate, title=Colour expert, presentationName=Login wall check and content=<presentation id>"
+        }
+      ],
+      "expected": "/pages/login opens with msgKey=loginToGetCertificate and title=Colour expert",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname==='/pages/login'&&new URLSearchParams(location.search).get('msgKey')==='loginToGetCertificate';"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "far-renewal-no-banner",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "This login owns a paid team whose plan ends in 2027, far from renewal. Start on the home page and wait for the presentation list to load. Look above the Home content for a banner saying the team's plan ends. Then click 'My files' in the sidebar (or 'Presentations' if there is no 'My files') and wait for the list to load. The case creates nothing; its mark is JEVT-7498-MC2. Then check that no team renewal banner (a 'Your team's plan ends on' notice) shows on the page.",
+  "steps": [
+    {
+      "expect": "The Home page has loaded with the 'Your recent works' list"
+    },
+    {
+      "expect": "No banner saying 'Your team's plan ends on' shows above the Home content"
+    },
+    {
+      "do": "Click 'My files' in the sidebar",
+      "expect": "The My files page opens and the presentation list loads"
+    },
+    {
+      "expect": "No team renewal banner (a 'Your team's plan ends on' notice) shows on the page"
+    }
+  ],
+  "meta": {
+    "area": "team renewal",
+    "short_name": "far renewal no banner",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7498,
+    "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+    "case_id": "MC-2",
+    "mark": "JEVT-7498-MC2",
+    "priority": "normal",
+    "feature": "Team renewal banner",
+    "title": "A paid team far from its renewal date gets a not-eligible answer and sees no renewal banner",
+    "purpose": "Guards that a paid team far from its renewal date is not shown the new team renewal banner, now that the banner is mounted for every team user.",
+    "expected": "the status call returns eligible false and no team renewal banner shows on Home or in the editor",
+    "history": [
+      {
+        "pr": 7498,
+        "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Team renewal banner",
+      "title": "A paid team far from its renewal date gets a not-eligible answer and sees no renewal banner",
+      "preconditions": "A paid team account on staging whose plan ends more than 60 days from today; sign in at presenter.staging.ahaslide.com as a member of it. Unleash targeting used: release-LAEX-57-team-renewal-reminders=on at 100% in the development environment that staging reads (a browser unleashOverride has no effect, general-api judges the flag).",
+      "guards": "src/components/UI/WarningParticipantLimit.vue: teamAccountId mounts TeamRenewalBanner for every team user",
+      "risk_kind": "state",
+      "flag": "release-LAEX-57-team-renewal-reminders",
+      "beyond_unit": "the real status endpoint answer and the rendered Home page",
+      "steps": [
+        {
+          "action": "On presenter.staging.ahaslide.com, open browser DevTools Network, filtered on team-renewal",
+          "data": "team-renewal",
+          "expected": null
+        },
+        {
+          "action": "Reload the Home page",
+          "data": null,
+          "expected": "GET /api/team-renewal/status returns 200 with eligible false"
+        },
+        {
+          "action": "Look above the Home content and then open a presentation in the editor",
+          "data": null,
+          "expected": "no element with data-testid team-renewal-banner is on either page"
+        }
+      ],
+      "expected": "the status call returns eligible false and no team renewal banner shows on Home or in the editor",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return document.readyState==='complete'&&!!document.querySelector('#app,body')&&!document.querySelector('[data-testid=team-renewal-banner]')&&!/Your team.s plan ends on/i.test(document.body.innerText);"
+}

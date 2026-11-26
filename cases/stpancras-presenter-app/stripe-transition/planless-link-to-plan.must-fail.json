@@ -1,0 +1,78 @@
+{
+  "name": "planless-link-to-plan.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/stripe-transition?unleashOverride=release-stripe-transition-loading:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL is the Stripe transition page with no plan and forces release-stripe-transition-loading on. The case creates nothing; its mark is JEVT-7473-MC1. Wait on the page and do not click anything. Then check that the address still ends with /apps/stripe-transition and a full-screen loading spinner covers the page.",
+  "steps": [
+    {
+      "expect": "the address still ends with /apps/stripe-transition and a full-screen loading spinner covers the page"
+    }
+  ],
+  "meta": {
+    "area": "stripe transition",
+    "short_name": "planless link to plan",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7473,
+    "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+    "case_id": "MC-1",
+    "mark": "JEVT-7473-MC1",
+    "priority": "critical",
+    "feature": "Stripe transition redirect",
+    "title": "A landing-site link with no plan lands on My plan instead of a stuck spinner",
+    "purpose": "Guards that a landing-site upgrade link without a plan ends on My plan instead of a stuck full-screen spinner.",
+    "expected": "The URL ends with /apps/user-plan, the My plan page shows, and no stripe-transition-loading overlay remains",
+    "history": [
+      {
+        "pr": 7473,
+        "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Stripe transition redirect",
+      "title": "A landing-site link with no plan lands on My plan instead of a stuck spinner",
+      "preconditions": "Any signed-in presenter account on staging. Open the Stripe transition URL with ?unleashOverride=release-stripe-transition-loading:on appended (flag release-stripe-transition-loading).",
+      "guards": "src/pages/billing/ui/StripeTransition.vue: the canUseStripeTransitionLoading && !plan branch in mounted() that replaces the route with My plan",
+      "risk_kind": "state",
+      "flag": "release-stripe-transition-loading",
+      "beyond_unit": "the real flag resolved in a session and the real router redirect behind the full-screen spinner",
+      "steps": [
+        {
+          "action": "In a browser signed in to presenter.staging.ahaslide.com, open the address bar and enter the Stripe transition URL without a plan",
+          "data": "https://presenter.staging.ahaslide.com/apps/stripe-transition?unleashOverride=release-stripe-transition-loading:on",
+          "expected": null
+        },
+        {
+          "action": "Wait up to 5 seconds on the page",
+          "data": null,
+          "expected": "the URL ends with /apps/user-plan and the My plan page is shown"
+        },
+        {
+          "action": "Look for the loading overlay on the My plan page",
+          "data": null,
+          "expected": "no element with data-testid stripe-transition-loading is in the page"
+        }
+      ],
+      "expected": "The URL ends with /apps/user-plan, the My plan page shows, and no stripe-transition-loading overlay remains",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname.endsWith('/apps/stripe-transition')&&!!document.querySelector('[data-testid=stripe-transition-loading]');"
+}

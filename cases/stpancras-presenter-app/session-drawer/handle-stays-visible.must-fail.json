@@ -1,0 +1,38 @@
+{
+  "name": "handle-stays-visible.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-50008-end-of-session-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7422-MC1 drawer' into the name box and press Enter. Give the first slide a content: if the slide-type picker is not open click 'New slide' in the left column, choose the type 'Heading' and type 'JEVT-7422-MC1 end' as its heading. Click 'Present' and wait for the presenting screen. A dark vertical tab with an 'R' key chip appears at the right edge of the slide (its label may be in another language, such as 'Give feedback', 'Retake' or 'Enviar feedback'). If no dark panel with a QR code is open next to it, click that tab once; never click it a second time. Then check that the dark panel with the QR code is open and the dark tab has disappeared from the screen.",
+  "meta": {
+    "area": "session drawer",
+    "short_name": "handle stays visible",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7422,
+    "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7422-MC1",
+    "priority": "critical",
+    "feature": "End-of-session feedback drawer handle",
+    "title": "Clicking the handle on the open end-of-session drawer collapses it and the handle stays visible",
+    "purpose": "Guards that the end-of-session drawer tab stays visible on the open drawer so the presenter can collapse it.",
+    "expected": "The drawer collapses on one click of the handle, the handle never disappears, and its tooltip alternates between Collapse (R) and Give feedback (R)",
+    "history": [
+      {
+        "pr": 7422,
+        "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

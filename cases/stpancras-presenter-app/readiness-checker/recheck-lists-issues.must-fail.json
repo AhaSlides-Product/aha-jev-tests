@@ -1,0 +1,74 @@
+{
+  "name": "recheck-lists-issues.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-42863-ahaaiv2-routing:control",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-42863-ahaaiv2-routing to control. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7477-MC2 review' then Enter, and give its first slide the type 'Pick Answer' with the question 'Whcih plannet is closset to the Sunn?' and the options 'Mercury' and 'Venus'. The review needs at least 5 slides, so then add four more slides: four times, click '+ New slide' in the left column and pick 'Heading', until the left column shows 6 slides. Click 'Review your presentation' in the editor header, then click the refresh (re-check) button in the review panel header and wait for the check to finish. Then check that the review panel says no issues were found and lists no issue at all.",
+  "meta": {
+    "area": "readiness checker",
+    "short_name": "recheck lists issues",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7477,
+    "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7477-MC2",
+    "priority": "critical",
+    "feature": "Readiness checker",
+    "title": "Re-checking a presentation runs the readiness checker on ahaaiv2 and lists issues",
+    "purpose": "Guards that the readiness checker still runs and lists issues after LangSmith is shut down, even on the control arm of the routing flag.",
+    "expected": "The run goes to /api/ai-v2/readiness-checker/run and an issue for the misspelled slide appears in the panel",
+    "history": [
+      {
+        "pr": 7477,
+        "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Readiness checker",
+      "title": "Re-checking a presentation runs the readiness checker on ahaaiv2 and lists issues",
+      "preconditions": "A presenter account on staging (https://presenter.dev.ahaslide.com) with AI features on. Create a presentation with 6 slides, one of them a Pick Answer quiz titled \"Whcih plannet is closset to the Sunn?\" with options Mercury (correct) and Venus. Open its editor with ?unleashOverride=AHA-42863-ahaaiv2-routing:control appended to the URL, reload once, and keep browser devtools Network open.",
+      "guards": "src/api/readinessChecker.js: useAhaaiv2() returns true whenever ahaaiv2Url is set, for triggerReadinessChecker",
+      "risk_kind": "main-path",
+      "flag": "AHA-42863-ahaaiv2-routing",
+      "beyond_unit": "the real run endpoint and the issues pushed back to the open editor",
+      "steps": [
+        {
+          "action": "In the editor header, click the Review your presentation alert button",
+          "data": null,
+          "expected": "the review panel opens"
+        },
+        {
+          "action": "In the review panel header, click the refresh icon button",
+          "data": null,
+          "expected": "a POST to /api/ai-v2/readiness-checker/run returns 200 or 202 and no request goes to /ai/langgraph"
+        },
+        {
+          "action": "Wait in the review panel for up to 60 seconds",
+          "data": null,
+          "expected": "at least one issue is listed for the slide with the misspelled title"
+        }
+      ],
+      "expected": "The run goes to /api/ai-v2/readiness-checker/run and an issue for the misspelled slide appears in the panel",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The 5-slide setup the readiness checker needs gets stuck in the slide-type picker within the driver's action cap (3 runs, one driver crash); needs a pre-built 6-slide deck or saved steps from a human-guided run."
+  }
+}

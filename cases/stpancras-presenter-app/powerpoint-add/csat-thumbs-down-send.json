@@ -1,0 +1,84 @@
+{
+  "name": "csat-thumbs-down-send",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Any presenter account on staging (presenter.staging.ahaslide.com), signed in, with one presentation that has at least 1 slide. Open that presentation's editor URL with ?unleashOverride=RPRT-815-ppt-addin-inflow-csat:on,AHA2-434-design-system-csat:treatment&pptInflowCsatPreview=after_add_slides appended. Browser window at least 360px tall. Start every presentation title you create with 'JEVT-7488-MC1'. Steps: 1. In the presenter editor, look at the bottom-left of the canvas. 2. Open browser devtools Network and clear it. 3. Click the thumbs-down (Not easy) on the card. 4. Type in the feedback box (regression check RPRT-815). 5. Click Send. Then check that after Send the card (ppt-addin-inflow-csat) is gone from the DOM and a Network request made on Send carries ppt_addin_after_add_slides and user_input = 'regression check RPRT-815' in its payload.",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "csat thumbs down send",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7488,
+    "sha": "4fdb9cc3da4a051efa8f0a1064eb5af5a749cd85",
+    "case_id": "MC-1",
+    "mark": "JEVT-7488-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in in-flow CSAT",
+    "title": "Thumbs-down on the add-slides CSAT card opens the feedback box and Send closes the card with the new source",
+    "purpose": "Guards that a thumbs-down on the add-slides CSAT card in the PowerPoint add-in opens the feedback box and Send closes the card.",
+    "expected": "After Send the card (ppt-addin-inflow-csat) is gone from the DOM and a Network request made on Send carries ppt_addin_after_add_slides and user_input = 'regression check RPRT-815' in its payload",
+    "history": [
+      {
+        "pr": 7488,
+        "sha": "4fdb9cc3da4a051efa8f0a1064eb5af5a749cd85",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in in-flow CSAT",
+      "title": "Thumbs-down on the add-slides CSAT card opens the feedback box and Send closes the card with the new source",
+      "preconditions": "Any presenter account on staging (presenter.staging.ahaslide.com), signed in, with one presentation that has at least 1 slide. Open that presentation's editor URL with ?unleashOverride=RPRT-815-ppt-addin-inflow-csat:on,AHA2-434-design-system-csat:treatment&pptInflowCsatPreview=after_add_slides appended. Browser window at least 360px tall.",
+      "guards": "src/features/ppt-addin-inflow-csat/ui/PptAddinInflowCsat.vue: showPreviewIfAsked() + InlineCSATToggle source=copy.source and @feedback-submitted -> closeCard('rated')",
+      "risk_kind": "main-path",
+      "flag": "RPRT-815-ppt-addin-inflow-csat",
+      "beyond_unit": "Real design-system rendering of the card over the editor canvas, the real InlineCSATV2 feedback box, and the tracking request leaving the browser with the new csatSource value",
+      "steps": [
+        {
+          "action": "In the presenter editor, look at the bottom-left of the canvas",
+          "data": null,
+          "expected": "A card with data-testid ppt-addin-inflow-csat reads 'Was adding slides to PowerPoint easy?' with Easy / Not easy thumbs and an X labelled 'Not now'"
+        },
+        {
+          "action": "Open browser devtools Network and clear it",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click the thumbs-down (Not easy) on the card",
+          "data": null,
+          "expected": "An inline box opens with 'What made it hard?', placeholder 'Tell us what got in the way', hint 'Our product team reads every message'; Send is disabled"
+        },
+        {
+          "action": "Type in the feedback box",
+          "data": "regression check RPRT-815",
+          "expected": "Send becomes enabled"
+        },
+        {
+          "action": "Click Send",
+          "data": null,
+          "expected": "The card disappears"
+        }
+      ],
+      "expected": "After Send the card (ppt-addin-inflow-csat) is gone from the DOM and a Network request made on Send carries ppt_addin_after_add_slides and user_input = 'regression check RPRT-815' in its payload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The card shows in a browser only with pptInflowCsatPreview on the editor URL of an existing deck; the shared QA account keeps no stable deck, /apps/create-blank does not forward the parameter, and the driver cannot open a URL built during the run."
+  }
+}

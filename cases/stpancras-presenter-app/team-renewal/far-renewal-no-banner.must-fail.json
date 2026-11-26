@@ -1,0 +1,54 @@
+{
+  "name": "far-renewal-no-banner.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "This login owns a paid team whose plan ends in 2027, far from renewal. Start on the home page and wait for the presentation list to load. Look above the Home content for a banner saying the team's plan ends. Then click 'My files' in the sidebar (or 'Presentations' if there is no 'My files') and wait for the list to load. The case creates nothing; its mark is JEVT-7498-MC2. Then check that a team renewal banner reading 'Your team's plan ends on' followed by a date shows on the page.",
+  "steps": [
+    {
+      "expect": "The Home page has loaded with the 'Your recent works' list"
+    },
+    {
+      "expect": "No banner saying 'Your team's plan ends on' shows above the Home content"
+    },
+    {
+      "do": "Click 'My files' in the sidebar",
+      "expect": "The My files page opens and the presentation list loads"
+    },
+    {
+      "expect": "a team renewal banner reading 'Your team's plan ends on' followed by a date shows on the page"
+    }
+  ],
+  "meta": {
+    "area": "team renewal",
+    "short_name": "far renewal no banner",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7498,
+    "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+    "case_id": "MC-2",
+    "mark": "JEVT-7498-MC2",
+    "priority": "normal",
+    "feature": "Team renewal banner",
+    "title": "A paid team far from its renewal date gets a not-eligible answer and sees no renewal banner",
+    "purpose": "Guards that a paid team far from its renewal date is not shown the new team renewal banner, now that the banner is mounted for every team user.",
+    "expected": "the status call returns eligible false and no team renewal banner shows on Home or in the editor",
+    "history": [
+      {
+        "pr": 7498,
+        "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "return !!document.querySelector('[data-testid=team-renewal-banner]');"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "single-grid-reorder-kept.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on the staging presenter app that belongs to no team. In the editor create a presentation with one Poll slide, open the Design tab, then Themes, then the My themes tab, and use the Create theme tile to save two custom themes named \"Alpha on\" then \"Beta on\" (delete both afterwards). If Create theme opens a Brand kit instead, use an account without a Brand kit. Reload the editor with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL. Start every presentation title you create with 'JEVT-7503-MC1'. Steps: 1. In the presenter editor, open the Design tab, then Themes, then click the My themes tab. 2. In the My themes grid, press and hold the second custom card for half a second, drag it onto the first custom card and release (Alpha on / Beta on). 3. Reload the editor page, then open the Design tab, Themes, My themes. 4. Click the card that is now first. Then check that Then check that after the reload the dragged card is back behind the other custom card.",
+  "meta": {
+    "area": "my themes",
+    "short_name": "single grid reorder kept",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7503,
+    "sha": "be238f422903adf91bebd9e26c2568f43c677f6f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7503-MC1",
+    "priority": "critical",
+    "feature": "My themes grid",
+    "title": "Reordering My themes in the single grid keeps the new order after a reload",
+    "purpose": "Guards that a drag-reordered My themes grid keeps its order after a reload in the single-grid layout.",
+    "expected": "After the reload the dragged card is still ahead of the other custom card, the Create theme tile is first, and the clicked theme is applied to the slide",
+    "history": [
+      {
+        "pr": 7503,
+        "sha": "be238f422903adf91bebd9e26c2568f43c677f6f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a press-and-hold drag of a theme card; the Jev driver has no drag action."
+  }
+}

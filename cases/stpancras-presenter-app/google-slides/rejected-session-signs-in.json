@@ -1,0 +1,67 @@
+{
+  "name": "rejected-session-signs-in",
+  "meta": {
+    "area": "google slides",
+    "short_name": "rejected session signs in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7499,
+    "sha": "31b40cd26600cea4f420fe85bf799711142689c6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7499-MC1",
+    "priority": "critical",
+    "feature": "Google Slides add-on sign-in recovery",
+    "title": "Reopening the add-on with a rejected session shows sign-in, and signing in again loads the deck",
+    "purpose": "Guards that the Google Slides add-on sends a rejected session to sign-in instead of an endless spinner, and signing in loads the deck.",
+    "expected": "A rejected session lands on the sign-in page, and after signing in the sidebar shows the deck's presentation with no endless spinner",
+    "history": [
+      {
+        "pr": 7499,
+        "sha": "31b40cd26600cea4f420fe85bf799711142689c6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the add-on running inside a real Google Slides sidebar",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Google Slides add-on sign-in recovery",
+      "title": "Reopening the add-on with a rejected session shows sign-in, and signing in again loads the deck",
+      "preconditions": "A Google account with the staging AhaSlides Google Slides add-on installed (the build served from public.ahaslide.com/test-google-slide), a staging AhaSlides presenter account (email and password) signed in inside the add-on sidebar, and a Google Slides deck with 2 slides open. Flag CUST-4167-google-slides-auth-recovery created in the staging Unleash environment and targeting set to on for 100% with sessionId stickiness and no userId constraint.",
+      "guards": "src/App.vue: signInAgainIfSessionRejected(err) in the mounted() boot catch for a 401 on the Google Slides build",
+      "risk_kind": "main-path",
+      "flag": "CUST-4167-google-slides-auth-recovery",
+      "beyond_unit": "the App.vue boot hook has no spec; a real 401, real token clearing and routing inside the Google Slides sidebar",
+      "steps": [
+        {
+          "action": "In the open sidebar, open browser devtools, select the sidebar frame, and under Application edit the ahaToken value in both Local Storage and Cookies",
+          "data": "replace the last 5 characters with xxxxx",
+          "expected": null
+        },
+        {
+          "action": "Close the sidebar, then click Extensions > AhaSlides Add-on > Open Sidebar",
+          "data": null,
+          "expected": "get-profile or my-plan returns 401 in Network, and the sidebar shows the sign-in page instead of a loading spinner"
+        },
+        {
+          "action": "Under Application, read the ahaToken entry in the sidebar frame",
+          "data": null,
+          "expected": "the edited ahaToken value is gone"
+        },
+        {
+          "action": "On the sidebar sign-in page, sign in with the staging presenter account",
+          "data": "valid email and password",
+          "expected": "the sidebar opens the presentation linked to the deck"
+        }
+      ],
+      "expected": "A rejected session lands on the sign-in page, and after signing in the sidebar shows the deck's presentation with no endless spinner",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the add-on running inside a real Google Slides sidebar"
+    }
+  }
+}

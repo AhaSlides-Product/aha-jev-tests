@@ -1,0 +1,92 @@
+{
+  "name": "drawer-stays-over-quiz",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging (presenter.staging.ahaslide.com). In the editor create a presentation with a Poll slide \"Warm up\" (options A, B), then a Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct, 30 s timer). Feedback is enabled in the presentation settings. AHA-50067-before-you-go-drawer is on for everyone on staging through Unleash targeting (development env, 100% rollout), so no override is needed. One audience browser joins at audience.staging.ahaslide.com with the access code as \"Alice\". Start every presentation title you create with 'JEVT-1317-MC1'. Steps: 1. Presenter: present the deck on the \"Warm up\" slide. 2. Presenter: use the request-feedback control to ask the audience for feedback. 3. Presenter: press Next to go to the \"2+2?\" quiz slide. 4. Alice: press Esc. 5. Alice: tap option 4 and submit (option 4). Then check that the drawer does not close on its own when the quiz starts; after Alice closes it she can still submit an answer to \"2+2?\" before the timer ends and her answer counts on the presenter's result screen.",
+  "meta": {
+    "area": "feedback drawer",
+    "short_name": "drawer stays over quiz",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1317,
+    "sha": "503fb94a43e0a0ee010407bfc870b5356defe7e7",
+    "case_id": "MC-1",
+    "mark": "JEVT-1317-MC1",
+    "priority": "critical",
+    "feature": "Audience live quiz answering",
+    "title": "The presenter's feedback request drawer stays over a starting quiz and the participant can close it and still answer",
+    "purpose": "Guards that the presenter's feedback request drawer no longer closes on its own when a quiz starts, and the participant can still close it and answer.",
+    "expected": "The drawer does not close on its own when the quiz starts; after Alice closes it she can still submit an answer to \"2+2?\" before the timer ends and her answer counts on the presenter's result screen",
+    "history": [
+      {
+        "pr": 1317,
+        "sha": "503fb94a43e0a0ee010407bfc870b5356defe7e7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience live quiz answering",
+      "title": "The presenter's feedback request drawer stays over a starting quiz and the participant can close it and still answer",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com). In the editor create a presentation with a Poll slide \"Warm up\" (options A, B), then a Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct, 30 s timer). Feedback is enabled in the presentation settings. AHA-50067-before-you-go-drawer is on for everyone on staging through Unleash targeting (development env, 100% rollout), so no override is needed. One audience browser joins at audience.staging.ahaslide.com with the access code as \"Alice\".",
+      "guards": "src/components/end-actions/EndActions.vue: removed isQuizClear watcher that closed the drawer when a live pickAnswer question started",
+      "risk_kind": "state",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "beyond_unit": "the real drawer overlay over a live timed quiz in a browser, opened by the presenter over the websocket, and whether the participant can still close it and answer in time",
+      "steps": [
+        {
+          "action": "Presenter: present the deck on the \"Warm up\" slide",
+          "data": null,
+          "expected": "Alice sees the Warm up poll"
+        },
+        {
+          "action": "Presenter: use the request-feedback control to ask the audience for feedback",
+          "data": null,
+          "expected": "Alice sees the Before you go drawer with the rating stars"
+        },
+        {
+          "action": "Presenter: press Next to go to the \"2+2?\" quiz slide",
+          "data": null,
+          "expected": "Alice's drawer is still open and the Wrap up bar is not shown"
+        },
+        {
+          "action": "Alice: press Esc",
+          "data": null,
+          "expected": "The drawer closes and the \"2+2?\" options 3 and 4 are visible"
+        },
+        {
+          "action": "Alice: tap option 4 and submit",
+          "data": "option 4",
+          "expected": "Alice sees her answer recorded"
+        }
+      ],
+      "expected": "The drawer does not close on its own when the quiz starts; after Alice closes it she can still submit an answer to \"2+2?\" before the timer ends and her answer counts on the presenter's result screen",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the presenter's Get feedback control clicked and then a timed quiz started under the open drawer; the driver does not reliably reach Get feedback (end-actions/get-feedback-opens-the gave no verdict in 3 runs), so this needs a human run"
+  }
+}
