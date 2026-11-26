@@ -77,7 +77,7 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "With the widget check added, the case fails: the referral widget does not open for the QA manual Pro login (it needs a referred account). The earlier pass only checked the address."
+    "skip_reason": "Rerun on staging with the shadow-root host or mock modal assert: the case fails and the screenshot shows Home with no referral widget for the QA manual Pro login, so the widget opening is not proven."
   },
-  "assert": "const g=document.querySelector('.gift'); return !!g && g.getClientRects().length>0 && !location.search.includes('openReferral') && location.pathname==='/apps/home';"
+  "assert": "const w=[...document.body.children].some(e=>e.shadowRoot && e.getAttribute('dir')==='ltr') || !!document.querySelector('.mock-referral-content'); return w && !location.search.includes('openReferral') && location.pathname==='/apps/home';"
 }
