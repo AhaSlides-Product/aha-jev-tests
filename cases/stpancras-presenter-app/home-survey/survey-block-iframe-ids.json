@@ -1,0 +1,69 @@
+{
+  "name": "survey-block-iframe-ids",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on the sandbox or staging build, not in the EU region, that has hosted at least one session. Open Presenter Home with ?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=<shortCode of a sandbox survey>&homeSurveyBase=<its https ahaslide.com base URL> appended. Start every presentation title you create with 'JEVT-7459-MC1'. Steps: 1. On Presenter Home, find the survey block directly above the promo block. 2. In devtools Elements, read the src attribute of the block's iframe. Then check that the block renders above the promo and its iframe src carries layout=inline, ctx_presentation_id and ctx_session_id of the last hosted session.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "survey block iframe ids",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7459,
+    "sha": "6d038ce442e898903897e053512fbb90a0c65246",
+    "case_id": "MC-1",
+    "mark": "JEVT-7459-MC1",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "Survey block above the promo loads its iframe with the last session's presentation and session ids",
+    "purpose": "Guards the Home survey block sitting above the promo with the last session ids on its iframe.",
+    "expected": "the block renders above the promo and its iframe src carries layout=inline, ctx_presentation_id and ctx_session_id of the last hosted session",
+    "history": [
+      {
+        "pr": 7459,
+        "sha": "6d038ce442e898903897e053512fbb90a0c65246",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "Survey block above the promo loads its iframe with the last session's presentation and session ids",
+      "preconditions": "A presenter account on the sandbox or staging build, not in the EU region, that has hosted at least one session. Open Presenter Home with ?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=<shortCode of a sandbox survey>&homeSurveyBase=<its https ahaslide.com base URL> appended.",
+      "guards": "src/features/home-survey-block/model/surveyTarget.js: ctx_session_id is the session's presentation_id and ctx_presentation_id is root_presentation_id or presentation_id",
+      "risk_kind": "data",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real report-app sessions call and the iframe URL in a browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On Presenter Home, find the survey block directly above the promo block",
+          "data": null,
+          "expected": "the block shows the last hosted presentation's thumbnail, name and hosted date next to the survey iframe"
+        },
+        {
+          "action": "In devtools Elements, read the src attribute of the block's iframe",
+          "data": null,
+          "expected": "the src contains layout=inline, ctx_presentation_id=<deck id> and ctx_session_id=<the session's own presentation id>"
+        }
+      ],
+      "expected": "the block renders above the promo and its iframe src carries layout=inline, ctx_presentation_id and ctx_session_id of the last hosted session",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a staging survey shortCode and base URL for the override and an iframe src read in devtools; no such survey is available to the QA manual login."
+  }
+}

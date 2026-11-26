@@ -1,0 +1,74 @@
+{
+  "name": "recheck-lists-issues",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=poll&unleashOverride=AHA-42863-ahaaiv2-routing:control",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this create-blank address, which opens one new deck (the address forces the flag 'AHA-42863-ahaaiv2-routing' to control). Wait for the editor to open. If an AI chat side panel is open on the right, close it with its X button first. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7477-MC2 review' then Enter. If the deck has no slide yet, click 'Poll' in the slide-type picker. Click the 'Question text' box in the content panel and type 'Whcih plannet is closset to the Sunn?' (keep these exact typos), then type 'Mercury' and 'Venus' as the options. In the editor header click 'Review your presentation', then click the refresh icon button ('Refresh') in the review panel header and wait up to 60 seconds. Then check that the review panel lists a suggestion that says slide 1 has misspellings such as 'Whcih' and 'plannet'.",
+  "meta": {
+    "area": "readiness checker",
+    "short_name": "recheck lists issues",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7477,
+    "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7477-MC2",
+    "priority": "critical",
+    "feature": "Readiness checker",
+    "title": "Re-checking a presentation runs the readiness checker on ahaaiv2 and lists issues",
+    "purpose": "Guards that re-checking a deck in the review panel runs the readiness checker and lists the misspelled slide.",
+    "expected": "the review panel lists an issue for the slide whose question has the typos 'Whcih plannet is closset to the Sunn?'",
+    "history": [
+      {
+        "pr": 7477,
+        "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Readiness checker",
+      "title": "Re-checking a presentation runs the readiness checker on ahaaiv2 and lists issues",
+      "preconditions": "A presenter account on staging (https://presenter.dev.ahaslide.com) with AI features on. Create a presentation with 6 slides, one of them a Pick Answer quiz titled \"Whcih plannet is closset to the Sunn?\" with options Mercury (correct) and Venus. Open its editor with ?unleashOverride=AHA-42863-ahaaiv2-routing:control appended to the URL, reload once, and keep browser devtools Network open.",
+      "guards": "src/api/readinessChecker.js: useAhaaiv2() returns true whenever ahaaiv2Url is set, for triggerReadinessChecker",
+      "risk_kind": "main-path",
+      "flag": "AHA-42863-ahaaiv2-routing",
+      "beyond_unit": "the real run endpoint and the issues pushed back to the open editor",
+      "steps": [
+        {
+          "action": "In the editor header, click the Review your presentation alert button",
+          "data": null,
+          "expected": "the review panel opens"
+        },
+        {
+          "action": "In the review panel header, click the refresh icon button",
+          "data": null,
+          "expected": "a POST to /api/ai-v2/readiness-checker/run returns 200 or 202 and no request goes to /ai/langgraph"
+        },
+        {
+          "action": "Wait in the review panel for up to 60 seconds",
+          "data": null,
+          "expected": "at least one issue is listed for the slide with the misspelled title"
+        }
+      ],
+      "expected": "The run goes to /api/ai-v2/readiness-checker/run and an issue for the misspelled slide appears in the panel",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "No verdict after repeated runs: the Jev driver crashes with Invalid URL (empty-url iframe in snapshot) and the shared QA account leaks AI panel state into the run."
+  }
+}

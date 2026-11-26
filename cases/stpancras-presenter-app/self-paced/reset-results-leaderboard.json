@@ -1,0 +1,63 @@
+{
+  "name": "reset-results-leaderboard",
+  "meta": {
+    "area": "self paced",
+    "short_name": "reset results leaderboard",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7430,
+    "sha": "d88a46751f931b1c9d95d751b3d5d0fba3dda2f6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7430-MC1",
+    "priority": "normal",
+    "feature": "Self-paced leaderboard after reset",
+    "title": "Resetting results on a self-paced deck with pre-flag answers keeps the leaderboard player count",
+    "purpose": "Guards that resetting results on a self-paced deck clears the leaderboard of answers that predate the flag.",
+    "expected": "The Leaderboard shows 1 player (Carol), not 0 players",
+    "history": [
+      {
+        "pr": 7430,
+        "sha": "d88a46751f931b1c9d95d751b3d5d0fba3dda2f6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the Unleash variant payload set and a deck whose answers predate the flag, which the browser gate cannot arrange",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Self-paced leaderboard after reset",
+      "title": "Resetting results on a self-paced deck with pre-flag answers keeps the leaderboard player count",
+      "preconditions": "A staff presenter account on staging with Unleash flag AHA-49277-replayable-self-paced targeted to that account using the Unleash targeting (variant payload 2026-08-17T00:00:00Z). A self-paced deck created before 2026-08-17 with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct) and one Leaderboard slide, with 2 audience answers already submitted at audience.staging.ahaslide.com using the deck access code (names \"Alice\" and \"Bob\").",
+      "flag": "AHA-49277-replayable-self-paced",
+      "steps": [
+        {
+          "action": "On the presenter editor of that deck, open the Results menu in the top bar",
+          "data": null,
+          "expected": "the menu lists Reset results"
+        },
+        {
+          "action": "Click Reset results, then confirm",
+          "data": null,
+          "expected": "a success toast shows and the results clear"
+        },
+        {
+          "action": "Open the audience link, join as Carol, tap option 4 and Submit",
+          "data": "Carol",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "On the presenter, open the Leaderboard slide",
+          "data": null,
+          "expected": "the board lists Carol"
+        }
+      ],
+      "expected": "The Leaderboard shows 1 player (Carol), not 0 players",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs the Unleash variant payload set and a deck whose answers predate the flag, which the browser gate cannot arrange"
+    }
+  }
+}

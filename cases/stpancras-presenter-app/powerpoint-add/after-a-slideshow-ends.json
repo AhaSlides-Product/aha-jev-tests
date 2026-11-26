@@ -1,0 +1,66 @@
+{
+  "name": "after-a-slideshow-ends",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "after a slideshow ends",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7488,
+    "sha": "4fdb9cc3da4a051efa8f0a1064eb5af5a749cd85",
+    "case_id": "MC-2",
+    "mark": "JEVT-7488-MC2",
+    "priority": "critical",
+    "feature": "PowerPoint add-in in-flow CSAT",
+    "title": "After a slideshow ends in PowerPoint, the card shows once in the on-screen frame and stays quiet after a rating",
+    "purpose": "Guards that the in-flow rating card appears once after a PowerPoint slideshow ends and stays quiet after a rating.",
+    "expected": "The card appears exactly once (step 2), in one frame, and not again after the rating within the same session (step 4)",
+    "history": [
+      {
+        "pr": 7488,
+        "sha": "4fdb9cc3da4a051efa8f0a1064eb5af5a749cd85",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs the Office PowerPoint host running the add-in and a real slideshow; the browser gate cannot drive it",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PowerPoint add-in in-flow CSAT",
+      "title": "After a slideshow ends in PowerPoint, the card shows once in the on-screen frame and stays quiet after a rating",
+      "preconditions": "Microsoft PowerPoint (desktop) with the AhaSlides add-in from presenter-ppt-addin.dev.ahaslide.com (staging), signed in to a presenter account whose RPRT-815-ppt-addin-inflow-csat flag is on and whose AHA2-434-design-system-csat variant is treatment, on the global (not EU) environment (Unleash targeting for that user, or the add-in pane opened with ?unleashOverride=RPRT-815-ppt-addin-inflow-csat:on,AHA2-434-design-system-csat:treatment). A PowerPoint file with 2 AhaSlides slides (a Poll then a Word cloud) added through the add-in's Add slides. Clear the add-in's localStorage first so no quiet period is active.",
+      "guards": "src/features/ppt-addin-inflow-csat/ui/PptAddinInflowCsat.vue: read->edit watcher with wasOnScreenInShow + claimDeck/startQuietPeriod in model/throttle.js",
+      "risk_kind": "logic",
+      "flag": "RPRT-815-ppt-addin-inflow-csat",
+      "beyond_unit": "Real Office.js read->edit view transition, several live add-in frames sharing localStorage, and visibility during a real slideshow",
+      "steps": [
+        {
+          "action": "In PowerPoint, click Slide Show > From Beginning",
+          "data": null,
+          "expected": "No CSAT card appears during the show"
+        },
+        {
+          "action": "Press Esc to end the show",
+          "data": null,
+          "expected": "Back in Normal view, one card reads 'Did AhaSlides work well in your slideshow?', only in the add-in frame that was on screen during the show"
+        },
+        {
+          "action": "Click the thumbs-up (Worked well) on the card",
+          "data": null,
+          "expected": "Toast 'Thank you for your feedback!' shows and the card closes"
+        },
+        {
+          "action": "Click Slide Show > From Beginning again, then press Esc",
+          "data": null,
+          "expected": "No card appears"
+        }
+      ],
+      "expected": "The card appears exactly once (step 2), in one frame, and not again after the rating within the same session (step 4)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs the Office PowerPoint host running the add-in and a real slideshow; the browser gate cannot drive it"
+    }
+  }
+}

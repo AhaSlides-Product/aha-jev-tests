@@ -1,0 +1,68 @@
+{
+  "name": "viewer-no-assign-row",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging account holding the Viewer role on another account's deck (QA data: viewer test account, deck \"Search-Owned-Prez\", id 387822). Open that deck's editor URL with `?unleashOverride=AHA-49373-presentation-drawer:on`. Start every presentation title you create with 'JEVT-7501-MC2'. Steps: 1. Open the editor URL of the shared deck with the override in the preconditions and wait for the header (deck id 387822). 2. Click the arrow beside Present. Then check that the open Present menu has no **Assign to learners** row for the viewer.",
+  "meta": {
+    "area": "editor present",
+    "short_name": "viewer no assign row",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7501,
+    "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+    "case_id": "MC-2",
+    "mark": "JEVT-7501-MC2",
+    "priority": "critical",
+    "feature": "Editor Present menu",
+    "title": "A view-only collaborator gets no Assign to learners row in the Present menu",
+    "purpose": "Guards that a view-only collaborator gets no Assign to learners row in the Present menu.",
+    "expected": "The open Present menu has no **Assign to learners** row for the viewer",
+    "history": [
+      {
+        "pr": 7501,
+        "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Editor Present menu",
+      "title": "A view-only collaborator gets no Assign to learners row in the Present menu",
+      "preconditions": "Staging account holding the Viewer role on another account's deck (QA data: viewer test account, deck \"Search-Owned-Prez\", id 387822). Open that deck's editor URL with `?unleashOverride=AHA-49373-presentation-drawer:on`.",
+      "guards": "src/features/editor-assign-learners/model/assignEmbed.js: canManagePresentation() permissions check",
+      "risk_kind": "permission",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the permissions list the real backend returns for a viewer",
+      "steps": [
+        {
+          "action": "Open the editor URL of the shared deck with the override in the preconditions and wait for the header",
+          "data": "deck id 387822",
+          "expected": "the Present button is shown"
+        },
+        {
+          "action": "Click the arrow beside Present",
+          "data": null,
+          "expected": "the menu lists the present-from-first-slide option and no Assign to learners row"
+        }
+      ],
+      "expected": "The open Present menu has no **Assign to learners** row for the viewer",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second account holding only the Viewer role on another account deck; the QA manual login has none"
+  }
+}

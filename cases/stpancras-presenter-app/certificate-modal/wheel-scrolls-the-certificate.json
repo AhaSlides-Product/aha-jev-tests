@@ -1,0 +1,56 @@
+{
+  "name": "wheel-scrolls-the-certificate",
+  "meta": {
+    "area": "certificate modal",
+    "short_name": "wheel scrolls the certificate",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7464,
+    "sha": "bf2a5cdd5f1a59da60e09455873108cdbbb2fb3f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7464-MC1",
+    "priority": "normal",
+    "feature": "Certificate modal backdrop",
+    "title": "Wheel scrolls the certificate modal",
+    "purpose": "Guards that the mouse wheel scrolls the certificate modal so the details and Recipients are reachable.",
+    "expected": "Details and Recipients are fully reachable",
+    "history": [
+      {
+        "pr": 7464,
+        "sha": "bf2a5cdd5f1a59da60e09455873108cdbbb2fb3f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Certificate modal backdrop",
+      "title": "Wheel scrolls the certificate modal",
+      "preconditions": "Account with a certificate in My Files, canUseCertificateRedesign on (add ?unleashOverride=canUseCertificateRedesign:treatment to the page URL)",
+      "guards": "src/features/certificate-modal-scrim/ui/CertificateModalScrim.vue: the backdrop no longer covers the frame, so wheel events reach it",
+      "risk_kind": "main-path",
+      "flag": "canUseCertificateRedesign",
+      "beyond_unit": "Real wheel event hit-testing over the iframe needs a browser",
+      "steps": [
+        {
+          "action": "My Files: open a certificate",
+          "data": null,
+          "expected": "Modal opens"
+        },
+        {
+          "action": "Wheel over the modal body",
+          "data": null,
+          "expected": "Body scrolls to the bottom, Details and Recipients visible"
+        }
+      ],
+      "expected": "Details and Recipients are fully reachable",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a certificate in My Files; the QA account has none and the run cannot create one"
+  }
+}

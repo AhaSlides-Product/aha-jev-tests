@@ -1,0 +1,79 @@
+{
+  "name": "monthly-checkout",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, a new Free account. Before 25 Dec 2026 00:00 UTC. Reach the yearly-first arm with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-yearly-first. Start every presentation title you create with 'JEVT-7437-MC2'. Steps: 1. Open My presentations with the yearly-first override (https://presenter.dev.ahaslide.com/presentation?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-yearly-first). 2. Main header: click Upgrade. 3. Popover: click the Monthly card. 4. Popover: click 'Upgrade to Pro Monthly'. Then check that stripe checkout shows 'AhaSlides Pro' billed monthly.",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "monthly checkout",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7437,
+    "sha": "d539cf45680d483c67c0a8766a59ec2c84f00c71",
+    "case_id": "MC-2",
+    "mark": "JEVT-7437-MC2",
+    "priority": "critical",
+    "feature": "Christmas yearly-first variant (C)",
+    "title": "Yearly-first variant: choosing Monthly removes the package and checks out Monthly",
+    "purpose": "Guards that choosing Monthly in the yearly-first Christmas offer removes the package and checks out Pro Monthly.",
+    "expected": "Stripe checkout shows 'AhaSlides Pro' billed monthly",
+    "history": [
+      {
+        "pr": 7437,
+        "sha": "d539cf45680d483c67c0a8766a59ec2c84f00c71",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Christmas yearly-first variant (C)",
+      "title": "Yearly-first variant: choosing Monthly removes the package and checks out Monthly",
+      "preconditions": "Staging, a new Free account. Before 25 Dec 2026 00:00 UTC. Reach the yearly-first arm with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-yearly-first.",
+      "guards": "src/features/header-christmas-package/ui/HeaderChristmasModal.vue: v-if=\"isYearlySelected\" on the package line, countdown and image strip, and ctaText Yearly/Monthly branch feeding the inherited checkout cycle",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1548-header-christmas-package",
+      "beyond_unit": "the cycle switch driving a real Stripe checkout session for the monthly price, with the variant resolved from a real override",
+      "steps": [
+        {
+          "action": "Open My presentations with the yearly-first override",
+          "data": "https://presenter.dev.ahaslide.com/presentation?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-yearly-first",
+          "expected": "My presentations loads"
+        },
+        {
+          "action": "Main header: click Upgrade",
+          "data": null,
+          "expected": "Popover titled 'Upgrade to AhaSlides Pro'; Yearly radio checked; Yearly card shows 'Christmas slide package included' and a countdown; right panel shows a strip of 6 slide images; button reads 'Upgrade to Pro Yearly'"
+        },
+        {
+          "action": "Popover: click the Monthly card",
+          "data": null,
+          "expected": "Monthly radio checked; package line, countdown and image strip are gone; button reads 'Upgrade to Pro Monthly'"
+        },
+        {
+          "action": "Popover: click 'Upgrade to Pro Monthly'",
+          "data": null,
+          "expected": "Browser goes to checkout.stripe.com"
+        }
+      ],
+      "expected": "Stripe checkout shows 'AhaSlides Pro' billed monthly",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a new Free account and a Stripe checkout page; the QA manual login is Pro yearly"
+  }
+}

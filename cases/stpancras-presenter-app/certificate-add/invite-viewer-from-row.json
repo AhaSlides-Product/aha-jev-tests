@@ -1,0 +1,89 @@
+{
+  "name": "invite-viewer-from-row",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging that owns at least one certificate in My Files, and a second registered account with email qa.ahaslides+2@gmail.com. Open the presenter My Files page with ?unleashOverride=AHA-49775-certificate-redesign:treatment&sandbox:workspace=pr-399 appended to the URL so the certificate row menu appears. Start every presentation title you create with 'JEVT-7491-MC1'. Steps: 1. On My Files, open the row menu of a certificate row. 2. Click Share, then Add collaborators. 3. In the email input type the second account's email (qa.ahaslides+2@gmail.com). 4. Open the role dropdown. 5. Choose Viewer and click the invite button (Viewer). 6. Read the People with access section. Then check that the dialog has no Invite via link and no Presenters section, and the invited person is listed under Viewers while the owner is listed once.",
+  "meta": {
+    "area": "certificate add",
+    "short_name": "invite viewer from row",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7491,
+    "sha": "5f6bbdae5bde118cfb14e236d5bf7827a5fa6738",
+    "case_id": "MC-1",
+    "mark": "JEVT-7491-MC1",
+    "priority": "critical",
+    "feature": "Certificate Add collaborators dialog",
+    "title": "Inviting a registered account as Viewer from a certificate row lists them under Viewers with the owner shown once",
+    "purpose": "Guards against a Viewer invite from a certificate row not listing the invitee under Viewers or showing the owner twice.",
+    "expected": "The dialog has no Invite via link and no Presenters section, and the invited person is listed under Viewers while the owner is listed once",
+    "history": [
+      {
+        "pr": 7491,
+        "sha": "5f6bbdae5bde118cfb14e236d5bf7827a5fa6738",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Certificate Add collaborators dialog",
+      "title": "Inviting a registered account as Viewer from a certificate row lists them under Viewers with the owner shown once",
+      "preconditions": "A Pro presenter account on staging that owns at least one certificate in My Files, and a second registered account with email qa.ahaslides+2@gmail.com. Open the presenter My Files page with ?unleashOverride=AHA-49775-certificate-redesign:treatment&sandbox:workspace=pr-399 appended to the URL so the certificate row menu appears.",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: openCertificateCollaborators opens the dialog only when canUseCertificateRedesign is true and the id is valid",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real zoid call from the workspace iframe and the certificate service collaborators response in a browser",
+      "steps": [
+        {
+          "action": "On My Files, open the row menu of a certificate row",
+          "data": null,
+          "expected": "the menu opens with a Share entry"
+        },
+        {
+          "action": "Click Share, then Add collaborators",
+          "data": null,
+          "expected": "the Add collaborators dialog opens with its body, not only its title"
+        },
+        {
+          "action": "In the email input type the second account's email",
+          "data": "qa.ahaslides+2@gmail.com",
+          "expected": "the address is accepted as a chip"
+        },
+        {
+          "action": "Open the role dropdown",
+          "data": null,
+          "expected": "only Editor and Viewer are listed"
+        },
+        {
+          "action": "Choose Viewer and click the invite button",
+          "data": "Viewer",
+          "expected": "the dialog stays open and lists the person"
+        },
+        {
+          "action": "Read the People with access section",
+          "data": null,
+          "expected": "the owner appears once and qa.ahaslides+2@gmail.com sits under a Viewers group"
+        }
+      ],
+      "expected": "The dialog has no Invite via link and no Presenters section, and the invited person is listed under Viewers while the owner is listed once",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a certificate already in My Files and a second registered account to invite (sends a real invite email); the pr-399 sandbox workspace the analysis used no longer exists"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "offer-preview-apply",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag THEM-173-brand-kit-from-import on (unleashOverride), editable import arms on; a .pptx with a distinct theme; import into a fresh deck. Start every presentation title you create with 'JEVT-7201-MC1'. Steps: 1. On Home, click Import, upload the .pptx and choose Import as editable slides, then Start (pptx with a distinct theme). 2. Wait for the import to finish. 3. Click Preview. 4. Click Apply. Then check that the imported theme is offered, previewed and applied once, with the Design panel on My themes.",
+  "meta": {
+    "area": "imported theme",
+    "short_name": "offer preview apply",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7201,
+    "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+    "case_id": "MC-1",
+    "mark": "JEVT-7201-MC1",
+    "priority": "critical",
+    "feature": "Imported theme banner (new)",
+    "title": "Offer, preview and apply the imported theme after an editable import",
+    "purpose": "Guards that an imported deck theme is offered, previewed and applied once, with the Design panel on My themes.",
+    "expected": "The imported theme is offered, previewed and applied once, with the Design panel on My themes",
+    "history": [
+      {
+        "pr": 7201,
+        "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Imported theme banner (new)",
+      "title": "Offer, preview and apply the imported theme after an editable import",
+      "preconditions": "Flag THEM-173-brand-kit-from-import on (unleashOverride), editable import arms on; a .pptx with a distinct theme; import into a fresh deck",
+      "guards": "src/vuex/modules/ai-chatbot/ai-chatbot-import-pptx-pdf.module.js: announceEditableImportDone only fires when the flag is enabled; Middle.vue shows ImportThemeBanner only for that deck",
+      "risk_kind": "main-path",
+      "flag": "THEM-173-brand-kit-from-import",
+      "beyond_unit": "Needs the real app: the converter's My themes entry, the theme PATCH for preview and apply, the banner in the editor canvas and the Design panel opening",
+      "steps": [
+        {
+          "action": "On Home, click Import, upload the .pptx and choose Import as editable slides, then Start",
+          "data": "pptx with a distinct theme",
+          "expected": "The import runs and the editor opens"
+        },
+        {
+          "action": "Wait for the import to finish",
+          "data": "",
+          "expected": "A banner above the canvas reads Get a theme based on your imported slides, with Preview"
+        },
+        {
+          "action": "Click Preview",
+          "data": "",
+          "expected": "The deck shows the imported theme; the banner asks Apply this theme to your slides? with Keep original and Apply"
+        },
+        {
+          "action": "Click Apply",
+          "data": "",
+          "expected": "The theme stays, the Design panel opens on My themes, toast Theme saved to My themes, and only one theme for the file exists"
+        }
+      ],
+      "expected": "The imported theme is offered, previewed and applied once, with the Design panel on My themes",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a .pptx file upload, which the driver cannot do"
+  }
+}

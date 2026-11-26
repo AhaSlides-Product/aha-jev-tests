@@ -1,0 +1,63 @@
+{
+  "name": "info-notice-bar",
+  "auth": "ahaslides-staging-qa-manual",
+  "meta": {
+    "area": "status page",
+    "short_name": "info notice bar",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7475,
+    "sha": "48b71cd7b8605c73248887a6208eca05d2e6108b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7475-MC1",
+    "priority": "normal",
+    "feature": "Status page notice bar",
+    "title": "An Info announcement on the status page does not show as a bar in the app, an Issue announcement does",
+    "purpose": "Guards that an Info announcement on the status page shows no bar in the app while an Issue announcement does.",
+    "expected": "after step 1 no status bar is visible; after step 3 exactly one status bar shows the Issue title and never Reading this page",
+    "history": [
+      {
+        "pr": 7475,
+        "sha": "48b71cd7b8605c73248887a6208eca05d2e6108b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a status page admin to publish a live Info and Issue announcement",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Status page notice bar",
+      "title": "An Info announcement on the status page does not show as a bar in the app, an Issue announcement does",
+      "preconditions": "Any presenter account on staging, in a region where the status notice is enabled (not EU). A status page admin has published one announcement of type Info titled \"Reading this page\" and no other active announcement, on status.ahaslides.com.",
+      "guards": "src/services/statusPageNotice.js: isStatusPageGuide filters icon info announcements",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the live status page feed served to the real app header",
+      "steps": [
+        {
+          "action": "On the presenter app at app.staging.ahaslide.com, sign in and open the home page",
+          "data": null,
+          "expected": "the page loads with no status bar above the header"
+        },
+        {
+          "action": "In browser devtools open the Network tab, filter event and reload the page",
+          "data": null,
+          "expected": "the status feed response lists Reading this page with icon info"
+        },
+        {
+          "action": "Ask a status page admin to publish an Issue announcement and reload the home page",
+          "data": "[Live sync] Investigating: answers may not appear",
+          "expected": "a status bar shows that title with a See status link"
+        }
+      ],
+      "expected": "after step 1 no status bar is visible; after step 3 exactly one status bar shows the Issue title and never Reading this page",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a status page admin to publish a live Info and Issue announcement"
+    }
+  }
+}

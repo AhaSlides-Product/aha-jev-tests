@@ -1,0 +1,73 @@
+{
+  "name": "publish-to-brand-kit",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flags THEM-173-brand-kit-from-import and release-brand-kit on; one Pro account with an empty kit and one Free account. Start every presentation title you create with 'JEVT-7201-MC3'. Steps: 1. On the Pro account with an empty kit, import, Preview and Apply. 2. Click Publish to Brand kit, then View on the toast. 3. Repeat on the Free account and click Publish to Brand kit. Then check that pro publishes the applied theme into the kit; Free sees the upgrade pop-over.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "publish to brand kit",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7201,
+    "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+    "case_id": "MC-3",
+    "mark": "JEVT-7201-MC3",
+    "priority": "high",
+    "feature": "Brand kit invite",
+    "title": "Publish to Brand kit after Apply publishes the theme on Pro and opens the upgrade pop-over on Free",
+    "purpose": "Guards that Publish to Brand kit after Apply publishes the theme on Pro and opens the upgrade popover on Free.",
+    "expected": "Pro publishes the applied theme into the kit; Free sees the upgrade pop-over",
+    "history": [
+      {
+        "pr": 7201,
+        "sha": "97e12f988eba5271a73d9f52abe5780beec35a89",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "high",
+      "feature": "Brand kit invite",
+      "title": "Publish to Brand kit after Apply publishes the theme on Pro and opens the upgrade pop-over on Free",
+      "preconditions": "Flags THEM-173-brand-kit-from-import and release-brand-kit on; one Pro account with an empty kit and one Free account",
+      "guards": "src/features/brand-kit-from-import/model/offerDecision.js: the invite is hidden when the kit already has palettes, themes or fonts, or the user cannot edit a kit",
+      "risk_kind": "main-path",
+      "flag": "THEM-173-brand-kit-from-import",
+      "beyond_unit": "Needs the real kit create/update API and the theme landing in the workspace or personal kit, plus UpgradePopover",
+      "steps": [
+        {
+          "action": "On the Pro account with an empty kit, import, Preview and Apply",
+          "data": "",
+          "expected": "The banner reads Publish this theme to your Brand kit? with Not now and Publish to Brand kit"
+        },
+        {
+          "action": "Click Publish to Brand kit, then View on the toast",
+          "data": "",
+          "expected": "Toast Published to Brand kit shows; the Brand kit holds the applied theme"
+        },
+        {
+          "action": "Repeat on the Free account and click Publish to Brand kit",
+          "data": "",
+          "expected": "The upgrade pop-over opens"
+        }
+      ],
+      "expected": "Pro publishes the applied theme into the kit; Free sees the upgrade pop-over",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account as well as a Pro account with an empty kit, and an imported theme; the QA manual login is Pro only"
+  }
+}

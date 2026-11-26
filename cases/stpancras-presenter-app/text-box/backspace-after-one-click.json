@@ -1,0 +1,73 @@
+{
+  "name": "backspace-after-one-click",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50030-type-to-edit-text-block:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-50030-type-to-edit-text-block on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7452-MC1 text' into the name box and press Enter. If the slide-type picker is open, choose 'Content'; otherwise click 'New slide' and choose 'Content'. Click the text box on the Content slide once and type 'Hello world', then press Escape. Click once on the word 'world' inside the text box, then press Backspace twice. Then check that the text box still exists on the slide and reads 'Hello wor'.",
+  "meta": {
+    "area": "text box",
+    "short_name": "backspace after one click",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7452,
+    "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7452-MC1",
+    "priority": "critical",
+    "feature": "Text box click-to-edit on Content slides",
+    "title": "Single click on a word then Backspace twice deletes two characters and keeps the text box",
+    "purpose": "Guards against a single click in a Content slide text box failing to enter edit mode, so Backspace deletes the box.",
+    "expected": "The text box still exists on the slide and reads Hello wor",
+    "history": [
+      {
+        "pr": 7452,
+        "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Text box click-to-edit on Content slides",
+      "title": "Single click on a word then Backspace twice deletes two characters and keeps the text box",
+      "preconditions": "Presenter account on staging. Open a presentation with a Content slide whose text box holds \"Hello world\". Open the editor URL with ?unleashOverride=AHA-50030-type-to-edit-text-block:on appended.",
+      "guards": "src/components-v2/presentation-editor/freestyle/MoveableBlockEditor.v3.vue: the runFlagged branch of onClick that starts text editing on a plain click",
+      "risk_kind": "main-path",
+      "flag": "AHA-50030-type-to-edit-text-block",
+      "beyond_unit": "real caret placement and Backspace handling in the browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter editor canvas, click an empty area outside every text box",
+          "data": null,
+          "expected": "no text box shows selection handles"
+        },
+        {
+          "action": "Click once on the word world inside the text box",
+          "data": "world",
+          "expected": "the text toolbar appears and a caret is visible inside the text"
+        },
+        {
+          "action": "Press Backspace twice",
+          "data": "Backspace x2",
+          "expected": "the box text reads Hello wor"
+        }
+      ],
+      "expected": "The text box still exists on the slide and reads Hello wor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run failed twice: after typing 'Hello world' the Content text box could not be left (clicking the empty canvas, then Escape, were both stuck), and placing a click inside one word has no Jev step"
+  }
+}

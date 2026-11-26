@@ -1,0 +1,91 @@
+{
+  "name": "menu-no-give-feedback",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=poll&unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-49118-replay:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-49118-replay:treatment"
+    }
+  },
+  "goal": "Start on this create-blank address, which opens one new deck (the address forces the flags 'AHA-49953-audience-end-actions' and 'AHA-49118-replay' to treatment). Wait for the editor to open. If an AI chat side panel is open on the right, close it with its X button first. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7426-MC2 feedback' then Enter. If the deck has no slide yet, click 'Poll' in the slide-type picker. Click 'Settings', open the 'Review and retake' tab (under AFTER THE SESSION) and turn the 'Allow audience feedback' switch off (if it is already off, leave it off), then close Settings. Click 'Present', join the audience tab, and in the audience tab open the menu and read its entries. Then check that the audience menu lists no 'Give feedback' entry.",
+  "meta": {
+    "area": "audience private",
+    "short_name": "menu no give feedback",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7426,
+    "sha": "2a4b1a862d43762797ef8a9e0048371b4d73ff69",
+    "case_id": "MC-2",
+    "mark": "JEVT-7426-MC2",
+    "priority": "critical",
+    "feature": "Audience private feedback (downstream)",
+    "title": "Audience menu stops listing Give feedback after Allow audience feedback is turned off in After the session",
+    "purpose": "Guards that the audience menu stops listing Give feedback once Allow audience feedback is off in After the session.",
+    "expected": "the audience menu lists no 'Give feedback' entry",
+    "history": [
+      {
+        "pr": 7426,
+        "sha": "2a4b1a862d43762797ef8a9e0048371b4d73ff69",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Audience private feedback (downstream)",
+      "title": "Audience menu stops listing Give feedback after Allow audience feedback is turned off in After the session",
+      "preconditions": "A Pro presenter account on staging with a presentation that has one Poll slide, opened with ?unleashOverride=AHA-49953-audience-end-actions:treatment&unleashOverride=AHA-49118-replay:treatment appended to the editor URL. Allow audience feedback is on to start. An audience browser joins at audience.staging.ahaslide.com with the presentation's access code.",
+      "guards": "src/features/settings-modal/model/privateFeedbackSetting.mixin.js: onTogglePrivateFeedback writes isEnablePrivateFeedback through updatePresentation",
+      "risk_kind": "state",
+      "flag": "AHA-49953-audience-end-actions",
+      "beyond_unit": "the audience app reading the saved setting through the real presentation API",
+      "steps": [
+        {
+          "action": "In the audience browser at audience.staging.ahaslide.com, open the menu",
+          "data": "menu",
+          "expected": null
+        },
+        {
+          "action": "Read the menu entries",
+          "data": null,
+          "expected": "Give feedback is listed"
+        },
+        {
+          "action": "In the presenter editor, click Settings, then After the session, then click the Allow audience feedback switch to turn it off",
+          "data": null,
+          "expected": "the switch shows off"
+        },
+        {
+          "action": "Reload the audience browser page and open the menu",
+          "data": null,
+          "expected": "the menu opens"
+        },
+        {
+          "action": "Read the menu entries",
+          "data": null,
+          "expected": "Give feedback is not listed"
+        }
+      ],
+      "expected": "the audience menu lists no Give feedback entry after the switch is turned off",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "No verdict after repeated runs: the Jev driver crashes with Invalid URL (empty-url iframe in snapshot) and the shared QA account leaks AI panel state into the run."
+  }
+}

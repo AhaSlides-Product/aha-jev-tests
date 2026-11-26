@@ -1,0 +1,68 @@
+{
+  "name": "team-member-no-banner",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account that belongs to a team (the profile has an accountId), signed up more than 14 days ago; dev or sandbox build. Open Home with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10. No flag. Start every presentation title you create with 'JEVT-7341-MC4'. Steps: 1. On Home, look at the super promo row (data-testid home-super-promo). 2. Open any deck in the Editor and look above the work area. Then check that no festive banner on Home and no festive row in the Editor for this account.",
+  "meta": {
+    "area": "super promo",
+    "short_name": "team member no banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7341,
+    "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+    "case_id": "MC-4",
+    "mark": "JEVT-7341-MC4",
+    "priority": "critical",
+    "feature": "Super promo audience, holdout and payment history",
+    "title": "A team member never sees the Christmas banner",
+    "purpose": "Guards that a team member never sees the festive banner on Home or the festive row in the Editor.",
+    "expected": "No festive banner on Home and no festive row in the Editor for this account.",
+    "history": [
+      {
+        "pr": 7341,
+        "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "critical",
+      "feature": "Super promo audience, holdout and payment history",
+      "title": "A team member never sees the Christmas banner",
+      "preconditions": "Free account that belongs to a team (the profile has an accountId), signed up more than 14 days ago; dev or sandbox build. Open Home with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10. No flag.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: a Christmas booking is hidden when currentUser.accountId is set",
+      "risk_kind": "permission",
+      "flag": null,
+      "beyond_unit": "The real get-profile response carrying accountId for a team member, which general-api uses to refuse the code",
+      "steps": [
+        {
+          "action": "On Home, look at the super promo row (data-testid home-super-promo)",
+          "data": null,
+          "expected": "No festive banner shows"
+        },
+        {
+          "action": "Open any deck in the Editor and look above the work area",
+          "data": null,
+          "expected": "No festive super promo row shows"
+        }
+      ],
+      "expected": "No festive banner on Home and no festive row in the Editor for this account.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account that belongs to a team; the only working staging login is a Pro yearly account."
+  }
+}

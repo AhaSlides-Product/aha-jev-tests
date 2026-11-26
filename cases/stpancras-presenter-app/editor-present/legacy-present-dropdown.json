@@ -1,0 +1,62 @@
+{
+  "name": "legacy-present-dropdown",
+  "auth": "ahaslides-staging-qa-manual",
+  "meta": {
+    "area": "editor present",
+    "short_name": "legacy present dropdown",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7501,
+    "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+    "case_id": "MC-3",
+    "mark": "JEVT-7501-MC3",
+    "priority": "critical",
+    "feature": "Editor Present menu",
+    "title": "The legacy Present dropdown closes and opens the assign window",
+    "purpose": "Guards that the legacy Present dropdown closes and opens the assign window.",
+    "expected": "The window opens from the legacy dropdown and closing it leaves a usable editor",
+    "history": [
+      {
+        "pr": 7501,
+        "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "the account must be targeted in Unleash for the e-learning window to load",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Editor Present menu",
+      "title": "The legacy Present dropdown closes and opens the assign window",
+      "preconditions": "Staging presenter account that owns a saved deck \"SEPA32 deck\", targeted in Unleash (development) by `AHA-49373-presentation-drawer`. Open the editor with `?unleashOverride=BOO-1210-new-design-system-2026:off,AHA-49373-presentation-drawer:on`.",
+      "guards": "src/pages/presentation-editor/ui/editor-header/EditorHeaderPresentButton.vue: onAssignToLearnersClick() opens the host and emits handlePresentMenuClick",
+      "risk_kind": "logic",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the legacy dropdown closing under the real header, which no unit test mounts",
+      "steps": [
+        {
+          "action": "In the legacy editor header of SEPA32 deck, click the arrow beside Present",
+          "data": null,
+          "expected": "the last dropdown row is Assign to learners"
+        },
+        {
+          "action": "Click Assign to learners",
+          "data": null,
+          "expected": "the dropdown closes and a window titled Assign learners: SEPA32 deck opens"
+        },
+        {
+          "action": "Click Done",
+          "data": null,
+          "expected": "the window closes and no Present dropdown is open"
+        }
+      ],
+      "expected": "The window opens from the legacy dropdown and closing it leaves a usable editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the account must be targeted in Unleash for the e-learning window to load"
+    }
+  }
+}

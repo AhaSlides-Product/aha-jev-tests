@@ -1,0 +1,57 @@
+{
+  "name": "vn-account-lineup-currency",
+  "meta": {
+    "area": "editor host",
+    "short_name": "vn account lineup currency",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7506,
+    "sha": "a2c527d3efec74f05a7c4844c96156bfe94b8c76",
+    "case_id": "MC-2",
+    "mark": "JEVT-7506-MC2",
+    "priority": "critical",
+    "feature": "Editor host-limit upgrade line",
+    "title": "VN account on a non-VN connection sees the lineup currency",
+    "purpose": "Guards a VN-saved account on a non-VN connection seeing the lineup currency, not dong.",
+    "expected": "No dong price is shown; the line shows the dollar lineup figure, or 'Upgrade now' with no price when the lineup has no essential price",
+    "history": [
+      {
+        "pr": 7506,
+        "sha": "a2c527d3efec74f05a7c4844c96156bfe94b8c76",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a VPN exit outside Vietnam and an account saved as VN",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Editor host-limit upgrade line",
+      "title": "VN account on a non-VN connection sees the lineup currency",
+      "preconditions": "Staging, a Free plan account whose saved country is VN, one presentation with one slide, a VPN with a United States exit. Flag release-BOO-1560-host-limit-lineup-price on (add ?unleashOverride=release-BOO-1560-host-limit-lineup-price:on to the editor URL).",
+      "guards": "src/components-v2/presentation-editor/middle/MiddleYouCanHostUpTo.vue: the price takes lineupFromPrice instead of the saved-country table fromJustNow",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1560-host-limit-lineup-price",
+      "beyond_unit": "The viewer currency comes from the request geography, which only a real connection exercises",
+      "steps": [
+        {
+          "action": "Turn on the United States VPN exit, sign in and open the presentation in the editor with the flag override",
+          "data": null,
+          "expected": "/api/pricing/lineup returns currency usd"
+        },
+        {
+          "action": "Read the line under the slide canvas",
+          "data": null,
+          "expected": "The price starts with $ and equals the essential yearly unitAmount / 100 / 12, or the line shows only 'Upgrade now' if the response has no essential price; no ₫ figure"
+        }
+      ],
+      "expected": "No dong price is shown; the line shows the dollar lineup figure, or 'Upgrade now' with no price when the lineup has no essential price",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a VPN exit outside Vietnam and an account saved as VN"
+    }
+  }
+}

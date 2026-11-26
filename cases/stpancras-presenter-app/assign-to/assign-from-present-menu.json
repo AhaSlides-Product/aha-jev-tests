@@ -1,0 +1,76 @@
+{
+  "name": "assign-from-present-menu",
+  "meta": {
+    "area": "assign to",
+    "short_name": "assign from present menu",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7501,
+    "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+    "case_id": "MC-1",
+    "mark": "JEVT-7501-MC1",
+    "priority": "critical",
+    "feature": "Assign to learners",
+    "title": "Assigning a learner from the editor Present menu saves it and returns to the editor",
+    "purpose": "Guards assigning a learner from the editor Present menu saving it and returning to the editor.",
+    "expected": "The assignment persists after reopening and Done leaves you on the deck's editor",
+    "history": [
+      {
+        "pr": 7501,
+        "sha": "c5041c38b7939a17a015c7b7c067d8aa527ce299",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the account must be targeted in Unleash and a real participant may be emailed",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Assign to learners",
+      "title": "Assigning a learner from the editor Present menu saves it and returns to the editor",
+      "preconditions": "Staging presenter account that owns a saved deck \"SEPA32 deck\" with one slide, in a team with one unassigned test participant you control. In Unleash (development environment) the account is targeted by `AHA-49373-presentation-drawer`; the presenter `?unleashOverride` alone is not enough, the e-learning window checks the flag itself.",
+      "guards": "src/features/editor-assign-learners/ui/AssignLearnersEmbedHost.vue: the ready and close branches of onMessage()",
+      "risk_kind": "main-path",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the real cross-app iframe, the e-learning flag check and the saved assignment",
+      "steps": [
+        {
+          "action": "In the presenter editor of SEPA32 deck, click the arrow beside Present",
+          "data": null,
+          "expected": "the last row is Assign to learners with the line They do it in their own time., below a divider"
+        },
+        {
+          "action": "Click Assign to learners",
+          "data": null,
+          "expected": "a spinner shows, then a window titled Assign learners: SEPA32 deck"
+        },
+        {
+          "action": "In the Participants tab tick the test participant",
+          "data": "your test participant",
+          "expected": "the primary button reads Assign selected (1)"
+        },
+        {
+          "action": "Click Assign selected (1)",
+          "data": null,
+          "expected": "a notice starting Assignments saved. appears"
+        },
+        {
+          "action": "Click Done",
+          "data": null,
+          "expected": "the window closes and the editor of SEPA32 deck is shown"
+        },
+        {
+          "action": "Click the arrow beside Present, then Assign to learners",
+          "data": null,
+          "expected": "the test participant is ticked and disabled"
+        }
+      ],
+      "expected": "The assignment persists after reopening and Done leaves you on the deck's editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the account must be targeted in Unleash and a real participant may be emailed"
+    }
+  }
+}

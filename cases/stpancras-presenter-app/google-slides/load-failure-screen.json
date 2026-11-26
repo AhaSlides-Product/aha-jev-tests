@@ -1,0 +1,67 @@
+{
+  "name": "load-failure-screen",
+  "meta": {
+    "area": "google slides",
+    "short_name": "load failure screen",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7499,
+    "sha": "31b40cd26600cea4f420fe85bf799711142689c6",
+    "case_id": "MC-2",
+    "mark": "JEVT-7499-MC2",
+    "priority": "critical",
+    "feature": "Google Slides add-on load failure screen",
+    "title": "A failed presentation load shows Something went wrong, and Try again reloads the sidebar into the presentation",
+    "purpose": "Guards that the Google Slides add-on shows a recoverable error screen when the presentation fails to load.",
+    "expected": "Try again takes the user from the Something went wrong screen to the deck's presentation",
+    "history": [
+      {
+        "pr": 7499,
+        "sha": "31b40cd26600cea4f420fe85bf799711142689c6",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs the add-on running inside a real Google Slides sidebar",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Google Slides add-on load failure screen",
+      "title": "A failed presentation load shows Something went wrong, and Try again reloads the sidebar into the presentation",
+      "preconditions": "A Google account with the staging AhaSlides Google Slides add-on installed (the build served from public.ahaslide.com/test-google-slide), a staging AhaSlides presenter account (email and password) signed in inside the add-on sidebar, and a Google Slides deck with 2 slides open. Flag CUST-4167-google-slides-auth-recovery created in the staging Unleash environment and targeting set to on for 100% with sessionId stickiness and no userId constraint.",
+      "guards": "src/components-v2/integrations/googleSlide.vue: loadFailed branch of getAhaSlidesPresentationOrRecover and its Try again click handler",
+      "risk_kind": "state",
+      "flag": "CUST-4167-google-slides-auth-recovery",
+      "beyond_unit": "the unit spec stubs the button, so the real click and the google.script sidebar reload are untested",
+      "steps": [
+        {
+          "action": "In browser devtools, open Network request blocking and add a blocking pattern",
+          "data": "*api/google/presentations*",
+          "expected": null
+        },
+        {
+          "action": "Close the sidebar, then click Extensions > AhaSlides Add-on > Open Sidebar",
+          "data": null,
+          "expected": "the sidebar shows the heading Something went wrong and a Try again button, with the account still signed in"
+        },
+        {
+          "action": "In Network request blocking, untick the blocking pattern",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the sidebar, click Try again",
+          "data": null,
+          "expected": "the sidebar reloads and opens the presentation linked to the deck"
+        }
+      ],
+      "expected": "Try again takes the user from the Something went wrong screen to the deck's presentation",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the add-on running inside a real Google Slides sidebar"
+    }
+  }
+}

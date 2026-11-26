@@ -1,0 +1,79 @@
+{
+  "name": "close-settings-keeps-sheet",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the flag AHA-49373-presentation-drawer to treatment and opens My Files. The case creates nothing; its mark is JEVT-7496-MC1. Click the first presentation row in My Files so its sheet opens (a plain click on the row title, not the row menu). In the sheet's top bar click 'Settings', then click the close (X) button at the top right of the Settings dialog. Then check that the sheet is open again and the address contains 'deck='.",
+  "assert": "return /[?&]deck=/.test(location.href);",
+  "meta": {
+    "area": "editor settings",
+    "short_name": "close settings keeps sheet",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7496,
+    "sha": "9cd82668d06c11078cf06a47a5955b7826d16138",
+    "case_id": "MC-1",
+    "mark": "JEVT-7496-MC1",
+    "priority": "critical",
+    "feature": "Editor Settings from the workspace sheet",
+    "title": "Closing Settings opened from a presentation's workspace sheet reopens that sheet",
+    "purpose": "Guards against closing Settings opened from a deck's workspace sheet dropping the user out of that sheet.",
+    "expected": "After closing Settings, My Files shows 'SEPA-29 folder' with the 'SEPA-29 deck' sheet open, and the URL carries ?deck=<deck id>",
+    "history": [
+      {
+        "pr": 7496,
+        "sha": "9cd82668d06c11078cf06a47a5955b7826d16138",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor Settings from the workspace sheet",
+      "title": "Closing Settings opened from a deck's workspace sheet reopens that sheet in the same folder",
+      "preconditions": "A presenter account on staging that owns a folder \"SEPA-29 folder\" in My Files containing one presentation \"SEPA-29 deck\" with one Poll slide. In a fresh tab, open the staging presenter app at /apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:on (flag AHA-49373-presentation-drawer forced on for this tab; keep the same tab).",
+      "guards": "src/pages/presentation-editor/ui/side-right/right-nav/RightNav.v2.vue: onSettingsModalDismiss pushes workspaceSheetReturnRoute captured when ?settings=true&from=workspace opened the modal",
+      "risk_kind": "main-path",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the real modal close button firing dismiss, then the workspace embed reopening the sheet from ?deck= across the iframe; unit tests stub the modal and router",
+      "steps": [
+        {
+          "action": "In My Files, open the folder 'SEPA-29 folder'",
+          "data": null,
+          "expected": "the address bar path is /apps/addons/aha-workspace/folder/<folder id>"
+        },
+        {
+          "action": "Click the 'SEPA-29 deck' row",
+          "data": null,
+          "expected": "the presentation sheet for 'SEPA-29 deck' opens and its top bar has a Settings button"
+        },
+        {
+          "action": "In the sheet's top bar, click Settings",
+          "data": null,
+          "expected": "the editor for 'SEPA-29 deck' opens with the Settings dialog showing"
+        },
+        {
+          "action": "In the Settings dialog, click the close (X) button at the top right",
+          "data": null,
+          "expected": "the browser is back at /apps/addons/aha-workspace/folder/<folder id>?deck=<deck id> and the sheet for 'SEPA-29 deck' is open"
+        }
+      ],
+      "expected": "After closing Settings, My Files shows 'SEPA-29 folder' with the 'SEPA-29 deck' sheet open, and the URL carries ?deck=<deck id>",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run failed: with the drawer flag forced to treatment on the My Files start URL, clicking a row only ticked it and no workspace sheet opened, so Settings was never reached"
+  }
+}

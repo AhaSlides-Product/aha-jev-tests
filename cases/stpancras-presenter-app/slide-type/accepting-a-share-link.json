@@ -1,0 +1,61 @@
+{
+  "name": "accepting-a-share-link",
+  "meta": {
+    "area": "slide type",
+    "short_name": "accepting a share link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7414,
+    "sha": "742d7ca1f5af4f5fa43f9329117521e9a76cf241",
+    "case_id": "MC-1",
+    "mark": "JEVT-7414-MC1",
+    "priority": "critical",
+    "feature": "Slide type share link (accept)",
+    "title": "Accepting a share link makes the new slide type appear in the editor picker straight away",
+    "purpose": "Guards that a newly accepted shared slide type shows in the editor picker at once instead of after a minute or a reload.",
+    "expected": "The accepted slide type is in the picker without waiting a minute or reloading, and the new presentation has it on slide 1.",
+    "history": [
+      {
+        "pr": 7414,
+        "sha": "742d7ca1f5af4f5fa43f9329117521e9a76cf241",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type share link (accept)",
+      "title": "Accepting a share link makes the new slide type appear in the editor picker straight away",
+      "preconditions": "Two Pro presenter accounts on the staging sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7414/ opened with ?unleashOverride=AHA-47349-presenter-can-create-new-slide-type:treatment. Account A owns a published developer slide type (Slide Lab, Developer page) with a share link. Account B has never accepted it.",
+      "guards": "src/components-v2/developer/SlideTypeSharePage.vue: after a successful accept, dispatch fetchMarketplaceSlideTypes then refreshDeveloperSlideTypes",
+      "risk_kind": "logic",
+      "flag": "AHA-47349-presenter-can-create-new-slide-type",
+      "beyond_unit": "Unit tests only assert the dispatches; only a real browser shows the cache-busted manifest request and the type in the picker.",
+      "steps": [
+        {
+          "action": "As account B, open A's share link /slide-types/accept?code=<code> while signed in",
+          "data": "share code from account A",
+          "expected": "Loading screen, then a new presentation opens"
+        },
+        {
+          "action": "In the editor, open the Add slide picker and find the Developer section",
+          "data": null,
+          "expected": "The shared slide type is listed, name prefixed 'Dev: '"
+        },
+        {
+          "action": "In the browser network tab filter 'user-manifests/public'",
+          "data": null,
+          "expected": "A request with a '_=' cache-busting parameter was made after the accept"
+        }
+      ],
+      "expected": "The accepted slide type is in the picker without waiting a minute or reloading, and the new presentation has it on slide 1.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two accounts and a developer slide type share code minted by the first; the shared QA account cannot mint one"
+  }
+}

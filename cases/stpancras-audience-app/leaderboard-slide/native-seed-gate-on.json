@@ -1,0 +1,76 @@
+{
+  "name": "native-seed-gate-on",
+  "meta": {
+    "area": "leaderboard slide",
+    "short_name": "native seed gate on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1322,
+    "sha": "715bd8fea2d1567aae20795bbe6883285de09b95",
+    "case_id": "MC-1",
+    "mark": "JEVT-1322-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard slide (live native quiz decks)",
+    "title": "With the native seed read gate on, a participant's phone Leaderboard slide on a live native quiz deck shows their quiz points from the scoreboard",
+    "purpose": "Guards that a live native quiz deck's phone Leaderboard shows each participant's quiz points when the native seed gate is on.",
+    "expected": "On both the presenter screen and Alice's phone the Leaderboard lists Alice 1st with the points she earned on \"2+2?\" (greater than 0) and Bob 2nd with 0 points; the phone board is not empty",
+    "history": [
+      {
+        "pr": 1322,
+        "sha": "715bd8fea2d1567aae20795bbe6883285de09b95",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a new Unleash flag created and enabled for the account plus presenter #7436 deployed; the audience app has no URL override, so an agent cannot reach the gate-on arm on its own",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard slide (live native quiz decks)",
+      "title": "With the native seed read gate on, a participant's phone Leaderboard slide on a live native quiz deck shows their quiz points from the scoreboard",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com). Presenter PR stpancras-presenter-app#7436 is deployed to staging (the two apps must ship together). In Unleash development, create AHA-49277-native-seed-read-gate and enable it for the presenter account, and enable livestats-quiz-submission-v2 for the same account; the audience app has no URL override for either flag. In the editor create a NEW presentation (created after the new-leaderboard turn-on date) with a Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct) then a Leaderboard slide. Self-paced is OFF in the presentation settings. Two audience browsers join at audience.staging.ahaslide.com with the access code, names \"Alice\" and \"Bob\".",
+      "guards": "src/store/modules/leaderboard.module.js: canUseNewLeaderboard returns true for a live native-only deck when livestats-quiz-submission-v2 and AHA-49277-native-seed-read-gate are on",
+      "risk_kind": "data",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "the real scoreboard snapshot the deployed presenter #7436 publishes reaching the phone over ahasync; the unit test only checks the getter's boolean, not that the board it switches to is populated",
+      "steps": [
+        {
+          "action": "Presenter: click Present on the \"2+2?\" slide",
+          "data": null,
+          "expected": "Alice and Bob see the question"
+        },
+        {
+          "action": "Presenter: start the quiz",
+          "data": null,
+          "expected": "options 3 and 4 appear on both phones"
+        },
+        {
+          "action": "Alice: tap 4 and submit",
+          "data": "option 4",
+          "expected": "Alice sees her answer recorded as correct"
+        },
+        {
+          "action": "Bob: tap 3 and submit",
+          "data": "option 3",
+          "expected": "Bob sees his answer recorded as wrong"
+        },
+        {
+          "action": "Presenter: press Next to the Leaderboard slide",
+          "data": null,
+          "expected": "the presenter board lists Alice above Bob"
+        },
+        {
+          "action": "Alice's phone: read the leaderboard",
+          "data": null,
+          "expected": "Alice is listed 1st with points greater than 0, Bob below her with 0 points"
+        }
+      ],
+      "expected": "On both the presenter screen and Alice's phone the Leaderboard lists Alice 1st with the points she earned on \"2+2?\" (greater than 0) and Bob 2nd with 0 points; the phone board is not empty",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a new Unleash flag created and enabled for the account plus presenter #7436 deployed; the audience app has no URL override, so an agent cannot reach the gate-on arm on its own"
+    }
+  }
+}

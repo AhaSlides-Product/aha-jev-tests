@@ -1,0 +1,93 @@
+{
+  "name": "play-again-expired-token",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account in the AHA-49277-replayable-self-paced segment (staff) on staging with a new replayable self-paced presentation (one Quiz slide) and a finished first attempt. The audience opens audience.staging.ahaslide.com/sandbox/audience/pr-1334/ with the access code and the flag override ?unleashOverride=AHA-49277-live-participant-token:enabled appended to the URL. Start every presentation title you create with 'JEVT-1334-MC1'. Steps: 1. On the audience phone view, answer the Quiz slide and reach the end screen. 2. In browser devtools open Application, then Local Storage, and find the entry whose key contains the presentation id. 3. Edit the entry so refreshAt and expiresAt are both 1 (refreshAt=1, expiresAt=1). 4. Open devtools Network and type self-paced-attempts in the filter (self-paced-attempts). 5. Click Play again. Then check that POST /api/presentation/:id/self-paced-attempts returns 200, not 401 participant_token_invalid, and the first slide of the new attempt shows.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "play again expired token",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1334,
+    "sha": "dfc7aae50a9c778345c386b3257ace63ffeb29f0",
+    "case_id": "MC-1",
+    "mark": "JEVT-1334-MC1",
+    "priority": "critical",
+    "feature": "Self-paced replay attempt start",
+    "title": "Play again after the stored participant token has expired starts a new attempt instead of a 401",
+    "purpose": "Guards that Play again after the stored participant token expired starts a new attempt instead of a 401.",
+    "expected": "POST /api/presentation/:id/self-paced-attempts returns 200, not 401 participant_token_invalid, and the first slide of the new attempt shows",
+    "history": [
+      {
+        "pr": 1334,
+        "sha": "dfc7aae50a9c778345c386b3257ace63ffeb29f0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced replay attempt start",
+      "title": "Play again after the stored participant token has expired starts a new attempt instead of a 401",
+      "preconditions": "A presenter account in the AHA-49277-replayable-self-paced segment (staff) on staging with a new replayable self-paced presentation (one Quiz slide) and a finished first attempt. The audience opens audience.staging.ahaslide.com/sandbox/audience/pr-1334/ with the access code and the flag override ?unleashOverride=AHA-49277-live-participant-token:enabled appended to the URL.",
+      "guards": "src/api/live-participant-token.js: ensureParticipantTokenFor refreshes a token past refreshAt and re-claims the participant when past expiresAt",
+      "risk_kind": "state",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "the real attempt-start request with a real stored token through the browser and general-api",
+      "steps": [
+        {
+          "action": "On the audience phone view, answer the Quiz slide and reach the end screen",
+          "data": null,
+          "expected": "the end screen shows a Play again button"
+        },
+        {
+          "action": "In browser devtools open Application, then Local Storage, and find the entry whose key contains the presentation id",
+          "data": null,
+          "expected": "the entry holds refreshAt and expiresAt values"
+        },
+        {
+          "action": "Edit the entry so refreshAt and expiresAt are both 1",
+          "data": "refreshAt=1, expiresAt=1",
+          "expected": null
+        },
+        {
+          "action": "Open devtools Network and type self-paced-attempts in the filter",
+          "data": "self-paced-attempts",
+          "expected": null
+        },
+        {
+          "action": "Click Play again",
+          "data": null,
+          "expected": "a POST to /api/presentation/:id/self-paced-attempts returns 200 and the first slide of the new attempt shows"
+        }
+      ],
+      "expected": "POST /api/presentation/:id/self-paced-attempts returns 200, not 401 participant_token_invalid, and the first slide of the new attempt shows",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs browser devtools to edit Local Storage and read the Network panel, which the driver cannot do; the flag is also staff-segment only"
+  }
+}

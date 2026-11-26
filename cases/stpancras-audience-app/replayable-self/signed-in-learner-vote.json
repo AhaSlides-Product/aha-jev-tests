@@ -1,0 +1,88 @@
+{
+  "name": "signed-in-learner-vote",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. A presenter account with an @ahaslides.com email (both flags are on through their Unleash targeting, the staff segment on the deck creator's email; AHA-49277-replayable-self-paced and AHA-49277-live-participant-token need no URL override). Create a NEW presentation with one Poll slide \"Favourite colour\" (options Red, Blue); in the editor open the presentation settings, tab Who takes the lead, select Audience (self-paced), then copy the audience link from Share. A second AhaSlides account (the learner). A fresh browser profile that is signed out of AhaSlides. Start every presentation title you create with 'JEVT-1332-MC1'. Steps: 1. In the signed-out browser, open the audience link, enter the name in the join form if shown and submit (name: Learner). 2. In another tab of the same browser, sign in at https://presenter.dev.ahaslide.com with the learner account (learner account). 3. Open devtools Network, filter participant-tokens and self-paced, then reload the audience tab. 4. Select Red and submit the vote (Red). Then check that after sign-in and reload the Poll slide loads without the text Something went wrong, please try again, and the Red vote is accepted.",
+  "meta": {
+    "area": "replayable self",
+    "short_name": "signed in learner vote",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1332,
+    "sha": "6bf1ad95ba50045be8b6e2fd2f3945b68e65515f",
+    "case_id": "MC-1",
+    "mark": "JEVT-1332-MC1",
+    "priority": "critical",
+    "feature": "Replayable self-paced attempt start",
+    "title": "A learner who signs in after joining anonymously reloads the self-paced deck and it opens instead of Something went wrong",
+    "purpose": "Guards that a learner who signs in after joining can reload a self-paced deck and still vote.",
+    "expected": "After sign-in and reload the Poll slide loads without the text Something went wrong, please try again, and the Red vote is accepted",
+    "history": [
+      {
+        "pr": 1332,
+        "sha": "6bf1ad95ba50045be8b6e2fd2f3945b68e65515f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Replayable self-paced attempt start",
+      "title": "A learner who signs in after joining anonymously reloads the self-paced deck and it opens instead of Something went wrong",
+      "preconditions": "Staging. A presenter account with an @ahaslides.com email (both flags are on through their Unleash targeting, the staff segment on the deck creator's email; AHA-49277-replayable-self-paced and AHA-49277-live-participant-token need no URL override). Create a NEW presentation with one Poll slide \"Favourite colour\" (options Red, Blue); in the editor open the presentation settings, tab Who takes the lead, select Audience (self-paced), then copy the audience link from Share. A second AhaSlides account (the learner). A fresh browser profile that is signed out of AhaSlides.",
+      "guards": "src/api/live-participant-token.js: ensureParticipantTokenFor claims a token for the new participant when the owner check refused the stored one",
+      "risk_kind": "state",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "the real general-api participant-token claim and the browser cookie link; the unit test mocks both replies",
+      "steps": [
+        {
+          "action": "In the signed-out browser, open the audience link, enter the name in the join form if shown and submit",
+          "data": "name: Learner",
+          "expected": "the Poll slide Favourite colour with Red and Blue is shown"
+        },
+        {
+          "action": "In another tab of the same browser, sign in at https://presenter.dev.ahaslide.com with the learner account",
+          "data": "learner account",
+          "expected": null
+        },
+        {
+          "action": "Open devtools Network, filter participant-tokens and self-paced, then reload the audience tab",
+          "data": null,
+          "expected": "a POST to participant-tokens carrying legacyParticipantId returns 2xx, and the self-paced attempt start request carries the X-Aha-Participant-Token header and returns 2xx, not 401"
+        },
+        {
+          "action": "Select Red and submit the vote",
+          "data": "Red",
+          "expected": "the vote is accepted by a 2xx request and the slide shows it as submitted"
+        }
+      ],
+      "expected": "After sign-in and reload the Poll slide loads without the text Something went wrong, please try again, and the Red vote is accepted",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second AhaSlides learner account to sign in on the audience browser; the run holds one login only."
+  }
+}

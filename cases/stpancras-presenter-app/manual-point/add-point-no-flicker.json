@@ -1,0 +1,112 @@
+{
+  "name": "add-point-no-flicker",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-42758-new-leaderboard:on,livestats-quiz-submission-v2:on,AHA-49277-native-seed-read-gate:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-42758-new-leaderboard:on,livestats-quiz-submission-v2:on,AHA-49277-native-seed-read-gate:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7448-MC1 point' then Enter, and give its first slide the type 'Pick Answer' without changing its question or options. Click 'New slide' once and in the slide-type picker choose 'Leaderboard'. Click the first slide in the left slide list, then click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab start the quiz if a 'Start' button shows. In the audience tab tap the first answer option and click 'Submit'. In the presenter tab press Next until the Leaderboard slide shows, closing any winner popup. On the Leaderboard slide click 'Add point', choose 'Jev tester', type 50 and confirm. Wait 6 seconds. Then check that the presenter leaderboard shows 'Jev tester' with a total of 50 p or more and not 0 p.",
+  "meta": {
+    "area": "manual point",
+    "short_name": "add point no flicker",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7448,
+    "sha": "1fb0d055f69b9702bad394ac1e3f64905284de6a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7448-MC1",
+    "priority": "critical",
+    "feature": "Manual point on the live leaderboard",
+    "title": "Adding a manual point on a native live deck counts Alice's total up from her old total at once, without dropping to 0",
+    "purpose": "Guards that a manual point on the live leaderboard raises the total once, never drops it to 0, and reaches the audience phone.",
+    "expected": "After adding 50 to Alice, the presenter total counts on from N p to N+50 p once, never shows 0 p, and her phone shows N+50 p.",
+    "history": [
+      {
+        "pr": 7448,
+        "sha": "1fb0d055f69b9702bad394ac1e3f64905284de6a",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7436,
+        "sha": "1ed4cb22d2c93afe9ec088c4125283722d6f7962",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Manual point on the live leaderboard",
+      "title": "Adding a manual point on a native live deck counts Alice's total up from her old total at once, without dropping to 0",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Quiz (Pick answer) slide \"2+2?\" with options 3 and 4 (4 correct) followed by a Leaderboard slide, native slides only, and leave Audience pacing off (live). Open the presenter editor URL with ?unleashOverride=AHA-42758-new-leaderboard:on&unleashOverride=livestats-quiz-submission-v2:on&unleashOverride=AHA-49277-native-seed-read-gate:on appended. One audience browser joins at audience.staging.ahaslide.com with the presentation's access code and the same override query, name \"Alice\". Presenter and audience must be on builds that include this PR (sandbox pr-7448).",
+      "guards": "src/components/presentations/CountPointLeaderboard.vue: new totalPoint watcher counts on from the value on screen to the new total",
+      "risk_kind": "state",
+      "flag": "AHA-42758-new-leaderboard",
+      "beyond_unit": "Unit specs use fake timers and a mounted row; only a real presenter with ahasync shows the total on screen across the re-post, and the phone matching it.",
+      "steps": [
+        {
+          "action": "On the presenter editor (with the override query), click Present",
+          "data": null,
+          "expected": "The presenter shows the join screen with the access code"
+        },
+        {
+          "action": "On the audience browser(s), open audience.staging.ahaslide.com with the access code and the override query, enter the names and click Join",
+          "data": "Alice (and Bob)",
+          "expected": "Each name appears in the presenter's participant list"
+        },
+        {
+          "action": "On the presenter, click Start on the Quiz slide",
+          "data": null,
+          "expected": "The audience screens show the options 3 and 4"
+        },
+        {
+          "action": "On Alice's browser tap option 4 and click Submit",
+          "data": "4",
+          "expected": "Alice's screen shows the answer as submitted"
+        },
+        {
+          "action": "On the presenter, press Next until the Leaderboard slide is shown, then dismiss the winner popup if it shows",
+          "data": null,
+          "expected": "The presenter Leaderboard lists Alice with her quiz score, recorded as N p"
+        },
+        {
+          "action": "On the presenter Leaderboard slide, click Add point, choose Alice, enter 50 and confirm",
+          "data": "50",
+          "expected": "Alice's gain badge shows +50 and her total starts counting up from N p within about 1 s, never falling back to 0 p"
+        },
+        {
+          "action": "Keep watching Alice's row for 6 seconds after confirming",
+          "data": null,
+          "expected": "Her total ends on N+50 p with no second count-up from 0 p when the board re-posts"
+        },
+        {
+          "action": "On Alice's browser look at the Leaderboard screen",
+          "data": null,
+          "expected": "Alice's phone shows N+50 p within a few seconds of the presenter"
+        }
+      ],
+      "expected": "After adding 50 to Alice, the presenter total counts on from N p to N+50 p once, never shows 0 p, and her phone shows N+50 p.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Two runs stalled before the check: the Leaderboard slide pick audited no and the Portuguese audience join page stayed on its form; the flow needs about 22 actions across two browsers."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "owner-member-banner",
+  "meta": {
+    "area": "team renewal",
+    "short_name": "owner member banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7498,
+    "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+    "case_id": "MC-1",
+    "mark": "JEVT-7498-MC1",
+    "priority": "critical",
+    "feature": "Team renewal banner",
+    "title": "Owner and member of one team near renewal both see the team renewal banner and not the old expiry banner",
+    "purpose": "Guards team owner and member both seeing the team renewal banner and not the old expiry banner.",
+    "expected": "both accounts see the team renewal banner with the same plan end date and neither sees the old expiry banner",
+    "history": [
+      {
+        "pr": 7498,
+        "sha": "f22a8a333d89f6cefece127ec0f4a21392b4e072",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a team seeded with a near, non-auto-renewing plan end date, which the app cannot create",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team renewal banner",
+      "title": "Owner and member of one team near renewal both see the team renewal banner and not the old expiry banner",
+      "preconditions": "A paid team on staging that does not auto-renew, with a plan end date 10 days from today, an owner and one member whose emails are not @ahaslides.com, fewer than 200000 licences, and an account id outside the 10% holdout (GET /api/team-renewal/status returns holdout false). Sign in at presenter.staging.ahaslide.com. Unleash targeting used: release-LAEX-57-team-renewal-reminders=on at 100% in the development environment that staging reads (a browser unleashOverride has no effect, general-api judges the flag).",
+      "guards": "src/components/UI/WarningParticipantLimit.vue: teamAccountId mounts TeamRenewalBanner and an eligible answer hides the legacy banner",
+      "risk_kind": "state",
+      "flag": "release-LAEX-57-team-renewal-reminders",
+      "beyond_unit": "the real general-api status answer for two real accounts of one team; unit tests mock the API",
+      "steps": [
+        {
+          "action": "Sign in to presenter.staging.ahaslide.com as the team owner and open browser DevTools Network, filtered on team-renewal",
+          "data": "team-renewal",
+          "expected": null
+        },
+        {
+          "action": "Reload the Home page",
+          "data": null,
+          "expected": "GET /api/team-renewal/status returns 200 with eligible true, and an element with data-testid team-renewal-banner shows Your team's plan ends on followed by the plan end date"
+        },
+        {
+          "action": "Look for the old expiry banner above the Home content",
+          "data": null,
+          "expected": "no element with data-testid billing-plan-expiry-review-button is on the page"
+        },
+        {
+          "action": "Sign out, sign in as the team member and open the Home page",
+          "data": null,
+          "expected": "the team renewal banner shows the same plan end date with the text Only your admin can renew it, and there is no billing-plan-expiry-review-button"
+        }
+      ],
+      "expected": "both accounts see the team renewal banner with the same plan end date and neither sees the old expiry banner",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a team seeded with a near, non-auto-renewing plan end date, which the app cannot create"
+    }
+  }
+}

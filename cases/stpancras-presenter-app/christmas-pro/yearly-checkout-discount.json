@@ -1,0 +1,73 @@
+{
+  "name": "yearly-checkout-discount",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free individual account, signed up more than 14 days ago, never paid, no team, outside the Christmas holdout; dev or sandbox build. Home opened with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10 and the banner CTA clicked so the Christmas pop-up is open. The promo campaign row christmas_2026_pro_20 and its 20% Stripe coupon exist on this environment. No flag. Start every presentation title you create with 'JEVT-7341-MC2'. Steps: 1. In the open Christmas pop-up, click the Yearly Pro plan button. 2. Read the page URL. 3. Wait for the redirect. Then check that stripe Checkout shows the Pro Yearly first-year total as $153.12 with a 20% discount line.",
+  "meta": {
+    "area": "christmas pro",
+    "short_name": "yearly checkout discount",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7341,
+    "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+    "case_id": "MC-2",
+    "mark": "JEVT-7341-MC2",
+    "priority": "critical",
+    "feature": "Christmas Pro pop-up and checkout hand-off",
+    "title": "Yearly checkout carries the Christmas promo and takes the discount",
+    "purpose": "Guards that the Christmas pop-up hands the yearly Pro choice to Stripe Checkout with the 20% discount applied.",
+    "expected": "Stripe Checkout shows the Pro Yearly first-year total as $153.12 with a 20% discount line.",
+    "history": [
+      {
+        "pr": 7341,
+        "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Christmas Pro pop-up and checkout hand-off",
+      "title": "Yearly checkout carries the Christmas promo and takes the discount",
+      "preconditions": "Free individual account, signed up more than 14 days ago, never paid, no team, outside the Christmas holdout; dev or sandbox build. Home opened with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10 and the banner CTA clicked so the Christmas pop-up is open. The promo campaign row christmas_2026_pro_20 and its 20% Stripe coupon exist on this environment. No flag.",
+      "guards": "src/pages/billing/ui/BuyPassCheckout.vue: startChristmasCheckout fetches the campaign code and creates the session with promoCampaign",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "The real campaign-code fetch, the session created by general-api and the discount Stripe Checkout actually shows",
+      "steps": [
+        {
+          "action": "In the open Christmas pop-up, click the Yearly Pro plan button",
+          "data": null,
+          "expected": "The browser opens /apps/upgrade/pass/ followed by the yearly lookup key"
+        },
+        {
+          "action": "Read the page URL",
+          "data": null,
+          "expected": "The URL carries promo=christmas_2026_pro_20"
+        },
+        {
+          "action": "Wait for the redirect",
+          "data": null,
+          "expected": "Stripe Checkout opens"
+        }
+      ],
+      "expected": "Stripe Checkout shows the Pro Yearly first-year total as $153.12 with a 20% discount line.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account to open the Christmas pop-up and a Stripe checkout page; the only working staging login is Pro yearly."
+  }
+}

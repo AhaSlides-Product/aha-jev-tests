@@ -1,0 +1,79 @@
+{
+  "name": "invite-mixed-emails",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same account, certificate and URL parameters as case 1: a Pro presenter account on staging that owns a certificate in My Files, a second registered account qa.ahaslides+2@gmail.com, and My Files opened with ?unleashOverride=AHA-49775-certificate-redesign:treatment&sandbox:workspace=pr-399. Open the dialog from the certificate row Share > Add collaborators. Start every presentation title you create with 'JEVT-7491-MC2'. Steps: 1. In the email input type both addresses (qa.ahaslides+2@gmail.com and no.account.zz91@example.com). 2. Choose Editor in the role dropdown and click the invite button (Editor). 3. Read the email input. 4. Read the People with access section. Then check that the registered account is granted and listed under Editors, and the unregistered address stays in the input with an inline reason.",
+  "meta": {
+    "area": "certificate add",
+    "short_name": "invite mixed emails",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7491,
+    "sha": "5f6bbdae5bde118cfb14e236d5bf7827a5fa6738",
+    "case_id": "MC-2",
+    "mark": "JEVT-7491-MC2",
+    "priority": "critical",
+    "feature": "Certificate Add collaborators dialog",
+    "title": "Inviting a registered and an unregistered email together keeps only the unregistered one in the input with a reason",
+    "purpose": "Guards against a mixed registered and unregistered invite granting nothing or hiding the reason for the rejected address.",
+    "expected": "The registered account is granted and listed under Editors, and the unregistered address stays in the input with an inline reason",
+    "history": [
+      {
+        "pr": 7491,
+        "sha": "5f6bbdae5bde118cfb14e236d5bf7827a5fa6738",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Certificate Add collaborators dialog",
+      "title": "Inviting a registered and an unregistered email together keeps only the unregistered one in the input with a reason",
+      "preconditions": "Same account, certificate and URL parameters as case 1: a Pro presenter account on staging that owns a certificate in My Files, a second registered account qa.ahaslides+2@gmail.com, and My Files opened with ?unleashOverride=AHA-49775-certificate-redesign:treatment&sandbox:workspace=pr-399. Open the dialog from the certificate row Share > Add collaborators.",
+      "guards": "src/features/certificate-collaborators/model/certificateCollaborators.js: invite result merge that keeps only unsent emails in the input",
+      "risk_kind": "data",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real certificate service rejecting an email with no AhaSlides account",
+      "steps": [
+        {
+          "action": "In the email input type both addresses",
+          "data": "qa.ahaslides+2@gmail.com and no.account.zz91@example.com",
+          "expected": "two chips appear"
+        },
+        {
+          "action": "Choose Editor in the role dropdown and click the invite button",
+          "data": "Editor",
+          "expected": "the request completes"
+        },
+        {
+          "action": "Read the email input",
+          "data": null,
+          "expected": "only no.account.zz91@example.com remains, with an inline reason beneath it"
+        },
+        {
+          "action": "Read the People with access section",
+          "data": null,
+          "expected": "qa.ahaslides+2@gmail.com is listed under Editors"
+        }
+      ],
+      "expected": "The registered account is granted and listed under Editors, and the unregistered address stays in the input with an inline reason",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a certificate already in My Files and a second registered account to invite (sends a real invite email); the pr-399 sandbox workspace the analysis used no longer exists"
+  }
+}
