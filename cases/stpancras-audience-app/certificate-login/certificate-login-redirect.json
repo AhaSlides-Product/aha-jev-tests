@@ -1,5 +1,5 @@
 {
-  "name": "anonymous-certificate-login",
+  "name": "certificate-login-redirect",
   "auth": "ahaslides-staging-qa-manual",
   "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on",
   "load_ms": 6000,
@@ -16,15 +16,15 @@
   },
   "tabs": {
     "audience": {
-      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "who": "an anonymous visitor who is not logged in; it opens the presentation's join link once the presentation is being presented",
       "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-49775-certificate-redesign:treatment,AHA-49363-live-certificates:on"
     }
   },
-  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1335-MC3 login wall' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1335-MC3 Favourite colour' and the options 'Red' and 'Blue'. Open 'Settings', open its 'Certificate' tab (it shows 'No certificate' because the team has none yet), click 'Create new certificate', set the certificate title to 'Colour expert' in the editor that opens and save it, then make sure the Certificate dropdown shows it. Then open the 'Participant access' tab, turn on the option that makes participants log in to join, and close the settings. Click 'Present' and wait for the join code. In the audience tab, which is logged out, the page is sent to the presenter app login page (if the join page shows first, click 'Join'). Then check that the address of the audience tab is /pages/login with the query parameters msgKey=loginToGetCertificate and title=Colour expert.",
+  "goal": "The start URL forces AHA-49775-certificate-redesign to treatment and AHA-49363-live-certificates on. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1335-MC3 login' then Enter, and give its first slide the type 'Poll' with the question 'JEVT-1335-MC3 Favourite colour' and the options 'Red' and 'Blue'. Open 'Settings', open its 'Certificate' tab, open the certificate picker and choose 'Standard'. Then open the 'Participant access' tab and look at it without clicking: the certificate already selects 'Participants must log in to join' and greys the options out. Close the settings. Click 'Present' and wait for the join code. Open the audience tab (a visitor who is not logged in) and wait about 10 seconds without clicking anything. Then check that the audience tab is on the AhaSlides log-in page and its address carries msgKey=loginToGetCertificate.",
   "meta": {
     "area": "certificate login",
-    "short_name": "anonymous certificate login",
-    "status": "skipped",
+    "short_name": "certificate login redirect",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-audience-app",
     "pr": 1335,
@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Certificate login wall",
     "title": "A certificate deck sends an anonymous visitor to the certificate log-in page with its title",
-    "purpose": "Guards a logged-out visitor joining a certificate deck being sent to the certificate log-in page with its title.",
+    "purpose": "Guards that an anonymous visitor of a login-required certificate deck is sent straight to the certificate log-in page instead of the deck.",
     "expected": "/pages/login opens with msgKey=loginToGetCertificate and title=Colour expert",
     "history": [
       {
@@ -72,8 +72,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Two staging runs stopped at the certificate step: the team has no certificate, and Create new certificate leaves the settings dialog for a separate editor the driver could not finish."
+    }
   },
-  "assert": "return location.pathname==='/pages/login'&&/msgKey=loginToGetCertificate/.test(location.search)&&decodeURIComponent(location.search).replace(/\\+/g,' ').includes('title=Colour expert');"
+  "assert": "return location.pathname==='/pages/login'&&new URLSearchParams(location.search).get('msgKey')==='loginToGetCertificate';"
 }

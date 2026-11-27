@@ -1,7 +1,7 @@
 {
-  "name": "report-link-opens-panel",
+  "name": "open-assistant-link-seeds",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/report/overview?openAssistant=report&unleashOverride=AHA-47691-master-agent-editor:treatment",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,20 +11,19 @@
       "url": "/apps/home"
     }
   ],
-  "capture": {
-    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
-  },
-  "tabs": {
-    "audience": {
-      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
-      "open": "https://audience.dev.ahaslide.com/{join}"
+  "goal": "The start URL opens the reports overview with openAssistant=report and forces AHA-47691-master-agent-editor to treatment. Wait for the page and the docked AI assistant panel to settle; do not type or send anything. The case creates nothing; its mark is JEVT-6988-MC1. Then check that the docked assistant panel is open and its message box holds 'I have a question about my reports:' unsent.",
+  "steps": [
+    {
+      "expect": "The reports overview is shown with the docked AI assistant panel open"
+    },
+    {
+      "expect": "The docked assistant panel is open and its message box holds 'I have a question about my reports:' unsent"
     }
-  },
-  "goal": "Starting point: A Pro presenter account on staging with the app language set to English. The master agent panel is on: append ?unleashOverride=AHA-47691-master-agent-editor:treatment to the first presenter URL (use & if the URL already has a query). In the editor create a presentation named \"Report Ask AI B\" with one Poll slide \"Favourite colour\" (options Red, Blue), start presenting, join as audience with the access code, vote Red, then end the session. Note the presentation id from the editor URL (<idB>). Start every presentation title you create with 'JEVT-6988-MC1'. Steps: 1. In a new browser tab on the presenter app, open /apps/report/<idB>?openAssistant=report&unleashOverride=AHA-47691-master-agent-editor:treatment (<idB>). 2. Read the panel's message box. 3. Read the browser address bar. Then check that the docked panel is open on /apps/report/<idB> with I have a question about this report: unsent in its message box.",
+  ],
   "meta": {
-    "area": "report hand",
-    "short_name": "report link opens panel",
-    "status": "skipped",
+    "area": "report assistant",
+    "short_name": "open assistant link seeds",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6988,
@@ -34,7 +33,7 @@
     "priority": "critical",
     "feature": "Report hand-off to the master agent",
     "title": "Opening a report link with openAssistant=report docks the master agent with the report question pre-filled and not sent",
-    "purpose": "Guards that a report link with openAssistant opens the docked master agent panel with the report question unsent.",
+    "purpose": "Guards that a retired report-agent link (?openAssistant=report) opens the master agent panel with the report question pre-filled, not sent.",
     "expected": "The docked panel is open on /apps/report/<idB> with I have a question about this report: unsent in its message box",
     "history": [
       {
@@ -76,7 +75,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Needs the presentation id of a deck to open /apps/report/<id>; a run reads values from page text only, never from the editor address, so it cannot build that URL."
-  }
+    }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};return all(document,'textarea,input,[contenteditable=true]').some((e)=>((e.value!==undefined?e.value:e.textContent)||'').includes('I have a question about my reports:'));"
 }

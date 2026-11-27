@@ -1,8 +1,8 @@
 {
-  "name": "close-settings-keeps-sheet",
+  "name": "close-returns-to-sheet",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:treatment",
-  "load_ms": 6000,
+  "url": "https://presenter.dev.ahaslide.com/apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:on",
+  "load_ms": 8000,
   "settle_ms": 800,
   "dismiss": [
     "Got it",
@@ -11,12 +11,35 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "The start URL forces the flag AHA-49373-presentation-drawer to treatment and opens My Files. The case creates nothing; its mark is JEVT-7496-MC1. Click the first presentation row in My Files so its sheet opens (a plain click on the row title, not the row menu). In the sheet's top bar click 'Settings', then click the close (X) button at the top right of the Settings dialog. Then check that the sheet is open again and the address contains 'deck='.",
-  "assert": "return /[?&]deck=/.test(location.href);",
+  "goal": "The start URL forces AHA-49373-presentation-drawer on and opens My Files. Wait for the list of files to load. Switch My Files to the grid view with the four-squares icon left of 'Type: All'. Click the thumbnail of the first presentation card (not a folder, not a certificate), away from its checkbox and menu; any presentation will do, since the case changes nothing in it: a sheet for that presentation opens over My Files with a 'Settings' button in its top bar. Click 'Settings' in the sheet's top bar: the editor of that presentation opens with the Settings dialog showing. Change nothing; click the close (X) button at the top right of the Settings dialog. The case creates nothing; its mark is JEVT-7496-MC1. Then check that the page is back on My Files (the address starts with /apps/addons/aha-workspace and carries deck=) with the sheet of the same presentation open.",
+  "steps": [
+    {
+      "expect": "The list of files in My Files has loaded"
+    },
+    {
+      "do": "Click the four-squares grid view icon left of 'Type: All'",
+      "expect": "My Files shows the files as cards in a grid view"
+    },
+    {
+      "do": "Click the thumbnail of the first presentation card (not a folder), away from its checkbox and menu",
+      "expect": "A sheet for that presentation opens over My Files with a 'Settings' button in its top bar"
+    },
+    {
+      "do": "Click 'Settings' in the sheet's top bar",
+      "expect": "The editor of that presentation opens with the Settings dialog showing"
+    },
+    {
+      "do": "Click the close (X) button at the top right of the Settings dialog",
+      "expect": "The Settings dialog closes"
+    },
+    {
+      "expect": "The page is back on My Files (the address starts with /apps/addons/aha-workspace and carries deck=) with the sheet of the same presentation open"
+    }
+  ],
   "meta": {
     "area": "editor settings",
-    "short_name": "close settings keeps sheet",
-    "status": "skipped",
+    "short_name": "close returns to sheet",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7496,
@@ -25,8 +48,8 @@
     "mark": "JEVT-7496-MC1",
     "priority": "critical",
     "feature": "Editor Settings from the workspace sheet",
-    "title": "Closing Settings opened from a presentation's workspace sheet reopens that sheet",
-    "purpose": "Guards against closing Settings opened from a deck's workspace sheet dropping the user out of that sheet.",
+    "title": "Closing Settings opened from a deck's workspace sheet reopens that sheet in the same folder",
+    "purpose": "Guards that closing Settings opened from a presentation's My Files sheet brings the user back to that sheet instead of leaving them in the editor.",
     "expected": "After closing Settings, My Files shows 'SEPA-29 folder' with the 'SEPA-29 deck' sheet open, and the URL carries ?deck=<deck id>",
     "history": [
       {
@@ -73,7 +96,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Run failed: with the drawer flag forced to treatment on the My Files start URL, clicking a row only ticked it and no workspace sheet opened, so Settings was never reached"
-  }
+    }
+  },
+  "assert": "return location.pathname.indexOf('/apps/addons/aha-workspace')===0&&/^\\d+$/.test(new URLSearchParams(location.search).get('deck')||'');"
 }

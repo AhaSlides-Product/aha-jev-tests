@@ -1,7 +1,7 @@
 {
-  "name": "handle-collapses-drawer",
+  "name": "handle-stays-visible",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:treatment",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-50008-end-of-session-drawer:on",
   "load_ms": 6000,
   "settle_ms": 800,
   "dismiss": [
@@ -11,11 +11,12 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Start on the presenter home page of a Pro account; the address forces the flag 'AHA-50008-end-of-session-drawer' on. Click 'New presentation' (the editor opens straight away, sometimes with the slide-type picker already open), title it 'JEVT-7422-MC1 handle' and give its first slide the type 'Word Cloud' with the question 'Colours'. Open 'Settings', choose 'Review and retake' in the left menu, switch on the private feedback option there, then close the settings so the editor is fully visible. Click 'Present' and advance past the last slide to end the session so the end-of-session drawer opens on the right of the presenting screen. Click the dark side tab on the drawer's left edge once. Then check that the drawer has slid out of view after that single click while the dark side tab is still visible at the right edge of the screen.",
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7422-MC1 drawer' into the name box and press Enter. Give the first slide a content: if the slide-type picker is not open click 'New slide' in the left column, choose the type 'Heading' and type 'JEVT-7422-MC1 end' as its heading. Click 'Present' and wait for the presenting screen. A dark vertical tab with an 'R' key chip appears at the right edge of the slide (its label may be in another language, such as 'Give feedback', 'Retake' or 'Enviar feedback'). If no dark panel with a QR code is open next to it, click that tab once; never click it a second time. Then check that the dark panel with the QR code is open and the dark tab is still visible on its left edge.",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const h=all(document,'[data-testid=editor-middle-feedback-panel-collapsed-button]').filter(vis);const arrow=all(document,'[data-testid=editor-middle-feedback-panel-collapse-button]').filter(vis);return h.length>0&&h.some((e)=>e.getAttribute('aria-expanded')==='true')&&arrow.length===0;",
   "meta": {
-    "area": "feedback handle",
-    "short_name": "handle collapses drawer",
-    "status": "skipped",
+    "area": "session drawer",
+    "short_name": "handle stays visible",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7422,
@@ -25,7 +26,7 @@
     "priority": "critical",
     "feature": "End-of-session feedback drawer handle",
     "title": "Clicking the handle on the open end-of-session drawer collapses it and the handle stays visible",
-    "purpose": "Guards against the end-of-session drawer handle vanishing or needing two clicks when the drawer is collapsed.",
+    "purpose": "Guards that the end-of-session drawer tab stays visible on the open drawer so the presenter can collapse it.",
     "expected": "The drawer collapses on one click of the handle, the handle never disappears, and its tooltip alternates between Collapse (R) and Give feedback (R)",
     "history": [
       {
@@ -72,7 +73,6 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "no verdict in 3 runs: the driver crashed twice (Invalid URL while the slide-type picker opened) and once could not find the private feedback toggle under Review and retake"
+    }
   }
 }

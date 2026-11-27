@@ -11,11 +11,80 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Start on the home page (the address forces the flag 'CURE-102-join-form-login-option' on). Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7417-MC1 login' then Enter. If the deck has no slide yet, add a 'Poll' slide. Click 'Settings', open the 'Collect audience info' tab and turn on 'Ask participants for info before they join' (if it is already on, leave it on). Click the 'Form heading' input and type 'Welcome to the gala'. Turn the 'Log in button on join form' switch off. Reload the page, click 'Settings' and open the 'Collect audience info' tab again. Then check that the 'Log in button on join form' switch is off and the 'Form heading' input reads 'Welcome to the gala'.",
+  "goal": "The start URL forces CURE-102-join-form-login-option on. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7417-MC1 login' then Enter; if the slide-type picker asks for a type pick 'Poll'. Open 'Settings' and open its 'Collect audience info' tab. Turn on 'Ask participants for info before they join' (if it is already on, leave it on). Type 'Welcome to the gala' into the 'Form heading' field. If the 'Log in button on join form' switch is disabled, open the 'Advanced' tab, turn on 'Manage Account tab on audience's device' and go back to the 'Collect audience info' tab. Turn off 'Log in button on join form'. Close the settings, reload the page, then open 'Settings' again and its 'Collect audience info' tab. Then check that the 'Log in button on join form' switch is off and the 'Form heading' field reads 'Welcome to the gala'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7417-MC1 login' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7417-MC1 login'"
+    },
+    {
+      "do": "If the slide-type picker is asking for a slide type, click 'Poll'",
+      "expect": "The editor shows the presentation with no slide-type picker asking for a type"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The settings panel is open"
+    },
+    {
+      "do": "Click the 'Collect audience info' tab",
+      "expect": "The 'Collect audience info' tab is shown with the 'Ask participants for info before they join' switch"
+    },
+    {
+      "do": "If 'Ask participants for info before they join' is off, click it to turn it on",
+      "expect": "The 'Ask participants for info before they join' switch is on and the 'Form heading' field is visible"
+    },
+    {
+      "do": "Type 'Welcome to the gala' into the 'Form heading' field",
+      "expect": "The 'Form heading' field reads 'Welcome to the gala'"
+    },
+    {
+      "do": "If the 'Log in button on join form' switch is disabled, click the 'Advanced' tab",
+      "expect": "Either the 'Log in button on join form' switch is enabled, or the 'Advanced' tab is shown with the 'Manage Account tab on audience's device' switch"
+    },
+    {
+      "do": "If the 'Advanced' tab is shown and 'Manage Account tab on audience's device' is off, click it to turn it on",
+      "expect": "The 'Manage Account tab on audience's device' switch is on, or the 'Collect audience info' tab is still shown"
+    },
+    {
+      "do": "If the 'Advanced' tab is shown, click the 'Collect audience info' tab",
+      "expect": "The 'Collect audience info' tab is shown and the 'Log in button on join form' switch is enabled"
+    },
+    {
+      "do": "If 'Log in button on join form' is on, click it to turn it off",
+      "expect": "The 'Log in button on join form' switch is off"
+    },
+    {
+      "do": "Close the settings",
+      "expect": "The settings panel is closed and the editor is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor shows the presentation 'JEVT-7417-MC1 login'"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The settings panel is open"
+    },
+    {
+      "do": "Click the 'Collect audience info' tab",
+      "expect": "The 'Collect audience info' tab is shown"
+    },
+    {
+      "expect": "The 'Log in button on join form' switch is off and the 'Form heading' field reads 'Welcome to the gala'"
+    }
+  ],
   "meta": {
     "area": "join form",
     "short_name": "login switch off persists",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7417,
@@ -25,8 +94,8 @@
     "priority": "critical",
     "feature": "Join form Log in option",
     "title": "Turning off Log in button on join form survives an editor reload and keeps the form heading",
-    "purpose": "Guards that turning the join form Log in switch off is saved and keeps the form heading after a reload.",
-    "expected": "the 'Log in button on join form' switch is off and the 'Form heading' input reads 'Welcome to the gala'",
+    "purpose": "Guards that turning off the join form Log in button is saved with the presentation and does not wipe the form heading.",
+    "expected": "After reload the Log in button on join form switch is off, Form heading reads Welcome to the gala, and the selected Information fields list is the one set before",
     "history": [
       {
         "pr": 7417,
@@ -78,7 +147,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "One green run only; reruns failed or crashed the driver, so the check is not stable enough to run daily."
-  }
+    }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const txt=(r)=>{let s=r.textContent||'';r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)s+=' '+txt(e.shadowRoot)});return s};const s=all(document,'[data-testid=editor-header-setting-join-form-login-option-checkbox]')[0];const h=all(document,'#audience-admission-heading')[0];return !!s&&s.checked===false&&!s.disabled&&!!h&&h.value==='Welcome to the gala';"
 }
