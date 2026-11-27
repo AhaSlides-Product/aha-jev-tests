@@ -1,0 +1,63 @@
+{
+  "name": "original-deck-retake-attempt",
+  "meta": {
+    "area": "retake play",
+    "short_name": "original deck retake attempt",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1339,
+    "sha": "56fd058db2703b2094198e91ce32c1d06aeec053",
+    "case_id": "MC-2",
+    "mark": "JEVT-1339-MC2",
+    "priority": "critical",
+    "feature": "Retake on the original",
+    "title": "A Retake on the original self-paced deck still starts an attempt and plays on version 0",
+    "purpose": "Guards that a Retake of an original self-paced deck still starts its own attempt after Play again was removed from ordinary self-paced decks.",
+    "expected": "The Retake starts a self-paced attempt (a request to the attempt start returns 2xx), the Red vote is accepted and the last slide shows Practise again",
+    "history": [
+      {
+        "pr": 1339,
+        "sha": "56fd058db2703b2094198e91ce32c1d06aeec053",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "The Retake link needs a finished live session with a signed-in learner; no seeded fixture reaches it on staging",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Retake on the original",
+      "title": "A Retake on the original self-paced deck still starts an attempt and plays on version 0",
+      "preconditions": "Staging; add ?unleashOverride=AHA-49118-replay:treatment to the Retake link URL so the replay flag is on. A presenter account that ran a live session of a self-paced presentation to the end (Poll slide Favourite colour, options Red, Blue), and a learner account that joined that session and answered. The learner opens the Retake link from the presenter's Reports page for that session (https://presenter.dev.ahaslide.com, Reports, the session, Copy Retake link) while signed in as the learner.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: isOn stays true when replay/isRetakeOnOriginal, so the attempt machinery still mints an attempt",
+      "risk_kind": "main-path",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real attempt mint and version 0 reads against general-api; the unit tests mock both replies",
+      "steps": [
+        {
+          "action": "Open devtools Network, filter self-paced, then open the Retake link as the learner and press Start if a start screen is shown",
+          "data": "learner account",
+          "expected": "the Poll slide Favourite colour is shown"
+        },
+        {
+          "action": "Select Red and submit the vote",
+          "data": "Red",
+          "expected": "the vote is accepted by a 2xx request"
+        },
+        {
+          "action": "Press the Next button of the audience pacing bar to reach the last slide, then look at the footer",
+          "data": null,
+          "expected": "the Practise again button (data-testid audience-footer-retake-button) is shown"
+        }
+      ],
+      "expected": "The Retake starts a self-paced attempt (a request to the attempt start returns 2xx), the Red vote is accepted and the last slide shows Practise again",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The Retake link needs a finished live session with a signed-in learner; no seeded fixture reaches it on staging"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

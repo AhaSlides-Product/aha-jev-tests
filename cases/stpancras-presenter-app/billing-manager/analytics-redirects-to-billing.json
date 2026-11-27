@@ -1,0 +1,60 @@
+{
+  "name": "analytics-redirects-to-billing",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, flag LAEX-271-billing-manager-role on for the team (add `?unleashOverride=LAEX-271-billing-manager-role:treatment` to the page URL), signed in as a member with the Billing manager role of a paid team. Start every presentation title you create with 'JEVT-7136-MC1'. Steps: 1. Open the staging presenter app at /apps/admin-analytics as the billing manager. 2. Hard-reload the page. Then check that the address bar path is /apps/billing-and-payments and the element with data-testid team-billing-render-error is absent.",
+  "meta": {
+    "area": "billing manager",
+    "short_name": "analytics redirects to billing",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7136,
+    "sha": "381a3a3f6b9a79cabe3ea725e022b9c64594627d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7136-MC1",
+    "priority": "critical",
+    "feature": "Billing manager redirect from Admin Analytics",
+    "title": "Billing manager opening Admin Analytics is redirected to Team billing",
+    "purpose": "Guards that a billing manager who opens Admin Analytics lands on Team billing instead of a page the role cannot use.",
+    "expected": "the address bar path is /apps/billing-and-payments and the element with data-testid team-billing-render-error is absent",
+    "history": [
+      {
+        "pr": 7136,
+        "sha": "381a3a3f6b9a79cabe3ea725e022b9c64594627d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Billing manager redirect from Admin Analytics",
+      "title": "Billing manager opening Admin Analytics is redirected to Team billing",
+      "preconditions": "Staging, flag LAEX-271-billing-manager-role on for the team (add `?unleashOverride=LAEX-271-billing-manager-role:treatment` to the page URL), signed in as a member with the Billing manager role of a paid team",
+      "guards": "src/features/team-billing/model/routeGuard.js: redirect to BILLING_LIST when canUseBillingManagerRole and accountRole is billing, after whenAuthFlagsReady",
+      "risk_kind": "permission",
+      "flag": "LAEX-271-billing-manager-role",
+      "beyond_unit": "real router navigation on hard reload with the flag resolved in the session",
+      "steps": [
+        "Open the staging presenter app at /apps/admin-analytics as the billing manager",
+        "Hard-reload the page"
+      ],
+      "expected": "the address bar path is /apps/billing-and-payments and the element with data-testid team-billing-render-error is absent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a member with the Billing manager role in a paid team; the QA manual login is a solo Pro yearly account with no team"
+  }
+}

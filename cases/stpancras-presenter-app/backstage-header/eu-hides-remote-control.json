@@ -1,0 +1,66 @@
+{
+  "name": "eu-hides-remote-control",
+  "meta": {
+    "area": "backstage header",
+    "short_name": "eu hides remote control",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7489,
+    "sha": "bc5c6a282fafd719acc7560854e148651b37d5fb",
+    "case_id": "MC-1",
+    "mark": "JEVT-7489-MC1",
+    "priority": "critical",
+    "feature": "Backstage header",
+    "title": "EU Backstage header shows no Remote control button and keeps Stop presenting",
+    "purpose": "Guards that EU presenters are not offered Remote control from Backstage while they can still stop presenting.",
+    "expected": "On EU, the Backstage header has no \"Remote control\" button, and the close button with the tooltip \"Stop presenting\" is present on its right.",
+    "history": [
+      {
+        "pr": 7489,
+        "sha": "bc5c6a282fafd719acc7560854e148651b37d5fb",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an EU-region build (EU canary or EU production) and an EU account; staging runs the global build, where the button is meant to stay",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Backstage header",
+      "title": "EU Backstage header shows no Remote control button and keeps Stop presenting",
+      "preconditions": "A presenter account registered on https://presenter2.ahaslides.eu (EU canary), after this change has been deployed to EU canary. While signed in there, create a presentation named \"PRE-354 check\" with one Poll slide titled \"Favourite colour\" (options Red, Blue) and note the presentation id from the editor URL. Use a desktop browser window at least 1280px wide.",
+      "guards": "src/components-v2/presentation-editor/editor-header/remote-control/RemoteControlButton.vue: v-if=\"!isEURegion\" on the root v-popover",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the rendered header in a real EU-region build; no unit test mounts RemoteControlButton",
+      "steps": [
+        {
+          "action": "On https://presenter2.ahaslides.eu, open the presentation \"PRE-354 check\" in the editor",
+          "data": "PRE-354 check",
+          "expected": null
+        },
+        {
+          "action": "In the address bar, go to https://presenter2.ahaslides.eu/presentation/<presentation id>/backstage",
+          "data": "the id noted from the editor URL",
+          "expected": "the Backstage page loads and its header shows the name PRE-354 check"
+        },
+        {
+          "action": "Look at the right side of the Backstage header",
+          "data": null,
+          "expected": "no button labelled Remote control is shown"
+        },
+        {
+          "action": "Hover the close button at the right end of the Backstage header",
+          "data": null,
+          "expected": "a tooltip reads Stop presenting"
+        }
+      ],
+      "expected": "On EU, the Backstage header has no \"Remote control\" button, and the close button with the tooltip \"Stop presenting\" is present on its right.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an EU-region build (EU canary or EU production) and an EU account; staging runs the global build, where the button is meant to stay"
+    }
+  }
+}

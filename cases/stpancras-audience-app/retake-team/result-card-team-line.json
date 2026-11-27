@@ -1,0 +1,88 @@
+{
+  "name": "result-card-team-line",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended; a prior live session of the same deck exists where Team Red beat Team Blue. Start every presentation title you create with 'JEVT-1347-MC1'. Steps: 1. On the audience Retake link, enter name Alice and Join (Alice). 2. Choose team Team Blue and press the start button (Team Blue). 3. Tap the correct option on question 1 and Submit. 4. Read the team line under the result card (browser devtools Network open, filter score). Then check that the team line shows Team Blue with this Retake attempt's points only, and no request to /api/slide/quiz-result is made.",
+  "meta": {
+    "area": "retake team",
+    "short_name": "result card team line",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1347,
+    "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+    "case_id": "MC-1",
+    "mark": "JEVT-1347-MC1",
+    "priority": "critical",
+    "feature": "Retake team line on the quiz result card",
+    "title": "Quiz result card in a Retake shows the Retake attempt's own team line, not the live session's teams",
+    "purpose": "Guards against a Retake result card showing the live session's team standings instead of the learner's own attempt.",
+    "expected": "The team line shows Team Blue with this Retake attempt's points only, and no request to /api/slide/quiz-result is made",
+    "history": [
+      {
+        "pr": 1347,
+        "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake team line on the quiz result card",
+      "title": "Quiz result card in a Retake shows the Retake attempt's own team line, not the live session's teams",
+      "preconditions": "Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended; a prior live session of the same deck exists where Team Red beat Team Blue",
+      "guards": "src/components/quiz/QuizForm.vue: getQuizResult reads ahasync self-paced team score instead of /api/slide/quiz-result when replayableSelfPaced/isOn",
+      "risk_kind": "logic",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "real ahasync score response and the rendered team line on the phone, which the interceptor spec cannot see",
+      "steps": [
+        {
+          "action": "On the audience Retake link, enter name Alice and Join",
+          "data": "Alice",
+          "expected": null
+        },
+        {
+          "action": "Choose team Team Blue and press the start button",
+          "data": "Team Blue",
+          "expected": "The first question shows"
+        },
+        {
+          "action": "Tap the correct option on question 1 and Submit",
+          "data": null,
+          "expected": "The result card shows Correct"
+        },
+        {
+          "action": "Read the team line under the result card (browser devtools Network open, filter score)",
+          "data": null,
+          "expected": "The team line names Team Blue with only this Retake attempt's points, and a GET to /api/aha-sync/answers/self-paced/subject/slide/score is sent with no call to /api/slide/quiz-result"
+        }
+      ],
+      "expected": "The team line shows Team Blue with this Retake attempt's points only, and no request to /api/slide/quiz-result is made",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A Retake needs a learner signed in on the audience site and the server-issued Retake link; the driver signs in only the presenter tab and does not follow the new tab the Retake button opens, and building a team quiz deck, running a live session and retaking it exceeds the 25-action cap"
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  }
+}

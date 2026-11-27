@@ -1,0 +1,48 @@
+{
+  "name": "wishlist-posts-shelf.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-25-community-wishlist-cards:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-25-community-wishlist-cards on. Start on the Home page and scroll down to the shelf headed 'AhaSlides community'; wait until its cards have loaded. Do not click any card. This case creates nothing; any title you type starts with 'JEVT-7505-MC1'. Then check that the 'AhaSlides community' shelf shows exactly 3 Wishlist (feature request) posts.",
+  "steps": [
+    {
+      "do": "Scroll to 'AhaSlides community'",
+      "expect": "The 'AhaSlides community' shelf is in view with its cards loaded"
+    },
+    {
+      "expect": "The 'AhaSlides community' shelf shows exactly 3 Wishlist (feature request) posts"
+    }
+  ],
+  "meta": {
+    "area": "home community",
+    "short_name": "wishlist posts shelf",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7505,
+    "sha": "03f6fecd088a08995c3038f279c993ee6286302c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7505-MC1",
+    "priority": "critical",
+    "feature": "Home community shelf - Wishlist posts",
+    "title": "Wishlist posts appear on the Home community shelf, at most two at a time",
+    "purpose": "Guards that feature request posts from the community join the Home community shelf, at most two at a time, when their flag is on.",
+    "expected": "With the flag on, the community shelf lists at most 7 cards, exactly 2 of them Wishlist posts from the staging feed",
+    "history": [
+      {
+        "pr": 7505,
+        "sha": "03f6fecd088a08995c3038f279c993ee6286302c",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return document.querySelectorAll('[data-testid^=\"home-community-post-community-wishlist-\"]').length===3;"
+}

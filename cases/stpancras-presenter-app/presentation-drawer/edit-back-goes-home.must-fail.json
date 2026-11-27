@@ -1,0 +1,78 @@
+{
+  "name": "edit-back-goes-home.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49373-presentation-drawer on and DABM-117-new-home-and-screening to treatment, so Home shows 'Your recent works'. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7530-MC2 edit' into the name box and press Enter. Go back to the home page with the back button at the top left of the editor. Scroll to 'Your recent works' and click the card of 'JEVT-7530-MC2 edit': a sheet for that presentation opens with a 'Present' button. In the sheet click 'Edit': the editor opens. Then click the back button at the top left of the editor. Then check that the My Files page is shown instead of Home.",
+  "assert": "return window.top===window&&location.pathname.startsWith('/apps/addons/aha-workspace');",
+  "meta": {
+    "area": "presentation drawer",
+    "short_name": "edit back goes home",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7530,
+    "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+    "case_id": "MC-2",
+    "mark": "JEVT-7530-MC2",
+    "priority": "critical",
+    "feature": "Editor Back for a presentation opened from Home",
+    "title": "Edit in a sheet opened from Home, then the editor Back button returns to Home",
+    "purpose": "Guards the editor Back button losing the Home origin after Edit is used in a sheet opened from Home.",
+    "expected": "The editor Back button lands on Home",
+    "history": [
+      {
+        "pr": 7530,
+        "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Editor Back for a presentation opened from Home",
+      "title": "Edit in a sheet opened from Home, then the editor Back button returns to Home",
+      "preconditions": "Staging (https://presenter.dev.ahaslide.com) once this PR is deployed, or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7530/, same paths after it). Signed in with a presenter account that has at least 2 presentations in the root of My Files (not in a folder), each edited today so they appear under 'Your recent works' on Home. On /apps/user-profile, the setting 'Clicking a presentation opens the editor' is switched off. Open /apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment (this switches on flag AHA-49373-presentation-drawer and the new Home that has the recent-work cards).",
+      "steps": [
+        {
+          "action": "Open the Home address from the preconditions and look at the 'Your recent works' section",
+          "data": "/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+          "expected": "Cards for the account's recently edited presentations are listed"
+        },
+        {
+          "action": "Click the first presentation card under 'Your recent works'",
+          "data": "",
+          "expected": "My Files opens with a sheet for that presentation, showing an 'Edit' button"
+        },
+        {
+          "action": "Click the 'Edit' button in the sheet",
+          "data": "",
+          "expected": "The editor opens for the same presentation and the address contains from=workspace and sheetReturn=home"
+        },
+        {
+          "action": "Click the Back button at the top left of the editor header",
+          "data": "",
+          "expected": "Home with 'Your recent works' is shown, not My Files"
+        }
+      ],
+      "expected": "The editor Back button lands on Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": "",
+      "guards": "src/vuex/modules/presentation/editor.module.js: the editor back action goes Home when from=workspace carries sheetReturn=home",
+      "risk_kind": "state",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "The return key surviving the hop from the Workspace sheet's Edit button through the host into the live editor; unit tests check each hand-off on its own"
+    }
+  }
+}

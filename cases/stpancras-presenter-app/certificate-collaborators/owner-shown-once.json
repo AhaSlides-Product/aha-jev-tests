@@ -1,0 +1,40 @@
+{
+  "name": "owner-shown-once",
+  "meta": {
+    "area": "certificate collaborators",
+    "short_name": "owner shown once",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7535,
+    "sha": "f2460a32f76e7e17db86dbfac10b9d5049d01219",
+    "case_id": "MC-2",
+    "mark": "JEVT-7535-MC2",
+    "priority": "normal",
+    "feature": "Certificate collaborators dialog",
+    "title": "Owner shown once with grouped roles",
+    "purpose": "Guards against the certificate owner being listed twice or Editors and Viewers being mixed together.",
+    "expected": "User A appears exactly once, and the Editor and the Viewer are listed in separate Editors and Viewers groups",
+    "history": [
+      {
+        "pr": 7535,
+        "sha": "f2460a32f76e7e17db86dbfac10b9d5049d01219",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs two real accounts with different roles on the PR sandbox",
+    "source_case": {
+      "id": "MC-2",
+      "title": "Owner shown once with grouped roles",
+      "feature": "Certificate collaborators dialog",
+      "priority": "normal",
+      "needs_human": true,
+      "needs_human_reason": "Needs two real accounts with different roles on the PR sandbox",
+      "preconditions": "Sandbox with unleashOverride=AHA-49775-certificate-redesign:treatment; a certificate owned by user A and shared with one Editor and one Viewer; signed in as user A on My Files > Certificates",
+      "steps": [
+        "Open the row menu for the certificate, then Share, then Add collaborators"
+      ],
+      "expected": "User A appears exactly once, and the Editor and the Viewer are listed in separate Editors and Viewers groups"
+    }
+  }
+}

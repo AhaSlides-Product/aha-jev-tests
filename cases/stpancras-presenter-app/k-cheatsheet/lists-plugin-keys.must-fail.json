@@ -1,0 +1,82 @@
+{
+  "name": "lists-plugin-keys.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3541-plugin-action-shortcut-chip:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces SLPL-3541-plugin-action-shortcut-chip on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7538-MC2 board' into the name box and press Enter. Give its first slide the type 'Idea Board' with the question 'JEVT-7538-MC2 ideas', and make sure the 'Votes' switch in the slide's right panel is on (click it only if it is off). If the join line on the slide reads 'Para participar' (the presentation is in Portuguese), click 'Settings' in the right column, click 'Presentation language', choose 'English' and close the settings. Click 'Present' and wait for the join code. In the audience tab join the presentation: if the page asks for a name, type 'Alice' in the 'Enter your name' field and then click the button that joins (labelled 'Join now' or 'Join the game!'). The idea field only appears after joining. In the audience tab type 'Longer lunch break' as an idea and submit it. In the presenter tab click 'Next: Vote' in the bottom control bar, then click the 'Keyboard shortcuts' button on the presenting screen. Then check that the shortcuts panel for the slide still lists 'Next: Vote'.",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const p=all(document,'[data-testid=cheatsheet-plugin-actions-panel]')[0];const t=p?p.textContent:'';return t.includes('Next: Vote');",
+  "meta": {
+    "area": "k cheatsheet",
+    "short_name": "lists plugin keys",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7538,
+    "sha": "69db9adc26c8afac585ba436a1da6603457f5cd5",
+    "case_id": "MC-2",
+    "mark": "JEVT-7538-MC2",
+    "priority": "normal",
+    "feature": "Presenting keyboard cheatsheet",
+    "title": "The K cheatsheet lists the Idea Board keys for the buttons that are enabled on the current step",
+    "purpose": "Guards the shortcuts cheatsheet showing keys for plugin buttons that no longer match the current Idea Board step.",
+    "expected": "the panel lists Hide votes (V) and Next: Result (Enter) on the voting step and overlaps no other panel or button",
+    "history": [
+      {
+        "pr": 7538,
+        "sha": "69db9adc26c8afac585ba436a1da6603457f5cd5",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Presenting keyboard cheatsheet",
+      "title": "The K cheatsheet lists the Idea Board keys for the buttons that are enabled on the current step",
+      "preconditions": "A presenter account on staging (or this PR's sandbox) with the new presenter control bar and AHA-43142-plugin-buttons on. In the editor create a presentation with one Idea Board slide and switch on **Vote** in the slide settings. Open the presentation with ?unleashOverride=SLPL-3541-plugin-action-shortcut-chip:on appended to the presenter URL and click **Present**. No audience has submitted anything yet.",
+      "guards": "src/features/plugin-action-shortcuts/model/pluginActionButtons.js: pluginShortcutRows keeps only enabled actions that have a label and a shortcut",
+      "risk_kind": "state",
+      "flag": "SLPL-3541-plugin-action-shortcut-chip",
+      "beyond_unit": "the panel position over the real control bar and its refresh when the plugin changes step",
+      "steps": [
+        {
+          "action": "On the presenting screen, press the K key",
+          "data": "K",
+          "expected": "the cheatsheet opens with no panel listing **Next: Vote**, because that button is disabled"
+        },
+        {
+          "action": "In a second browser, join at audience.staging.ahaslide.com with the access code and submit an idea on the Idea Board slide",
+          "data": "name Alice, idea \"Longer lunch break\"",
+          "expected": "on the presenter, a cheatsheet panel above the control bar lists **Next: Vote** with the Enter key cap"
+        },
+        {
+          "action": "Click **Next: Vote** in the bottom control bar, and press K if the cheatsheet has closed",
+          "data": null,
+          "expected": "the panel lists **Hide votes** with V and **Next: Result** with the Enter key cap, and does not overlap other cheatsheet panels"
+        }
+      ],
+      "expected": "the panel lists Hide votes (V) and Next: Result (Enter) on the voting step and overlaps no other panel or button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "name": "save-page-details",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' section; wait until it has loaded. If it shows a 'Create my public profile' button, click it and wait for the 'Page details' fields to appear. Then: 1. In the 'Headline' field replace any text with 'JEVT-7509-MC3 headline'. 2. Click 'Save page details' and wait for 'Saved'. 3. Reload the page and scroll to the 'Headline' field: it holds 'JEVT-7509-MC3 headline'. 4. Replace all the text in the 'Headline' field with a single space ' ' (this clears it), click 'Save page details' and wait for 'Saved'. 5. Reload the page and scroll to the 'Headline' field: it is empty. 6. If there is no link row, click 'Add link'. In the first link row type 'Blog' in 'Link name' and 'http://example.com' in 'Web address'. 7. Click 'Save page details'. Then check that the message 'Enter a web address that starts with https://' is shown under the link and no 'Saved' confirmation appears.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' section is in view and loaded"
+    },
+    {
+      "do": "If the 'Create my public profile' button is shown, click 'Create my public profile'",
+      "expect": "The 'Public profile' section shows a status"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field is visible"
+    },
+    {
+      "do": "Replace the text in the 'Headline' field with 'JEVT-7509-MC3 headline'",
+      "expect": "The 'Headline' field holds 'JEVT-7509-MC3 headline'"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "'Saved' is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Account settings page has loaded"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field holds 'JEVT-7509-MC3 headline'"
+    },
+    {
+      "do": "Replace all the text in the 'Headline' field with ' '",
+      "expect": "The 'Headline' field holds only a single space"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "'Saved' is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Account settings page has loaded"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field is empty"
+    },
+    {
+      "do": "Scroll to 'Add link'",
+      "expect": "The 'Links' section is visible, with a link row or the 'Add link' button"
+    },
+    {
+      "do": "Click 'Add link' if there is no link row",
+      "expect": "A link row with 'Link name' and 'Web address' fields is shown"
+    },
+    {
+      "do": "Type 'Blog' in the 'Link name' field of the first link row",
+      "expect": "The 'Link name' field of the first link row holds 'Blog'"
+    },
+    {
+      "do": "Type 'http://example.com' in the 'Web address' field of the first link row",
+      "expect": "The 'Web address' field of the first link row holds 'http://example.com'"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "The page responds to the save attempt"
+    },
+    {
+      "expect": "The message 'Enter a web address that starts with https://' is shown under the link and no 'Saved' confirmation appears"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "save page details",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7509,
+    "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+    "case_id": "MC-3",
+    "mark": "JEVT-7509-MC3",
+    "priority": "normal",
+    "feature": "Public profile (new, flagged)",
+    "title": "Page details save and clear",
+    "purpose": "Guards against public profile details being lost on save, cleared values coming back, or an insecure web address being accepted.",
+    "expected": "Saved values survive a reload, a blank field clears its value, and an http address is refused",
+    "history": [
+      {
+        "pr": 7509,
+        "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Public profile (new, flagged)",
+      "title": "Page details save and clear",
+      "preconditions": "Presenter whose profile is in draft or waiting for review, with ?unleashOverride=NAWO-76-presenter-profile:true",
+      "guards": "src/features/presenter-public-profile/ui/PublicProfileContent.vue: merge patch of details",
+      "risk_kind": "data",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "Persistence across reload needs the real backend",
+      "steps": [
+        {
+          "action": "Fill Headline, LinkedIn profile and one link",
+          "data": "Headline Quiz host; LinkedIn https://linkedin.com/in/test; link with an https address",
+          "expected": "Fields accept the text"
+        },
+        {
+          "action": "Click Save page details",
+          "data": null,
+          "expected": "A success message shows"
+        },
+        {
+          "action": "Reload, blank the Headline, click Save page details, reload",
+          "data": null,
+          "expected": "The Headline is empty after reload"
+        },
+        {
+          "action": "Enter an http link and click Save page details",
+          "data": "http://example.com",
+          "expected": "The form refuses it before sending"
+        }
+      ],
+      "expected": "Saved values survive a reload, a blank field clears its value, and an http address is refused",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all=(r)=>{const o=[];r.querySelectorAll('*').forEach((x)=>{o.push(x);if(x.shadowRoot)o.push(...all(x.shadowRoot));});return o;};const q=(t)=>document.querySelector('[data-testid=\"my-profile-public-profile-'+t+'\"]');const h=q('headline-input');const c=q('content');if(!h||!c||(h.value||'')!=='')return false;const msg='Enter a web address that starts with https://';return all(c).some((x)=>x.textContent.trim()===msg||(x.getAttribute&&x.getAttribute('error-message')===msg))&&!q('details-saved');"
+}

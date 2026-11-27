@@ -1,0 +1,52 @@
+{
+  "name": "photo-modal-opens",
+  "meta": {
+    "area": "image show",
+    "short_name": "photo modal opens",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7500,
+    "sha": "2d0e86f5e1c88df04a0f3888eb40ab2e2bbcd5ad",
+    "case_id": "MC-1",
+    "mark": "JEVT-7500-MC1",
+    "priority": "normal",
+    "feature": "Image Show and Idea Board detail modals",
+    "title": "Image Show modal opens with its image with the penpal flag on",
+    "purpose": "Guards the enlarged Image Show view loading its photo, not an empty body, when plugin modals use the penpal bridge.",
+    "expected": "The modal shows the clicked image. An empty modal body fails",
+    "history": [
+      {
+        "pr": 7500,
+        "sha": "2d0e86f5e1c88df04a0f3888eb40ab2e2bbcd5ad",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Image Show and Idea Board detail modals",
+      "title": "Image Show modal opens with its image with the penpal flag on",
+      "preconditions": "Presenter account on a plan with Gen 3 slide types; a presentation with an Image Show slide holding one image; open it in presenting mode with ?unleashOverride=PLST-59-penpal-bridge:on",
+      "steps": [
+        {
+          "action": "Presenter page, presenting mode: click the image on the Image Show slide",
+          "data": null,
+          "expected": "The enlarged image modal opens"
+        },
+        {
+          "action": "Inside the modal: look at the image",
+          "data": null,
+          "expected": "It is the image that was clicked, not an empty body"
+        }
+      ],
+      "expected": "The modal shows the clicked image. An empty modal body fails",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Exact Image Show labels were not verified against the sandbox"
+    },
+    "skip_reason": "No run in three passed the case with its must-fail copy failing at the final check: the driver often cannot click a stock photo, whose unnamed tiles sit under the search bar, and in one run the presented Photo Share slide stayed blank."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "home-only-popup",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan account whose sign-up date is at least 14 days ago, not in the Home holdout, with a super-promo card booked for it and fewer than 2 claimed days for that campaign; a fresh log-in. Start every presentation title you create with 'JEVT-7462-MC2'. Steps: 1. Log in and open My presentations as the first page by entering its URL directly. 2. Click Home in the left menu. 3. Click the close button on the pop-up. Then check that the pop-up never opens on My presentations and opens on the first Home visit of the log-in.",
+  "meta": {
+    "area": "auto popup",
+    "short_name": "home only popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7462,
+    "sha": "8a33f46cd32238c0b881a9d6349ce5914cffdc71",
+    "case_id": "MC-2",
+    "mark": "JEVT-7462-MC2",
+    "priority": "normal",
+    "feature": "Home auto pop-up (super promo)",
+    "title": "A first page other than Home shows no pop-up, and the next Home visit shows it",
+    "purpose": "Guards that the promo pop-up opens by itself on Home only and is not used up by landing on another page first.",
+    "expected": "The pop-up never opens on My presentations and opens on the first Home visit of the log-in.",
+    "history": [
+      {
+        "pr": 7462,
+        "sha": "8a33f46cd32238c0b881a9d6349ce5914cffdc71",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Home auto pop-up (super promo)",
+      "title": "A first page other than Home shows no pop-up, and the next Home visit shows it",
+      "preconditions": "Free-plan account whose sign-up date is at least 14 days ago, not in the Home holdout, with a super-promo card booked for it and fewer than 2 claimed days for that campaign; a fresh log-in.",
+      "guards": "src/features/one-time-pass-cta/model/autoShow.js: AUTO_SHOW_PAGES allows only Home",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "Real routing after a fresh log-in and the visible pop-up on the live page; unit specs call autoShowTrigger directly.",
+      "steps": [
+        {
+          "action": "Log in and open My presentations as the first page by entering its URL directly",
+          "data": null,
+          "expected": "My presentations loads and no pop-up opens"
+        },
+        {
+          "action": "Click Home in the left menu",
+          "data": null,
+          "expected": "The super-promo pop-up (feature-upgrade-modal-super_promo_auto) opens once"
+        },
+        {
+          "action": "Click the close button on the pop-up",
+          "data": null,
+          "expected": "The pop-up closes and Home stays usable"
+        }
+      ],
+      "expected": "The pop-up never opens on My presentations and opens on the first Home visit of the log-in.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account at least 14 days old with a booked super promo card and fewer than 2 claimed days; the Free staging login is revoked and the QA manual login is Pro"
+  }
+}

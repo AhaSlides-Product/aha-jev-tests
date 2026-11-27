@@ -1,0 +1,120 @@
+{
+  "name": "home-close-after-paging.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49373-presentation-drawer on and DABM-117-new-home-and-screening to treatment, so Home shows 'Your recent works'. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7530-MC1 sheet' into the name box and press Enter. Go back to the home page with the back button at the top left of the editor. Scroll to 'Your recent works' and click the card of 'JEVT-7530-MC1 sheet': a sheet for that presentation opens with a 'Present' button. In the sheet click the 'Next' button (click 'Previous' if 'Next' is disabled). Then click the close (X) button in the corner of the sheet. Then check that the sheet is closed and the My Files page is shown instead of Home.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-7530-MC1 sheet' into the name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7530-MC1 sheet'"
+    },
+    {
+      "do": "Click the back button at the top left of the editor",
+      "expect": "The Home page is shown with 'Your recent works'"
+    },
+    {
+      "do": "Scroll to 'Your recent works'",
+      "expect": "The 'Your recent works' section is visible with the card 'JEVT-7530-MC1 sheet'"
+    },
+    {
+      "do": "Click the card 'JEVT-7530-MC1 sheet'",
+      "expect": "A sheet for 'JEVT-7530-MC1 sheet' opens with a 'Present' button"
+    },
+    {
+      "do": "Click the 'Next' button in the sheet (click 'Previous' if 'Next' is disabled)",
+      "expect": "The sheet stays open and shows another presentation"
+    },
+    {
+      "do": "Click the close (X) button in the corner of the sheet",
+      "expect": "The sheet disappears"
+    },
+    {
+      "expect": "The sheet is closed and the My Files page is shown instead of Home"
+    }
+  ],
+  "assert": "return window.top===window&&location.pathname.startsWith('/apps/addons/aha-workspace');",
+  "meta": {
+    "area": "presentation drawer",
+    "short_name": "home close after paging",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7530,
+    "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+    "case_id": "MC-1",
+    "mark": "JEVT-7530-MC1",
+    "priority": "critical",
+    "feature": "Opening a presentation from Home",
+    "title": "A Home recent-work card opens the Workspace sheet, and closing it after paging returns to Home in one step",
+    "purpose": "Guards closing a sheet opened from Home, after paging to another presentation, stranding the presenter on My Files.",
+    "expected": "One click on the sheet's close button lands on Home, and browser Back does not bring the sheet back",
+    "history": [
+      {
+        "pr": 7530,
+        "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Opening a presentation from Home",
+      "title": "A Home recent-work card opens the Workspace sheet, and closing it after paging returns to Home in one step",
+      "preconditions": "Staging (https://presenter.dev.ahaslide.com) once this PR is deployed, or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7530/, same paths after it). Signed in with a presenter account that has at least 2 presentations in the root of My Files (not in a folder), each edited today so they appear under 'Your recent works' on Home. On /apps/user-profile, the setting 'Clicking a presentation opens the editor' is switched off. Open /apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment (this switches on flag AHA-49373-presentation-drawer and the new Home that has the recent-work cards).",
+      "steps": [
+        {
+          "action": "Open the Home address from the preconditions and look at the 'Your recent works' section",
+          "data": "/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+          "expected": "Cards for the account's recently edited presentations are listed"
+        },
+        {
+          "action": "Click the first presentation card under 'Your recent works'",
+          "data": "",
+          "expected": "My Files opens with a sheet for that presentation, showing a 'Present' button; the editor does not open"
+        },
+        {
+          "action": "In the sheet, click the 'Next' button (click 'Previous' if 'Next' is disabled)",
+          "data": "",
+          "expected": "The sheet shows the neighbouring presentation and stays open"
+        },
+        {
+          "action": "Click the close (X) button in the corner of the sheet",
+          "data": "",
+          "expected": "The sheet closes and Home with 'Your recent works' is shown, not My Files"
+        },
+        {
+          "action": "Click the browser Back button once and watch which page loads",
+          "data": "",
+          "expected": "The Workspace sheet does not open again"
+        }
+      ],
+      "expected": "One click on the sheet's close button lands on Home, and browser Back does not bring the sheet back",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": "",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: a sheet close carrying sheetReturn goes back in host history when the app pushed the sheet",
+      "risk_kind": "state",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "The real round trip between the Workspace frame and the host: the frame closes its sheet, host history steps back and Home renders again; unit tests stub the router and the frame"
+    }
+  }
+}

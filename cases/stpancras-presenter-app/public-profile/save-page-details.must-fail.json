@@ -1,0 +1,108 @@
+{
+  "name": "save-page-details.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' section; wait until it has loaded. If it shows a 'Create my public profile' button, click it and wait for the 'Page details' fields to appear. Then: 1. In the 'Headline' field replace any text with 'JEVT-7509-MC3 headline'. 2. Click 'Save page details' and wait for 'Saved'. 3. Reload the page and scroll to the 'Headline' field: it holds 'JEVT-7509-MC3 headline'. 4. Replace all the text in the 'Headline' field with a single space ' ' (this clears it), click 'Save page details' and wait for 'Saved'. 5. Reload the page and scroll to the 'Headline' field: it is empty. 6. If there is no link row, click 'Add link'. In the first link row type 'Blog' in 'Link name' and 'http://example.com' in 'Web address'. 7. Click 'Save page details'. Then check that a 'Saved' confirmation is shown and the 'http://example.com' link is accepted with no error message.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' section is in view and loaded"
+    },
+    {
+      "do": "If the 'Create my public profile' button is shown, click 'Create my public profile'",
+      "expect": "The 'Public profile' section shows a status"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field is visible"
+    },
+    {
+      "do": "Replace the text in the 'Headline' field with 'JEVT-7509-MC3 headline'",
+      "expect": "The 'Headline' field holds 'JEVT-7509-MC3 headline'"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "'Saved' is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Account settings page has loaded"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field holds 'JEVT-7509-MC3 headline'"
+    },
+    {
+      "do": "Replace all the text in the 'Headline' field with ' '",
+      "expect": "The 'Headline' field holds only a single space"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "'Saved' is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The Account settings page has loaded"
+    },
+    {
+      "do": "Scroll to 'Headline'",
+      "expect": "The 'Headline' field is empty"
+    },
+    {
+      "do": "Scroll to 'Add link'",
+      "expect": "The 'Links' section is visible, with a link row or the 'Add link' button"
+    },
+    {
+      "do": "Click 'Add link' if there is no link row",
+      "expect": "A link row with 'Link name' and 'Web address' fields is shown"
+    },
+    {
+      "do": "Type 'Blog' in the 'Link name' field of the first link row",
+      "expect": "The 'Link name' field of the first link row holds 'Blog'"
+    },
+    {
+      "do": "Type 'http://example.com' in the 'Web address' field of the first link row",
+      "expect": "The 'Web address' field of the first link row holds 'http://example.com'"
+    },
+    {
+      "do": "Click 'Save page details'",
+      "expect": "The page responds to the save attempt"
+    },
+    {
+      "expect": "A 'Saved' confirmation is shown and the 'http://example.com' link is accepted with no error message"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "save page details",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7509,
+    "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+    "case_id": "MC-3",
+    "mark": "JEVT-7509-MC3",
+    "priority": "normal",
+    "feature": "Public profile (new, flagged)",
+    "title": "Page details save and clear",
+    "purpose": "Guards against public profile details being lost on save, cleared values coming back, or an insecure web address being accepted.",
+    "expected": "Saved values survive a reload, a blank field clears its value, and an http address is refused",
+    "history": [
+      {
+        "pr": 7509,
+        "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+        "case_id": "MC-3"
+      }
+    ]
+  },
+  "assert": "return !!document.querySelector('[data-testid=\"my-profile-public-profile-details-saved\"]');"
+}
