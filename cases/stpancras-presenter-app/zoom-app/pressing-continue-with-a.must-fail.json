@@ -1,0 +1,39 @@
+{
+  "name": "pressing-continue-with-a.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging, signed in normally (not through a staff backdoor session) in a normal top-level browser tab at presenter.staging.ahaslide.com. This PR and general-api#3721 are both deployed to staging. The flag CUST-4261-zoom-sign-in-recovery is on through Unleash targeting for the staging environment for this account; a browser-only unleashOverride is not enough because general-api reads the flag on the server. No Zoom client is needed: a made-up zid is treated like a spent one. Start every presentation title you create with 'JEVT-7541-MC1'. Steps: 1. In the signed-in tab, open https://presenter.staging.ahaslide.com/pages/zoom-app-sign-in?zid=qa-spent-link-1 (zid=qa-spent-link-1). 2. Open browser devtools Network and tick Preserve log. 3. On the card, click Continue. 4. Read the page the browser lands on. Then check that TODO: write an expectation that contradicts \"The browser ends on /pages/zoom-app-sign-in?error=used showing only the used-or-expired message, with no Continue, no Cancel and no raw 400 JSON\".",
+  "meta": {
+    "area": "zoom app",
+    "short_name": "pressing continue with a",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7541,
+    "sha": "d39ac32c7e07581d0adf6b5068da37a5c1be6704",
+    "case_id": "MC-1",
+    "mark": "JEVT-7541-MC1",
+    "priority": "critical",
+    "feature": "Zoom app sign-in",
+    "title": "Pressing Continue with a spent Zoom sign-in link lands on the used-or-expired message with no Continue or Cancel",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The browser ends on /pages/zoom-app-sign-in?error=used showing only the used-or-expired message, with no Continue, no Cancel and no raw 400 JSON\"",
+    "expected": "The browser ends on /pages/zoom-app-sign-in?error=used showing only the used-or-expired message, with no Continue, no Cancel and no raw 400 JSON",
+    "history": [
+      {
+        "pr": 7541,
+        "sha": "d39ac32c7e07581d0adf6b5068da37a5c1be6704",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the CUST-4261 flag on through server-side Unleash targeting (a browser override is not enough) and a devtools Network read of the 303 redirect"
+  }
+}

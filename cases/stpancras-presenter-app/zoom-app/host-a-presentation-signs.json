@@ -1,0 +1,62 @@
+{
+  "name": "host-a-presentation-signs",
+  "meta": {
+    "area": "zoom app",
+    "short_name": "host a presentation signs",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7540,
+    "sha": "930abec24ea2107d187bb8668cdb340ff1d7d9d2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7540-MC1",
+    "priority": "critical",
+    "feature": "Zoom app presenter sign-in",
+    "title": "Host a presentation signs in through the browser and lands signed in inside Zoom",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One browser sign-in page opens and the Zoom app ends signed in on the presentation list\"",
+    "expected": "One browser sign-in page opens and the Zoom app ends signed in on the presentation list",
+    "history": [
+      {
+        "pr": 7540,
+        "sha": "930abec24ea2107d187bb8668cdb340ff1d7d9d2",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires the real Zoom client authorise callback and sign-in handoff to the system browser",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Zoom app presenter sign-in",
+      "title": "Host a presentation signs in through the browser and lands signed in inside Zoom",
+      "preconditions": "A staging presenter account with email and password. A Zoom desktop client with an AhaSlides Zoom development app whose Home URL points to presenter staging running this PR. In Unleash, turn CUST-4261-zoom-sign-in-recovery:on for the staging environment (the Zoom client opens a fixed URL, so a query override cannot be added). The AhaSlides app inside Zoom is signed out and shows the Host a presentation button.",
+      "guards": "src/vuex/modules/zoomApp.module.js: the isStored branch of handleOnAuthorizedWithRetryAction removes the listener and calls openUrl",
+      "risk_kind": "main-path",
+      "flag": "CUST-4261-zoom-sign-in-recovery",
+      "beyond_unit": "the real Zoom onAuthorized callback, the real backend state check and the deeplink back into Zoom",
+      "steps": [
+        {
+          "action": "In the Zoom client, open the AhaSlides app and click Host a presentation; approve the Zoom authorise prompt if shown",
+          "data": null,
+          "expected": "POST /api/zoomapp/onauthorized returns 200 and the system browser opens /pages/login?zoomapp=true"
+        },
+        {
+          "action": "In the browser, sign in with the staging account",
+          "data": "staging email and password",
+          "expected": "the browser offers to continue to the Zoom app"
+        },
+        {
+          "action": "Confirm the continue step and follow the link back to Zoom",
+          "data": null,
+          "expected": "the AhaSlides app in Zoom shows the signed-in account's presentation list"
+        }
+      ],
+      "expected": "One browser sign-in page opens and the Zoom app ends signed in on the presentation list",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires the real Zoom client authorise callback and sign-in handoff to the system browser"
+    }
+  }
+}
