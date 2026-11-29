@@ -1,0 +1,84 @@
+{
+  "name": "retake-stays-independent.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-50091-retake-independent-setting:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The address forces the flag 'AHA-50091-retake-independent-setting' off. Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7420-MC1 retake' into the name box and press Enter. Open the presentation settings (the 'Settings' button in the right column) and click the tab 'Review and retake' (it may read 'Review and play again'). Click the switch 'Let participants review the slides' once and do not touch the retake switch ('Allow retakes after the session' or similar). Close the settings, reload the page, then open the settings and the 'Review and retake' tab again. Then check that the review switch and the retake switch now show different states (one on, one off), because Retake kept its earlier value.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, showing the name 'My new presentation' in the editor header"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "A name box for the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7420-MC1 retake' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7420-MC1 retake'"
+    },
+    {
+      "do": "Click 'Settings' in the right column",
+      "expect": "The presentation settings are open"
+    },
+    {
+      "do": "Click the tab 'Review and retake'",
+      "expect": "The 'Review and retake' tab is shown with the switch 'Let participants review the slides' and a retake switch"
+    },
+    {
+      "do": "Click the switch 'Let participants review the slides'",
+      "expect": "The switch 'Let participants review the slides' has changed its state"
+    },
+    {
+      "do": "Close the settings",
+      "expect": "The presentation settings are closed and the editor is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor shows the presentation 'JEVT-7420-MC1 retake' again"
+    },
+    {
+      "do": "Click 'Settings' in the right column",
+      "expect": "The presentation settings are open"
+    },
+    {
+      "do": "Click the tab 'Review and retake'",
+      "expect": "The 'Review and retake' tab is shown with the switch 'Let participants review the slides' and a retake switch"
+    },
+    {
+      "expect": "The review switch and the retake switch now show different states (one on, one off), because Retake kept its earlier value"
+    }
+  ],
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const on=(e)=>e.checked!==undefined&&e.checked!==null?!!e.checked:e.hasAttribute('checked');const sw=(t)=>all(document,'[data-testid='+t+']').filter(vis)[0];const a=sw('presentation-settings-review-slides-switch'),b=sw('presentation-settings-replay-enabled-switch');return !!a&&!!b&&on(a)!==on(b);",
+  "meta": {
+    "area": "presentation settings",
+    "short_name": "retake stays independent",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7420,
+    "sha": "5dbe1e04a4bf9fcd9cc4774e1bb36a5bcbc1c3f5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7420-MC1",
+    "priority": "critical",
+    "feature": "Review and retake settings",
+    "title": "Turning Review off leaves Retake on after a reload",
+    "purpose": "Guards that changing the Review switch no longer flips the Retake switch with it.",
+    "expected": "After the reload, Review is off and the Retake switch is on",
+    "history": [
+      {
+        "pr": 7420,
+        "sha": "5dbe1e04a4bf9fcd9cc4774e1bb36a5bcbc1c3f5",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

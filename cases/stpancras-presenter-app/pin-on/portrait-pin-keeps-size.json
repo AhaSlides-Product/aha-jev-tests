@@ -1,0 +1,84 @@
+{
+  "name": "portrait-pin-keeps-size",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging. A PNG file exactly 1500x1700 px on the computer. A new presentation with one Pin on Image slide, editor opened with ?unleashOverride=CUST-4133-crop-keep-resolution:on appended to the URL. Start every presentation title you create with 'JEVT-7495-MC1'. Steps: 1. In the editor, in the Pin on Image slide content panel, click the image upload button and choose the file (1500x1700 PNG). 2. In the crop popup click Free. 3. Click the crop popup Save button. 4. Wait for the upload requests to finish in DevTools Network, reload the same URL, select the canvas picture in DevTools Elements and read naturalWidth and naturalHeight in Console. 5. Click Present and read naturalWidth and naturalHeight of the picture on the presenting screen. Then check that the saved picture is 1500x1700 px both in the reloaded editor and on the presenting screen.",
+  "meta": {
+    "area": "pin on",
+    "short_name": "portrait pin keeps size",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7495,
+    "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+    "case_id": "MC-1",
+    "mark": "JEVT-7495-MC1",
+    "priority": "critical",
+    "feature": "Pin on Image and other plugin images",
+    "title": "A portrait Pin on Image picture is saved and presented at its own resolution",
+    "purpose": "Guards that a portrait Pin on Image picture is saved and presented at its own pixel size.",
+    "expected": "The saved picture is 1500x1700 px both in the reloaded editor and on the presenting screen",
+    "history": [
+      {
+        "pr": 7495,
+        "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pin on Image and other plugin images",
+      "title": "A portrait Pin on Image picture is saved and presented at its own resolution",
+      "preconditions": "A presenter account on staging. A PNG file exactly 1500x1700 px on the computer. A new presentation with one Pin on Image slide, editor opened with ?unleashOverride=CUST-4133-crop-keep-resolution:on appended to the URL.",
+      "guards": "src/components/presentations/CropImage.v2.vue: output size taken from cropOutputSize when canUseCropKeepResolution and not a meta thumbnail",
+      "risk_kind": "main-path",
+      "flag": "CUST-4133-crop-keep-resolution",
+      "beyond_unit": "real cropperjs output, the upload, server WebP conversion, persistence and the presenting screen",
+      "steps": [
+        {
+          "action": "In the editor, in the Pin on Image slide content panel, click the image upload button and choose the file",
+          "data": "1500x1700 PNG",
+          "expected": "the crop popup opens"
+        },
+        {
+          "action": "In the crop popup click Free",
+          "data": null,
+          "expected": "the crop box covers the whole picture"
+        },
+        {
+          "action": "Click the crop popup Save button",
+          "data": null,
+          "expected": "the popup closes and the picture shows on the canvas"
+        },
+        {
+          "action": "Wait for the upload requests to finish in DevTools Network, reload the same URL, select the canvas picture in DevTools Elements and read naturalWidth and naturalHeight in Console",
+          "data": null,
+          "expected": "naturalWidth 1500 and naturalHeight 1700"
+        },
+        {
+          "action": "Click Present and read naturalWidth and naturalHeight of the picture on the presenting screen",
+          "data": null,
+          "expected": "naturalWidth 1500 and naturalHeight 1700"
+        }
+      ],
+      "expected": "The saved picture is 1500x1700 px both in the reloaded editor and on the presenting screen",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a 1500x1700 PNG upload and devtools to read the image size, which the driver cannot do"
+  }
+}

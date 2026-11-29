@@ -1,0 +1,82 @@
+{
+  "name": "poll-vote-counted-once",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Click the name 'My new presentation' in the editor header (it turns into a highlighted text box), type 'JEVT-7524-MC2 poll' and press Enter. Give its first slide the type 'Poll' with the question 'JEVT-7524-MC2 colour' and the options 'Red' and 'Blue'. Click the 'Settings' button, then the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so among the controls listed as unnamed clickables click the one with the highest number; the line 'To invite your audience, please go to Share' then appears under the options. Close the settings. Click 'Present' and wait for the join code. In the audience tab type 'Jev tester' in the 'Enter your name' field and click the join button once (a loading spinner then shows for a while, which means joining worked, so do not join again). In the audience tab select 'Red' on the poll and submit the answer. In the presenter tab wait until the vote shows on the poll, then reload the page and wait for the poll to load again. Then check that after the reload the presenter's poll shows exactly 1 vote for 'Red' and 0 votes for 'Blue'.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "poll vote counted once",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7524,
+    "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+    "case_id": "MC-2",
+    "mark": "JEVT-7524-MC2",
+    "priority": "critical",
+    "feature": "Self-paced live counts",
+    "title": "A self-paced presentation shows a new poll vote on the presenter canvas",
+    "purpose": "Guards against a self-paced poll vote going missing or being counted twice now that the presenter reads the ordinary live results again.",
+    "expected": "The vote is counted once on the Red option and survives a reload",
+    "history": [
+      {
+        "pr": 7524,
+        "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "3 runs never reached the final check: the unnamed self-paced radio in Settings, a rename step the driver judged unconfirmed, and in the last run the audience Submit still spinning (case) and a reload of the presenter tab landing on a My files page that could not load its items (twin)",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Self-paced live counts",
+      "title": "A self-paced presentation shows a new poll vote on the presenter canvas",
+      "preconditions": "A Pro presenter account on staging. Create a presentation with one Poll slide (options Red and Blue) and set it to self-paced (audience pace) in the presentation settings. Keep the editor open and open the audience link at audience.staging.ahaslide.com with the access code in a second browser.",
+      "guards": "src/components/presentations/contents/PollContentV2.vue: option counts read under the slide's own id, version and option id",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "a real self-paced answer travelling from the audience app to the presenter canvas",
+      "steps": [
+        {
+          "action": "In the second browser, join, pick an option and submit",
+          "data": "Red",
+          "expected": "the audience page accepts the vote"
+        },
+        {
+          "action": "Look at the Poll slide on the presenter editor",
+          "data": null,
+          "expected": "the Red bar shows 1, the Blue bar shows 0 and the response count shows 1"
+        },
+        {
+          "action": "Reload the presenter editor",
+          "data": null,
+          "expected": "the same counts are still shown"
+        }
+      ],
+      "expected": "The vote is counted once on the Red option and survives a reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

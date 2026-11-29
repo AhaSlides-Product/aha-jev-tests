@@ -1,0 +1,56 @@
+{
+  "name": "my-files-card-hidden",
+  "meta": {
+    "area": "home sidebar",
+    "short_name": "my files card hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7440,
+    "sha": "1d8de0c6d451c7dc34a3fdf8ff23ae86e342f1db",
+    "case_id": "MC-1",
+    "mark": "JEVT-7440-MC1",
+    "priority": "critical",
+    "feature": "Home sidebar My files",
+    "title": "My files card never opens while the switch is on",
+    "purpose": "Guards that the My files coachmark card never opens on the sidebar link while the promo-popover switch is on.",
+    "expected": "No 'Organise related works together.' card appears on the sidebar's My files link, and the browser lands on the My files page URL and its list of files is visible",
+    "history": [
+      {
+        "pr": 7440,
+        "sha": "1d8de0c6d451c7dc34a3fdf8ff23ae86e342f1db",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home sidebar My files",
+      "title": "My files card never opens while the switch is on",
+      "preconditions": "Staging, where flag FEON-139-hide-promo-popovers is on at 100% (override ?unleashOverride=FEON-139-hide-promo-popovers). Fresh account that has never dismissed the card (clear local storage key my-files-coachmark-dismissed-v14), in the AHA-46433-my-files-menu treatment.",
+      "guards": "src/components-v2/home/Home.vue: showMyFilesCoachmark returns false while canHidePromoPopovers is on",
+      "risk_kind": "state",
+      "flag": "FEON-139-hide-promo-popovers",
+      "beyond_unit": "Home.vue coachmark logic has no owner unit spec, so nothing automated asserts the card stays unmounted against the real flag, the real route and stored dismissal state.",
+      "steps": [
+        {
+          "action": "Open the Home page",
+          "data": null,
+          "expected": "Sidebar shows the My files link"
+        },
+        {
+          "action": "Click My files in the sidebar",
+          "data": null,
+          "expected": "The My files page URL opens, the file list is visible and no card with the text Organise related works together. is shown"
+        }
+      ],
+      "expected": "No 'Organise related works together.' card appears on the sidebar's My files link, and the browser lands on the My files page URL and its list of files is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Code check failed twice although the screenshot shows the My files page without the card; the flag-off twin cannot prove the card would show, so the result is unverified"
+  }
+}

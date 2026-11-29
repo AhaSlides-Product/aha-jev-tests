@@ -1,0 +1,52 @@
+{
+  "name": "click-opens-editor",
+  "meta": {
+    "area": "presentation drawer",
+    "short_name": "click opens editor",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7530,
+    "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+    "case_id": "MC-3",
+    "mark": "JEVT-7530-MC3",
+    "priority": "normal",
+    "feature": "Opening a presentation from Home",
+    "title": "With 'Clicking a presentation opens the editor' on, a Home recent-work card opens the editor, not the sheet",
+    "purpose": "Guards the account preference to open the editor on click being ignored by Home recent-work cards.",
+    "expected": "The editor opens directly and no Workspace sheet appears",
+    "history": [
+      {
+        "pr": 7530,
+        "sha": "e9cd007adb6650524c825460d22ae8f8e20006ac",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Opening a presentation from Home",
+      "title": "With 'Clicking a presentation opens the editor' on, a Home recent-work card opens the editor, not the sheet",
+      "preconditions": "Staging (https://presenter.dev.ahaslide.com) once this PR is deployed, or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7530/, same paths after it). Signed in with a presenter account that has at least 2 presentations in the root of My Files (not in a folder), each edited today so they appear under 'Your recent works' on Home. On /apps/user-profile, the setting 'Clicking a presentation opens the editor' is switched on. Open /apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment (this switches on flag AHA-49373-presentation-drawer and the new Home that has the recent-work cards).",
+      "steps": [
+        {
+          "action": "Open the Home address from the preconditions and look at the 'Your recent works' section",
+          "data": "/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+          "expected": "Cards for the account's recently edited presentations are listed"
+        },
+        {
+          "action": "Click the first presentation card under 'Your recent works'",
+          "data": "",
+          "expected": "The editor opens for that presentation and no sheet is shown"
+        }
+      ],
+      "expected": "The editor opens directly and no Workspace sheet appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": ""
+    },
+    "skip_reason": "Needs an account-wide preference switched on, which has no teardown and would change the shared QA account under other cases."
+  }
+}

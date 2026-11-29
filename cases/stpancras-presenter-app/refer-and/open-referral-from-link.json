@@ -1,0 +1,77 @@
+{
+  "name": "open-referral-from-link",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RFRR-39-open-referral-from-query:on,BOO-912-audience-referral:on&openReferral=1",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces RFRR-39-open-referral-from-query and BOO-912-audience-referral on and carries openReferral=1. The case creates nothing; its mark is JEVT-7449-MC1. Start on the home page and wait for it to load. Then check that the referral widget is open and the address no longer contains 'openReferral'.",
+  "meta": {
+    "area": "refer and",
+    "short_name": "open referral from link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7449,
+    "sha": "cb16befe1ffb9cf54f4a3fb39967d4041a0319c6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7449-MC1",
+    "priority": "normal",
+    "feature": "Refer-and-Earn open from link",
+    "title": "Opening the home page with ?openReferral=1 opens the referral widget and removes the param",
+    "purpose": "Guards against the ?openReferral=1 link failing to open the referral widget or leaving the parameter in the address.",
+    "expected": "The widget is open and the URL no longer contains openReferral",
+    "history": [
+      {
+        "pr": 7449,
+        "sha": "cb16befe1ffb9cf54f4a3fb39967d4041a0319c6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Refer-and-Earn open from link",
+      "title": "Opening the home page with ?openReferral=1 opens the referral widget and removes the param",
+      "preconditions": "Free presenter account on staging with no old-system referral, signed in. Referral flag BOO-912-audience-referral on for the account. Open the presenter home URL with ?unleashOverride=RFRR-39-open-referral-from-query:on added",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/OpenReferralFromQuery.vue: widget ready dispatches referral/openWidget",
+      "risk_kind": "main-path",
+      "flag": "RFRR-39-open-referral-from-query",
+      "beyond_unit": "the real Reditus widget opening in the browser, which the unit spec mocks",
+      "steps": [
+        {
+          "action": "Open the presenter home page with ?unleashOverride=RFRR-39-open-referral-from-query:on&openReferral=1 added to the URL",
+          "data": null,
+          "expected": "The Refer-and-Earn widget opens"
+        },
+        {
+          "action": "Look at the address bar",
+          "data": null,
+          "expected": "openReferral is no longer in the URL"
+        }
+      ],
+      "expected": "The widget is open and the URL no longer contains openReferral",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The referral widget does not open for the QA manual Pro yearly login (run showed only the Earn banner); the case needs a Free account with no old-system referral"
+  }
+}

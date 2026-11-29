@@ -1,0 +1,84 @@
+{
+  "name": "unset-result-visibility",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-334-batch-slide-saves:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRE-334-batch-slide-saves on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7516-MC1 apply' into the name box and press Enter. Give its first slide the type 'Poll', then click 'New slide' and add a second 'Poll' slide. Do not touch the 'Show on audience’s devices' checkbox on either slide. In the slide's right panel (not the presentation 'Settings'), scroll down to the 'Show on audience’s devices' row, hover it, click its 'More actions' button and click 'Apply to all Poll slides'. Then check that the message 'Setting applied to all Poll slides.' shows and no 'Something went wrong' message is on the page.",
+  "assert": "const t=document.body.innerText||'';return t.includes('Setting applied to all Poll slides.')&&!t.includes('Something went wrong');",
+  "meta": {
+    "area": "apply all",
+    "short_name": "unset result visibility",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7516,
+    "sha": "792e2a841de866ec8bc4e65082fd1e77b6211007",
+    "case_id": "MC-1",
+    "mark": "JEVT-7516-MC1",
+    "priority": "critical",
+    "feature": "Apply to all slide settings (batch slide saves)",
+    "title": "Apply to all Poll slides with Show on audience's devices left unset saves without an error popup",
+    "purpose": "Guards Apply to all Poll slides failing with an error when the setting being copied was never set on the slides.",
+    "expected": "The success toast Setting applied to all Poll slides. shows, no error popup appears, and each Poll slide got one 200 PUT /api/slide/update/<id>",
+    "history": [
+      {
+        "pr": 7516,
+        "sha": "792e2a841de866ec8bc4e65082fd1e77b6211007",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Apply to all slide settings (batch slide saves)",
+      "title": "Apply to all Poll slides with Show on audience's devices left unset saves without an error popup",
+      "preconditions": "A Pro presenter account on staging. In the editor create a new presentation with 3 new Poll slides, and do not touch Show on audience's devices on any of them (new slides store it unset). Open the editor URL with ?unleashOverride=PRE-334-batch-slide-saves:on appended.",
+      "guards": "src/features/batch-slide-saves/model/batchSlideSaves.js: saveSettingsToSlides early return to saveEachSlide when withoutEmptyValues(settings) is empty",
+      "risk_kind": "logic",
+      "flag": "PRE-334-batch-slide-saves",
+      "beyond_unit": "the real general-api accepting the per-slide PUT of a null value and the editor showing no error popup, with the flag resolved in a real session",
+      "steps": [
+        {
+          "action": "In the presenter editor, select Poll slide 1 and open the right-panel Settings tab",
+          "data": null,
+          "expected": "Show on audience's devices is unticked"
+        },
+        {
+          "action": "Open browser devtools Network and filter api/slide",
+          "data": "api/slide",
+          "expected": null
+        },
+        {
+          "action": "Click the More actions (three dots) button beside Show on audience's devices",
+          "data": null,
+          "expected": "the menu shows Apply to all Poll slides"
+        },
+        {
+          "action": "Click Apply to all Poll slides",
+          "data": null,
+          "expected": "a PUT /api/slide/update/<id> returns 200 for each of the 3 Poll slides, no POST /api/slide/batch-update-settings is sent, and the toast reads Setting applied to all Poll slides."
+        },
+        {
+          "action": "Reload the editor and select Poll slide 3",
+          "data": null,
+          "expected": "Show on audience's devices is unticked"
+        }
+      ],
+      "expected": "The success toast Setting applied to all Poll slides. shows, no error popup appears, and each Poll slide got one 200 PUT /api/slide/update/<id>",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

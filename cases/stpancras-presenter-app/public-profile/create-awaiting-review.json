@@ -1,0 +1,86 @@
+{
+  "name": "create-awaiting-review",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' section; wait until it has loaded. If it shows a 'Page address' field with a 'Create my public profile' button, leave the prefilled address as it is, click 'Create my public profile' and wait for the status to appear. If it already shows a status, do nothing else. Do not click any other button. Any presentation title you create starts with 'JEVT-7509-MC1'. Then check that the 'Public profile' section shows the status 'Waiting for review' and the text 'Your page goes public once our team approves it', with no 'View my page' button.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' section is in view and loaded, showing either the 'Create my public profile' button or a status"
+    },
+    {
+      "do": "If the 'Create my public profile' button is shown, click 'Create my public profile'",
+      "expect": "The 'Public profile' section shows a status"
+    },
+    {
+      "expect": "The 'Public profile' section shows the status 'Waiting for review' and the text 'Your page goes public once our team approves it', with no 'View my page' button"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "create awaiting review",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7509,
+    "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+    "case_id": "MC-1",
+    "mark": "JEVT-7509-MC1",
+    "priority": "critical",
+    "feature": "Public profile (new, flagged)",
+    "title": "Create a public profile from My Profile with the flag on",
+    "purpose": "Guards against a newly created public profile going public before staff have approved it.",
+    "expected": "The section shows the waiting-for-review state with the chosen page address; the page is not yet public",
+    "history": [
+      {
+        "pr": 7509,
+        "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Public profile (new, flagged)",
+      "title": "Create a public profile from My Profile with the flag on",
+      "preconditions": "Signed-in non-guest presenter on any plan with no public profile yet; open My Profile with ?unleashOverride=NAWO-76-presenter-profile:true",
+      "guards": "src/features/presenter-public-profile/ui/PublicProfileSection.vue: create flow sends the profile for review and shows the waiting state",
+      "risk_kind": "main-path",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "The unit specs stub fetch; only the real aha-publisher call with the ahaToken cookie proves create and send-for-review work end to end",
+      "steps": [
+        {
+          "action": "Open My Profile with ?unleashOverride=NAWO-76-presenter-profile:true",
+          "data": null,
+          "expected": "A Public profile section appears between Personal info and Password, and a Public profile entry appears in the contents menu"
+        },
+        {
+          "action": "Check the page address field",
+          "data": null,
+          "expected": "The field is prefilled from the account name"
+        },
+        {
+          "action": "Click Create my public profile",
+          "data": null,
+          "expected": "The section shows the waiting-for-review badge and the text Your page goes public once our team approves it."
+        }
+      ],
+      "expected": "The section shows the waiting-for-review state with the chosen page address; the page is not yet public",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const e=(t)=>document.querySelector('[data-testid=\"my-profile-public-profile-'+t+'\"]');const s=e('status');return !!s&&s.textContent.trim()==='Waiting for review'&&e('section').textContent.includes('Your page goes public once our team approves it')&&!e('view-page-button');"
+}

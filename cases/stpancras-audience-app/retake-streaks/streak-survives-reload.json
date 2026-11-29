@@ -1,0 +1,88 @@
+{
+  "name": "streak-survives-reload",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended and two correct answers already submitted in this attempt (Alice, Team Blue). Start every presentation title you create with 'JEVT-1347-MC2'. Steps: 1. On the audience Retake link as Alice, submit the correct option on questions 1 and 2. 2. Reload the browser tab and reopen the same Retake link. 3. Read the streak badge on the result card. 4. In devtools Network, find the GET to /api/aha-sync/answers/self-paced/subject/slide/stats. Then check that after reload the streak reads 2 and the longest streak reads 2, taken from the stats request carrying selfPacedAttemptId.",
+  "meta": {
+    "area": "retake streaks",
+    "short_name": "streak survives reload",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1347,
+    "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+    "case_id": "MC-2",
+    "mark": "JEVT-1347-MC2",
+    "priority": "critical",
+    "feature": "Retake streaks on re-entry",
+    "title": "Re-entering a Retake restores the streak, last streak and longest streak from the attempt's own answers",
+    "purpose": "Guards against a learner's streak being lost or taken from another session when a Retake is reloaded.",
+    "expected": "After reload the streak reads 2 and the longest streak reads 2, taken from the stats request carrying selfPacedAttemptId",
+    "history": [
+      {
+        "pr": 1347,
+        "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Retake streaks on re-entry",
+      "title": "Re-entering a Retake restores the streak, last streak and longest streak from the attempt's own answers",
+      "preconditions": "Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended and two correct answers already submitted in this attempt (Alice, Team Blue)",
+      "guards": "src/components/types/PickAnswerContent.vue: getResult fills streak, lastStreak and longestStreak from self-paced stats when the request carries selfPacedAttemptId",
+      "risk_kind": "state",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "persistence across a real browser reload against the live ahasync stats endpoint",
+      "steps": [
+        {
+          "action": "On the audience Retake link as Alice, submit the correct option on questions 1 and 2",
+          "data": null,
+          "expected": "The result card shows Correct on both"
+        },
+        {
+          "action": "Reload the browser tab and reopen the same Retake link",
+          "data": null,
+          "expected": "The deck resumes on question 2's result card"
+        },
+        {
+          "action": "Read the streak badge on the result card",
+          "data": null,
+          "expected": "The streak reads 2 and the longest streak reads 2"
+        },
+        {
+          "action": "In devtools Network, find the GET to /api/aha-sync/answers/self-paced/subject/slide/stats",
+          "data": null,
+          "expected": "The request carries selfPacedAttemptId and returns 200"
+        }
+      ],
+      "expected": "After reload the streak reads 2 and the longest streak reads 2, taken from the stats request carrying selfPacedAttemptId",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A Retake needs a learner signed in on the audience site and the server-issued Retake link; the driver signs in only the presenter tab and does not follow the new tab the Retake button opens, and building a team quiz deck, running a live session and retaking it exceeds the 25-action cap"
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  }
+}

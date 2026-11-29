@@ -1,0 +1,39 @@
+{
+  "name": "no-plan-link.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/stripe-transition?unleashOverride=release-stripe-transition-loading:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Stripe transition address https://presenter.dev.ahaslide.com/apps/stripe-transition?unleashOverride=release-stripe-transition-loading:on with no plan in it, signed in as a Pro account. The case creates nothing; its mark is JEVT-7473-MC1. Wait up to 5 seconds on the page. Then check that the address path ends with /apps/home and the Home page is shown.",
+  "meta": {
+    "area": "stripe transition",
+    "short_name": "no plan link",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7473,
+    "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+    "case_id": "MC-1",
+    "mark": "JEVT-7473-MC1",
+    "priority": "critical",
+    "feature": "Stripe transition redirect",
+    "title": "A landing-site link with no plan lands on My plan instead of a stuck spinner",
+    "purpose": "Guards against a landing-site link with no plan leaving the user on a stuck full-screen spinner.",
+    "expected": "The URL ends with /apps/user-plan, the My plan page shows, and no stripe-transition-loading overlay remains",
+    "history": [
+      {
+        "pr": 7473,
+        "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return location.pathname.endsWith('/apps/home');"
+}

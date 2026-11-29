@@ -1,0 +1,87 @@
+{
+  "name": "locked-row-opens-upgrade",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Free-plan presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7439/) and a presentation open in the editor; turn the flag on by opening the editor URL with ?unleashOverride=RPRT-622-participant-domain-allowlist:enabled. Start every presentation title you create with 'JEVT-7439-MC1'. Steps: 1. In the editor open Settings and go to the participant verification section, the Only allow specific email domains row. 2. Click the checkbox. 3. Press Escape to close the popover, then click the label text Only allow specific email domains. 4. Close the popover, then click the crown badge. Then check that the upgrade popover opens on a checkbox click and on a label click, a crown click opens one popover only, and the checkbox stays unticked throughout.",
+  "meta": {
+    "area": "participant domain",
+    "short_name": "locked row opens upgrade",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7439,
+    "sha": "ac326036d9bff7f57131c1ef840c8bbc581b54c2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7439-MC1",
+    "priority": "normal",
+    "feature": "Participant domain allowlist (locked state)",
+    "title": "Clicking the checkbox or label of the locked allowlist row opens the upgrade popover once",
+    "purpose": "Guards that clicking the locked email-domain allowlist row opens one upgrade popover and never ticks the box.",
+    "expected": "The upgrade popover opens on a checkbox click and on a label click, a crown click opens one popover only, and the checkbox stays unticked throughout",
+    "history": [
+      {
+        "pr": 7439,
+        "sha": "ac326036d9bff7f57131c1ef840c8bbc581b54c2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Participant domain allowlist (locked state)",
+      "title": "Clicking the checkbox or label of the locked allowlist row opens the upgrade popover once",
+      "preconditions": "A Free-plan presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7439/) and a presentation open in the editor; turn the flag on by opening the editor URL with ?unleashOverride=RPRT-622-participant-domain-allowlist:enabled",
+      "guards": "src/features/settings-modal/ui/ParticipantDomainAllowlist.vue: onLockedRowClick opens the popover only when planLocked and the click is outside the crown",
+      "risk_kind": "state",
+      "flag": "RPRT-622-participant-domain-allowlist",
+      "beyond_unit": "pointer-events: none on the locked checkbox and real browser click routing are not exercised by the jsdom unit test",
+      "steps": [
+        {
+          "action": "In the editor open Settings and go to the participant verification section, the Only allow specific email domains row",
+          "data": null,
+          "expected": "The row shows a crown badge and the checkbox is unticked"
+        },
+        {
+          "action": "Click the checkbox",
+          "data": null,
+          "expected": "The upgrade popover opens"
+        },
+        {
+          "action": "Press Escape to close the popover, then click the label text Only allow specific email domains",
+          "data": null,
+          "expected": "The upgrade popover opens again"
+        },
+        {
+          "action": "Close the popover, then click the crown badge",
+          "data": null,
+          "expected": "Exactly one upgrade popover is open, not two"
+        }
+      ],
+      "expected": "The upgrade popover opens on a checkbox click and on a label click, a crown click opens one popover only, and the checkbox stays unticked throughout",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free-plan presenter account; the QA manual login is Pro yearly and the Free agent login is revoked"
+  }
+}

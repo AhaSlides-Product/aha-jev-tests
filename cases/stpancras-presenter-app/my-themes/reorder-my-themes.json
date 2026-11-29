@@ -1,0 +1,78 @@
+{
+  "name": "reorder-my-themes",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on the staging presenter app that belongs to no team. In the editor create a presentation with one Poll slide, open the Design tab, then Themes, then the My themes tab, and use the Create theme tile to save two custom themes named \"Alpha on\" then \"Beta on\" (delete both afterwards). If Create theme opens a Brand kit instead, use an account without a Brand kit. Reload the editor with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL. Start every presentation title you create with 'JEVT-7503-MC1'. Steps: 1. In the presenter editor, open the Design tab, then Themes, then click the My themes tab. 2. In the My themes grid, press and hold the second custom card for half a second, drag it onto the first custom card and release (Alpha on / Beta on). 3. Reload the editor page, then open the Design tab, Themes, My themes. 4. Click the card that is now first. Then check that after the reload the dragged card is still ahead of the other custom card, the Create theme tile is first, and the clicked theme is applied to the slide.",
+  "meta": {
+    "area": "my themes",
+    "short_name": "reorder my themes",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7503,
+    "sha": "be238f422903adf91bebd9e26c2568f43c677f6f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7503-MC1",
+    "priority": "critical",
+    "feature": "My themes grid",
+    "title": "Reordering My themes in the single grid keeps the new order after a reload",
+    "purpose": "Guards against a reordered My themes grid reverting to its old order after a reload.",
+    "expected": "After the reload the dragged card is still ahead of the other custom card, the Create theme tile is first, and the clicked theme is applied to the slide",
+    "history": [
+      {
+        "pr": 7503,
+        "sha": "be238f422903adf91bebd9e26c2568f43c677f6f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My themes grid",
+      "title": "Reordering My themes in the single grid keeps the new order after a reload",
+      "preconditions": "A Pro presenter account on the staging presenter app that belongs to no team. In the editor create a presentation with one Poll slide, open the Design tab, then Themes, then the My themes tab, and use the Create theme tile to save two custom themes named \"Alpha on\" then \"Beta on\" (delete both afterwards). If Create theme opens a Brand kit instead, use an account without a Brand kit. Reload the editor with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL.",
+      "guards": "src/components-v2/presentation-editor/side-right/right-nav/ThemePanelTabs.vue: FlagGate default slot (single grid) when THEM-183-my-themes-single-grid is on",
+      "risk_kind": "main-path",
+      "flag": "THEM-183-my-themes-single-grid",
+      "beyond_unit": "real Sortable drag inside the new gate wrapper and the saved order across a reload; the unit spec stubs draggable",
+      "steps": [
+        {
+          "action": "In the presenter editor, open the Design tab, then Themes, then click the My themes tab",
+          "data": null,
+          "expected": "the My themes grid shows the Create theme tile first, followed by the cards Alpha on and Beta on; note which of the two is first"
+        },
+        {
+          "action": "In the My themes grid, press and hold the second custom card for half a second, drag it onto the first custom card and release",
+          "data": "Alpha on / Beta on",
+          "expected": "the two cards swap places and the Create theme tile stays first"
+        },
+        {
+          "action": "Reload the editor page, then open the Design tab, Themes, My themes",
+          "data": null,
+          "expected": "the swapped order is still shown, with the Create theme tile first"
+        },
+        {
+          "action": "Click the card that is now first",
+          "data": null,
+          "expected": "that card gets the active border and the slide canvas takes its theme"
+        }
+      ],
+      "expected": "After the reload the dragged card is still ahead of the other custom card, the Create theme tile is first, and the clicked theme is applied to the slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two saved custom themes and a press-and-hold drag reorder; Jev has no drag step and the setup exceeds its 25-action cap"
+  }
+}

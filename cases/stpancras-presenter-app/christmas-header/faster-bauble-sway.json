@@ -1,0 +1,66 @@
+{
+  "name": "faster-bauble-sway",
+  "meta": {
+    "area": "christmas header",
+    "short_name": "faster bauble sway",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7492,
+    "sha": "c2a6ace8968bd8ca0c59fe2dda6fe17ac88a2d95",
+    "case_id": "MC-3",
+    "mark": "JEVT-7492-MC3",
+    "priority": "normal",
+    "feature": "Bauble motion model",
+    "title": "Hovering the logo makes the bauble sway and spin faster with the plain-snow flag on than off",
+    "purpose": "Guards that the header bauble sways faster with the plain-snow flag on and still settles smoothly when the pointer leaves.",
+    "expected": "In tab A the sway and spin are visibly faster (about 1.5s per swing) than in tab B (about 1.8s per swing); in both tabs the bauble comes to rest after the mouse leaves, with no jump or stutter.",
+    "history": [
+      {
+        "pr": 7492,
+        "sha": "c2a6ace8968bd8ca0c59fe2dda6fe17ac88a2d95",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Comparing animation speed and smoothness is a visual judgement",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Bauble motion model",
+      "title": "Hovering the logo makes the bauble sway and spin faster with the plain-snow flag on than off",
+      "preconditions": "Presenter account on staging; two tabs on the staging presenter app at /presentations, tab A with ?unleashOverride=kill-switch-xmas-decoration:on&unleashOverride=THEM-182-xmas-ornament-motion:on&unleashOverride=THEM-182-xmas-plain-snow:on, tab B with the same overrides but THEM-182-xmas-plain-snow:off; browser reduced-motion setting off",
+      "guards": "src/features/xmas-tree-logo/model/ornamentMotion.js: periodS scales the sway and spin rates",
+      "risk_kind": "logic",
+      "flag": "THEM-182-xmas-plain-snow",
+      "beyond_unit": "Perceived animation speed and smooth settling on a real frame loop",
+      "steps": [
+        {
+          "action": "In tab B, hover the mouse over the AhaSlides logo in the header",
+          "data": "hold 5 seconds",
+          "expected": "The bauble sways and spins"
+        },
+        {
+          "action": "In tab B, move the mouse away from the logo",
+          "data": null,
+          "expected": "The bauble settles back to rest"
+        },
+        {
+          "action": "In tab A, hover the mouse over the AhaSlides logo in the header",
+          "data": "hold 5 seconds",
+          "expected": "The bauble sways and spins"
+        },
+        {
+          "action": "In tab A, move the mouse away from the logo",
+          "data": null,
+          "expected": "The bauble settles back to rest"
+        }
+      ],
+      "expected": "In tab A the sway and spin are visibly faster (about 1.5s per swing) than in tab B (about 1.8s per swing); in both tabs the bauble comes to rest after the mouse leaves, with no jump or stutter.",
+      "evidence": [
+        "video"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Comparing animation speed and smoothness is a visual judgement"
+    }
+  }
+}

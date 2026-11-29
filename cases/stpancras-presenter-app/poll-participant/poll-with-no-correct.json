@@ -1,0 +1,83 @@
+{
+  "name": "poll-with-no-correct",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7544-MC1 poll' then Enter, and give its first slide the type 'Poll' with the question 'Favourite pet?' and the options 'Cats' and 'Dogs' (leave 'This question has correct answers' unticked). Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'), then vote 'Cats' and submit. In the presenter tab stop presenting (press Escape or the exit control, then confirm 'Stop presenting' if asked). Open 'Reports' from the left menu, open the newest session of 'JEVT-7544-MC1 poll', open the 'Participants' tab and click the participant row 'Jev tester'. Scroll to the 'Favourite pet?' card. Then check that the card has no 'Correct answer' heading and the response 'Cats' is shown.",
+  "meta": {
+    "area": "poll participant",
+    "short_name": "poll with no correct",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7544,
+    "sha": "bc9effbca81fc76cc968afd24070ff6f0f2fb93a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7544-MC1",
+    "priority": "normal",
+    "feature": "Poll participant report",
+    "title": "Poll with no correct answers shows no empty \"Correct answer\" heading in a participant's report when the flag is on",
+    "purpose": "Guards that a Poll with no correct answer shows no empty green Correct answer heading in a participant's report.",
+    "expected": "The card has no green \"Correct answer\" heading and no empty list beside the responses. With the override :control the heading shows again, and a Poll with a ticked correct option shows it in both arms",
+    "history": [
+      {
+        "pr": 7544,
+        "sha": "bc9effbca81fc76cc968afd24070ff6f0f2fb93a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Poll participant report",
+      "title": "Poll with no correct answers shows no empty \"Correct answer\" heading in a participant's report when the flag is on",
+      "preconditions": "Presenter account on staging with a presentation holding one Poll slide \"Favourite pet?\" with options Cats and Dogs, \"This question has correct answers\" unticked in slide settings. Present it with one audience browser (audience.staging.ahaslide.com, access code of the session) voting Cats, then end the session. Open the report URL with ?unleashOverride=AHA-50167-poll-report-no-correct-heading:treatment",
+      "guards": "src/widgets/presentation-report/ui/ReportAudienceDetail/closed-question/Poll.vue: hideCorrectAnswer is set when the poll has no correct options and the flag is on",
+      "risk_kind": "logic",
+      "flag": "AHA-50167-poll-report-no-correct-heading",
+      "beyond_unit": "real flag resolution in a session and the real report data rendered in the browser",
+      "steps": [
+        {
+          "action": "Open Report > Participants with the flag override in the URL",
+          "data": null,
+          "expected": "The participant list shows the voter"
+        },
+        {
+          "action": "Click the participant row",
+          "data": null,
+          "expected": "The participant detail opens"
+        },
+        {
+          "action": "Scroll to the \"Favourite pet?\" card",
+          "data": null,
+          "expected": "The Responses column lists Cats"
+        }
+      ],
+      "expected": "The card has no green \"Correct answer\" heading and no empty list beside the responses. With the override :control the heading shows again, and a Poll with a ticked correct option shows it in both arms",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "flow needs 21 steps with a second audience browser and a named participant row; run 1 picked a reactions slide for 'Poll' and failed at the vote submit (step 13), so the report was never reached"
+  },
+  "assert": "const t=document.body.innerText||'';return t.includes('Favourite pet?')&&t.includes('Cats')&&!t.includes('Correct answer');"
+}

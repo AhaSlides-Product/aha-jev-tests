@@ -1,0 +1,66 @@
+{
+  "name": "paid-user-no-promo",
+  "meta": {
+    "area": "home super",
+    "short_name": "paid user no promo",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7424,
+    "sha": "1c08c6418bc3bb8cd4b3526279984555a9109d28",
+    "case_id": "MC-1",
+    "mark": "JEVT-7424-MC1",
+    "priority": "critical",
+    "feature": "Home super promo card",
+    "title": "Home super promo card stays hidden for an account that has paid before, when the flag is on",
+    "purpose": "Guards that the Home super promo card stays hidden for an account that has paid before once the new-payer targeting flag is on.",
+    "expected": "The element with data-testid ending -super-promo is absent for a paid account in the new arm and present for a paid account in the current arm",
+    "history": [
+      {
+        "pr": 7424,
+        "sha": "1c08c6418bc3bb8cd4b3526279984555a9109d28",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home super promo card",
+      "title": "Home super promo card stays hidden for an account that has paid before, when the flag is on",
+      "preconditions": "A presenter account on staging that has a paid invoice, with an active super promo card, signed in. Open the Home page with ?unleashOverride=GRON-243-super-promo-new-payer-targeting:true",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/superPromoTargeting.js: a paid account in the new arm is excluded from the card",
+      "risk_kind": "logic",
+      "flag": "GRON-243-super-promo-new-payer-targeting",
+      "beyond_unit": "The real invoice-paid response and the user id hash that picks the arm only meet in a signed-in browser",
+      "steps": [
+        {
+          "action": "On the Home page of app.staging.ahaslides.com, reload with the override in the URL",
+          "data": "?unleashOverride=GRON-243-super-promo-new-payer-targeting:true",
+          "expected": "Home loads"
+        },
+        {
+          "action": "Look under the launchpad shelves for the super promo card",
+          "data": null,
+          "expected": "The element with data-testid ending -super-promo is absent in the new arm and present in the current arm"
+        },
+        {
+          "action": "Sign out, then sign in as a second paid account whose user id falls in the other arm",
+          "data": null,
+          "expected": "Home loads"
+        },
+        {
+          "action": "Look for the element with data-testid ending -super-promo",
+          "data": null,
+          "expected": "The card is present for the current arm and absent for the new arm"
+        }
+      ],
+      "expected": "The element with data-testid ending -super-promo is absent for a paid account in the new arm and present for a paid account in the current arm",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Untrustworthy: the QA account (Pro yearly) shows no super promo even with the flag off, so the absence check proves nothing"
+  }
+}

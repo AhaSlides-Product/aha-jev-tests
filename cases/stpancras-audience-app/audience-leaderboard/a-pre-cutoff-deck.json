@@ -1,0 +1,76 @@
+{
+  "name": "a-pre-cutoff-deck",
+  "meta": {
+    "area": "audience leaderboard",
+    "short_name": "a pre cutoff deck",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1337,
+    "sha": "65bf56e55409a54d0eaf12e873d0f487387ec449",
+    "case_id": "MC-1",
+    "mark": "JEVT-1337-MC1",
+    "priority": "critical",
+    "feature": "Audience leaderboard - board selection",
+    "title": "A pre-cutoff deck with a matching new leaderboard marker shows its quiz points on the phone leaderboard",
+    "purpose": "Guards against a pre-cutoff deck with a matching leaderboard marker showing wrong quiz points on the phone leaderboard.",
+    "expected": "Alice's phone leaderboard row shows exactly the points she earned, matching the presenter board",
+    "history": [
+      {
+        "pr": 1337,
+        "sha": "65bf56e55409a54d0eaf12e873d0f487387ec449",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "No deck carries the newLeaderboard marker yet; it is written server side after the pre-08-17 scoreboard backfill and cannot be set from the UI",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience leaderboard - board selection",
+      "title": "A pre-cutoff deck with a matching new leaderboard marker shows its quiz points on the phone leaderboard",
+      "preconditions": "A staging presenter account owning a presentation created before the AHA-42758-new-leaderboard turn-on date and never reset since, with a Pick Answer quiz slide followed by a Leaderboard slide; its presentation attribute newLeaderboard set server side to <presentation id>:<current version> (written by the post-backfill reconcile, not settable from the UI); Unleash AHA-49277-native-seed-read-gate and quiz v2 live stats on in staging; audience pacing off",
+      "guards": "src/store/modules/leaderboard.module.js: canUseNewLeaderboard - isBeforeTurnOn && newLeaderboard !== `${presentation.id}:${presentation.version}` returns false, else the native seed read gate branch",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "The marker is read from presentationAttributeModule after Presentation.vue loads the attributes post-join; only a real session proves the getter recomputes once the attributes land and the phone reads the new scoreboard",
+      "steps": [
+        {
+          "action": "In the presenter editor open the deck and click Present",
+          "data": null,
+          "expected": "The first slide shows with the access code"
+        },
+        {
+          "action": "In a second browser open audience.staging.ahaslide.com, enter the access code and join",
+          "data": "Name: Alice",
+          "expected": "Alice sees the quiz lobby"
+        },
+        {
+          "action": "On the presenter click Start on the quiz slide",
+          "data": null,
+          "expected": "Alice sees the answer options"
+        },
+        {
+          "action": "On Alice's phone tap the correct option and Submit",
+          "data": null,
+          "expected": "Alice sees her earned points"
+        },
+        {
+          "action": "On the presenter press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "The presenter board shows Alice's points"
+        },
+        {
+          "action": "Read Alice's phone leaderboard",
+          "data": null,
+          "expected": "Alice's row shows the same points as her earned points"
+        }
+      ],
+      "expected": "Alice's phone leaderboard row shows exactly the points she earned, matching the presenter board",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "No deck carries the newLeaderboard marker yet; it is written server side after the pre-08-17 scoreboard backfill and cannot be set from the UI"
+    }
+  }
+}

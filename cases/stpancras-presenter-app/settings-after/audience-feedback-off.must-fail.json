@@ -1,0 +1,84 @@
+{
+  "name": "audience-feedback-off.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49953-audience-end-actions:treatment,AHA-49118-replay:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces AHA-49953-audience-end-actions and AHA-49118-replay to treatment. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7426-MC1 feedback' into the name box and press Enter. Press Escape if the slide-type picker is open. Click 'Settings' in the right column, click 'After the session', and make sure the 'Allow audience feedback' switch is off (click it if it is on). Then click 'Other settings'. Then check that 'Other settings' still lists an 'Allow audience feedback' row.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click 'My new presentation'",
+      "expect": "The presentation name box becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7426-MC1 feedback' into the name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7426-MC1 feedback'"
+    },
+    {
+      "do": "Press Escape if the slide-type picker is open",
+      "expect": "The slide-type picker is closed and the editor with the right column is visible"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The Settings panel opens in the right column, showing 'After the session' and 'Other settings'"
+    },
+    {
+      "do": "Click 'After the session'",
+      "expect": "The 'After the session' section shows the 'Allow audience feedback' switch"
+    },
+    {
+      "do": "Click the 'Allow audience feedback' switch if it is on",
+      "expect": "The 'Allow audience feedback' switch is off"
+    },
+    {
+      "do": "Click 'Other settings'",
+      "expect": "The 'Other settings' section is shown"
+    },
+    {
+      "expect": "'Other settings' still lists an 'Allow audience feedback' row"
+    }
+  ],
+  "meta": {
+    "area": "settings after",
+    "short_name": "audience feedback off",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7426,
+    "sha": "2a4b1a862d43762797ef8a9e0048371b4d73ff69",
+    "case_id": "MC-1",
+    "mark": "JEVT-7426-MC1",
+    "priority": "critical",
+    "feature": "Settings > After the session (Review and retake)",
+    "title": "Turning Allow audience feedback off in After the session removes the switch from Other settings",
+    "purpose": "Guards against the Allow audience feedback switch staying in Other settings after it is turned off in After the session.",
+    "expected": "after the reload the After the session tab shows Allow audience feedback off and Other settings has no Allow audience feedback row",
+    "history": [
+      {
+        "pr": 7426,
+        "sha": "2a4b1a862d43762797ef8a9e0048371b4d73ff69",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "large-portrait-crop-cap",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging. A JPG file exactly 4000x5000 px, under 10 MB. A new presentation with one Pin on Image slide, editor opened with ?unleashOverride=CUST-4133-crop-keep-resolution:on appended to the URL. Start every presentation title you create with 'JEVT-7495-MC2'. Steps: 1. In the editor, in the Pin on Image slide content panel, click the image upload button and choose the file (4000x5000 JPG). 2. In the crop popup click Free. 3. Open DevTools Network and click the crop popup Save button. 4. Reload the same URL and read naturalWidth and naturalHeight of the canvas picture in DevTools Console. Then check that the picture persists after reload at 1717x2147 px with no upload error.",
+  "meta": {
+    "area": "image crop",
+    "short_name": "large portrait crop cap",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7495,
+    "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+    "case_id": "MC-2",
+    "mark": "JEVT-7495-MC2",
+    "priority": "critical",
+    "feature": "Image crop and save",
+    "title": "A very large portrait crop uploads and is capped at 1717x2147",
+    "purpose": "Guards a very large portrait crop uploading and being capped at 1717x2147.",
+    "expected": "The picture persists after reload at 1717x2147 px with no upload error",
+    "history": [
+      {
+        "pr": 7495,
+        "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Image crop and save",
+      "title": "A very large portrait crop uploads and is capped at 1717x2147",
+      "preconditions": "A presenter account on staging. A JPG file exactly 4000x5000 px, under 10 MB. A new presentation with one Pin on Image slide, editor opened with ?unleashOverride=CUST-4133-crop-keep-resolution:on appended to the URL.",
+      "guards": "src/features/crop-keep-resolution/model/cropOutputSize.js: scale capped by MAX_OUTPUT_SIDE and MAX_OUTPUT_PIXELS",
+      "risk_kind": "data",
+      "flag": "CUST-4133-crop-keep-resolution",
+      "beyond_unit": "whether the real upload and image processing accept the larger file and keep its size",
+      "steps": [
+        {
+          "action": "In the editor, in the Pin on Image slide content panel, click the image upload button and choose the file",
+          "data": "4000x5000 JPG",
+          "expected": "the crop popup opens"
+        },
+        {
+          "action": "In the crop popup click Free",
+          "data": null,
+          "expected": "the crop box covers the whole picture"
+        },
+        {
+          "action": "Open DevTools Network and click the crop popup Save button",
+          "data": null,
+          "expected": "every upload and slide save request returns a 2xx status"
+        },
+        {
+          "action": "Reload the same URL and read naturalWidth and naturalHeight of the canvas picture in DevTools Console",
+          "data": null,
+          "expected": "naturalWidth 1717 and naturalHeight 2147"
+        }
+      ],
+      "expected": "The picture persists after reload at 1717x2147 px with no upload error",
+      "evidence": [
+        "screenshot",
+        "console",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a 4000x5000 JPG file uploaded from disk and a devtools read of the picture size."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "retake-copy-hidden",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. Open the presenter app Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL; AHA-49118-replay and AHA-47249-course must be on for the account (both serve treatment to 100% on staging). In Courses, create a course titled \"GIAS original\". Create a presentation titled \"GIAS deck\" with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct), and in its presentation settings, under After the session > Review and retake, switch on Allow retakes after the session. One audience browser is available with a second account that can sign in at audience.staging.ahaslide.com. Start every presentation title you create with 'JEVT-7519-MC1'. Steps: 1. On the presenter, open \"GIAS deck\" in the editor and click Present. 2. In the audience browser, join with the deck's access code as \"Alice\" and submit an answer on the quiz slide (Alice, option 4). 3. On the presenter, stop presenting. 4. In the audience browser, click the Retake button (it may read Retake the session) and sign in. 5. On the presenter, open the Home page and reload it. 6. In Your recent works, click the course card \"GIAS original\" (GIAS original). Then check that your recent works lists the course \"GIAS original\" and no course whose title starts with \"Replay:\"; clicking \"GIAS original\" opens its course editor.",
+  "meta": {
+    "area": "home recent",
+    "short_name": "retake copy hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7519,
+    "sha": "e0338bdf3489e915bc7b7c88c859bb791b183465",
+    "case_id": "MC-1",
+    "mark": "JEVT-7519-MC1",
+    "priority": "critical",
+    "feature": "Home Recent works",
+    "title": "A real Retake copy is absent from Home Recent works while the original course stays and opens",
+    "purpose": "Guards against the hidden course copy made by a Retake appearing among the creator's recent works on Home.",
+    "expected": "Your recent works lists the course \"GIAS original\" and no course whose title starts with \"Replay:\"; clicking \"GIAS original\" opens its course editor",
+    "history": [
+      {
+        "pr": 7519,
+        "sha": "e0338bdf3489e915bc7b7c88c859bb791b183465",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home Recent works",
+      "title": "A real Retake copy is absent from Home Recent works while the original course stays and opens",
+      "preconditions": "A Pro presenter account on staging. Open the presenter app Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL; AHA-49118-replay and AHA-47249-course must be on for the account (both serve treatment to 100% on staging). In Courses, create a course titled \"GIAS original\". Create a presentation titled \"GIAS deck\" with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct), and in its presentation settings, under After the session > Review and retake, switch on Allow retakes after the session. One audience browser is available with a second account that can sign in at audience.staging.ahaslide.com.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/recentWorks.js: fileToWork returns null when content.origin is replay",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "a Retake copy really created by e-learning and returned by the real file listing with its origin marker",
+      "steps": [
+        {
+          "action": "On the presenter, open \"GIAS deck\" in the editor and click Present",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the audience browser, join with the deck's access code as \"Alice\" and submit an answer on the quiz slide",
+          "data": "Alice, option 4",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "On the presenter, stop presenting",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the audience browser, click the Retake button (it may read Retake the session) and sign in",
+          "data": null,
+          "expected": "the retake opens at the first slide, so the hidden \"Replay:\" course copy exists"
+        },
+        {
+          "action": "On the presenter, open the Home page and reload it",
+          "data": null,
+          "expected": "Your recent works lists no course card whose title starts with \"Replay:\""
+        },
+        {
+          "action": "In Your recent works, click the course card \"GIAS original\"",
+          "data": "GIAS original",
+          "expected": "the course editor opens for \"GIAS original\""
+        }
+      ],
+      "expected": "Your recent works lists the course \"GIAS original\" and no course whose title starts with \"Replay:\"; clicking \"GIAS original\" opens its course editor",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a real Retake copy, which exists only after a signed-in learner opens a Retake from a finished session; the driver signs in only the presenter tab, does not follow the new tab Retake opens, and the flow exceeds the 25-action cap"
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  }
+}

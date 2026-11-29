@@ -1,0 +1,83 @@
+{
+  "name": "join-full-team",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended and Bob's separate browser profile ready to open the same Retake link; Alice has already joined Team Blue (limit 1). Start every presentation title you create with 'JEVT-1347-MC3'. Steps: 1. In browser 1 open the Retake link, enter name Alice, choose Team Blue and press the start button (Alice). 2. In browser 2 open the same Retake link, enter name Bob and choose Team Blue (Bob). 3. In browser 2 press the start button (devtools Network open, filter check-team-data). Then check that bob joins Team Blue and sees question 1, with no request to /api/quiz/check-team-data/.",
+  "meta": {
+    "area": "retake team",
+    "short_name": "join full team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1347,
+    "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+    "case_id": "MC-3",
+    "mark": "JEVT-1347-MC3",
+    "priority": "critical",
+    "feature": "Retake team join without the team-size check",
+    "title": "A second player can join an already full team in a Retake with no team-size error",
+    "purpose": "Guards against a Retake learner being refused a team only because the live session had already filled it.",
+    "expected": "Bob joins Team Blue and sees question 1, with no request to /api/quiz/check-team-data/",
+    "history": [
+      {
+        "pr": 1347,
+        "sha": "14fa0b7c1098e539a0a0b1fb269de4308d89f8cf",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Retake team join without the team-size check",
+      "title": "A second player can join an already full team in a Retake with no team-size error",
+      "preconditions": "Presenter account on staging in the AHA-49118-replay treatment, owning a self-paced Pick Answer deck with Play as teams on (2 teams, team size limit 1, 2 questions, correct option known) that has a Retake link; open the audience Retake link on audience.staging.ahaslide.com with ?unleashOverride=AHA-49118-replay:treatment and ?unleashOverride=AHA-50116-self-paced-report:treatment appended and Bob's separate browser profile ready to open the same Retake link; Alice has already joined Team Blue (limit 1)",
+      "guards": "src/components/QuizJoinGameForm.vue: startGame skips POST /api/quiz/check-team-data/ when replayableSelfPaced/isOn",
+      "risk_kind": "permission",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real join flow with two browsers against the live team-data endpoint",
+      "steps": [
+        {
+          "action": "In browser 1 open the Retake link, enter name Alice, choose Team Blue and press the start button",
+          "data": "Alice",
+          "expected": "Alice reaches question 1"
+        },
+        {
+          "action": "In browser 2 open the same Retake link, enter name Bob and choose Team Blue",
+          "data": "Bob",
+          "expected": null
+        },
+        {
+          "action": "In browser 2 press the start button (devtools Network open, filter check-team-data)",
+          "data": null,
+          "expected": "Bob reaches question 1 with no team full message, and no request to /api/quiz/check-team-data/ is sent"
+        }
+      ],
+      "expected": "Bob joins Team Blue and sees question 1, with no request to /api/quiz/check-team-data/",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A Retake needs a learner signed in on the audience site and the server-issued Retake link; the driver signs in only the presenter tab and does not follow the new tab the Retake button opens, and building a team quiz deck, running a live session and retaking it exceeds the 25-action cap"
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  }
+}

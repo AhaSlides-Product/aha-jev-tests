@@ -1,0 +1,68 @@
+{
+  "name": "closing-survey-stays-away",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on the sandbox or staging build, not in the EU region, that has hosted at least one session. Open Presenter Home with ?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=<shortCode of a sandbox survey>&homeSurveyBase=<its https ahaslide.com base URL> appended, and wait until the survey block is visible. Start every presentation title you create with 'JEVT-7459-MC2'. Steps: 1. On Presenter Home, click the close button at the top right of the survey block. 2. Reload Presenter Home with the same unleashOverride and homeSurvey query. Then check that after closing and reloading, no survey block is rendered on Presenter Home.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "closing survey stays away",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7459,
+    "sha": "6d038ce442e898903897e053512fbb90a0c65246",
+    "case_id": "MC-2",
+    "mark": "JEVT-7459-MC2",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "Closing the survey block keeps it away on the next Home visit",
+    "purpose": "Guards a closed Home survey block staying away on the next Home visit.",
+    "expected": "after closing and reloading, no survey block is rendered on Presenter Home",
+    "history": [
+      {
+        "pr": 7459,
+        "sha": "6d038ce442e898903897e053512fbb90a0c65246",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "Closing the survey block keeps it away on the next Home visit",
+      "preconditions": "A presenter account on the sandbox or staging build, not in the EU region, that has hosted at least one session. Open Presenter Home with ?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=<shortCode of a sandbox survey>&homeSurveyBase=<its https ahaslide.com base URL> appended, and wait until the survey block is visible.",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: per-user closed-survey memory written on close",
+      "risk_kind": "state",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "persistence of the closed memory across a real page reload",
+      "steps": [
+        {
+          "action": "On Presenter Home, click the close button at the top right of the survey block",
+          "data": null,
+          "expected": "the survey block disappears from the page"
+        },
+        {
+          "action": "Reload Presenter Home with the same unleashOverride and homeSurvey query",
+          "data": null,
+          "expected": "no survey block appears between the shelves and the promo block"
+        }
+      ],
+      "expected": "after closing and reloading, no survey block is rendered on Presenter Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a staging survey shortCode and base URL for the override; no such survey is available to the QA manual login."
+  }
+}

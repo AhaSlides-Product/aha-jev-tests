@@ -1,0 +1,74 @@
+{
+  "name": "gallery-pro-yearly-checkout",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging (https://presenter.dev.ahaslide.com), a new Free account (sign up with a fresh email). Before 25 Dec 2026 00:00 UTC. Reach the gallery arm with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-gallery on the My presentations URL. AHA-45905-release-header-upgrade-modal is already on for staging. Start every presentation title you create with 'JEVT-7437-MC1'. Steps: 1. Open My presentations with the gallery override (https://presenter.dev.ahaslide.com/presentation?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-gallery). 2. Main header: click Upgrade. 3. Christmas popover: click 'Upgrade to Pro Yearly'. Then check that stripe checkout shows product 'AhaSlides Pro' billed yearly; the countdown's seconds digit changed between step 2 and step 3.",
+  "meta": {
+    "area": "christmas gallery",
+    "short_name": "gallery pro yearly checkout",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7437,
+    "sha": "d539cf45680d483c67c0a8766a59ec2c84f00c71",
+    "case_id": "MC-1",
+    "mark": "JEVT-7437-MC1",
+    "priority": "critical",
+    "feature": "Christmas gallery variant (A)",
+    "title": "Gallery variant opens from the header and checks out Pro Yearly",
+    "purpose": "Guards the Christmas gallery arm opening from the header and checking out Pro Yearly.",
+    "expected": "Stripe checkout shows product 'AhaSlides Pro' billed yearly; the countdown's seconds digit changed between step 2 and step 3",
+    "history": [
+      {
+        "pr": 7437,
+        "sha": "d539cf45680d483c67c0a8766a59ec2c84f00c71",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Christmas gallery variant (A)",
+      "title": "Gallery variant opens from the header and checks out Pro Yearly",
+      "preconditions": "Staging (https://presenter.dev.ahaslide.com), a new Free account (sign up with a fresh email). Before 25 Dec 2026 00:00 UTC. Reach the gallery arm with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-gallery on the My presentations URL. AHA-45905-release-header-upgrade-modal is already on for staging.",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: FlagGate default slot v-if=\"canUseHeaderChristmasPackage\" renders HeaderChristmasUpgrade (featureToggles.module.js canUseHeaderChristmasPackage = canUseHeaderUpgradeModal && gallery/yearly-first variant)",
+      "risk_kind": "main-path",
+      "flag": "experiment-BOO-1548-header-christmas-package",
+      "beyond_unit": "the variant resolved from a real Unleash override in a session, the lazy header-christmas-package chunk loading in the built app, and a real Stripe checkout session for the yearly price",
+      "steps": [
+        {
+          "action": "Open My presentations with the gallery override",
+          "data": "https://presenter.dev.ahaslide.com/presentation?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-gallery",
+          "expected": "My presentations loads with the header Upgrade button"
+        },
+        {
+          "action": "Main header: click Upgrade",
+          "data": null,
+          "expected": "Christmas popover opens titled 'Upgrade to Pro Yearly', tag 'Upgrade by 24 December 2026', a ticking countdown, and a gallery of 6 captioned images (Santa Rush, Naughty or Nice, Grab a Christmas Gift, Gravy Duck Race, Pick Answer: Christmas baubles, Pick Answer: gingerbread houses)"
+        },
+        {
+          "action": "Christmas popover: click 'Upgrade to Pro Yearly'",
+          "data": null,
+          "expected": "Browser goes to checkout.stripe.com"
+        }
+      ],
+      "expected": "Stripe checkout shows product 'AhaSlides Pro' billed yearly; the countdown's seconds digit changed between step 2 and step 3",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a brand new Free account (the QA manual login is Pro yearly, so no header Upgrade) and a Stripe checkout page."
+  }
+}

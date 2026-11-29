@@ -1,0 +1,68 @@
+{
+  "name": "sign-in-returns-deck",
+  "auth": "ahaslides-staging-qa-manual",
+  "meta": {
+    "area": "force login",
+    "short_name": "sign in returns deck",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1335,
+    "sha": "2f9359eaf04312338b6b00b5ca0240edaeb78c8a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1335-MC1",
+    "priority": "critical",
+    "feature": "Force-login redirect",
+    "title": "Signing in from the login wall returns the learner to the deck and joins them",
+    "purpose": "Guards that signing in from the login wall returns the learner to the deck and joins them.",
+    "expected": "After one sign-in the learner is on the Favourite colour slide, and the presenter shows Red 1, Blue 0",
+    "history": [
+      {
+        "pr": 1335,
+        "sha": "2f9359eaf04312338b6b00b5ca0240edaeb78c8a",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires an interactive third-party sign-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Force-login redirect",
+      "title": "Signing in from the login wall returns the learner to the deck and joins them",
+      "preconditions": "A staging presenter account whose editor settings show the Participant verification section. Create a presentation named \"Login wall check\" with one Multiple choice slide titled \"Favourite colour\" (options Red, Blue), open the presentation settings, expand Participant verification and tick Require participants to log in. Press Present and note the access code. Have a second AhaSlides account with an email (the learner) signed out in a fresh private browser window.",
+      "guards": "src/views/Presentation.vue: the isLoginRequired early return in getPresentationV2 and redirectToLogin(presentation)",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the full round trip across audience and presenter apps with a real session cookie, then the real join",
+      "steps": [
+        {
+          "action": "In the private window, open audience.staging.ahaslide.com/<access code>",
+          "data": "the noted access code",
+          "expected": "the browser lands on the presenter /pages/register page with from=audience and content=<presentation id> in the URL, and the Favourite colour slide is never shown"
+        },
+        {
+          "action": "On that page, switch to Log in and sign in with Google, Microsoft or SSO as the learner",
+          "data": "learner account",
+          "expected": "the browser returns to audience.staging.ahaslide.com/<access code>"
+        },
+        {
+          "action": "On the returned audience page, wait for the deck to load",
+          "data": null,
+          "expected": "the slide Favourite colour with options Red and Blue is shown and there is no second redirect to /pages/register"
+        },
+        {
+          "action": "Choose Red and submit",
+          "data": "Red",
+          "expected": "the presenter screen shows 1 response for Red"
+        }
+      ],
+      "expected": "After one sign-in the learner is on the Favourite colour slide, and the presenter shows Red 1, Blue 0",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires an interactive third-party sign-in"
+    }
+  }
+}

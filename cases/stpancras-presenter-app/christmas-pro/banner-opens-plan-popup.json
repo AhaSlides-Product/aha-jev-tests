@@ -1,0 +1,73 @@
+{
+  "name": "banner-opens-plan-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free individual account, signed up more than 14 days ago, never paid, no team (accountId empty), outside the Christmas holdout; dev or sandbox build (not production, where promoClock is ignored). Open Home with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10. No flag. Start every presentation title you create with 'JEVT-7341-MC1'. Steps: 1. On Home, find the super promo row (data-testid home-super-promo). 2. Click the banner CTA Enjoy 20% off Pro Yearly. 3. Read the plan cards christmas-pro-plan-pro-yearly and christmas-pro-plan-one-time-large. Then check that yearly Pro is the first card and shows $191.40 struck through and $153.12 for the first year, then $191.40 a year. One-time Pro is second at $49.95 with no strike-through and no saving tag.",
+  "meta": {
+    "area": "christmas pro",
+    "short_name": "banner opens plan popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7341,
+    "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7341-MC1",
+    "priority": "critical",
+    "feature": "Christmas Pro pop-up and checkout hand-off",
+    "title": "Festive banner opens the Christmas pop-up with Yearly first",
+    "purpose": "Guards that the festive banner CTA opens the Christmas pop-up with Pro Yearly first at its discounted first-year price.",
+    "expected": "Yearly Pro is the first card and shows $191.40 struck through and $153.12 for the first year, then $191.40 a year. One-time Pro is second at $49.95 with no strike-through and no saving tag.",
+    "history": [
+      {
+        "pr": 7341,
+        "sha": "e5dfc9725cfde92372dfe6e513160c3321b06aa9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Christmas Pro pop-up and checkout hand-off",
+      "title": "Festive banner opens the Christmas pop-up with Yearly first",
+      "preconditions": "Free individual account, signed up more than 14 days ago, never paid, no team (accountId empty), outside the Christmas holdout; dev or sandbox build (not production, where promoClock is ignored). Open Home with ?homeLayoutUrl=<raw URL of public/home-promo-preview/christmas-pro-layout.json on the PR branch>&promoClock=2026-12-10. No flag.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeSuperPromo.vue: isFestive branch decides that the banner CTA opens ChristmasProModal with the served prices",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "Real browser render of the festive banner on Home, the lineup fetch from the served pricing API and the payment-history call, and the prices the user actually sees",
+      "steps": [
+        {
+          "action": "On Home, find the super promo row (data-testid home-super-promo)",
+          "data": null,
+          "expected": "The festive banner shows"
+        },
+        {
+          "action": "Click the banner CTA Enjoy 20% off Pro Yearly",
+          "data": null,
+          "expected": "The Christmas pop-up opens (data-testid christmas-pro-modal-home)"
+        },
+        {
+          "action": "Read the plan cards christmas-pro-plan-pro-yearly and christmas-pro-plan-one-time-large",
+          "data": null,
+          "expected": "Yearly Pro is the first card; One-time Pro is the second card"
+        }
+      ],
+      "expected": "Yearly Pro is the first card and shows $191.40 struck through and $153.12 for the first year, then $191.40 a year. One-time Pro is second at $49.95 with no strike-through and no saving tag.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free individual account outside the holdout; the only working staging login is QA manual (Pro yearly), which never sees the festive banner."
+  }
+}

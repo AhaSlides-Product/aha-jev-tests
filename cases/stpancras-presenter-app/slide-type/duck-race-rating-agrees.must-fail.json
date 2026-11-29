@@ -1,0 +1,38 @@
+{
+  "name": "duck-race-rating-agrees.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-unified-slide-type-reviews:on,PRE-294-slide-type-rating-comments:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces release-unified-slide-type-reviews and PRE-294-slide-type-rating-comments on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7493-MC1 duck race' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Type 'Duck Race' into the 'Search slide types' field and hover the Duck Race card to read the rating on its preview. Click 'View details' on that card and read the rating in the details header, then scroll to 'Ratings and comments' and read its score. Then check that the details header shows a rating of 9.9 and the 'Ratings and comments' section shows 0.1.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "duck race rating agrees",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7493,
+    "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+    "case_id": "MC-1",
+    "mark": "JEVT-7493-MC1",
+    "priority": "critical",
+    "feature": "Slide type ratings",
+    "title": "Duck Race shows one likes-over-votes score on the picker preview card, details header and ratings section",
+    "purpose": "Guards that Duck Race shows the same likes-over-votes rating on the picker preview card, the details header and the Ratings and comments section.",
+    "expected": "The preview card, details header and Ratings and comments section all show Duck Race's likes / (likes + dislikes) x 5 to one decimal, with the same count",
+    "history": [
+      {
+        "pr": 7493,
+        "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

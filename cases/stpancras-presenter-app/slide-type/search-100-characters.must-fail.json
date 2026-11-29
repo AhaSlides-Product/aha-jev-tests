@@ -1,0 +1,110 @@
+{
+  "name": "search-100-characters.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=scalable-slide-type-picker:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces scalable-slide-type-picker on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7523-MC1 search' into the name box and press Enter. If the slide-type picker is not open, click 'New slide'. Type '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789ABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJ' into the picker's 'Search slide types' box. Then check that the search box keeps all 150 characters, ending in 'ABCDEFGHIJ'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with 'My new presentation' in the header; the slide-type picker may already be open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-7523-MC1 search' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7523-MC1 search'"
+    },
+    {
+      "do": "Click 'New slide' if the slide-type picker is not open",
+      "expect": "The slide-type picker is open with a 'Search slide types' box"
+    },
+    {
+      "do": "Type '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789ABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJ' into the 'Search slide types' box",
+      "expect": "The picker shows a 'Results for' heading"
+    },
+    {
+      "expect": "The search box keeps all 150 characters, ending in 'ABCDEFGHIJ'"
+    }
+  ],
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};return all(document,'[data-testid=slide-type-picker-search]').some((e)=>e.value==='0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789ABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJ');",
+  "meta": {
+    "area": "slide type",
+    "short_name": "search 100 characters",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7523,
+    "sha": "e5ddafba872fcb90e8e50ee72502b9256edd32a0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7523-MC1",
+    "priority": "normal",
+    "feature": "Slide type search in the new slide picker",
+    "title": "Pasting or typing past 100 characters in Search slide types keeps only the first 100 and the heading stays inside the picker",
+    "purpose": "Guards a very long search query being sent on uncapped and stretching the results heading out of the slide type picker.",
+    "expected": "The field never holds more than the first 100 characters, the heading wraps inside the picker, and a later search for Poll lists Poll",
+    "history": [
+      {
+        "pr": 7523,
+        "sha": "e5ddafba872fcb90e8e50ee72502b9256edd32a0",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7525,
+        "sha": "bc24d73b1751e79d80b687052e48f27bbe768758",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide type search in the new slide picker",
+      "title": "Pasting or typing past 100 characters in Search slide types keeps only the first 100 and the heading stays inside the picker",
+      "preconditions": "A normal (non-automation) presenter account on staging with at least one presentation. Open the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7523, sign in, open the presentation in the editor, then append ?unleashOverride=scalable-slide-type-picker:on,PRE-355-slide-search-query-limit:on to the editor URL and reload so both the new slide picker and the cap are on.",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left column",
+          "data": null,
+          "expected": "the slide type picker opens with the Search slide types field"
+        },
+        {
+          "action": "Paste the 150-character text into Search slide types",
+          "data": "0123456789 ten times, then ABCDEFGHIJ five times",
+          "expected": "the field ends with 0123456789 and shows no letter A to J"
+        },
+        {
+          "action": "Look at the Results for heading in the picker",
+          "data": null,
+          "expected": "it quotes the same 100 digits, wraps onto more lines and causes no horizontal scrollbar"
+        },
+        {
+          "action": "Place the cursor at the end of the field and type three more characters",
+          "data": "xyz",
+          "expected": "no x, y or z appears in the field"
+        },
+        {
+          "action": "Select all text in the field, delete it, then type a slide type name",
+          "data": "Poll",
+          "expected": "the heading reads Results for \"Poll\" and the Poll row is listed"
+        }
+      ],
+      "expected": "The field never holds more than the first 100 characters, the heading wraps inside the picker, and a later search for Poll lists Poll",
+      "evidence": [
+        "screenshot"
+      ],
+      "flag": "PRE-355-slide-search-query-limit",
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

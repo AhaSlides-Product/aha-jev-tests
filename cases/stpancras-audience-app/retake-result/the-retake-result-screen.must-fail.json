@@ -1,0 +1,48 @@
+{
+  "name": "the-retake-result-screen.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging and a second signed-in AhaSlides account for the learner. Unleash development env targeting: AHA-49118-replay at treatment 100% (already set; change nothing). The staging ahasync build includes backend-live-session#672. As the presenter, create a presentation with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, open Settings, turn on Retake, and press Present. In a second browser, sign in as the learner and join at audience.staging.ahaslide.com with the access code. Start every presentation title you create with 'JEVT-1349-MC2'. Steps: 1. In the learner browser, choose 4 on 2+2? and submit (4). 2. In the presenter, reveal the correct answer, then stop presenting. 3. In the learner browser, open devtools Network, turn on Preserve log and auto-open DevTools for new tabs. 4. In the learner browser, click the Play again (or Retake the session) button. 5. In the new tab, go to 2+2? (use Previous slide if needed), choose 4 and submit (4). 6. In the new tab, click Next slide to reach the Leaderboard slide. 7. Click Finish, or Next slide if the result screen has not opened. 8. In devtools Network, inspect the newest request ending in self-paced/subject/slide/score. Then check that TODO: write an expectation that contradicts \"the result screen shows the noted points and the score request returns 2xx with attemptPick=highest\".",
+  "meta": {
+    "area": "retake result",
+    "short_name": "the retake result screen",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1349,
+    "sha": "29b7ea1a9e9f3c8403e6510257a629630a75d26f",
+    "case_id": "MC-2",
+    "mark": "JEVT-1349-MC2",
+    "priority": "critical",
+    "feature": "Retake result",
+    "title": "The Retake result screen shows the attempt's points from a score read that sends attemptPick",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the result screen shows the noted points and the score request returns 2xx with attemptPick=highest\"",
+    "expected": "the result screen shows the noted points and the score request returns 2xx with attemptPick=highest",
+    "history": [
+      {
+        "pr": 1349,
+        "sha": "29b7ea1a9e9f3c8403e6510257a629630a75d26f",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a second signed-in learner account and a devtools Network read of the score request attemptPick parameter, neither of which the driver has"
+  }
+}

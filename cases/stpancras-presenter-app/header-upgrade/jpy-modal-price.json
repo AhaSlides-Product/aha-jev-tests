@@ -1,0 +1,71 @@
+{
+  "name": "jpy-modal-price",
+  "meta": {
+    "area": "header upgrade",
+    "short_name": "jpy modal price",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7435,
+    "sha": "e304ed5608e16c210a00555898c4b88353d1ed83",
+    "case_id": "MC-1",
+    "mark": "JEVT-7435-MC1",
+    "priority": "critical",
+    "feature": "Header upgrade modal pricing",
+    "title": "Header upgrade modal shows whole yen prices for a JPY account and the same amount in Stripe checkout",
+    "purpose": "Guards that the header upgrade modal shows the yen price for an account billed in JPY.",
+    "expected": "The modal shows a ¥ monthly price as a whole number and the Stripe checkout line-item equals that number; the modal does not show a USD price.",
+    "history": [
+      {
+        "pr": 7435,
+        "sha": "e304ed5608e16c210a00555898c4b88353d1ed83",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs an account whose Stripe subscription currency is jpy; the fleet has no such account.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Header upgrade modal pricing",
+      "title": "Header upgrade modal shows whole yen prices for a JPY account and the same amount in Stripe checkout",
+      "preconditions": "Presenter account on staging (presenter.staging.ahaslide.com) whose Stripe subscription currency is jpy (a Pro account that has since moved to Free, or a Japan-geo Free account; the suite has no such account). Open the presenter URL with ?unleashOverride=AHA-45905-release-header-upgrade-modal:header-popover. Flag BOO-1545-pricing-unicode-cldr left off.",
+      "guards": "src/components-v2/my-plan/headerUpgradeModalConstants.js: SUPPORTED_CURRENCIES now includes jpy, so HeaderUpgradeModal.vue resolvedCurrency no longer falls back to USD",
+      "risk_kind": "main-path",
+      "flag": "AHA-45905-release-header-upgrade-modal",
+      "beyond_unit": "Real Stripe checkout total matching the modal price for a zero-decimal currency; unit tests only check resolvedCurrency and _toMajorUnits.",
+      "steps": [
+        {
+          "action": "Sign in at presenter.staging.ahaslide.com and open My Plan",
+          "data": "JPY-currency account",
+          "expected": null
+        },
+        {
+          "action": "Click the header Upgrade button",
+          "data": null,
+          "expected": "The Header Upgrade modal opens"
+        },
+        {
+          "action": "Click Monthly in the billing cycle toggle",
+          "data": null,
+          "expected": "The price shows the ¥ symbol and a whole number with no decimal part"
+        },
+        {
+          "action": "Click the purchase button",
+          "data": null,
+          "expected": "Stripe checkout opens"
+        },
+        {
+          "action": "Read the line-item amount on the Stripe checkout page",
+          "data": null,
+          "expected": "It equals the whole-yen amount shown in the modal"
+        }
+      ],
+      "expected": "The modal shows a ¥ monthly price as a whole number and the Stripe checkout line-item equals that number; the modal does not show a USD price.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs an account whose Stripe subscription currency is jpy; the fleet has no such account."
+    }
+  }
+}

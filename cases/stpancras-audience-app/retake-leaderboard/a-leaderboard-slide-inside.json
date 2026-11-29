@@ -1,0 +1,103 @@
+{
+  "name": "a-leaderboard-slide-inside",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging and a second signed-in AhaSlides account for the learner. Unleash development env targeting: AHA-49118-replay at treatment 100% (already set; change nothing). The staging ahasync build includes backend-live-session#672. As the presenter, create a presentation with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, open Settings, turn on Retake, and press Present. In a second browser, sign in as the learner and join at audience.staging.ahaslide.com with the access code. Start every presentation title you create with 'JEVT-1349-MC1'. Steps: 1. In the learner browser, choose 4 on 2+2? and submit (4). 2. In the presenter, reveal the correct answer, then stop presenting. 3. In the learner browser, open devtools Network, turn on Preserve log and auto-open DevTools for new tabs. 4. In the learner browser, click the Play again (or Retake the session) button. 5. In the new tab, go to 2+2? (use Previous slide if needed), choose 4 and submit (4). 6. In the new tab, click Next slide to reach the Leaderboard slide. 7. In devtools Network, filter self-paced and inspect the leaderboard/slide/topn, leaderboard/slide/around and subject/slide/stats requests. Then check that the Retake Leaderboard slide lists the learner with the noted points, and the topn, around and stats requests return 2xx with attemptPick=highest.",
+  "meta": {
+    "area": "retake leaderboard",
+    "short_name": "a leaderboard slide inside",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1349,
+    "sha": "29b7ea1a9e9f3c8403e6510257a629630a75d26f",
+    "case_id": "MC-1",
+    "mark": "JEVT-1349-MC1",
+    "priority": "critical",
+    "feature": "Retake leaderboard",
+    "title": "A Leaderboard slide inside a Retake ranks the learner and its reads send attemptPick",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the Retake Leaderboard slide lists the learner with the noted points, and the topn, around and stats requests return 2xx with attemptPick=highest\"",
+    "expected": "the Retake Leaderboard slide lists the learner with the noted points, and the topn, around and stats requests return 2xx with attemptPick=highest",
+    "history": [
+      {
+        "pr": 1349,
+        "sha": "29b7ea1a9e9f3c8403e6510257a629630a75d26f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake leaderboard",
+      "title": "A Leaderboard slide inside a Retake ranks the learner and its reads send attemptPick",
+      "preconditions": "A Pro presenter account on staging and a second signed-in AhaSlides account for the learner. Unleash development env targeting: AHA-49118-replay at treatment 100% (already set; change nothing). The staging ahasync build includes backend-live-session#672. As the presenter, create a presentation with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, open Settings, turn on Retake, and press Present. In a second browser, sign in as the learner and join at audience.staging.ahaslide.com with the access code.",
+      "guards": "src/store/modules/leaderboard.module.js: the replayableSelfPaced/isOn branch of fetchLeaderboardSlideLiveAction and fetchStatsAction",
+      "risk_kind": "main-path",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real renamed ahasync routes accepting the parameter and returning a board the phone renders",
+      "steps": [
+        {
+          "action": "In the learner browser, choose 4 on 2+2? and submit",
+          "data": "4",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "In the presenter, reveal the correct answer, then stop presenting",
+          "data": null,
+          "expected": "the learner browser offers a Play again (or Retake the session) button"
+        },
+        {
+          "action": "In the learner browser, open devtools Network, turn on Preserve log and auto-open DevTools for new tabs",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the learner browser, click the Play again (or Retake the session) button",
+          "data": null,
+          "expected": "a new tab opens whose URL has retake=1 and a replayTicket parameter"
+        },
+        {
+          "action": "In the new tab, go to 2+2? (use Previous slide if needed), choose 4 and submit",
+          "data": "4",
+          "expected": "the answer is accepted and the result shows points above 0; note them"
+        },
+        {
+          "action": "In the new tab, click Next slide to reach the Leaderboard slide",
+          "data": null,
+          "expected": "the board lists the learner's name with the noted points"
+        },
+        {
+          "action": "In devtools Network, filter self-paced and inspect the leaderboard/slide/topn, leaderboard/slide/around and subject/slide/stats requests",
+          "data": null,
+          "expected": "each URL has attemptPick=highest, has no attemptPolicy, and returns 2xx"
+        }
+      ],
+      "expected": "the Retake Leaderboard slide lists the learner with the noted points, and the topn, around and stats requests return 2xx with attemptPick=highest",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second signed-in learner account and a devtools Network read of the attemptPick request parameter, neither of which the driver has"
+  }
+}

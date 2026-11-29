@@ -1,0 +1,64 @@
+{
+  "name": "telex-input-capped",
+  "meta": {
+    "area": "slide type",
+    "short_name": "telex input capped",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7523,
+    "sha": "e5ddafba872fcb90e8e50ee72502b9256edd32a0",
+    "case_id": "MC-2",
+    "mark": "JEVT-7523-MC2",
+    "priority": "normal",
+    "feature": "Slide type search in the new slide picker",
+    "title": "Typing Vietnamese with Telex past 100 characters leaves no more than 100 characters in Search slide types",
+    "purpose": "Guards composed Vietnamese input slipping past the 100-character search cap while the input method is still composing.",
+    "expected": "The field value is 100 characters or fewer and the Results for heading quotes no more than that",
+    "history": [
+      {
+        "pr": 7523,
+        "sha": "e5ddafba872fcb90e8e50ee72502b9256edd32a0",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a real operating system input method to produce IME composition, which the driver cannot do.",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide type search in the new slide picker",
+      "title": "Typing Vietnamese with Telex past 100 characters leaves no more than 100 characters in Search slide types",
+      "preconditions": "A normal (non-automation) presenter account on staging with at least one presentation. Open the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7523, sign in, open the presentation in the editor, then append ?unleashOverride=scalable-slide-type-picker:on,PRE-355-slide-search-query-limit:on to the editor URL and reload so both the new slide picker and the cap are on. Use a computer with the Vietnamese Telex keyboard enabled in the operating system.",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left column",
+          "data": null,
+          "expected": "the slide type picker opens with the Search slide types field"
+        },
+        {
+          "action": "With the English keyboard, paste 96 digits into Search slide types",
+          "data": "0123456789 nine times, then 012345",
+          "expected": "the field holds the 96 digits"
+        },
+        {
+          "action": "Switch to the Vietnamese Telex keyboard and type at the end of the field without pausing",
+          "data": "tieengs vieetj",
+          "expected": null
+        },
+        {
+          "action": "Click an empty area of the picker, then read the field length in the browser console",
+          "data": "document.querySelector('[data-testid=\"slide-type-picker-search\"]').value.length",
+          "expected": "the console prints 100 or less"
+        }
+      ],
+      "expected": "The field value is 100 characters or fewer and the Results for heading quotes no more than that",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "flag": "PRE-355-slide-search-query-limit",
+      "needs_human": true,
+      "needs_human_reason": "needs a real operating system input method to produce IME composition"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "alphabetical-sort-keeps-rank",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. The slide-type picker ranking flag SLPL-3367-picker-search-ranking is on in staging. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7433-MC2 sort' into the name box and press Enter. If the slide-type picker is not open, click 'New slide'. Type 'quiz' into the search box of the picker, then open the sort menu (the arrows icon at the top of the picker) and choose the alphabetical option. Then check that the first slide type listed has 'quiz' in its name.",
+  "meta": {
+    "area": "new slide",
+    "short_name": "alphabetical sort keeps rank",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7433,
+    "sha": "e1eeb8a3d8d64e99efb9e91a71f2e51f28f6fbe3",
+    "case_id": "MC-2",
+    "mark": "JEVT-7433-MC2",
+    "priority": "normal",
+    "feature": "New slide type picker search",
+    "title": "Choosing an alphabetical sort while a query is set keeps the ranked order",
+    "purpose": "Guards against choosing the alphabetical sort pushing tag-only matches above name matches in the picker search.",
+    "expected": "Name matches stay above tag matches; clearing the query restores the normal sort",
+    "history": [
+      {
+        "pr": 7433,
+        "sha": "e1eeb8a3d8d64e99efb9e91a71f2e51f28f6fbe3",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "New slide type picker search",
+      "title": "Choosing an alphabetical sort while a query is set keeps the ranked order",
+      "preconditions": "Presenter account on a presentation in the editor, URL opened with ?unleashOverride=SLPL-3367-picker-search-ranking:true",
+      "guards": "src/pages/presentation-editor/ui/new-slide/SlideTypePickerV2.vue: sortListSections skips the sort menu while a query is set",
+      "risk_kind": "logic",
+      "flag": "SLPL-3367-picker-search-ranking",
+      "beyond_unit": "A unit test cannot drive the real sort menu in the rendered picker",
+      "steps": [
+        {
+          "action": "Click New slide in the left column",
+          "data": null,
+          "expected": "The picker opens"
+        },
+        {
+          "action": "Type the query in the picker search box",
+          "data": "quiz",
+          "expected": "Quiz Battle and YouTube Quiz lead, then tag matches"
+        },
+        {
+          "action": "Open the sort menu and choose the alphabetical option",
+          "data": null,
+          "expected": "The list does not re-sort"
+        }
+      ],
+      "expected": "Name matches stay above tag matches; clearing the query restores the normal sort",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run failed twice at choosing the alphabetical option in the picker sort menu (step stuck), so the ranked order after sorting could not be checked"
+  }
+}

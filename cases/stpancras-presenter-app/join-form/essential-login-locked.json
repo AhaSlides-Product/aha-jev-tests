@@ -1,0 +1,80 @@
+{
+  "name": "essential-login-locked",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: An Essential presenter account on staging. Create a presentation with one Poll slide. Open its editor URL with ?unleashOverride=CURE-102-join-form-login-option:on appended. Start every presentation title you create with 'JEVT-7417-MC3'. Steps: 1. In the editor, click Settings, then open the Collect audience info tab. 2. Turn on Ask participants for info before they join. 3. Click the Log in button on join form switch. Then check that the switch stays on and disabled, the upgrade popover names the Pro plan, and no update request is sent.",
+  "meta": {
+    "area": "join form",
+    "short_name": "essential login locked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7417,
+    "sha": "07d77b1b167376f96624f2572b20b21d0c225abc",
+    "case_id": "MC-3",
+    "mark": "JEVT-7417-MC3",
+    "priority": "normal",
+    "feature": "Join form Log in option",
+    "title": "An Essential presenter sees the Log in switch locked with a Pro upgrade badge",
+    "purpose": "Guards that an Essential presenter sees the join form Log in switch locked behind a Pro upgrade badge.",
+    "expected": "The switch stays on and disabled, the upgrade popover names the Pro plan, and no update request is sent",
+    "history": [
+      {
+        "pr": 7417,
+        "sha": "07d77b1b167376f96624f2572b20b21d0c225abc",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Join form Log in option",
+      "title": "An Essential presenter sees the Log in switch locked with a Pro upgrade badge",
+      "preconditions": "An Essential presenter account on staging. Create a presentation with one Poll slide. Open its editor URL with ?unleashOverride=CURE-102-join-form-login-option:on appended.",
+      "flag": "CURE-102-join-form-login-option",
+      "steps": [
+        {
+          "action": "In the editor, click Settings, then open the Collect audience info tab",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Turn on Ask participants for info before they join",
+          "data": null,
+          "expected": "the Log in button on join form row appears with an upgrade badge"
+        },
+        {
+          "action": "Click the Log in button on join form switch",
+          "data": null,
+          "expected": "the upgrade popover opens with required plan Pro, and no PUT /api/presentation/update/:id is sent"
+        }
+      ],
+      "expected": "The switch stays on and disabled, the upgrade popover names the Pro plan, and no update request is sent",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an Essential plan account; the QA manual login is Pro yearly"
+  }
+}

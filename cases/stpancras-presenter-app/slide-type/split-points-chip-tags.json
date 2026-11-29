@@ -1,0 +1,66 @@
+{
+  "name": "split-points-chip-tags",
+  "meta": {
+    "area": "slide type",
+    "short_name": "split points chip tags",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7469,
+    "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+    "case_id": "MC-2",
+    "mark": "JEVT-7469-MC2",
+    "priority": "normal",
+    "feature": "Slide type details tags",
+    "title": "Split the Points details panel shows only platform chip tags, not Prioritise, Decision making, Strategy or Meeting",
+    "purpose": "Guards that the Split the Points details panel lists only platform chip tags, not Prioritise, Decision making, Strategy or Meeting.",
+    "expected": "the Tags section of Split the Points lists none of Prioritise, Decision making, Strategy or Meeting",
+    "history": [
+      {
+        "pr": 7469,
+        "sha": "9d26d962ba14cc337c2f115d2e6cdee270345c57",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide type details tags",
+      "title": "Split the Points details panel shows only platform chip tags, not Prioritise, Decision making, Strategy or Meeting",
+      "preconditions": "A presenter account on staging that can open the editor. Open any presentation in the editor at app.staging.ahaslides.com with ?unleashOverride=SLPL-3367-picker-search-ranking:true appended to the editor URL. No other data is needed.",
+      "guards": "src/components-v2/presentation-editor/slide-type-details/SlideTypeDetailsModal.vue: chipTagsOnly filter on details.tags",
+      "risk_kind": "data",
+      "flag": "SLPL-3367-picker-search-ranking",
+      "beyond_unit": "the real served catalogue tags rendered as aha-tag items in the details panel",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left column",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "Type the query into the picker search field",
+          "data": "Split the Points",
+          "expected": "Split the Points is listed"
+        },
+        {
+          "action": "Open the details panel of Split the Points",
+          "data": null,
+          "expected": "the details panel opens"
+        },
+        {
+          "action": "Read the Tags section of the details panel",
+          "data": null,
+          "expected": "none of the tags Prioritise, Decision making, Strategy or Meeting is shown"
+        }
+      ],
+      "expected": "the Tags section of Split the Points lists none of Prioritise, Decision making, Strategy or Meeting",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The details view has no Tags section on staging (run 2: nothing to scroll to), so a none-of-these-tags check would be vacuous"
+  }
+}

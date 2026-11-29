@@ -1,0 +1,85 @@
+{
+  "name": "uppercase-device-page-404",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/pages/DEVICE",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the page at the uppercase address /pages/DEVICE, signed in. The case creates nothing; its mark is JEVT-7412-MC1. Look at the page. Then check that the page is a not-found page and does not show a device code entry form.",
+  "steps": [
+    {
+      "expect": "The page shows '404' and 'Page not found' with a 'Back to home' link"
+    },
+    {
+      "expect": "the page is a not-found page and does not show a device code entry form"
+    }
+  ],
+  "meta": {
+    "area": "oauth device",
+    "short_name": "uppercase device page 404",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7412,
+    "sha": "636f0bc072ee25ab6d8e1721aa91aaa55f9d30d7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7412-MC1",
+    "priority": "critical",
+    "feature": "OAuth device-code and consent pages",
+    "title": "Lowercase device page still loads, uppercase is refused",
+    "purpose": "Guards that the uppercase /pages/DEVICE address shows the not-found page and never the device-code page.",
+    "expected": "Steps 1 and 3 show their pages; steps 2 and 4 show the not-found page and never the device or consent page",
+    "history": [
+      {
+        "pr": 7412,
+        "sha": "636f0bc072ee25ab6d8e1721aa91aaa55f9d30d7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "OAuth device-code and consent pages",
+      "title": "Lowercase device page still loads, uppercase is refused",
+      "preconditions": "Signed-in presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7412/",
+      "guards": "src/router.js: caseSensitive true on /pages/device and /pages/confirm-third-party-access routes",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The real built router in a browser on the sandbox, including the lowercase OAuth entry URL with its query string.",
+      "steps": [
+        {
+          "action": "Open /pages/device on the sandbox in the browser address bar",
+          "data": null,
+          "expected": "The device-code entry page renders"
+        },
+        {
+          "action": "Open /pages/DEVICE on the sandbox",
+          "data": null,
+          "expected": "The not-found page renders, not the device page"
+        },
+        {
+          "action": "Open /pages/confirm-third-party-access with its query string",
+          "data": "client_id and redirect_uri query params copied from a real consent URL",
+          "expected": "The consent card renders"
+        },
+        {
+          "action": "Open /pages/CONFIRM-THIRD-PARTY-ACCESS",
+          "data": null,
+          "expected": "The not-found page renders, not the consent card"
+        }
+      ],
+      "expected": "Steps 1 and 3 show their pages; steps 2 and 4 show the not-found page and never the device or consent page",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

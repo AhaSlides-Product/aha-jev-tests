@@ -1,0 +1,77 @@
+{
+  "name": "pre-cutoff-deck-players",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staff account; flag AHA-49277-replayable-self-paced on with variant payload 2026-08-17T00:00:00Z (page URL ?unleashOverride=AHA-49277-replayable-self-paced:treatment); a self-paced deck created before the cutoff with answers in legacy Answers. Start every presentation title you create with 'JEVT-1319-MC1'. Steps: 1. Open the deck's leaderboard slide as presenter. 2. Join as audience and answer. Then check that leaderboard shows the real player count, not 0 players.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "pre cutoff deck players",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1319,
+    "sha": "f11eb34f092916039ffa331c04a0de0168a0bbf3",
+    "case_id": "MC-1",
+    "mark": "JEVT-1319-MC1",
+    "priority": "critical",
+    "feature": "Self-paced audience play",
+    "title": "Pre-flag self-paced deck still shows its players",
+    "purpose": "Guards that a self-paced deck created before the replay cutoff still shows its real player count on the leaderboard.",
+    "expected": "Leaderboard shows the real player count, not 0 players.",
+    "history": [
+      {
+        "pr": 1319,
+        "sha": "f11eb34f092916039ffa331c04a0de0168a0bbf3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced audience play",
+      "title": "Pre-flag self-paced deck still shows its players",
+      "preconditions": "Staff account; flag AHA-49277-replayable-self-paced on with variant payload 2026-08-17T00:00:00Z (page URL ?unleashOverride=AHA-49277-replayable-self-paced:treatment); a self-paced deck created before the cutoff with answers in legacy Answers",
+      "guards": "src/store/modules/replayable-self-paced.module.js: isOn reads presentation.replayableSelfPaced === true",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-replayable-self-paced",
+      "beyond_unit": "Needs the real server field plus a deck whose answers predate the flag; unit tests mock both.",
+      "steps": [
+        {
+          "action": "Open the deck's leaderboard slide as presenter",
+          "data": null,
+          "expected": "Players are listed"
+        },
+        {
+          "action": "Join as audience and answer",
+          "data": null,
+          "expected": "Answer is recorded"
+        }
+      ],
+      "expected": "Leaderboard shows the real player count, not 0 players.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a deck created before the 2026-08-17 cutoff with answers in legacy storage, which cannot be built on staging now"
+  }
+}

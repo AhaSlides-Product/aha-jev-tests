@@ -1,0 +1,75 @@
+{
+  "name": "older-course-still-listed",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. Open the presenter app Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL; AHA-49118-replay and AHA-47249-course must be on for the account. In Courses, create a course titled \"GIAS older\". After that, create 6 Retake copies: 6 times, present a deck that has Allow retakes after the session switched on (presentation settings, After the session > Review and retake), join once from audience.staging.ahaslide.com with its access code, stop presenting, then click Retake in the audience browser and sign in. Do not edit any other presentation, survey or course afterwards. Start every presentation title you create with 'JEVT-7519-MC2'. Steps: 1. On the presenter, open the Home page and reload it. 2. Read the cards in Your recent works, newest first. Then check that your recent works shows 6 cards, includes the course \"GIAS older\" and includes no title starting with \"Replay:\" (the account needs at least 6 non-Retake works).",
+  "meta": {
+    "area": "home recent",
+    "short_name": "older course still listed",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7519,
+    "sha": "e0338bdf3489e915bc7b7c88c859bb791b183465",
+    "case_id": "MC-2",
+    "mark": "JEVT-7519-MC2",
+    "priority": "normal",
+    "feature": "Home Recent works",
+    "title": "An older original course still appears on Recent works after six newer Retake copies",
+    "purpose": "Guards against newer Retake copies pushing an older original course out of the recent works on Home.",
+    "expected": "Your recent works shows 6 cards, includes the course \"GIAS older\" and includes no title starting with \"Replay:\" (the account needs at least 6 non-Retake works)",
+    "history": [
+      {
+        "pr": 7519,
+        "sha": "e0338bdf3489e915bc7b7c88c859bb791b183465",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Home Recent works",
+      "title": "An older original course still appears on Recent works after six newer Retake copies",
+      "preconditions": "A Pro presenter account on staging. Open the presenter app Home with ?unleashOverride=DABM-117-new-home-and-screening:treatment appended to the URL; AHA-49118-replay and AHA-47249-course must be on for the account. In Courses, create a course titled \"GIAS older\". After that, create 6 Retake copies: 6 times, present a deck that has Allow retakes after the session switched on (presentation settings, After the session > Review and retake), join once from audience.staging.ahaslide.com with its access code, stop presenting, then click Retake in the audience browser and sign in. Do not edit any other presentation, survey or course afterwards.",
+      "flag": "DABM-117-new-home-and-screening",
+      "steps": [
+        {
+          "action": "On the presenter, open the Home page and reload it",
+          "data": null,
+          "expected": "Your recent works shows no card whose title starts with \"Replay:\""
+        },
+        {
+          "action": "Read the cards in Your recent works, newest first",
+          "data": null,
+          "expected": "the course \"GIAS older\" is among the 6 cards"
+        }
+      ],
+      "expected": "Your recent works shows 6 cards, includes the course \"GIAS older\" and includes no title starting with \"Replay:\" (the account needs at least 6 non-Retake works)",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs six real Retake copies, each from its own presented session and a signed-in learner Retake; far beyond the 25-action cap, and the driver signs in only the presenter tab"
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  }
+}

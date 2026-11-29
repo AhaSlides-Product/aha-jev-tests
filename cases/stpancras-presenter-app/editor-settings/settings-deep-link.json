@@ -1,0 +1,60 @@
+{
+  "name": "settings-deep-link",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-6126-MC1 deep link' into the name box and press Enter. Press Escape if the slide-type picker is open. Copy the editor address, then open the same address with '?settings=true' added to the end (type it into the address bar). Then check that the Settings dialog is open and the address no longer contains 'settings='.",
+  "meta": {
+    "area": "editor settings",
+    "short_name": "settings deep link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6126,
+    "sha": "277fa8ec9e21239e7ca68149a2afb814823ee1b0",
+    "case_id": "MC-1",
+    "mark": "JEVT-6126-MC1",
+    "priority": "normal",
+    "feature": "Editor settings deep link",
+    "title": "Editor opens settings from the deep link",
+    "purpose": "Guards against the editor ?settings=true link failing to open the Settings dialog or leaving the parameter in the address.",
+    "expected": "Settings modal opens, the settings param is removed from the URL, no console error",
+    "history": [
+      {
+        "pr": 6126,
+        "sha": "277fa8ec9e21239e7ca68149a2afb814823ee1b0",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 6679,
+        "sha": "cafb6f14bde0381d454248c1ddb25fd663dd94fc",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Editor settings deep link",
+      "title": "Editor opens settings from the deep link",
+      "preconditions": "Logged in, a presentation you own",
+      "steps": [
+        "Open the editor URL with ?settings=true appended"
+      ],
+      "expected": "Settings modal opens, the settings param is removed from the URL, no console error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the editor's own address with ?settings=true added, which Jev can neither read from the page nor type into an address bar"
+  }
+}

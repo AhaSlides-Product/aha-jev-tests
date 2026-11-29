@@ -1,0 +1,83 @@
+{
+  "name": "insights-from-ahaaiv2",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging (https://presenter.dev.ahaslide.com) with AI features on and a presentation that has been hosted with at least one audience answer (join at the audience app with the access code and submit an answer). Use a private window so no insights are cached, and open the app with ?unleashOverride=AHA-42863-ahaaiv2-routing:control appended to the URL. Start every presentation title you create with 'JEVT-7477-MC1'. Steps: 1. On the presenter app home, with ?unleashOverride=AHA-42863-ahaaiv2-routing:control in the URL, open browser devtools Network and filter report-insight (report-insight). 2. Open the hosted presentation's report page. 3. Wait on the Insights panel for up to 45 seconds. Then check that insights are listed, served by /api/ai-v2/report-insight with status 200, with zero requests to /ai/langgraph.",
+  "meta": {
+    "area": "report ai",
+    "short_name": "insights from ahaaiv2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7477,
+    "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+    "case_id": "MC-1",
+    "mark": "JEVT-7477-MC1",
+    "priority": "critical",
+    "feature": "Report AI insights",
+    "title": "Report insights load from ahaaiv2 even with the routing flag forced to control",
+    "purpose": "Guards that report insights load from the ahaaiv2 service even when the routing flag is forced to control.",
+    "expected": "Insights are listed, served by /api/ai-v2/report-insight with status 200, with zero requests to /ai/langgraph",
+    "history": [
+      {
+        "pr": 7477,
+        "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Report AI insights",
+      "title": "Report insights load from ahaaiv2 even with the routing flag forced to control",
+      "preconditions": "A presenter account on staging (https://presenter.dev.ahaslide.com) with AI features on and a presentation that has been hosted with at least one audience answer (join at the audience app with the access code and submit an answer). Use a private window so no insights are cached, and open the app with ?unleashOverride=AHA-42863-ahaaiv2-routing:control appended to the URL.",
+      "guards": "src/vuex/modules/ai-chatbot/ai-insights.module.js: useAhaaiv2 = hasAiInsightsV2, no longer gated on the routing flag",
+      "risk_kind": "main-path",
+      "flag": "AHA-42863-ahaaiv2-routing",
+      "beyond_unit": "the deployed build's ahaaiv2 URL and the real report-insight backend",
+      "steps": [
+        {
+          "action": "On the presenter app home, with ?unleashOverride=AHA-42863-ahaaiv2-routing:control in the URL, open browser devtools Network and filter report-insight",
+          "data": "report-insight",
+          "expected": null
+        },
+        {
+          "action": "Open the hosted presentation's report page",
+          "data": null,
+          "expected": "a GET to /api/ai-v2/report-insight/presentation/{id}/session/{n}/ returns 200 and no request goes to /ai/langgraph"
+        },
+        {
+          "action": "Wait on the Insights panel for up to 45 seconds",
+          "data": null,
+          "expected": "the Insights panel lists at least one insight and does not show \"We hit a glitch displaying your insights here.\""
+        }
+      ],
+      "expected": "Insights are listed, served by /api/ai-v2/report-insight with status 200, with zero requests to /ai/langgraph",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a hosted presentation with an audience answer and a network request check, which the driver cannot read"
+  }
+}

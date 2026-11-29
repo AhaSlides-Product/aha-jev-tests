@@ -1,0 +1,68 @@
+{
+  "name": "present-opens-at-once",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, where flag FEON-139-hide-promo-popovers is on at 100% (override ?unleashOverride=FEON-139-hide-promo-popovers). Free account that landed through the quiz creator, with one saved deck. Start every presentation title you create with 'JEVT-7440-MC2'. Steps: 1. Open the saved deck in the editor. 2. Click Present in the editor header. Then check that no 'Before you present' step appears; the presenting screen opens at once.",
+  "meta": {
+    "area": "present button",
+    "short_name": "present opens at once",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7440,
+    "sha": "1d8de0c6d451c7dc34a3fdf8ff23ae86e342f1db",
+    "case_id": "MC-2",
+    "mark": "JEVT-7440-MC2",
+    "priority": "normal",
+    "feature": "Present button (editor)",
+    "title": "Present starts straight away for a free user on the quiz-creator landing",
+    "purpose": "Guards that Present starts the presentation at once without a Before you present step when the promo popovers are hidden.",
+    "expected": "No 'Before you present' step appears; the presenting screen opens at once",
+    "history": [
+      {
+        "pr": 7440,
+        "sha": "1d8de0c6d451c7dc34a3fdf8ff23ae86e342f1db",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Present button (editor)",
+      "title": "Present starts straight away for a free user on the quiz-creator landing",
+      "preconditions": "Staging, where flag FEON-139-hide-promo-popovers is on at 100% (override ?unleashOverride=FEON-139-hide-promo-popovers). Free account that landed through the quiz creator, with one saved deck.",
+      "guards": null,
+      "risk_kind": "main-path",
+      "flag": "FEON-139-hide-promo-popovers",
+      "beyond_unit": "The unit spec mounts the button with the flag stubbed; only the live app shows the flag resolving before the first Present press.",
+      "steps": [
+        {
+          "action": "Open the saved deck in the editor",
+          "data": null,
+          "expected": "The editor loads"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "The presenting screen opens at once with no Before you present step"
+        }
+      ],
+      "expected": "No 'Before you present' step appears; the presenting screen opens at once",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account that landed through the quiz creator; the only working staging login is a Pro yearly account that never sees the step."
+  }
+}

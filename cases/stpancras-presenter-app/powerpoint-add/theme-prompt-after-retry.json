@@ -1,0 +1,56 @@
+{
+  "name": "theme-prompt-after-retry",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "theme prompt after retry",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7390,
+    "sha": "4710f074e69347dc050137f73c872bb1b3acb303",
+    "case_id": "MC-1",
+    "mark": "JEVT-7390-MC1",
+    "priority": "normal",
+    "feature": "PowerPoint add-in apply theme",
+    "title": "Theme prompt still appears when export fails once",
+    "purpose": "Guards against the apply-theme prompt being lost when PowerPoint fails the first theme export with a host error.",
+    "expected": "The theme prompt appears; slides are inserted; no new Sentry error for Slide.exportAsBase64",
+    "history": [
+      {
+        "pr": 7390,
+        "sha": "4710f074e69347dc050137f73c872bb1b3acb303",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real PowerPoint host; headless E2E cannot load the add-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "PowerPoint add-in apply theme",
+      "title": "Theme prompt still appears when export fails once",
+      "preconditions": "Presenter account; PowerPoint on the web with the AhaSlides add-in loaded from staging; flag on via ?unleashOverride=AHA2-389-ppt-apply-theme",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": "AHA2-389-ppt-apply-theme",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "In the add-in task pane, open a deck and click Insert slides",
+          "data": null,
+          "expected": "Slides are added to the PowerPoint file"
+        },
+        {
+          "action": "Wait for the theme prompt",
+          "data": null,
+          "expected": "The apply-theme prompt appears"
+        }
+      ],
+      "expected": "The theme prompt appears; slides are inserted; no new Sentry error for Slide.exportAsBase64",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real PowerPoint host; headless E2E cannot load the add-in"
+    }
+  }
+}

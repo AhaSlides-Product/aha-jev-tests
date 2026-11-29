@@ -1,0 +1,56 @@
+{
+  "name": "plain-white-snow",
+  "meta": {
+    "area": "join qr",
+    "short_name": "plain white snow",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7486,
+    "sha": "acf637518b02334154d85e6adca988cc1ffd22c6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7486-MC1",
+    "priority": "normal",
+    "feature": "Join QR panel (presenting)",
+    "title": "Plain white snow and snow-free QR background show over the join-QR panel when the new flag is on",
+    "purpose": "Guards that the join-QR panel shows plain white snow over a snow-free QR background when the plain-snow flag is on.",
+    "expected": "Flakes are plain white with no glow and none are pink; the QR background shows no static white dots, and trees and hill look unchanged. With THEM-182-xmas-plain-snow:off the pink flakes, glow and dotted background are back.",
+    "history": [
+      {
+        "pr": 7486,
+        "sha": "acf637518b02334154d85e6adca988cc1ffd22c6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Visual judgement of animation and image",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Join QR panel (presenting)",
+      "title": "Plain white snow and snow-free QR background show over the join-QR panel when the new flag is on",
+      "preconditions": "Presenter account on staging with a presentation of one Multiple choice slide; open the editor URL with ?unleashOverride=THEM-182-xmas-plain-snow:on&unleashOverride=THEM-182-xmas-ornament-motion:on; browser reduced-motion setting off",
+      "guards": "src/pages/presentation-editor/ui/middle/QRcodePanel.vue: canUseXmasOrnamentMotion && canUseXmasPlainSnow picks the snow-free image",
+      "risk_kind": "state",
+      "flag": "THEM-182-xmas-plain-snow",
+      "beyond_unit": "Rendered look of the flakes and the background image, which only a human sees",
+      "steps": [
+        {
+          "action": "In the editor click \"Present\"",
+          "data": null,
+          "expected": "The join-QR panel opens over the slide"
+        },
+        {
+          "action": "Look at the falling flakes in the join-QR panel",
+          "data": null,
+          "expected": "Every flake is white with no glow and none are pink; the QR background has no static white dots"
+        }
+      ],
+      "expected": "Flakes are plain white with no glow and none are pink; the QR background shows no static white dots, and trees and hill look unchanged. With THEM-182-xmas-plain-snow:off the pink flakes, glow and dotted background are back.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Visual judgement of animation and image"
+    }
+  }
+}

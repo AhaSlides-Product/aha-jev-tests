@@ -1,0 +1,69 @@
+{
+  "name": "plan-link-reaches-stripe",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/stripe-transition?plan=pro-yearly&unleashOverride=release-stripe-transition-loading:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Stripe transition address https://presenter.dev.ahaslide.com/apps/stripe-transition?plan=pro-yearly&unleashOverride=release-stripe-transition-loading:on, signed in. The case creates nothing; its mark is JEVT-7473-MC2. Do not pay or fill anything in. Wait up to 15 seconds for the redirect to finish. Then check that the browser address is on checkout.stripe.com.",
+  "meta": {
+    "area": "stripe transition",
+    "short_name": "plan link reaches stripe",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7473,
+    "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+    "case_id": "MC-2",
+    "mark": "JEVT-7473-MC2",
+    "priority": "critical",
+    "feature": "Stripe transition redirect",
+    "title": "A landing-site link with a plan shows only a spinner, then reaches Stripe checkout",
+    "purpose": "Guards against a landing-site link with a plan stopping on a spinner instead of reaching Stripe checkout.",
+    "expected": "The browser lands on checkout.stripe.com showing the Pro yearly plan",
+    "history": [
+      {
+        "pr": 7473,
+        "sha": "a80374d8f3a5913fc881bb6ddda90c9afa5f9055",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Stripe transition redirect",
+      "title": "A landing-site link with a plan shows only a spinner, then reaches Stripe checkout",
+      "preconditions": "A signed-in Free presenter account on staging. Open the Stripe transition URL with ?unleashOverride=release-stripe-transition-loading:on appended (flag release-stripe-transition-loading).",
+      "guards": "src/pages/billing/ui/StripeTransition.vue: goToUpgradePageOrLeave under canUseStripeTransitionLoading, which must still end on Stripe",
+      "risk_kind": "main-path",
+      "flag": "release-stripe-transition-loading",
+      "beyond_unit": "the real checkout session creation and the browser redirect to checkout.stripe.com",
+      "steps": [
+        {
+          "action": "In a browser signed in to presenter.staging.ahaslide.com, open the Stripe transition URL with a plan",
+          "data": "https://presenter.staging.ahaslide.com/apps/stripe-transition?plan=pro-yearly&unleashOverride=release-stripe-transition-loading:on",
+          "expected": "a centred spinner covers the screen, with no header, sidebar or chat icon visible"
+        },
+        {
+          "action": "Wait for the redirect to finish",
+          "data": null,
+          "expected": "the browser URL host is checkout.stripe.com"
+        }
+      ],
+      "expected": "The browser lands on checkout.stripe.com showing the Pro yearly plan",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "a Pro account is sent to Stripe's plan-change confirmation, where the driver clicked Confirm in the run; the check needs a Free account the QA manual login does not have"
+  },
+  "assert": "return location.hostname==='checkout.stripe.com';"
+}

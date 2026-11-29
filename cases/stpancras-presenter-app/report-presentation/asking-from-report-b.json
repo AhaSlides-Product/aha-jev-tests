@@ -1,0 +1,71 @@
+{
+  "name": "asking-from-report-b",
+  "meta": {
+    "area": "report presentation",
+    "short_name": "asking from report b",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 6988,
+    "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+    "case_id": "MC-2",
+    "mark": "JEVT-6988-MC2",
+    "priority": "critical",
+    "feature": "Report presentation context",
+    "title": "Asking from report B after editing deck A gets an answer about report B",
+    "purpose": "Guards that asking the AI assistant from a report answers about that report, not the deck edited just before.",
+    "expected": "The reply is about Report Ask AI B with Red at 1 vote and does not mention Favourite animal",
+    "history": [
+      {
+        "pr": 6988,
+        "sha": "dc4d47464529f51ca20a1461c933d15d74227e19",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Report presentation context",
+      "title": "Asking from report B after editing deck A gets an answer about report B",
+      "preconditions": "A Pro presenter account on staging with the app language set to English. The master agent panel is on: append ?unleashOverride=AHA-47691-master-agent-editor:treatment to the first presenter URL (use & if the URL already has a query). In the editor create a presentation named \"Report Ask AI B\" with one Poll slide \"Favourite colour\" (options Red, Blue), start presenting, join as audience with the access code, vote Red, then end the session. Note the presentation id from the editor URL (<idB>). Also create a second presentation named \"Deck A\" with one Poll slide \"Favourite animal\" (options Cat, Dog).",
+      "guards": "src/components-v2/common/GlobalChatbotContainer.vue: hostPresentationId returns route.params.id on the PresentationReport route",
+      "risk_kind": "logic",
+      "flag": "AHA-47691-master-agent-editor",
+      "beyond_unit": "the Worker reading the host context and answering from the right presentation's report",
+      "steps": [
+        {
+          "action": "On the presenter app My presentations page, click Deck A to open its editor",
+          "data": null,
+          "expected": "the editor shows the slide Favourite animal"
+        },
+        {
+          "action": "Click the logo at the top left of the editor to return to My presentations, without reloading the browser",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the Report Ask AI B row, open its report page (the URL becomes /apps/report/<idB>)",
+          "data": null,
+          "expected": "the report page for Report Ask AI B is shown"
+        },
+        {
+          "action": "Click the AI assistant launcher button to open the panel",
+          "data": null,
+          "expected": "the panel docks open"
+        },
+        {
+          "action": "Type the question in the panel's message box and press Enter",
+          "data": "Which presentation is this report for, and which option got the most votes?",
+          "expected": "the reply names Report Ask AI B and says Red has the most votes"
+        }
+      ],
+      "expected": "The reply is about Report Ask AI B with Red at 1 vote and does not mention Favourite animal",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a presented deck with an audience vote, a second deck and a live AI assistant reply, well over the 25-action cap and not deterministic"
+  }
+}

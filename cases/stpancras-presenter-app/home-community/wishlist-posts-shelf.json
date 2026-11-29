@@ -1,0 +1,83 @@
+{
+  "name": "wishlist-posts-shelf",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-25-community-wishlist-cards:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-25-community-wishlist-cards on. Start on the Home page and scroll down to the shelf headed 'AhaSlides community'; wait until its cards have loaded. Do not click any card. This case creates nothing; any title you type starts with 'JEVT-7505-MC1'. Then check that the 'AhaSlides community' shelf shows at most 7 cards, exactly 2 of them Wishlist (feature request) posts.",
+  "steps": [
+    {
+      "do": "Scroll to 'AhaSlides community'",
+      "expect": "The 'AhaSlides community' shelf is in view with its cards loaded"
+    },
+    {
+      "expect": "The 'AhaSlides community' shelf shows at most 7 cards, exactly 2 of them Wishlist (feature request) posts"
+    }
+  ],
+  "meta": {
+    "area": "home community",
+    "short_name": "wishlist posts shelf",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7505,
+    "sha": "03f6fecd088a08995c3038f279c993ee6286302c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7505-MC1",
+    "priority": "critical",
+    "feature": "Home community shelf - Wishlist posts",
+    "title": "Wishlist posts appear on the Home community shelf, at most two at a time",
+    "purpose": "Guards that feature request posts from the community join the Home community shelf, at most two at a time, when their flag is on.",
+    "expected": "With the flag on, the community shelf lists at most 7 cards, exactly 2 of them Wishlist posts from the staging feed",
+    "history": [
+      {
+        "pr": 7505,
+        "sha": "03f6fecd088a08995c3038f279c993ee6286302c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home community shelf - Wishlist posts",
+      "title": "Wishlist posts appear with status badges on the Home community shelf, open their topic, and a clicked one is replaced after reload",
+      "preconditions": "Chrome, a presenter account on staging data that has finished the Home screening questions and has never clicked a wishlist card. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7505/apps/home?unleashOverride=PRHO-25-community-wishlist-cards:true and sign in. The staging feed sends an empty wishlist today, so in DevTools > Network right-click the home-tips request, choose Override content, and set its top-level \"wishlist\" to four objects, each with format \"post\", reply_count 1, views 10, image_url null, excerpt \"QA\", link and topic_url https://community.ahaslides.com/t/qa/<id>: id 900001 title \"QA wish A\" status implemented like_count 48 created_at 2026-11-25T00:00:00Z; id 900002 \"QA wish B\" in-progress 20 2026-11-24T00:00:00Z; id 900003 \"QA wish C\" maybe-later 99 2026-11-23T00:00:00Z; id 900004 \"QA wish D\" under-review 5 2026-11-22T00:00:00Z. Save the override.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: canShowCommunityWishlistCards branch of mounted() and communityTipCards",
+      "risk_kind": "main-path",
+      "flag": "PRHO-25-community-wishlist-cards",
+      "beyond_unit": "real browser Home with the flag resolved in the session, the feed wired into the shelf, the new tab, and the remembered click after reload",
+      "steps": [
+        {
+          "action": "On the sandbox Home, reload the page with the home-tips override active and scroll to the AhaSlides community shelf",
+          "data": null,
+          "expected": "the shelf has at most 7 cards, including exactly QA wish A with badge Built from your request and QA wish B with badge In progress; QA wish C and QA wish D are absent"
+        },
+        {
+          "action": "Click the QA wish A card on the AhaSlides community shelf",
+          "data": null,
+          "expected": "a new tab opens at https://community.ahaslides.com/t/qa/900001"
+        },
+        {
+          "action": "Return to the sandbox Home tab and reload it",
+          "data": null,
+          "expected": "the shelf shows QA wish B with In progress and QA wish D with Under review; QA wish A is absent"
+        }
+      ],
+      "expected": "After the click and reload the community shelf lists QA wish B and QA wish D with their badges, at most 7 cards in total, and neither QA wish A nor QA wish C",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const w=document.querySelectorAll('[data-testid^=\"home-community-post-community-wishlist-\"]');const g=w.length?w[0].closest('.home-shelf__grid'):null;return w.length===2&&!!g&&g.children.length<=7;"
+}

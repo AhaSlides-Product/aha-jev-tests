@@ -1,0 +1,67 @@
+{
+  "name": "double-clicking-host-a",
+  "meta": {
+    "area": "zoom app",
+    "short_name": "double clicking host a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7539,
+    "sha": "8b034d08aef49c9e824c089b14eaf490a024d1cb",
+    "case_id": "MC-1",
+    "mark": "JEVT-7539-MC1",
+    "priority": "critical",
+    "feature": "Zoom app sign-in",
+    "title": "Double-clicking Host a presentation in the Zoom client signs in with one accepted onAuthorized callback",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One /api/zoomapp/authorize request and one /api/zoomapp/onauthorized POST with status 200, with no State mismatch response, and the browser sign-in page opens from Zoom\"",
+    "expected": "One /api/zoomapp/authorize request and one /api/zoomapp/onauthorized POST with status 200, with no State mismatch response, and the browser sign-in page opens from Zoom",
+    "history": [
+      {
+        "pr": 7539,
+        "sha": "8b034d08aef49c9e824c089b14eaf490a024d1cb",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "runs only inside the Zoom client, which a sandbox browser cannot drive",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Zoom app sign-in",
+      "title": "Double-clicking Host a presentation in the Zoom client signs in with one accepted onAuthorized callback",
+      "preconditions": "A Zoom desktop client with the AhaSlides Zoom app (staging build) installed, in a meeting you host; an AhaSlides presenter account on staging that is signed out inside the Zoom app. The flag CUST-4261-zoom-sign-in-recovery is on through Unleash targeting for the staging environment, because the Zoom client opens a fixed app URL. Web inspector for the Zoom app is available (Network tab).",
+      "guards": "src/vuex/modules/zoomApp.module.js: openLoginPageOnceAction repeat window, retry reset and attempt bump, remove-then-add of the onAuthorized listener",
+      "risk_kind": "main-path",
+      "flag": "CUST-4261-zoom-sign-in-recovery",
+      "beyond_unit": "the real Zoom client OAuth round trip checked against the real server state",
+      "steps": [
+        {
+          "action": "In the Zoom meeting, open the AhaSlides app from Apps and open the web inspector Network tab",
+          "data": null,
+          "expected": "the starter page shows Host a presentation"
+        },
+        {
+          "action": "On the starter page, click Host a presentation twice within one second",
+          "data": "two clicks",
+          "expected": "Network lists exactly one request to /api/zoomapp/authorize"
+        },
+        {
+          "action": "In the Zoom authorisation prompt, approve access",
+          "data": null,
+          "expected": "Network lists exactly one POST to /api/zoomapp/onauthorized and it returns 200"
+        },
+        {
+          "action": "In the browser window that Zoom opens, sign in with the presenter account",
+          "data": "staging presenter email and password",
+          "expected": "the browser offers to return to the Zoom app"
+        }
+      ],
+      "expected": "One /api/zoomapp/authorize request and one /api/zoomapp/onauthorized POST with status 200, with no State mismatch response, and the browser sign-in page opens from Zoom",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "runs only inside the Zoom client, which a sandbox browser cannot drive"
+    }
+  }
+}

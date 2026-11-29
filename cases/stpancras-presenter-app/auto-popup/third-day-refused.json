@@ -1,0 +1,73 @@
+{
+  "name": "third-day-refused",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan account whose sign-up date is at least 14 days ago, not in the Home holdout, on staging with general-api PR 3658 deployed; a super-promo card booked for this account (campaign other than Black Friday); the account has already claimed pop-up days for that campaign on 2 earlier local dates (claim via POST /api/user-attributes/auto-popup-days). Start every presentation title you create with 'JEVT-7462-MC1'. Steps: 1. Log in with the account and land on Home. 2. Open the browser network panel and find the POST request to /api/user-attributes/auto-popup-days. 3. Click My presentations in the left menu, then click Home again. Then check that on a third distinct day of the same campaign the server refuses the claim and the Home page never opens the pop-up.",
+  "meta": {
+    "area": "auto popup",
+    "short_name": "third day refused",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7462,
+    "sha": "8a33f46cd32238c0b881a9d6349ce5914cffdc71",
+    "case_id": "MC-1",
+    "mark": "JEVT-7462-MC1",
+    "priority": "critical",
+    "feature": "Home auto pop-up (super promo)",
+    "title": "The third distinct day of one campaign is refused by the server and shows no pop-up",
+    "purpose": "Guards that a promo pop-up never opens by itself on a third distinct day of one campaign.",
+    "expected": "On a third distinct day of the same campaign the server refuses the claim and the Home page never opens the pop-up.",
+    "history": [
+      {
+        "pr": 7462,
+        "sha": "8a33f46cd32238c0b881a9d6349ce5914cffdc71",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home auto pop-up (super promo)",
+      "title": "The third distinct day of one campaign is refused by the server and shows no pop-up",
+      "preconditions": "Free-plan account whose sign-up date is at least 14 days ago, not in the Home holdout, on staging with general-api PR 3658 deployed; a super-promo card booked for this account (campaign other than Black Friday); the account has already claimed pop-up days for that campaign on 2 earlier local dates (claim via POST /api/user-attributes/auto-popup-days).",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/SuperPromoAutoShow.vue: claimDay returns false when the server answers allowed=false, so openIfDayClaimed opens nothing",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "The real general-api day counter and its allowed/refused answer; unit specs stub the claim response.",
+      "steps": [
+        {
+          "action": "Log in with the account and land on Home",
+          "data": null,
+          "expected": "The Home page loads and no super-promo pop-up (feature-upgrade-modal-super_promo_auto) opens"
+        },
+        {
+          "action": "Open the browser network panel and find the POST request to /api/user-attributes/auto-popup-days",
+          "data": null,
+          "expected": "The response body shows allowed false for today's local date"
+        },
+        {
+          "action": "Click My presentations in the left menu, then click Home again",
+          "data": null,
+          "expected": "Still no pop-up opens, and no new request to /api/user-attributes/auto-popup-days is sent for the same campaign and date during this page load"
+        }
+      ],
+      "expected": "On a third distinct day of the same campaign the server refuses the claim and the Home page never opens the pop-up.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account at least 14 days old with a booked super promo card and 2 days already claimed for that campaign; the Free staging login is revoked and the QA manual login is Pro"
+  }
+}

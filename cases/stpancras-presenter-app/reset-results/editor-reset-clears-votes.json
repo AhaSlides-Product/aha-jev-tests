@@ -1,0 +1,67 @@
+{
+  "name": "editor-reset-clears-votes",
+  "meta": {
+    "area": "reset results",
+    "short_name": "editor reset clears votes",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7494,
+    "sha": "1216f31d3c34ba420ef442897ca82b1afc412872",
+    "case_id": "MC-2",
+    "mark": "JEVT-7494-MC2",
+    "priority": "critical",
+    "feature": "Reset results",
+    "title": "Resetting results in the editor with v2 on zeroes the poll and keeps the participant on the presented slide",
+    "purpose": "Guards the editor reset still clearing votes and keeping the participant on the presented slide when the deck code comes from the new basic lookup.",
+    "expected": "The Red count is 0, the participant shows the Poll slide, and v2 returned 200",
+    "history": [
+      {
+        "pr": 7494,
+        "sha": "1216f31d3c34ba420ef442897ca82b1afc412872",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Reset results",
+      "title": "Resetting results in the editor with v2 on zeroes the poll and keeps the participant on the presented slide",
+      "preconditions": "A presenter account on staging that owns a presentation with one Poll slide (options Red, Blue). Open it in the editor with ?unleashOverride=SECR-343-hide-deck-codes-from-strangers:on appended to the URL (flag SECR-343-hide-deck-codes-from-strangers). A second browser joins at audience.dev.ahaslide.com with the access code and votes Red. DevTools Network is open on the editor with Preserve log ticked.",
+      "guards": "src/api/presentation.js: getPresentationBasic v2 response supplying activeSlide and uniqueAccessCode to the post-reset next-slide update",
+      "risk_kind": "state",
+      "flag": "SECR-343-hide-deck-codes-from-strangers",
+      "beyond_unit": "the real v2 response feeding the next-slide update that a live participant screen follows",
+      "steps": [
+        {
+          "action": "In the presenter editor, click Reset results",
+          "data": null,
+          "expected": "a confirmation dialog opens"
+        },
+        {
+          "action": "In the dialog, click the confirm button (Reset results, or Reset)",
+          "data": null,
+          "expected": "a toast reads All set! Your presentation has been reset."
+        },
+        {
+          "action": "In Network, inspect the requests made after the confirm click",
+          "data": null,
+          "expected": "GET /api/presentation/v2/basic/<id> returns 200 and the following update-next-slide request carries the deck's access code"
+        },
+        {
+          "action": "Check the Poll slide on the editor canvas and in the participant browser",
+          "data": null,
+          "expected": "the Red count is 0 and the participant browser shows the same Poll slide"
+        }
+      ],
+      "expected": "The Red count is 0, the participant shows the Poll slide, and v2 returned 200",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "No run in three reached the editor reset: after the audience join the driver judged the step stuck while the phone showed only the question, before any poll option, so the vote was never cast."
+  }
+}

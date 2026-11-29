@@ -1,0 +1,66 @@
+{
+  "name": "enter-after-click",
+  "meta": {
+    "area": "plugin actions",
+    "short_name": "enter after click",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7538,
+    "sha": "69db9adc26c8afac585ba436a1da6603457f5cd5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7538-MC1",
+    "priority": "critical",
+    "feature": "Plugin action buttons while presenting",
+    "title": "Pressing Enter after clicking Hide votes advances one step and leaves the votes hidden",
+    "purpose": "Guards the plugin Enter shortcuts firing twice or not at all after a control bar button has been clicked.",
+    "expected": "after one Enter and one Shift+Enter the slide is on the voting step, the button reads Show votes and the votes are still hidden",
+    "history": [
+      {
+        "pr": 7538,
+        "sha": "69db9adc26c8afac585ba436a1da6603457f5cd5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Plugin action buttons while presenting",
+      "title": "Pressing Enter after clicking Hide votes advances one step and leaves the votes hidden",
+      "preconditions": "A presenter account on staging (or this PR's sandbox) with the new presenter control bar and AHA-43142-plugin-buttons on. In the editor create a presentation with one Idea Board slide and switch on **Vote** in the slide settings. Open the presentation with ?unleashOverride=SLPL-3541-plugin-action-shortcut-chip:on appended to the presenter URL and click **Present**. One audience browser joins at audience.staging.ahaslide.com with the access code as \"Alice\" and submits the idea \"Longer lunch break\".",
+      "guards": "src/features/plugin-action-shortcuts/model/pluginActionButtons.js: blurPressedButton drops focus from the shadow-root button and its host after a click",
+      "risk_kind": "main-path",
+      "flag": "SLPL-3541-plugin-action-shortcut-chip",
+      "beyond_unit": "the real keydown forwarded from the presenter document into the plugin iframe while the browser also handles Enter on a focused button",
+      "steps": [
+        {
+          "action": "On the presenting screen, click **Next: Vote** in the bottom control bar",
+          "data": null,
+          "expected": "the slide moves to voting and the bar shows **Hide votes** with a V key chip and **Next: Result** with an Enter chip"
+        },
+        {
+          "action": "Click **Hide votes** in the bottom control bar",
+          "data": null,
+          "expected": "the button label changes to **Show votes**"
+        },
+        {
+          "action": "Without clicking anywhere else, press the Enter key once",
+          "data": "Enter",
+          "expected": "the slide moves to the results step and the bar shows **Previous** with a Shift+Enter chip"
+        },
+        {
+          "action": "Press Shift+Enter once",
+          "data": "Shift+Enter",
+          "expected": "the slide is back on the voting step and the middle button still reads **Show votes**"
+        }
+      ],
+      "expected": "after one Enter and one Shift+Enter the slide is on the voting step, the button reads Show votes and the votes are still hidden",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs Enter and Shift+Enter key presses on the presenting screen, which the driver cannot send."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "monthly-payer-strip-reloads",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7484. An Essential Monthly account that has paid only its first invoice (sign up on the sandbox, open /apps/user-plan, upgrade to Essential Monthly with Stripe test card 4242 4242 4242 4242). Use a user id outside the Home holdout (if no strip ever appears, repeat with a second account). Fresh browser tab, open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7484/apps/user-plan?unleashOverride=GRON-242-yearly-deal-yearend:on. Start every presentation title you create with 'JEVT-7484-MC1'. Steps: 1. On My Plan, open devtools Network and filter yearly-deal-eligibility. 2. Hard reload My Plan. 3. Hard reload My Plan seven more times (7 reloads). 4. Click Claim yearly deal. Then check that all 8 loads show the strip, each with exactly one eligibility request.",
+  "meta": {
+    "area": "yearly deal",
+    "short_name": "monthly payer strip reloads",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7484,
+    "sha": "dc80e51df8effcc7c636f7e9f0961b0816ff679d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7484-MC1",
+    "priority": "critical",
+    "feature": "Yearly deal strip",
+    "title": "Reloading My Plan as a monthly deal payer shows the yearly deal strip on every fresh load",
+    "purpose": "Guards the yearly deal strip showing on every fresh My Plan load for a monthly deal payer.",
+    "expected": "all 8 loads show the strip, each with exactly one eligibility request",
+    "history": [
+      {
+        "pr": 7484,
+        "sha": "dc80e51df8effcc7c636f7e9f0961b0816ff679d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Yearly deal strip",
+      "title": "Reloading My Plan as a monthly deal payer shows the yearly deal strip on every fresh load",
+      "preconditions": "Sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7484. An Essential Monthly account that has paid only its first invoice (sign up on the sandbox, open /apps/user-plan, upgrade to Essential Monthly with Stripe test card 4242 4242 4242 4242). Use a user id outside the Home holdout (if no strip ever appears, repeat with a second account). Fresh browser tab, open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7484/apps/user-plan?unleashOverride=GRON-242-yearly-deal-yearend:on",
+      "guards": "src/features/yearly-deal-yearend/ui/YearlyDealStrip.vue: canRequest immediate watcher requests the quote once the user has loaded",
+      "risk_kind": "state",
+      "flag": "GRON-242-yearly-deal-yearend",
+      "beyond_unit": "real ordering of flag resolution and signed-in user load, with the real eligibility endpoint",
+      "steps": [
+        {
+          "action": "On My Plan, open devtools Network and filter yearly-deal-eligibility",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Hard reload My Plan",
+          "data": null,
+          "expected": "one GET /api/pricing/yearly-deal-eligibility is sent and the strip with Claim yearly deal is visible"
+        },
+        {
+          "action": "Hard reload My Plan seven more times",
+          "data": "7 reloads",
+          "expected": "each load sends exactly one eligibility request and shows the strip"
+        },
+        {
+          "action": "Click Claim yearly deal",
+          "data": null,
+          "expected": "a dialog headed Switch to Essential yearly lists Billed Yearly, First-year price (40% off), Due today and the renewal row"
+        }
+      ],
+      "expected": "all 8 loads show the strip, each with exactly one eligibility request",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a real Essential Monthly payer made with a Stripe test card, a plan beyond Pro yearly, and a network request count."
+  }
+}

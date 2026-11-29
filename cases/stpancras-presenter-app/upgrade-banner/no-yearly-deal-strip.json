@@ -1,0 +1,73 @@
+{
+  "name": "no-yearly-deal-strip",
+  "meta": {
+    "area": "upgrade banner",
+    "short_name": "no yearly deal strip",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7515,
+    "sha": "f559da5b463f867f24d67d83ff60e90171f7ee2a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7515-MC2",
+    "priority": "critical",
+    "feature": "Monthly-to-Yearly upgrade banner",
+    "title": "Home no longer shows the yearly deal strip and shows either the year-end banner with an amount or no banner for a GRON-242 user",
+    "purpose": "Guards that the removed yearly deal strip stays off Home and no upgrade banner shows a blank amount.",
+    "expected": "No yearly deal strip; any banner shown carries a real currency amount (never blank or {amount}); no console error",
+    "history": [
+      {
+        "pr": 7515,
+        "sha": "f559da5b463f867f24d67d83ff60e90171f7ee2a",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a Pro Monthly subscription bought through Stripe checkout and per-account Unleash targeting",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Monthly-to-Yearly upgrade banner",
+      "title": "Home no longer shows the yearly deal strip and shows either the year-end banner with an amount or no banner for a GRON-242 user",
+      "preconditions": "A presenter account on staging on the Pro Monthly plan (bought through Stripe test-mode checkout), whose first event has already been hosted. GRON-242-yearly-deal-yearend enabled for that account through Unleash targeting on staging, and AHA-40735-abtest-discount-coupon enabled for it through Unleash targeting. Language English.",
+      "guards": "src/components-v2/home/Home.vue: mounted() now calls getMonthlyToYearlyUpgradePreviewAction for GRON-242-on users that loadLegacyMonthlyToYearlyPreview used to skip",
+      "risk_kind": "logic",
+      "flag": "GRON-242-yearly-deal-yearend",
+      "beyond_unit": "how the real /yearly-upgrade-preview endpoint answers a GRON-242-on user and what the banner then renders",
+      "steps": [
+        {
+          "action": "Open presenter.staging.ahaslide.com and sign in with that account",
+          "data": null,
+          "expected": "Home loads"
+        },
+        {
+          "action": "Open browser devtools Network and filter yearly-upgrade-preview",
+          "data": "yearly-upgrade-preview",
+          "expected": "one request is listed; note its status code"
+        },
+        {
+          "action": "On Home, look at the top of the page for the yearly deal strip",
+          "data": null,
+          "expected": "the yearly deal strip is not rendered"
+        },
+        {
+          "action": "On Home, read the banner strip text if a banner is shown",
+          "data": null,
+          "expected": "it reads Year-end deal: go yearly for only <currency amount>/month. and never shows a blank amount or the literal text {amount}"
+        },
+        {
+          "action": "Open browser devtools Console",
+          "data": null,
+          "expected": "no uncaught error from the promo container"
+        }
+      ],
+      "expected": "No yearly deal strip; any banner shown carries a real currency amount (never blank or {amount}); no console error",
+      "evidence": [
+        "screenshot",
+        "network",
+        "console"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a Pro Monthly subscription bought through Stripe checkout and per-account Unleash targeting"
+    }
+  }
+}

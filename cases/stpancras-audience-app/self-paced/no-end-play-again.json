@@ -1,0 +1,89 @@
+{
+  "name": "no-end-play-again",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1339-MC1 play' then Enter. Give its first slide the type 'Poll' with the question 'JEVT-1339-MC1 colour' and the options 'Red' and 'Blue'. Click the 'Settings' button, then the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons; the line 'To invite your audience, please go to Share' then appears under the options. Close the settings. Click 'Present' and wait for the join code. In the audience tab, type 'Newcomer' in the 'Enter your name' field and click the join button once; the page then shows a loading spinner and after it the first slide 'JEVT-1339-MC1 colour' (wait for it, do not join again). In the audience tab select 'Blue' and click the submit button. Then check that the audience tab shows the answered poll 'JEVT-1339-MC1 colour', the only and so the last slide, with no 'Play again' button (it may read 'Jogar de novo') at the bottom of the page and no error message.",
+  "assert": "const t=document.body.innerText;return location.hostname==='audience.dev.ahaslide.com'&&t.includes('JEVT-1339-MC1 colour')&&!document.querySelector('[data-testid=\"audience-footer-retake-button\"]')&&!/something went wrong|alguma coisa deu errado/i.test(t);",
+  "meta": {
+    "area": "self paced",
+    "short_name": "no end play again",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1339,
+    "sha": "56fd058db2703b2094198e91ce32c1d06aeec053",
+    "case_id": "MC-1",
+    "mark": "JEVT-1339-MC1",
+    "priority": "critical",
+    "feature": "Self-paced play on the live board",
+    "title": "A learner finishing a self-paced deck sees no Play again button and their vote lands on the live board",
+    "purpose": "Guards that a learner finishing an ordinary self-paced deck is no longer offered a Play again that starts a separate attempt outside a Retake.",
+    "expected": "The deck loads without Something went wrong, the Blue vote is sent as a live answer with no attempt started, and no Play again button appears on the last slide",
+    "history": [
+      {
+        "pr": 1339,
+        "sha": "56fd058db2703b2094198e91ce32c1d06aeec053",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The self-paced radio in Settings has no accessible name, so the driver picks it only sometimes, and the self-paced join spins for many seconds; 3 runs never reached the final check (driver crash on the radio pick, 25-action cap at the join spinner, stuck at the radio)",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced play on the live board",
+      "title": "A learner finishing a self-paced deck sees no Play again button and their vote lands on the live board",
+      "preconditions": "Staging. A presenter account with an @ahaslides.com email (a staff deck is the case where the old code played an attempt on version 0). In the presenter editor at https://presenter.dev.ahaslide.com create a NEW presentation with one Poll slide \"Favourite colour\" (options Red, Blue) and one Content slide \"Thanks\"; open the presentation settings, tab Who takes the lead, select Audience (self-paced), then copy the audience link from Share. A fresh browser profile that is signed out of AhaSlides.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: isOn is true only for a Retake on the original, so a plain self-paced join plays live",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real join and answer requests against general-api with the deck owner's segment resolved in the session; the unit tests mock the store getters",
+      "steps": [
+        {
+          "action": "Open devtools Network on the audience tab, filter self-paced and answer, then open the audience link, enter the name in the join form if shown and submit",
+          "data": "name: Newcomer",
+          "expected": "the Poll slide Favourite colour with Red and Blue is shown, and no request to a self-paced attempt start is listed"
+        },
+        {
+          "action": "Select Blue and submit the vote",
+          "data": "Blue",
+          "expected": "a request to /api/answer/create returns 2xx and the slide shows the vote as submitted"
+        },
+        {
+          "action": "Press the Next button of the audience pacing bar to reach the last slide Thanks",
+          "data": null,
+          "expected": "the Thanks slide is shown"
+        },
+        {
+          "action": "Look at the bottom of the audience screen on the last slide",
+          "data": null,
+          "expected": "no Play again button is shown, only the sign-up call to action or nothing"
+        }
+      ],
+      "expected": "The deck loads without Something went wrong, the Blue vote is sent as a live answer with no attempt started, and no Play again button appears on the last slide",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

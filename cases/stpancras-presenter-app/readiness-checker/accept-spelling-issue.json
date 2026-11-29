@@ -1,0 +1,69 @@
+{
+  "name": "accept-spelling-issue",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-blank?open=poll&unleashOverride=AHA-42863-ahaaiv2-routing:control",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on this create-blank address, which opens one new deck (the address forces the flag 'AHA-42863-ahaaiv2-routing' to control). Wait for the editor to open. If an AI chat side panel is open on the right, close it with its X button first. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7477-MC3 review' then Enter. If the deck has no slide yet, click 'Poll' in the slide-type picker. Click the 'Question text' box in the content panel and type 'Whcih plannet is closset to the Sunn?' (keep these exact typos), then type 'Mercury' and 'Venus' as the options. In the editor header click 'Review your presentation', click the refresh icon button in the review panel header and wait up to 60 seconds for a spelling issue with an 'Accept' button. Click 'Accept' on it. Reload the page and select the slide. Then check that the question no longer contains 'Whcih' or 'plannet' and reads 'Which planet is closest to the Sun?'.",
+  "meta": {
+    "area": "readiness checker",
+    "short_name": "accept spelling issue",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7477,
+    "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+    "case_id": "MC-3",
+    "mark": "JEVT-7477-MC3",
+    "priority": "critical",
+    "feature": "Readiness checker",
+    "title": "Accepting a spelling issue resolves it through ahaaiv2 and updates the slide",
+    "purpose": "Guards that accepting a spelling issue in the review panel corrects the slide text and the fix survives a reload.",
+    "expected": "the question no longer contains 'Whcih' or 'plannet' and reads 'Which planet is closest to the Sun?'",
+    "history": [
+      {
+        "pr": 7477,
+        "sha": "242251f834c5e1f94c3a83cc3391bdc8189f7bdd",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Readiness checker",
+      "title": "Accepting a spelling issue resolves it through ahaaiv2 and updates the slide",
+      "preconditions": "A presenter account on staging (https://presenter.dev.ahaslide.com) with AI features on. Create a presentation with 6 slides, one of them a Pick Answer quiz titled \"Whcih plannet is closset to the Sunn?\" with options Mercury (correct) and Venus. Open its editor with ?unleashOverride=AHA-42863-ahaaiv2-routing:control appended to the URL, reload once, and keep browser devtools Network open. In the editor header open Review your presentation, click the refresh icon button and wait until a spelling issue with an Accept button is listed.",
+      "guards": "src/api/readinessChecker.js: useAhaaiv2() returns true whenever ahaaiv2Url is set, for resolveIssues",
+      "risk_kind": "data",
+      "flag": "AHA-42863-ahaaiv2-routing",
+      "beyond_unit": "the real resolve write and the slide content after reload",
+      "steps": [
+        {
+          "action": "In the review panel, click Accept on the spelling issue",
+          "data": null,
+          "expected": "a POST to /api/ai-v2/readiness-checker/resolve returns 200 and the message names the slide whose content was updated"
+        },
+        {
+          "action": "Reload the editor and select that slide",
+          "data": null,
+          "expected": "the corrected spelling is shown on the slide and the issue is no longer listed"
+        }
+      ],
+      "expected": "The resolve call goes to /api/ai-v2/readiness-checker/resolve and the corrected text persists after reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "No verdict after repeated runs: the Jev driver crashes with Invalid URL (empty-url iframe in snapshot) and the shared QA account leaks AI panel state into the run."
+  }
+}

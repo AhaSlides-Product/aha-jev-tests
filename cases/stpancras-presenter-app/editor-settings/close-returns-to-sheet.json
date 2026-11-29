@@ -1,0 +1,102 @@
+{
+  "name": "close-returns-to-sheet",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:on",
+  "load_ms": 8000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49373-presentation-drawer on and opens My Files. Wait for the list of files to load. Switch My Files to the grid view with the four-squares icon left of 'Type: All'. Click the thumbnail of the first presentation card (not a folder, not a certificate), away from its checkbox and menu; any presentation will do, since the case changes nothing in it: a sheet for that presentation opens over My Files with a 'Settings' button in its top bar. Click 'Settings' in the sheet's top bar: the editor of that presentation opens with the Settings dialog showing. Change nothing; click the close (X) button at the top right of the Settings dialog. The case creates nothing; its mark is JEVT-7496-MC1. Then check that the page is back on My Files (the address starts with /apps/addons/aha-workspace and carries deck=) with the sheet of the same presentation open.",
+  "steps": [
+    {
+      "expect": "The list of files in My Files has loaded"
+    },
+    {
+      "do": "Click the four-squares grid view icon left of 'Type: All'",
+      "expect": "My Files shows the files as cards in a grid view"
+    },
+    {
+      "do": "Click the thumbnail of the first presentation card (not a folder), away from its checkbox and menu",
+      "expect": "A sheet for that presentation opens over My Files with a 'Settings' button in its top bar"
+    },
+    {
+      "do": "Click 'Settings' in the sheet's top bar",
+      "expect": "The editor of that presentation opens with the Settings dialog showing"
+    },
+    {
+      "do": "Click the close (X) button at the top right of the Settings dialog",
+      "expect": "The Settings dialog closes"
+    },
+    {
+      "expect": "The page is back on My Files (the address starts with /apps/addons/aha-workspace and carries deck=) with the sheet of the same presentation open"
+    }
+  ],
+  "meta": {
+    "area": "editor settings",
+    "short_name": "close returns to sheet",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7496,
+    "sha": "9cd82668d06c11078cf06a47a5955b7826d16138",
+    "case_id": "MC-1",
+    "mark": "JEVT-7496-MC1",
+    "priority": "critical",
+    "feature": "Editor Settings from the workspace sheet",
+    "title": "Closing Settings opened from a deck's workspace sheet reopens that sheet in the same folder",
+    "purpose": "Guards that closing Settings opened from a presentation's My Files sheet brings the user back to that sheet instead of leaving them in the editor.",
+    "expected": "After closing Settings, My Files shows 'SEPA-29 folder' with the 'SEPA-29 deck' sheet open, and the URL carries ?deck=<deck id>",
+    "history": [
+      {
+        "pr": 7496,
+        "sha": "9cd82668d06c11078cf06a47a5955b7826d16138",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor Settings from the workspace sheet",
+      "title": "Closing Settings opened from a deck's workspace sheet reopens that sheet in the same folder",
+      "preconditions": "A presenter account on staging that owns a folder \"SEPA-29 folder\" in My Files containing one presentation \"SEPA-29 deck\" with one Poll slide. In a fresh tab, open the staging presenter app at /apps/addons/aha-workspace?unleashOverride=AHA-49373-presentation-drawer:on (flag AHA-49373-presentation-drawer forced on for this tab; keep the same tab).",
+      "guards": "src/pages/presentation-editor/ui/side-right/right-nav/RightNav.v2.vue: onSettingsModalDismiss pushes workspaceSheetReturnRoute captured when ?settings=true&from=workspace opened the modal",
+      "risk_kind": "main-path",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the real modal close button firing dismiss, then the workspace embed reopening the sheet from ?deck= across the iframe; unit tests stub the modal and router",
+      "steps": [
+        {
+          "action": "In My Files, open the folder 'SEPA-29 folder'",
+          "data": null,
+          "expected": "the address bar path is /apps/addons/aha-workspace/folder/<folder id>"
+        },
+        {
+          "action": "Click the 'SEPA-29 deck' row",
+          "data": null,
+          "expected": "the presentation sheet for 'SEPA-29 deck' opens and its top bar has a Settings button"
+        },
+        {
+          "action": "In the sheet's top bar, click Settings",
+          "data": null,
+          "expected": "the editor for 'SEPA-29 deck' opens with the Settings dialog showing"
+        },
+        {
+          "action": "In the Settings dialog, click the close (X) button at the top right",
+          "data": null,
+          "expected": "the browser is back at /apps/addons/aha-workspace/folder/<folder id>?deck=<deck id> and the sheet for 'SEPA-29 deck' is open"
+        }
+      ],
+      "expected": "After closing Settings, My Files shows 'SEPA-29 folder' with the 'SEPA-29 deck' sheet open, and the URL carries ?deck=<deck id>",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname.indexOf('/apps/addons/aha-workspace')===0&&/^\\d+$/.test(new URLSearchParams(location.search).get('deck')||'');"
+}

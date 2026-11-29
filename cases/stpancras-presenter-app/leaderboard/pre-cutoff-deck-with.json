@@ -1,0 +1,71 @@
+{
+  "name": "pre-cutoff-deck-with",
+  "meta": {
+    "area": "leaderboard",
+    "short_name": "pre cutoff deck with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7543,
+    "sha": "40e724e7a32146046edfd615f63836975d035859",
+    "case_id": "MC-1",
+    "mark": "JEVT-7543-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard",
+    "title": "Pre-cutoff deck with a Gen4 Pick Answer slide adds classic and Gen4 points on the presenter leaderboard when the flag is on",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The presenter leaderboard lists Alice with exactly A + B points\"",
+    "expected": "The presenter leaderboard lists Alice with exactly A + B points",
+    "history": [
+      {
+        "pr": 7543,
+        "sha": "40e724e7a32146046edfd615f63836975d035859",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an existing deck dated before the staging turn-on date, which a new session cannot create",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard",
+      "title": "Pre-cutoff deck with a Gen4 Pick Answer slide adds classic and Gen4 points on the presenter leaderboard when the flag is on",
+      "preconditions": "A presenter account on the PR sandbox that owns a presenter-paced deck created before 2026-06-25 (the staging turn-on date of AHA-42758-new-leaderboard, which stays on) and never reset since; do not duplicate or reset it, as either moves it past the cutoff. In its editor have, in order, one classic Pick Answer quiz slide and one Gen4 Pick Answer scored slide, each with one correct option, then a Leaderboard slide. Open the presenter with ?unleashOverride=AHA-50095-pre-cutoff-plugin-deck-leaderboard:on",
+      "guards": "src/vuex/modules/leaderboard.module.js: canUseNewLeaderboard returns true through opensPreCutoffPluginDeck for a presenter-paced pre-cutoff deck with a plugin scored slide",
+      "risk_kind": "logic",
+      "flag": "AHA-50095-pre-cutoff-plugin-deck-leaderboard",
+      "beyond_unit": "real aha-sync board data for classic and Gen4 answers rendered on the presenter leaderboard, with the flag resolved in a live session",
+      "steps": [
+        {
+          "action": "In the presenter editor of that deck, click Present from the first slide",
+          "data": null,
+          "expected": "the classic quiz slide is live"
+        },
+        {
+          "action": "In a second browser, open the audience join link with the deck's access code and join",
+          "data": "Alice",
+          "expected": "Alice is in the lobby"
+        },
+        {
+          "action": "On the presenter, start the quiz question, then have Alice submit the correct option",
+          "data": "correct option",
+          "expected": "Alice sees points greater than 0; note the value A"
+        },
+        {
+          "action": "On the presenter, move to the Gen4 Pick Answer slide and start it, then have Alice submit the correct option",
+          "data": "correct option",
+          "expected": "Alice sees points greater than 0 for this slide; note the value B"
+        },
+        {
+          "action": "On the presenter, move to the Leaderboard slide",
+          "data": null,
+          "expected": "Alice is listed with A + B points"
+        }
+      ],
+      "expected": "The presenter leaderboard lists Alice with exactly A + B points",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an existing deck dated before the staging turn-on date, which a new session cannot create"
+    }
+  }
+}

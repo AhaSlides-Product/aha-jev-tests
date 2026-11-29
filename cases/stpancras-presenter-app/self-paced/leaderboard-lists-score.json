@@ -1,0 +1,77 @@
+{
+  "name": "leaderboard-lists-score",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7524-MC3 board' then Enter. Give its first slide the type 'Pick Answer' with the question 'JEVT-7524-MC3 two plus two' and the options 'Four' and 'Three' (the first option is already marked as the correct answer, so do not click its mark); the editor adds a 'Leaderboard' slide after it by itself. Click the 'Settings' button, then the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons; the line 'To invite your audience, please go to Share' then appears under the options. Close the settings. Click 'Present' and wait for the join code. In the audience tab, type 'Lily' in the 'Enter your name' field and click the join button once; the page then shows a loading spinner and after it the first slide 'JEVT-7524-MC3 two plus two' (wait for it, do not join again). In the audience tab choose 'Four' and click 'Submit'. In the presenter tab go on to the 'Leaderboard' slide with the next-slide button and wait for it to load. Then check that the presenter's leaderboard lists 'Lily' exactly once with a score above 0.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "leaderboard lists score",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7524,
+    "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+    "case_id": "MC-3",
+    "mark": "JEVT-7524-MC3",
+    "priority": "critical",
+    "feature": "Self-paced leaderboard",
+    "title": "A self-paced presentation's leaderboard slide lists the participant's score",
+    "purpose": "Guards against a self-paced participant being missing or listed twice on the presenter leaderboard after the separate attempt leaderboard was removed.",
+    "expected": "Lily appears once on the presenter leaderboard with the points the audience page showed",
+    "history": [
+      {
+        "pr": 7524,
+        "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "3 runs never reached the final check: the unnamed self-paced radio in Settings, a rename step the driver judged unconfirmed although the page was right, and the self-paced join spinner still showing",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Self-paced leaderboard",
+      "title": "A self-paced presentation's leaderboard slide lists the participant's score",
+      "preconditions": "A Pro presenter account on staging. Create a presentation with one Pick Answer quiz slide followed by its Leaderboard slide, set it to self-paced (audience pace), then open the audience link at audience.staging.ahaslide.com with the access code in a second browser.",
+      "guards": "src/vuex/modules/leaderboard.module.js: fetchLeaderboardSlideAction no longer has a self-paced branch and reads the live leaderboard",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "a real self-paced score reaching the presenter's leaderboard slide",
+      "steps": [
+        {
+          "action": "In the second browser, join and answer the quiz correctly",
+          "data": "name Lily",
+          "expected": "the audience page shows points earned"
+        },
+        {
+          "action": "On the presenter editor, open the Leaderboard slide",
+          "data": null,
+          "expected": "Lily is listed with the same points"
+        }
+      ],
+      "expected": "Lily appears once on the presenter leaderboard with the points the audience page showed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

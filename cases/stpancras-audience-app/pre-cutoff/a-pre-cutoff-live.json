@@ -1,0 +1,71 @@
+{
+  "name": "a-pre-cutoff-live",
+  "meta": {
+    "area": "pre cutoff",
+    "short_name": "a pre cutoff live",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1348,
+    "sha": "8cd6177498e50721692b324a3b59424d8ddd8f22",
+    "case_id": "MC-1",
+    "mark": "JEVT-1348-MC1",
+    "priority": "critical",
+    "feature": "Pre-cutoff deck with a scored plugin quiz slide",
+    "title": "A pre-cutoff live deck with a Pick Answer slide and a scored plugin quiz slide counts the plugin points on the phone leaderboard",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's phone leaderboard shows Alice with P1 + P2 points (Pick Answer points plus plugin points), and the presenter Leaderboard slide shows the same total\"",
+    "expected": "Alice's phone leaderboard shows Alice with P1 + P2 points (Pick Answer points plus plugin points), and the presenter Leaderboard slide shows the same total",
+    "history": [
+      {
+        "pr": 1348,
+        "sha": "8cd6177498e50721692b324a3b59424d8ddd8f22",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "AHA-50095-pre-cutoff-plugin-deck-leaderboard is not created in Unleash yet, and the case needs a deck created before 2026-06-25 that has never been reset",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pre-cutoff deck with a scored plugin quiz slide",
+      "title": "A pre-cutoff live deck with a Pick Answer slide and a scored plugin quiz slide counts the plugin points on the phone leaderboard",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com) with presenter-app#7543 and this PR deployed to staging. A presentation created before 2026-06-25 (the AHA-42758-new-leaderboard turnOnDate on staging) and never reset since; in its editor add, in order, a Pick Answer slide \"2+2?\" with options 3 and 4 (4 correct), a scored plugin quiz slide (Add slide, a plugin slide type showing the Scored tag) with one correct option, then a Leaderboard slide; Audience pacing stays Presenter-paced. Unleash (development environment): create AHA-50095-pre-cutoff-plugin-deck-leaderboard and enable it for this presenter account by Unleash targeting (the audience app has no URL override); AHA-42758-new-leaderboard is already enabled at 100% there. One audience browser joins at audience.staging.ahaslide.com with the access code, name \"Alice\".",
+      "guards": "src/store/modules/leaderboard.module.js: opensPreCutoffPluginDeck returns true for a presenter-paced deck whose boundary is at or before the turn-on date and that holds an embedApp/isScoredSlide slide",
+      "risk_kind": "logic",
+      "flag": "AHA-50095-pre-cutoff-plugin-deck-leaderboard",
+      "beyond_unit": "the real plugin manifest's Scored tag resolved through embedApp in a live session, and the phone and presenter agreeing on the same board",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present from the first slide",
+          "data": null,
+          "expected": "the Pick Answer slide shows on the presenter"
+        },
+        {
+          "action": "On the audience browser, join with the access code",
+          "data": "Alice",
+          "expected": "Alice's phone shows the waiting screen"
+        },
+        {
+          "action": "On the presenter, click Start on the Pick Answer slide; on Alice's phone tap option 4 and Submit",
+          "data": "4",
+          "expected": "Alice's phone shows a correct-answer result with her points (note the value as P1)"
+        },
+        {
+          "action": "On the presenter, press Next to the plugin quiz slide and start it; on Alice's phone choose the correct option",
+          "data": null,
+          "expected": "Alice's phone shows a correct result with her points (note the value as P2)"
+        },
+        {
+          "action": "On the presenter, press Next to the Leaderboard slide",
+          "data": null,
+          "expected": "Alice's phone shows the leaderboard with Alice at P1 + P2 points"
+        }
+      ],
+      "expected": "Alice's phone leaderboard shows Alice with P1 + P2 points (Pick Answer points plus plugin points), and the presenter Leaderboard slide shows the same total",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "AHA-50095-pre-cutoff-plugin-deck-leaderboard is not created in Unleash yet, and the case needs a deck created before 2026-06-25 that has never been reset"
+    }
+  }
+}

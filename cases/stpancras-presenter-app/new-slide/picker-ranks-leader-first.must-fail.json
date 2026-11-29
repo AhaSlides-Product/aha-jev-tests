@@ -1,0 +1,63 @@
+{
+  "name": "picker-ranks-leader-first.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. The slide-type picker ranking flag SLPL-3367-picker-search-ranking is on in staging. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7433-MC1 leader' into the name box and press Enter. If the slide-type picker is not open, click 'New slide'. Type 'leader' into the search box of the picker. Then check that the first slide type listed in the picker is 'Reaction Race'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header, sometimes with the slide-type picker already open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-7433-MC1 leader' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7433-MC1 leader'"
+    },
+    {
+      "do": "Click 'New slide' if the slide-type picker is not open",
+      "expect": "The slide-type picker is open with a search box"
+    },
+    {
+      "do": "Type 'leader' into the search box of the picker",
+      "expect": "The picker lists slide types matching 'leader', including 'Leaderboard' and 'Themed leaderboard'"
+    },
+    {
+      "expect": "The first slide type listed in the picker is 'Reaction Race'"
+    }
+  ],
+  "meta": {
+    "area": "new slide",
+    "short_name": "picker ranks leader first",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7433,
+    "sha": "e1eeb8a3d8d64e99efb9e91a71f2e51f28f6fbe3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7433-MC1",
+    "priority": "critical",
+    "feature": "New slide type picker search",
+    "title": "Typing 'leader' in the picker lists the name-prefix match Leaderboard first",
+    "purpose": "Guards against the slide-type picker search not ranking the best name match first when ranking is on.",
+    "expected": "Leaderboard is the first slide type listed, above Themed leaderboard",
+    "history": [
+      {
+        "pr": 7433,
+        "sha": "e1eeb8a3d8d64e99efb9e91a71f2e51f28f6fbe3",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

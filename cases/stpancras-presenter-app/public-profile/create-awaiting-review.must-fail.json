@@ -1,0 +1,52 @@
+{
+  "name": "create-awaiting-review.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' section; wait until it has loaded. If it shows a 'Page address' field with a 'Create my public profile' button, leave the prefilled address as it is, click 'Create my public profile' and wait for the status to appear. If it already shows a status, do nothing else. Do not click any other button. Any presentation title you create starts with 'JEVT-7509-MC1'. Then check that the 'Public profile' section shows the status 'Live' and a 'View my page' button.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' section is in view and loaded, showing either the 'Create my public profile' button or a status"
+    },
+    {
+      "do": "If the 'Create my public profile' button is shown, click 'Create my public profile'",
+      "expect": "The 'Public profile' section shows a status"
+    },
+    {
+      "expect": "The 'Public profile' section shows the status 'Live' and a 'View my page' button"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "create awaiting review",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7509,
+    "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+    "case_id": "MC-1",
+    "mark": "JEVT-7509-MC1",
+    "priority": "critical",
+    "feature": "Public profile (new, flagged)",
+    "title": "Create a public profile from My Profile with the flag on",
+    "purpose": "Guards against a newly created public profile going public before staff have approved it.",
+    "expected": "The section shows the waiting-for-review state with the chosen page address; the page is not yet public",
+    "history": [
+      {
+        "pr": 7509,
+        "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const e=(t)=>document.querySelector('[data-testid=\"my-profile-public-profile-'+t+'\"]');const s=e('status');return !!s&&s.textContent.trim()==='Live'&&!!e('view-page-button');"
+}

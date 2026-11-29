@@ -1,0 +1,67 @@
+{
+  "name": "claim-yearly-deal-confirm",
+  "meta": {
+    "area": "year end",
+    "short_name": "claim yearly deal confirm",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7451,
+    "sha": "b6b35951e2877821ac8e0fc7820e7b9fc89a5b94",
+    "case_id": "MC-1",
+    "mark": "JEVT-7451-MC1",
+    "priority": "critical",
+    "feature": "Year-end yearly deal strip and confirm dialog",
+    "title": "Claim yearly deal confirm dialog lists the Stripe quote and Continue to payment lands on Stripe",
+    "purpose": "Guards that the year-end yearly deal dialog shows the quoted amount due today and continues to Stripe.",
+    "expected": "Due today in the dialog equals amountDueToday from the quote response, and Continue to payment navigates to a Stripe URL",
+    "history": [
+      {
+        "pr": 7451,
+        "sha": "b6b35951e2877821ac8e0fc7820e7b9fc89a5b94",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Year-end yearly deal strip and confirm dialog",
+      "title": "Claim yearly deal confirm dialog lists the Stripe quote and Continue to payment lands on Stripe",
+      "preconditions": "A presenter account on a monthly Pro plan in Stripe test mode, not in the Home holdout, with the general-api half of GRON-242 deployed to the same staging. Open https://presenter.staging.ahaslide.com/dashboard?unleashOverride=GRON-242-yearly-deal-yearend:on (any page except Home).",
+      "guards": "src/features/yearly-deal-yearend/ui/YearlyDealStrip.vue: the confirm dialog amounts come from the quote and the hand-over calls createCustomerPortalUpgradeFlowV2",
+      "risk_kind": "main-path",
+      "flag": "GRON-242-yearly-deal-yearend",
+      "beyond_unit": "the real quote from general-api and the real Stripe portal hand-over in a browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter dashboard (not Home), look at the top strip",
+          "data": null,
+          "expected": "the strip reads Pay once, keep Pro for a year, with a due-today amount and a yearly renewal amount"
+        },
+        {
+          "action": "Click Claim yearly deal in the strip",
+          "data": null,
+          "expected": "the confirm dialog opens and lists Billed, First-year price (40% off), Credit for your unused month, Due today and Renews on"
+        },
+        {
+          "action": "Open browser devtools Network and read the response of the yearly-upgrade-preview request",
+          "data": "filter yearly-upgrade-preview",
+          "expected": "the Due today amount in the dialog equals amountDueToday in the response, unrounded"
+        },
+        {
+          "action": "Click Continue to payment in the dialog",
+          "data": null,
+          "expected": "the browser navigates to a Stripe URL for the same account"
+        }
+      ],
+      "expected": "Due today in the dialog equals amountDueToday from the quote response, and Continue to payment navigates to a Stripe URL",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a monthly Pro plan in Stripe test mode and ends on a Stripe payment page; the QA account is Pro yearly and the driver never pays"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "keys-collapse-drawer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with one Word Cloud slide titled \"Colours\" and Private feedback switched on in the presentation settings. Open the editor URL with ?unleashOverride=AHA-50008-end-of-session-drawer:control appended, then click Present. Start every presentation title you create with 'JEVT-7422-MC2'. Steps: 1. On the presenter view, with the end-of-session drawer open, press Tab until the dark side tab shows a white focus ring. 2. Press Enter (Enter). 3. Click the tab to reopen the drawer, then press the R key (R). Then check that enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused.",
+  "meta": {
+    "area": "feedback handle",
+    "short_name": "keys collapse drawer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7422,
+    "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7422-MC2",
+    "priority": "normal",
+    "feature": "End-of-session feedback drawer handle",
+    "title": "Pressing Enter, Space or R on the focused handle collapses the open drawer",
+    "purpose": "Guards against the drawer handle ignoring Enter and R when it has keyboard focus.",
+    "expected": "Enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused",
+    "history": [
+      {
+        "pr": 7422,
+        "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "End-of-session feedback drawer handle",
+      "title": "Pressing Enter, Space or R on the focused handle collapses the open drawer",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Word Cloud slide titled \"Colours\" and Private feedback switched on in the presentation settings. Open the editor URL with ?unleashOverride=AHA-50008-end-of-session-drawer:control appended, then click Present.",
+      "guards": "src/pages/presentation-editor/ui/middle/FeedbackPanelCollapsedButton.vue: keydown.enter.space handler on the drawer handle",
+      "risk_kind": "state",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "the real 0.5s slide of the handle against the drawer edge and the keyboard focus ring in a browser",
+      "steps": [
+        {
+          "action": "On the presenter view, with the end-of-session drawer open, press Tab until the dark side tab shows a white focus ring",
+          "data": null,
+          "expected": "a 2px white focus ring surrounds the tab"
+        },
+        {
+          "action": "Press Enter",
+          "data": "Enter",
+          "expected": "the drawer collapses and the tab stays visible"
+        },
+        {
+          "action": "Click the tab to reopen the drawer, then press the R key",
+          "data": "R",
+          "expected": "the drawer collapses and the tab stays visible"
+        }
+      ],
+      "expected": "Enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs Tab focus and Enter and R key presses, which the driver cannot send"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "duck-race-rating-agrees",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-unified-slide-type-reviews:on,PRE-294-slide-type-rating-comments:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces release-unified-slide-type-reviews and PRE-294-slide-type-rating-comments on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7493-MC1 duck race' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Type 'Duck Race' into the 'Search slide types' field and hover the Duck Race card to read the rating on its preview. Click 'View details' on that card and read the rating in the details header, then scroll to 'Ratings and comments' and read its score. Then check that the preview card, the details header and the 'Ratings and comments' section show the same rating value for Duck Race.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "duck race rating agrees",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7493,
+    "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+    "case_id": "MC-1",
+    "mark": "JEVT-7493-MC1",
+    "priority": "critical",
+    "feature": "Slide type ratings",
+    "title": "Duck Race shows one likes-over-votes score on the picker preview card, details header and ratings section",
+    "purpose": "Guards that Duck Race shows the same likes-over-votes rating on the picker preview card, the details header and the Ratings and comments section.",
+    "expected": "The preview card, details header and Ratings and comments section all show Duck Race's likes / (likes + dislikes) x 5 to one decimal, with the same count",
+    "history": [
+      {
+        "pr": 7493,
+        "sha": "8c82f2c3410e1c49b327e35a824d2225afa9ec81",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type ratings",
+      "title": "Duck Race shows one likes-over-votes score on the picker preview card, details header and ratings section",
+      "preconditions": "A presenter account on staging that is not an automation test account (those are excluded from scalable-slide-type-picker). Unleash staging targets 100% of users for release-unified-slide-type-reviews and PRE-294-slide-type-rating-comments; to pin the arm, open the editor URL with ?unleashOverride=release-unified-slide-type-reviews:on appended. Create or open any presentation in the presenter editor on staging.",
+      "guards": "src/features/slide-type-rating-comments/model/blendedRating.js: blendsLegacyRatings() returns false when canUseUnifiedSlideTypeReviews is true",
+      "risk_kind": "logic",
+      "flag": "release-unified-slide-type-reviews",
+      "beyond_unit": "agreement of three real surfaces against live community-api data; the PR unit test mounts only SlideTypeCommunityRating with a stubbed fetch",
+      "steps": [
+        {
+          "action": "In the presenter editor, open browser devtools Network, filter 'slide-types', then click the New slide button",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "In the slide type picker, hover Duck Race and read the Rating value in the preview card, then read likes and dislikes for marketplace/duck-race in the slide-types ratings response",
+          "data": "Duck Race",
+          "expected": "the score equals likes / (likes + dislikes) x 5 to one decimal (26 likes and 5 dislikes on 26 Nov 2026 gives 4.2, not 4.4) and the count equals the response's ratingCount"
+        },
+        {
+          "action": "Click View details on the Duck Race preview card and read the rating in the details header",
+          "data": null,
+          "expected": "the header shows the same one-decimal score and count as the preview card"
+        },
+        {
+          "action": "In the details view, scroll to Ratings and comments and read its score",
+          "data": null,
+          "expected": "the section shows the same one-decimal score and vote count as the header"
+        }
+      ],
+      "expected": "The preview card, details header and Ratings and comments section all show Duck Race's likes / (likes + dislikes) x 5 to one decimal, with the same count",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

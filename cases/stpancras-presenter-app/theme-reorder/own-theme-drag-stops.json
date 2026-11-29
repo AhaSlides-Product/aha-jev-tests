@@ -1,0 +1,73 @@
+{
+  "name": "own-theme-drag-stops",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on a team on staging with at least 3 own themes and one theme shared by a teammate. Open the editor on the sandbox with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL. Start every presentation title you create with 'JEVT-7468-MC2'. Steps: 1. In the editor right-hand panel, click Design, Themes, then the My themes tab. 2. Press and hold the first own theme card for 150 ms, drag it over the first team theme card and release. 3. Reload the editor and open the My themes tab again. Then check that the dragged card stays among own themes and no team card changes position.",
+  "meta": {
+    "area": "theme reorder",
+    "short_name": "own theme drag stops",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7468,
+    "sha": "0dfc726ffa1d4cb47a2a550f2e12cae5adaa0162",
+    "case_id": "MC-2",
+    "mark": "JEVT-7468-MC2",
+    "priority": "critical",
+    "feature": "Theme reorder by drag",
+    "title": "Dragging a My theme past the last own theme stops before the team themes",
+    "purpose": "Guards that dragging one of your own themes never moves it among the team themes.",
+    "expected": "The dragged card stays among own themes and no team card changes position",
+    "history": [
+      {
+        "pr": 7468,
+        "sha": "0dfc726ffa1d4cb47a2a550f2e12cae5adaa0162",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Theme reorder by drag",
+      "title": "Dragging a My theme past the last own theme stops before the team themes",
+      "preconditions": "A presenter account on a team on staging with at least 3 own themes and one theme shared by a teammate. Open the editor on the sandbox with ?unleashOverride=THEM-183-my-themes-single-grid:on appended to the URL.",
+      "guards": "src/components-v2/presentation-editor/side-right/right-nav/ThemePanelTabs.vue: keepDropWithinMyThemes refuses a drop target that is not a My themes card",
+      "risk_kind": "logic",
+      "flag": "THEM-183-my-themes-single-grid",
+      "beyond_unit": "real Sortable drag in a browser, including the drop over the grid gap",
+      "steps": [
+        {
+          "action": "In the editor right-hand panel, click Design, Themes, then the My themes tab",
+          "data": null,
+          "expected": "own and team cards are shown"
+        },
+        {
+          "action": "Press and hold the first own theme card for 150 ms, drag it over the first team theme card and release",
+          "data": null,
+          "expected": "the dragged card does not move into the team area"
+        },
+        {
+          "action": "Reload the editor and open the My themes tab again",
+          "data": null,
+          "expected": "the theme you dragged is still the first card after the Create tile"
+        }
+      ],
+      "expected": "The dragged card stays among own themes and no team card changes position",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team account with a teammate's shared theme and a press-and-hold drag, which the driver cannot do"
+  }
+}

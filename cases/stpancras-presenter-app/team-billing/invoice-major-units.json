@@ -1,0 +1,61 @@
+{
+  "name": "invoice-major-units",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, flag LAEX-271-billing-manager-role on (add `?unleashOverride=LAEX-271-billing-manager-role:treatment` to the page URL), signed in as a Billing manager of a team on a paid Stripe plan with at least one invoice. Start every presentation title you create with 'JEVT-7136-MC2'. Steps: 1. Open Billing and payments in the presenter app as the billing manager. 2. Read the amount and date of the first invoice and compare with the same invoice in Stripe. Then check that the invoice amount equals the Stripe amount in major units (for example 49.00, not 4900) and the invoice has a PDF link.",
+  "meta": {
+    "area": "team billing",
+    "short_name": "invoice major units",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7136,
+    "sha": "381a3a3f6b9a79cabe3ea725e022b9c64594627d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7136-MC2",
+    "priority": "critical",
+    "feature": "Team billing page (billing manager)",
+    "title": "Team billing page shows invoice amounts in major units, not cents",
+    "purpose": "Guards against invoices on Team billing showing amounts one hundred times too large because cents were read as major units.",
+    "expected": "the invoice amount equals the Stripe amount in major units (for example 49.00, not 4900) and the invoice has a PDF link",
+    "history": [
+      {
+        "pr": 7136,
+        "sha": "381a3a3f6b9a79cabe3ea725e022b9c64594627d",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Team billing page (billing manager)",
+      "title": "Team billing page shows invoice amounts in major units, not cents",
+      "preconditions": "Staging, flag LAEX-271-billing-manager-role on (add `?unleashOverride=LAEX-271-billing-manager-role:treatment` to the page URL), signed in as a Billing manager of a team on a paid Stripe plan with at least one invoice",
+      "guards": "src/features/team-billing/model/teamBilling.js: formatBillingAmount formats API major-unit amounts per locale",
+      "risk_kind": "data",
+      "flag": "LAEX-271-billing-manager-role",
+      "beyond_unit": "real /api/team-billing/summary payload from general-api rendered in the browser",
+      "steps": [
+        "Open Billing and payments in the presenter app as the billing manager",
+        "Read the amount and date of the first invoice and compare with the same invoice in Stripe"
+      ],
+      "expected": "the invoice amount equals the Stripe amount in major units (for example 49.00, not 4900) and the invoice has a PDF link",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a member with the Billing manager role in a paid team; the QA manual login is a solo Pro yearly account with no team, and the amount has to be compared with the same invoice in Stripe"
+  }
+}

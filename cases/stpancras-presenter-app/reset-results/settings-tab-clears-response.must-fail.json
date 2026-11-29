@@ -1,0 +1,162 @@
+{
+  "name": "settings-tab-clears-response.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7524-MC1 reset' then Enter. Give its first slide the type 'Word Cloud' with the question 'JEVT-7524-MC1 one word'. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the audience tab type 'pineapple' as the word and click 'Submit'. In the presenter tab wait until the word 'pineapple' shows on the slide, then stop presenting (press Escape or the exit control, then confirm 'Stop presenting' if asked). Open 'Settings', click its 'Reset results' tab, click the 'Reset results' button, confirm in the dialog that opens (button 'Reset' or 'Reset results'), then close the settings. Then check that the word cloud slide in the editor still shows the word 'pineapple' after the reset.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes an editable field"
+    },
+    {
+      "do": "Type 'JEVT-7524-MC1 reset' and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7524-MC1 reset'"
+    },
+    {
+      "do": "Click 'Word Cloud' in the slide-type picker (if the picker is not open, first open the slide type selection for the first slide)",
+      "expect": "The first slide is a 'Word Cloud' slide with a question field"
+    },
+    {
+      "do": "Type 'JEVT-7524-MC1 one word' in the question field",
+      "expect": "The first slide shows the question 'JEVT-7524-MC1 one word'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is being presented and shows a join code"
+    },
+    {
+      "do": "If the join page asks for a name, type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'",
+      "expect": "The audience is joined and the page shows 'Get ready to play!' or the question 'JEVT-7524-MC1 one word'",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    },
+    {
+      "do": "Type 'pineapple' in the word field",
+      "expect": "The word field contains 'pineapple'",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Submit'",
+      "expect": "The answer is submitted",
+      "tab": "audience"
+    },
+    {
+      "expect": "The word 'pineapple' shows on the slide"
+    },
+    {
+      "do": "Press Escape",
+      "expect": "Presenting stops, or a confirmation with 'Stop presenting' is shown"
+    },
+    {
+      "do": "If asked, click 'Stop presenting'",
+      "expect": "The editor is shown"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The settings panel is open"
+    },
+    {
+      "do": "Click the 'Reset results' tab",
+      "expect": "The 'Reset results' tab is shown with a 'Reset results' button"
+    },
+    {
+      "do": "Click the 'Reset results' button",
+      "expect": "A confirmation dialog opens with a 'Reset' or 'Reset results' button"
+    },
+    {
+      "do": "Click 'Reset' (or 'Reset results') in the confirmation dialog",
+      "expect": "The dialog closes and the results are reset"
+    },
+    {
+      "do": "Close the settings",
+      "expect": "The editor is shown with the word cloud slide"
+    },
+    {
+      "expect": "The word cloud slide in the editor still shows the word 'pineapple' after the reset"
+    }
+  ],
+  "meta": {
+    "area": "reset results",
+    "short_name": "settings tab clears response",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7524,
+    "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+    "case_id": "MC-1",
+    "mark": "JEVT-7524-MC1",
+    "priority": "critical",
+    "feature": "Reset results (editor)",
+    "title": "Reset results from the Settings Reset results tab clears the response and the live count",
+    "purpose": "Guards against Reset results in Settings leaving old responses behind or failing after the presenter self-paced reset handling was removed.",
+    "expected": "The word alpha disappears from the canvas and no error toast appears after confirming the reset",
+    "history": [
+      {
+        "pr": 7524,
+        "sha": "b0a67f9169cbbf25fc4ed9712f872cceaa1cf480",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reset results (editor)",
+      "title": "Reset results from the Settings Reset results tab clears the response and the live count",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Word Cloud slide, then open the audience link at audience.staging.ahaslide.com with the access code in a second browser.",
+      "guards": "src/features/settings-modal/ui/SettingsResetResultsTab.vue: clearData destructures only resetTimeStamp from clearAudienceDataForReset and patches it",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real reset response and the canvas clearing in a browser",
+      "steps": [
+        {
+          "action": "In the second browser, join and submit a word",
+          "data": "alpha",
+          "expected": "the presenter canvas shows the word alpha"
+        },
+        {
+          "action": "On the presenter editor, open the presentation Settings modal and click the Reset results tab",
+          "data": null,
+          "expected": "the tab shows a Reset results button"
+        },
+        {
+          "action": "Click Reset results, then confirm in the dialog",
+          "data": null,
+          "expected": "the dialog closes and no error toast appears"
+        },
+        {
+          "action": "Look at the Word Cloud slide on the presenter canvas",
+          "data": null,
+          "expected": "the word alpha is no longer shown"
+        }
+      ],
+      "expected": "The word alpha disappears from the canvas and no error toast appears after confirming the reset",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
