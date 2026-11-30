@@ -1,0 +1,98 @@
+{
+  "name": "team-scoring-persists.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50187-settings-modal-team-config-save:on,AHA-42401-update-setting-modal:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-50187-settings-modal-team-config-save and AHA-42401-update-setting-modal on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7550-MC1 team rule' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Type 'Pick Answer' into the 'Search slide types' field and click the 'Pick Answer' entry (if a details view opens, click its add button). Open 'Settings' in the editor header, open its 'Quiz experience' tab, turn on 'Play as teams' (if it is already on, leave it on) and click 'Set up'. Under 'Team scoring rules' select 'Average score of all members'. Close the set-up and the settings, reload the page, then open 'Settings', its 'Quiz experience' tab and click 'Set up' again. Then check that 'Average score of all members' is not selected under 'Team scoring rules'.",
+  "meta": {
+    "area": "play as",
+    "short_name": "team scoring persists",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7550,
+    "sha": "ce4517c36570ead99c023bf7cc9de0ebc17979b3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7550-MC1",
+    "priority": "critical",
+    "feature": "Play as teams set-up",
+    "title": "Team scoring rule and auto-assign choice set in the Settings modal are still there after a reload",
+    "purpose": "Guards a team scoring rule chosen in the Settings modal being saved, so it is still selected after the editor reloads.",
+    "expected": "After the reload, Average score of all members is selected and Auto-assign teams is in the position chosen before it",
+    "history": [
+      {
+        "pr": 7550,
+        "sha": "ce4517c36570ead99c023bf7cc9de0ebc17979b3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Play as teams set-up",
+      "title": "Team scoring rule and auto-assign choice set in the Settings modal are still there after a reload",
+      "preconditions": "A Pro presenter account on staging. Create a presentation with one Pick Answer quiz slide. The flag AHA-50187-settings-modal-team-config-save must be on (Unleash development environment, enabled at 100% at analysis time); otherwise append ?unleashOverride=AHA-50187-settings-modal-team-config-save:true to the editor URL. AHA-42401-update-setting-modal must serve the account so Settings opens as a modal. For the auto-assign toggle, AHA-43163-auto-assign-teams-default must also be on.",
+      "guards": "src/features/settings-modal/model/teamConfigSave.mixin.js: the listener started when isShowTeamSetup is true and canUseSettingsModalTeamConfigSave is on",
+      "risk_kind": "data",
+      "flag": "AHA-50187-settings-modal-team-config-save",
+      "beyond_unit": "real backend persistence across a reload, with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "In the presenter editor, open the presentation and click the Settings tab",
+          "data": null,
+          "expected": "the Settings modal opens"
+        },
+        {
+          "action": "In the Settings modal, click the Quiz experience tab",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Turn on the Play as teams toggle",
+          "data": null,
+          "expected": "the toggle is on and a Set up link is shown"
+        },
+        {
+          "action": "Open browser devtools Network and filter by presentation",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click Set up",
+          "data": null,
+          "expected": "the team set-up view opens with a back button"
+        },
+        {
+          "action": "Under Team scoring rules, select Average score of all members",
+          "data": "Average score of all members",
+          "expected": "one PUT to the presentation is sent with teamScoringRule=average and returns 200"
+        },
+        {
+          "action": "Click the Auto-assign teams toggle once and note its new position",
+          "data": null,
+          "expected": "one PUT to the presentation is sent with autoAssignTeams equal to the new position and returns 200"
+        },
+        {
+          "action": "Reload the editor page, then open Settings > Quiz experience > Set up",
+          "data": null,
+          "expected": "Average score of all members is selected and Auto-assign teams is in the position noted before the reload"
+        }
+      ],
+      "expected": "After the reload, Average score of all members is selected and Auto-assign teams is in the position chosen before it",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

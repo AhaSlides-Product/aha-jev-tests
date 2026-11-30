@@ -1,0 +1,82 @@
+{
+  "name": "in-page-mount",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?contentV2Mf=mf"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation' and give its first slide the type 'Content v2' with the text 'JEVT-1284-MC1 Hello' in its title. Click 'Present' and wait for the join code. In the audience tab, which opens with '?contentV2Mf=mf' on its address so the in-page mount is forced, join the presentation and wait for the slide. Then check that the slide renders inside the audience page with no iframe and the browser console shows '[PRE-343] audience content-v2 ready in <n> ms (mf)'.",
+  "meta": {
+    "area": "content v2",
+    "short_name": "in page mount",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1284,
+    "sha": "8ae31962c08ace8cb6dfba5ff98d9bccb9d76f29",
+    "case_id": "MC-1",
+    "mark": "JEVT-1284-MC1",
+    "priority": "normal",
+    "feature": "Content v2 audience rendering",
+    "title": "Content v2 slide mounts in-page and follows the presenter",
+    "purpose": "Guards that a Content v2 slide mounts in the audience page from the Module Federation remote instead of an iframe and still follows the presenter.",
+    "expected": "The slide renders inside the page with no iframe, and the console shows [PRE-343] audience content-v2 ready in <n> ms (mf)",
+    "history": [
+      {
+        "pr": 1284,
+        "sha": "8ae31962c08ace8cb6dfba5ff98d9bccb9d76f29",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Content v2 audience rendering",
+      "title": "Content v2 slide mounts in-page and follows the presenter",
+      "preconditions": "Presenter account with a deck whose slide 1 is a Content v2 slide with text \"Hello PRE-343\". Presenter app running slide 1. Audience opens the sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1284/ with the access code. Flag PRE-343-content-v2-mf is not created yet: reach its in-page mount with ?contentV2Mf=mf&contentV2MfRemote=pr-355 on the URL (non-production only; this app has no ?unleashOverride). Drop contentV2MfRemote only once aha-slide-plugin#355 is merged and deployed to staging",
+      "guards": "src/widgets/slide/ui/SlidePluginContent.vue: pluginMfMode picks the in-page factory for a content-v2 slide",
+      "risk_kind": "main-path",
+      "flag": "PRE-343-content-v2-mf",
+      "beyond_unit": "The real remote loads and mounts in a browser; the unit spec mocks the remote",
+      "steps": [
+        {
+          "action": "Audience phone view: join with the access code and wait for slide 1",
+          "data": null,
+          "expected": "\"Hello PRE-343\" shows"
+        },
+        {
+          "action": "DevTools Network: filter remoteEntry.js",
+          "data": null,
+          "expected": "One request to the pr-355 Content v2 remote, and no content-v2 iframe in the DOM"
+        },
+        {
+          "action": "Presenter: go to slide 2 then back to slide 1",
+          "data": null,
+          "expected": "Audience shows \"Hello PRE-343\" again"
+        }
+      ],
+      "expected": "The slide renders inside the page with no iframe, and the console shows [PRE-343] audience content-v2 ready in <n> ms (mf)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the proof is a console log line and the absence of an iframe around a shadow-DOM mount, which the driver cannot read; the remote from aha-slide-plugin#355 was merged on 2026-11-30 and its staging deploy is not confirmed"
+  }
+}

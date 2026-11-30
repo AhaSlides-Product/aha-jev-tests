@@ -1,0 +1,79 @@
+{
+  "name": "socket-blocked-export",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49475-pdf-export-status-poll:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49475-pdf-export-status-poll on. Start on the home page with the network pattern *socket.io* blocked before the page loads. Create a presentation with two slides titled 'JEVT-7561-MC1 pdf export', click 'Share', then 'Download', click the PDF card and choose 'Latest version'. Wait up to 90 seconds. Then check that the card no longer shows 'Preparing your PDF' and the PDF has downloaded without a page reload.",
+  "meta": {
+    "area": "download pdf",
+    "short_name": "socket blocked export",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7561,
+    "sha": "95a87500d8e7bee8e3ee87f0a2ff93da9f118f4d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7561-MC1",
+    "priority": "critical",
+    "feature": "Download PDF modal export",
+    "title": "With the socket blocked, the Download PDF card leaves Preparing your PDF and the file downloads",
+    "purpose": "Guards the PDF export leaving 'Preparing your PDF' and downloading when the socket never reports back.",
+    "expected": "The PDF downloads without a page reload and the card can start a second export",
+    "history": [
+      {
+        "pr": 7561,
+        "sha": "95a87500d8e7bee8e3ee87f0a2ff93da9f118f4d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Download PDF modal export",
+      "title": "With the socket blocked, the Download PDF card leaves Preparing your PDF and the file downloads",
+      "preconditions": "Pro presenter account on staging with a presentation of at least 2 slides. Open the editor URL with ?unleashOverride=AHA-49475-pdf-export-status-poll:true appended. In Chrome DevTools > Network > Network request blocking, add the pattern *socket.io* BEFORE loading the page, then load it.",
+      "guards": "src/components-v2/editor-share-v2/DownloadSlideSection.vue: the flagged poll armed after a successful export POST when no socket result arrives",
+      "risk_kind": "main-path",
+      "flag": "AHA-49475-pdf-export-status-poll",
+      "beyond_unit": "real browser socket loss with the real basic endpoint returning exportData and the real file download",
+      "steps": [
+        {
+          "action": "In the presenter editor, click Share, then Download",
+          "data": null,
+          "expected": "the Download section opens with a PDF card"
+        },
+        {
+          "action": "Click the PDF card, then choose Latest version in the modal",
+          "data": "Latest version",
+          "expected": "the card shows Preparing your PDF..."
+        },
+        {
+          "action": "Wait up to 90 seconds with the socket still blocked",
+          "data": null,
+          "expected": "the card no longer shows Preparing your PDF... and a .pdf file appears in the browser download list"
+        },
+        {
+          "action": "In DevTools Network, filter requests by basic",
+          "data": "basic",
+          "expected": "repeated GET /api/presentation/v2/basic/<id> calls about 15 seconds apart, the last response carrying exportData.pdfUrl"
+        }
+      ],
+      "expected": "The PDF downloads without a page reload and the card can start a second export",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the socket.io requests blocked in the browser and a PDF download read from the download list, which the driver cannot do."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "yearly-offer-card",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free (effective plan) account with a personal email, signed up more than 14 days ago, on the PR sandbox. Open /apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&promoClock=2026-12-10&promoPassEnded=5:essential with the homeLayoutUrl param set to the published layout holding the six pass-to-Yearly bookings. Start every presentation title you create with 'JEVT-7592-MC1'. Steps: 1. On Home, find the super promo card in the launchpad area. 2. Click the button on the card. 3. In the pop-up, read the price block for the Essential Yearly plan. Then check that the Essential Yearly plan is shown at the 30% campaign price with a renewal amount, and no offer end date appears for a pass 5 days after it ended.",
+  "meta": {
+    "area": "pass offer",
+    "short_name": "yearly offer card",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7592,
+    "sha": "4c06eca5660d5befbcdf88a595f6efc7aad58210",
+    "case_id": "MC-1",
+    "mark": "JEVT-7592-MC1",
+    "priority": "critical",
+    "feature": "Pass-to-Yearly offer pop-up",
+    "title": "Eligible pass buyer sees the pass-to-Yearly card on Home and the pop-up shows the 30% Yearly price",
+    "purpose": "Guards that an eligible pass buyer sees the pass-to-Yearly card on Home and the Yearly price at the 30 percent campaign.",
+    "expected": "The Essential Yearly plan is shown at the 30% campaign price with a renewal amount, and no offer end date appears for a pass 5 days after it ended.",
+    "history": [
+      {
+        "pr": 7592,
+        "sha": "4c06eca5660d5befbcdf88a595f6efc7aad58210",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pass-to-Yearly offer pop-up",
+      "title": "Eligible pass buyer sees the pass-to-Yearly card on Home and the pop-up shows the 30% Yearly price",
+      "preconditions": "Free (effective plan) account with a personal email, signed up more than 14 days ago, on the PR sandbox. Open /apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&promoClock=2026-12-10&promoPassEnded=5:essential with the homeLayoutUrl param set to the published layout holding the six pass-to-Yearly bookings.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: the flag-on branch that picks the first eligible pass booking by days since the pass ended and audience size",
+      "risk_kind": "logic",
+      "flag": "BOO-1584-pass-to-yearly-offer",
+      "beyond_unit": "The rendered card, the pop-up and the live plan lineup prices on a real Home page; unit specs only run the resolver on published JSON.",
+      "steps": [
+        {
+          "action": "On Home, find the super promo card in the launchpad area",
+          "data": null,
+          "expected": "A value card for a pass that ended 5 days ago shows"
+        },
+        {
+          "action": "Click the button on the card",
+          "data": null,
+          "expected": "The pass-to-Yearly pop-up opens"
+        },
+        {
+          "action": "In the pop-up, read the price block for the Essential Yearly plan",
+          "data": null,
+          "expected": "First-year price, per-month price and a 'then' renewal line show"
+        }
+      ],
+      "expected": "The Essential Yearly plan is shown at the 30% campaign price with a renewal amount, and no offer end date appears for a pass 5 days after it ended.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account on the PR sandbox with a promoClock, promoPassEnded and homeLayoutUrl override; the QA manual login is Pro yearly."
+  }
+}

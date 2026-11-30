@@ -1,0 +1,97 @@
+{
+  "name": "block-stays-until-closed",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging (presenter.staging.ahaslide.com) that has hosted at least one session with one audience response and has answered the Home screening questions. Flag PRHO-35-home-survey-block needs no override: its Unleash targeting on the development environment is 100% treatment with survey shortCode 7dzk97c (ends 2026-12-31). DABM-117-new-home-and-screening is also 100% treatment there. Use a new private window, so no survey is stored as closed and no in-app survey popup has shown in the tab. Start every presentation title you create with 'JEVT-7590-MC1'. Steps: 1. Log in at presenter.staging.ahaslide.com and open Home. 2. Reload the Home tab. 3. On Home, open a recent presentation from the recent work cards. 4. Press the browser Back button to return to Home. 5. On the survey block, click the Close button (X, top right). 6. Reload the Home tab. Then check that the survey block is shown on the first Home visit, after a reload and after returning from a presentation; after Close and a reload it is absent.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "block stays until closed",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7590,
+    "sha": "6a044096251bda77c6c6dcdaa4dc7093f91dc51b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7590-MC1",
+    "priority": "critical",
+    "feature": "Presenter Home survey block",
+    "title": "Home survey block stays across reload and navigation until closed, then stays gone",
+    "purpose": "Guards that the Home survey block keeps showing across reload and navigation until it is closed, then stays gone.",
+    "expected": "The survey block is shown on the first Home visit, after a reload and after returning from a presentation; after Close and a reload it is absent",
+    "history": [
+      {
+        "pr": 7590,
+        "sha": "6a044096251bda77c6c6dcdaa4dc7093f91dc51b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenter Home survey block",
+      "title": "Home survey block stays across reload and navigation until closed, then stays gone",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com) that has hosted at least one session with one audience response and has answered the Home screening questions. Flag PRHO-35-home-survey-block needs no override: its Unleash targeting on the development environment is 100% treatment with survey shortCode 7dzk97c (ends 2026-12-31). DABM-117-new-home-and-screening is also 100% treatment there. Use a new private window, so no survey is stored as closed and no in-app survey popup has shown in the tab.",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: popupTookSession() hides the block only when the shared popup key is set without the Home marker for this shortCode",
+      "risk_kind": "main-path",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real aha-survey iframe ready message and sessionStorage surviving a real reload and route change",
+      "steps": [
+        {
+          "action": "Log in at presenter.staging.ahaslide.com and open Home",
+          "data": null,
+          "expected": "the survey block with the last presentation's name and a Close button appears"
+        },
+        {
+          "action": "Reload the Home tab",
+          "data": null,
+          "expected": "the same survey block appears again"
+        },
+        {
+          "action": "On Home, open a recent presentation from the recent work cards",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Press the browser Back button to return to Home",
+          "data": null,
+          "expected": "the same survey block appears again"
+        },
+        {
+          "action": "On the survey block, click the Close button (X, top right)",
+          "data": null,
+          "expected": "the survey block disappears"
+        },
+        {
+          "action": "Reload the Home tab",
+          "data": null,
+          "expected": "Home loads with no survey block"
+        }
+      ],
+      "expected": "The survey block is shown on the first Home visit, after a reload and after returning from a presentation; after Close and a reload it is absent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account that has hosted a session with an audience response and has not closed this survey; closing is stored, so the shared QA manual login could not repeat the case."
+  }
+}

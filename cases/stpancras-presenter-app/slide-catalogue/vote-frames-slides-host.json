@@ -1,0 +1,89 @@
+{
+  "name": "vote-frames-slides-host",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=slide-catalogue-general-api:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces slide-catalogue-general-api on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7549-MC1 vote catalogue' into the name box and press Enter. If the full-screen slide type picker with a 'Search slide types' field is not open, click 'New slide'. Type 'Vote' into the 'Search slide types' field and click the 'Vote' entry (if a details view opens, click its add button). Wait for the Vote slide to render on the canvas. Then check that the canvas iframe of the new Vote slide loads from a '.slides.' host at a 'presenter.html?slideId=' address.",
+  "meta": {
+    "area": "slide catalogue",
+    "short_name": "vote frames slides host",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7549,
+    "sha": "bbeebab77586509a3bfaf7f7abb5c81423e99bd8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7549-MC1",
+    "priority": "critical",
+    "feature": "Slide-type catalogue load (picker)",
+    "title": "A Vote slide added from the picker loads its frames from the slides host when the catalogue comes from general-api",
+    "purpose": "Guards a Vote slide added from the picker still rendering from the slides host when the catalogue comes from general-api.",
+    "expected": "The Vote canvas renders from <pageId>.slides.<env>/presenter.html?slideId=<id>, the catalogue came from /api/slide/catalogue with 200 and no request hit the portal catalogue",
+    "history": [
+      {
+        "pr": 7549,
+        "sha": "bbeebab77586509a3bfaf7f7abb5c81423e99bd8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide-type catalogue load (picker)",
+      "title": "A Vote slide added from the picker loads its frames from the slides host when the catalogue comes from general-api",
+      "preconditions": "A presenter account on staging. Open the presenter editor with ?unleashOverride=slide-catalogue-general-api:on appended to the URL, on a new empty presentation. Open browser devtools Network.",
+      "guards": "src/vuex/modules/slideMarketplace.module.js: loadCatalogue uses generalApiCatalogueUrl() when canUseSlideCatalogueGeneralApi",
+      "risk_kind": "main-path",
+      "flag": "slide-catalogue-general-api",
+      "beyond_unit": "the real general-api catalogue and the slides host serving the Gen 3 page in a browser frame",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "In devtools Network filter the requests by catalogue",
+          "data": "catalogue",
+          "expected": "requests to /api/slide/catalogue, /api/slide/catalogue/fields and /api/slide/catalogue/seasons return 200 and no request goes to slides-marketplace /api/slide-types"
+        },
+        {
+          "action": "In the picker choose Vote",
+          "data": "Vote",
+          "expected": "a Vote slide is added and its canvas renders"
+        },
+        {
+          "action": "In devtools Elements inspect the canvas iframe src",
+          "data": null,
+          "expected": "the src is on <pageId>.slides.<env> and ends in presenter.html?slideId=<the slide id>"
+        }
+      ],
+      "expected": "The Vote canvas renders from <pageId>.slides.<env>/presenter.html?slideId=<id>, the catalogue came from /api/slide/catalogue with 200 and no request hit the portal catalogue",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first staging run failed: the driver got stuck typing 'Vote' into 'Search slide types'; goal needs rework"
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'iframe').some((f)=>/^https:\\/\\/[^/]+\\.slides\\.[^/]+\\/presenter\\.html\\?slideId=/.test(f.src||''));"
+}

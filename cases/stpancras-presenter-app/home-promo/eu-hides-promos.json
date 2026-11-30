@@ -1,0 +1,73 @@
+{
+  "name": "eu-hides-promos",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-30-no-promos-eu:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-30-no-promos-eu on. Start on the home page of the EU app build with a signed-in Free presenter account, reload Home and wait 10 seconds, then open a presentation titled 'JEVT-7565-MC1 eu promos' in the editor. Then check that no promo, super promo, pop-up or editor promo row shows anywhere.",
+  "meta": {
+    "area": "home promo",
+    "short_name": "eu hides promos",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7565,
+    "sha": "55fd66100a18dbfbcf0a878625c836ac60c4e97b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7565-MC1",
+    "priority": "critical",
+    "feature": "Home promo slot and top-row super promo",
+    "title": "EU Home shows no promo with the flag on",
+    "purpose": "Guards that no promo, super promo, pop-up or editor promo row shows on the EU app when the no-promos flag is on.",
+    "expected": "No promo, super promo, pop-up or editor promo row anywhere",
+    "history": [
+      {
+        "pr": 7565,
+        "sha": "55fd66100a18dbfbcf0a878625c836ac60c4e97b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home promo slot and top-row super promo",
+      "title": "EU Home shows no promo with the flag on",
+      "preconditions": "EU app build (VUE_APP_REGION=eu, e.g. the EU canary or develop EU), signed-in Free presenter account that normally sees the Home promo slot and super promo. Override Unleash flag PRHO-30-no-promos-eu ON for the account.",
+      "guards": "src/vuex/modules/featureToggles.module.js: hidesPromos is true only when isEURegion and PRHO-30-no-promos-eu are both on",
+      "risk_kind": "logic",
+      "flag": "PRHO-30-no-promos-eu",
+      "beyond_unit": "Checks in the rendered EU build that each of the Home slot, super promo, auto-open pop-up and editor row reads the getter and stays hidden; the getter table says nothing about the components wired to it.",
+      "steps": [
+        {
+          "action": "Open Home",
+          "data": null,
+          "expected": "No promo card in the promo slot and no super promo in the top row"
+        },
+        {
+          "action": "Reload Home and wait 10 seconds",
+          "data": null,
+          "expected": "No Black Friday or Christmas pop-up opens"
+        },
+        {
+          "action": "Open a presentation in the editor",
+          "data": null,
+          "expected": "No super promo row is shown"
+        }
+      ],
+      "expected": "No promo, super promo, pop-up or editor promo row anywhere",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the EU region build (VUE_APP_REGION=eu) and a Free account that normally sees promos; staging runs the global build and the QA manual login is Pro yearly."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "survey-held-back",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-35-home-survey-block on. Start on the home page with an account that has answered no screening question, answer only one, navigate away and back to Home. Then check that the survey block is not shown and the remaining screening question is asked instead.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "survey held back",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7556,
+    "sha": "fbe09be572fda166dbe60e571e7f7d0c0bb18491",
+    "case_id": "MC-2",
+    "mark": "JEVT-7556-MC2",
+    "priority": "high",
+    "feature": "Home survey block gate",
+    "title": "Survey stays back while a question is unanswered",
+    "purpose": "Guards the Home survey block staying hidden while a screening question is still unanswered, with the question asked instead.",
+    "expected": "The survey block is not shown; the remaining screening question is asked instead",
+    "history": [
+      {
+        "pr": 7556,
+        "sha": "fbe09be572fda166dbe60e571e7f7d0c0bb18491",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "high",
+      "feature": "Home survey block gate",
+      "title": "Survey stays back while a question is unanswered",
+      "preconditions": "Flag PRHO-35-home-survey-block ON (development); user has answered no screening question",
+      "guards": "src/features/user-screening/model/screeningPanel.js: hasPendingScreeningQuestions stays true while a question is unanswered",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "Rendered Home with the real store",
+      "steps": [
+        {
+          "action": "Open Home and answer only one screening question",
+          "data": null,
+          "expected": "Card closes"
+        },
+        {
+          "action": "Navigate away and back to Home",
+          "data": null,
+          "expected": "Home loads"
+        }
+      ],
+      "expected": "The survey block is not shown; the remaining screening question is asked instead",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account with unanswered screening questions; the shared QA account already answered them and cannot be reset (see home-screening/home-card-saves-the)."
+  }
+}

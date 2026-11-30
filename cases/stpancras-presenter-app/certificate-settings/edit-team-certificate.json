@@ -1,0 +1,78 @@
+{
+  "name": "edit-team-certificate",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49775-certificate-redesign on. Start on the home page with a presenter account that belongs to a team with a published team certificate named 'QA Team Cert 7566', and a presentation titled 'JEVT-7566-MC2 certificate'. Open that presentation, click 'Settings', open its 'Certificate' tab and choose 'QA Team Cert 7566' in the certificate select. Click 'Edit certificate'. Then check that a new tab opens on /apps/addons/aha-manage/certificates/<id> showing the certificate editor for 'QA Team Cert 7566', not My Files.",
+  "meta": {
+    "area": "certificate settings",
+    "short_name": "edit team certificate",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7566,
+    "sha": "996b9adf33aed610b4964faa7b98a8c82d677467",
+    "case_id": "MC-2",
+    "mark": "JEVT-7566-MC2",
+    "priority": "critical",
+    "feature": "Certificate settings summary",
+    "title": "Edit certificate on a Team certificate opens that certificate in the Manage editor in a new tab",
+    "purpose": "Guards the Edit certificate button of a team certificate opening that certificate in the Manage editor in a new tab, not My Files.",
+    "expected": "A new tab opens on /apps/addons/aha-manage/certificates/<id> showing the certificate editor for QA Team Cert 7566, not My Files",
+    "history": [
+      {
+        "pr": 7566,
+        "sha": "996b9adf33aed610b4964faa7b98a8c82d677467",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Certificate settings summary",
+      "title": "Edit certificate on a Team certificate opens that certificate in the Manage editor in a new tab",
+      "preconditions": "A presenter account on staging that is a member of a team with at least one published team certificate it can edit (create one in Manage > Certificates if none, named QA Team Cert 7566). A presentation owned by that account. Open the editor URL with ?unleashOverride=AHA-49775-certificate-redesign appended.",
+      "guards": "src/features/settings-modal/ui/certificate-redesign/CertificateSummary.vue: the Edit certificate button href (editorHref via certificateEditorUrl) shown when canEdit and not isStandard",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real new-tab navigation into the aha-manage app route and the editor loading that certificate",
+      "steps": [
+        {
+          "action": "In the presenter editor, click Settings in the top bar",
+          "data": null,
+          "expected": "the Settings modal opens"
+        },
+        {
+          "action": "Click the Certificate tab, then in the certificate select choose the team certificate",
+          "data": "QA Team Cert 7566",
+          "expected": "the summary shows buttons Preview and Edit certificate"
+        },
+        {
+          "action": "Click Edit certificate",
+          "data": null,
+          "expected": "a new tab opens"
+        },
+        {
+          "action": "Read the new tab's URL and page heading",
+          "data": null,
+          "expected": "the URL is /apps/addons/aha-manage/certificates/<id> with no focus query and the editor shows QA Team Cert 7566"
+        }
+      ],
+      "expected": "A new tab opens on /apps/addons/aha-manage/certificates/<id> showing the certificate editor for QA Team Cert 7566, not My Files",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team with a published team certificate; the QA manual account has no team and the run cannot create one, and the driver does not follow the new tab."
+  }
+}

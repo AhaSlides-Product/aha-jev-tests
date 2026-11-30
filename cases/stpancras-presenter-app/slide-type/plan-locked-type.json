@@ -1,0 +1,78 @@
+{
+  "name": "plan-locked-type",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free-plan presenter account on staging with a presentation open in the editor and a Gen 4 slide type whose slide-plugin config has ahaConfig.requiredPlan essential-yearly. Open the editor URL with ?unleashOverride=release-BOO-1546-xmas-pick-answer:on&unleashOverride=scalable-slide-type-picker:on. Start every presentation title you create with 'JEVT-7427-MC1'. Steps: 1. In the presenter editor left column, click New slide. 2. Count the slides in the left column (N slides). 3. Find the configured slide type. 4. Click its row. Then check that the slide count is still N and the upgrade modal is shown; no slide was added.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "plan locked type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7427,
+    "sha": "67e8fed1b79c515d77501876f84574a3169c71ba",
+    "case_id": "MC-1",
+    "mark": "JEVT-7427-MC1",
+    "priority": "critical",
+    "feature": "Slide type pickers",
+    "title": "Clicking a slide type that needs Essential yearly on a Free plan adds no slide and opens the upgrade modal",
+    "purpose": "Guards that on a plan below a slide type's required plan, clicking the type opens the upgrade modal instead of adding a slide.",
+    "expected": "The slide count is still N and the upgrade modal is shown; no slide was added",
+    "history": [
+      {
+        "pr": 7427,
+        "sha": "67e8fed1b79c515d77501876f84574a3169c71ba",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type pickers",
+      "title": "Clicking a slide type that needs Essential yearly on a Free plan adds no slide and opens the upgrade modal",
+      "preconditions": "A Free-plan presenter account on staging with a presentation open in the editor and a Gen 4 slide type whose slide-plugin config has ahaConfig.requiredPlan essential-yearly. Open the editor URL with ?unleashOverride=release-BOO-1546-xmas-pick-answer:on&unleashOverride=scalable-slide-type-picker:on.",
+      "guards": "src/features/slide-type-upgrade-lock/model/upgradeLock.js: upgradeLockFor (flag on and plan below the requirement) makes selectSlideType refuse the add and emit upgrade-locked-slide-type",
+      "risk_kind": "permission",
+      "flag": "release-BOO-1546-xmas-pick-answer",
+      "beyond_unit": "real plan resolution for a Free account, the crown on the live row and the upgrade modal rendering",
+      "steps": [
+        {
+          "action": "In the presenter editor left column, click New slide",
+          "data": null,
+          "expected": "The slide type picker opens"
+        },
+        {
+          "action": "Count the slides in the left column",
+          "data": "N slides",
+          "expected": "N is the number of slides before the click"
+        },
+        {
+          "action": "Find the configured slide type",
+          "data": null,
+          "expected": "A crown icon sits on its row"
+        },
+        {
+          "action": "Click its row",
+          "data": null,
+          "expected": "The upgrade modal opens for that slide type with Essential offered and no Monthly option"
+        }
+      ],
+      "expected": "The slide count is still N and the upgrade modal is shown; no slide was added",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free-plan account (the QA manual account is Pro yearly, the agent login is revoked) and a Gen 4 slide type whose slide-plugin config sets ahaConfig.requiredPlan to essential-yearly, which only a slide-type owner can configure on staging"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "leaderboard-points",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, a presenter account outside the AHA-49277-replayable-self-paced segment (a non-staff email), so Retake creates a copy. A new presentation with slide 1 Pick Answer '2+2?' (options 3 and 4, 4 correct) and slide 2 Leaderboard. Retake turned on in the Review and Retake settings; AHA-49118-replay serves treatment on staging. Targeting: AHA-49277-native-seed-read-gate=on (100% on staging). Start every presentation title you create with 'JEVT-1355-MC2'. Steps: 1. In the presenter editor click Present. 2. In a private window open https://audience.staging.ahaslide.com with the access code and join (name Bob). 3. Stop presenting from the presenter screen. 4. On Bob's screen tap the retake button (Retake the session or Play again). 5. In the retake tap option 4 and submit the answer (4). 6. Tap Next slide to reach the Leaderboard slide. Then check that the retake's Leaderboard slide lists Bob with the points earned in the retake, not an empty board.",
+  "meta": {
+    "area": "retake copy",
+    "short_name": "leaderboard points",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1355,
+    "sha": "5dad02e54582eb615e3f827631e7203482955360",
+    "case_id": "MC-2",
+    "mark": "JEVT-1355-MC2",
+    "priority": "critical",
+    "feature": "Retake copy leaderboard",
+    "title": "A player in a Retake copy sees their retake points on its Leaderboard slide",
+    "purpose": "Guards that the Leaderboard slide of a Retake copy lists the player with the points earned in the retake, not an empty board.",
+    "expected": "The retake's Leaderboard slide lists Bob with the points earned in the retake, not an empty board",
+    "history": [
+      {
+        "pr": 1355,
+        "sha": "5dad02e54582eb615e3f827631e7203482955360",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Retake copy leaderboard",
+      "title": "A player in a Retake copy sees their retake points on its Leaderboard slide",
+      "preconditions": "Staging, a presenter account outside the AHA-49277-replayable-self-paced segment (a non-staff email), so Retake creates a copy. A new presentation with slide 1 Pick Answer '2+2?' (options 3 and 4, 4 correct) and slide 2 Leaderboard. Retake turned on in the Review and Retake settings; AHA-49118-replay serves treatment on staging. Targeting: AHA-49277-native-seed-read-gate=on (100% on staging).",
+      "guards": "src/store/modules/leaderboard.module.js: the !rootGetters['replay/isReplayCopy'] clause keeps a Retake copy on the legacy board",
+      "risk_kind": "logic",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "the real copy attribute fetched from the API and answers written to the legacy board",
+      "steps": [
+        {
+          "action": "In the presenter editor click Present",
+          "data": null,
+          "expected": "the presentation is live on slide 1"
+        },
+        {
+          "action": "In a private window open https://audience.staging.ahaslide.com with the access code and join",
+          "data": "name Bob",
+          "expected": "Bob sees slide 1"
+        },
+        {
+          "action": "Stop presenting from the presenter screen",
+          "data": null,
+          "expected": "Bob's screen offers a retake"
+        },
+        {
+          "action": "On Bob's screen tap the retake button (Retake the session or Play again)",
+          "data": null,
+          "expected": "the retake opens, in a new tab if offered"
+        },
+        {
+          "action": "In the retake tap option 4 and submit the answer",
+          "data": "4",
+          "expected": "the answer is marked correct and shows points"
+        },
+        {
+          "action": "Tap Next slide to reach the Leaderboard slide",
+          "data": null,
+          "expected": "Bob is listed with the points from the retake answer"
+        }
+      ],
+      "expected": "The retake's Leaderboard slide lists Bob with the points earned in the retake, not an empty board",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "a Retake copy needs a finished live session and a Retake link opened in a new tab by a signed-in learner; no fixture reaches it on staging, and the QA manual account may be inside the staff segment that makes Retake reuse the original deck"
+  }
+}

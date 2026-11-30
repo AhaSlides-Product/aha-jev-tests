@@ -1,0 +1,78 @@
+{
+  "name": "party-pack-popover",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-45905-release-header-upgrade-modal:header-popover,experiment-BOO-1548-header-christmas-package:christmas-party-pack",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-45905-release-header-upgrade-modal to header-popover and experiment-BOO-1548-header-christmas-package to christmas-party-pack. Start on the home page with a Free-plan account, click 'Upgrade' in the header, then click 'Get the Christmas Party Pack'. Then check that the checkout opens for the Christmas Party Pack, not One-time Pro, and the card first showed a live price.",
+  "meta": {
+    "area": "header upgrade",
+    "short_name": "party pack popover",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7559,
+    "sha": "05281ed631b934272034df12622a11e8f873adf3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7559-MC1",
+    "priority": "critical",
+    "feature": "Header upgrade popover, Christmas party pack arm",
+    "title": "Party Pack popover shows both offers and routes the pass CTA",
+    "purpose": "Guards the header Upgrade popover showing the Christmas Party Pack beside Pro Yearly with live prices and routing each button to its own checkout.",
+    "expected": "Both cards show live prices; pass CTA lands on the party pack checkout, not One-time Pro; Yearly CTA buys pro-yearly",
+    "history": [
+      {
+        "pr": 7559,
+        "sha": "05281ed631b934272034df12622a11e8f873adf3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Header upgrade popover, Christmas party pack arm",
+      "title": "Party Pack popover shows both offers and routes the pass CTA",
+      "preconditions": "Free-plan account on staging; open /?unleashOverride=AHA-45905-release-header-upgrade-modal:header-popover,experiment-BOO-1548-header-christmas-package:christmas-party-pack",
+      "guards": "src/features/header-christmas-package/ui/HeaderChristmasPartyPackModal.vue: pass CTA route on the party pack lookup key and disabled state when no party pack price is served",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1548-header-christmas-package",
+      "beyond_unit": "Real lineup prices, real navigation to the pass checkout and the popover closing in a browser",
+      "steps": [
+        {
+          "action": "Header: click Upgrade",
+          "data": null,
+          "expected": "Popover opens with two plan cards; it did not open on its own"
+        },
+        {
+          "action": "Christmas Party Pack card and gallery: inspect title, tag, terms, headline and tiles at desktop and below 560px width",
+          "data": null,
+          "expected": "Card title reads Christmas Party Pack with a One-time tag; separate lines 'All Pro features for 24 hours' and 'Your 24 hours start when your 4th participant joins'; headline 'Six Christmas games and quizzes for your party' not split at a hyphen; decoration not over the tiles; 6 Christmas slide types shown"
+        },
+        {
+          "action": "Click Get the Christmas Party Pack",
+          "data": null,
+          "expected": "URL is /apps/upgrade/pass/ahaslides-christmas-party-pack-20263011 (or the -local- key) and the popover closes"
+        },
+        {
+          "action": "Reopen popover, Pro Yearly card: click its CTA",
+          "data": null,
+          "expected": "Pro Yearly checkout starts"
+        }
+      ],
+      "expected": "Both cards show live prices; pass CTA lands on the party pack checkout, not One-time Pro; Yearly CTA buys pro-yearly",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan account (the QA manual login is Pro yearly and has no header Upgrade) and a Stripe checkout page to read."
+  }
+}

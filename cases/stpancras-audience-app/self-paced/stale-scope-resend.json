@@ -1,0 +1,68 @@
+{
+  "name": "stale-scope-resend",
+  "meta": {
+    "area": "self paced",
+    "short_name": "stale scope resend",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1355,
+    "sha": "5dad02e54582eb615e3f827631e7203482955360",
+    "case_id": "MC-3",
+    "mark": "JEVT-1355-MC3",
+    "priority": "critical",
+    "feature": "Self-paced quiz answer retry",
+    "title": "A self-paced quiz answer refused as stale_scope is resent on a refetched scope and saved",
+    "purpose": "Guards that a self-paced quiz answer refused as stale_scope is resent on a refetched scope and saved once, so it reaches the Leaderboard slide.",
+    "expected": "Cara's answer is saved once and appears on the Leaderboard slide",
+    "history": [
+      {
+        "pr": 1355,
+        "sha": "5dad02e54582eb615e3f827631e7203482955360",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "whether a slide edit reliably produces a 409 stale_scope on the open participant page is not verified, and the self-paced radio in Settings has no accessible name so the driver rarely reaches the final check",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Self-paced quiz answer retry",
+      "title": "A self-paced quiz answer refused as stale_scope is resent on a refetched scope and saved",
+      "preconditions": "Staging, a new self-paced presentation with slide 1 Pick Answer '2+2?' (4 correct) and slide 2 Leaderboard, team play off. Targeting: AHA-49277-native-seed-read-gate=on, plus AHA-49277-self-paced-livestats=on (both 100% on staging).",
+      "guards": "src/store/modules/leaderboard.module.js: a native self-paced deck now passes canUseNewLeaderboard, which switches canUseSelfPacedSession on and changes the 409 stale_scope retry in src/api/answers.js",
+      "risk_kind": "state",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "a real liveproxy 409 and the resend against the live backend",
+      "steps": [
+        {
+          "action": "Join the presentation at https://audience.staging.ahaslide.com and stay on slide 1",
+          "data": "name Cara",
+          "expected": "slide 1 shows 2+2?"
+        },
+        {
+          "action": "In the presenter editor change option 3 to 5 and wait for it to save",
+          "data": "5",
+          "expected": null
+        },
+        {
+          "action": "Without reloading, tap option 4 on the participant screen and submit with devtools Network open",
+          "data": "4",
+          "expected": "a 409 stale_scope answer request is followed by a successful resend"
+        },
+        {
+          "action": "Tap the next arrow to the Leaderboard slide",
+          "data": null,
+          "expected": "Cara is listed with the points for that answer"
+        }
+      ],
+      "expected": "Cara's answer is saved once and appears on the Leaderboard slide",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "whether a slide edit reliably produces a 409 stale_scope on the open participant page is not verified"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

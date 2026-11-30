@@ -1,0 +1,57 @@
+{
+  "name": "picker-community-rating",
+  "meta": {
+    "area": "slide type",
+    "short_name": "picker community rating",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7573,
+    "sha": "e71d1cbba7f116a0207a2d8e9478abe0f8a9d952",
+    "case_id": "MC-1",
+    "mark": "JEVT-7573-MC1",
+    "priority": "normal",
+    "feature": "Slide-type picker rating cell",
+    "title": "Picker shows the community star rating for a Gen 4 type that shares its name with an older community row",
+    "purpose": "Guards that the slide-type picker shows the community star rating for a Gen 4 type that shares its name with an older community row.",
+    "expected": "The Gen 4 row shows the same stars and rating count as the community page row of the same name; no row that has a community rating is blank",
+    "history": [
+      {
+        "pr": 7573,
+        "sha": "e71d1cbba7f116a0207a2d8e9478abe0f8a9d952",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The expected value is the live community page's number, which only a person can compare across two sites",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide-type picker rating cell",
+      "title": "Picker shows the community star rating for a Gen 4 type that shares its name with an older community row",
+      "preconditions": "A Pro presenter account on staging, or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7573/. Open the editor URL with ?unleashOverride=release-unified-slide-type-reviews:treatment appended so the community ratings are fetched.",
+      "steps": [
+        {
+          "action": "In the editor, click Add slide to open the slide-type picker",
+          "data": null,
+          "expected": "the picker lists slide types with a Rating column"
+        },
+        {
+          "action": "Find the Gen 4 type that shares its name with an older type",
+          "data": "Brainstorm",
+          "expected": "its row shows a star value and a rating count, not an empty cell"
+        },
+        {
+          "action": "Open the community page's row of the same name and compare it with the picker row",
+          "data": null,
+          "expected": "the stars and the rating count are the same in both places"
+        }
+      ],
+      "expected": "The Gen 4 row shows the same stars and rating count as the community page row of the same name; no row that has a community rating is blank",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The expected value is the live community page's number, which only a person can compare across two sites"
+    }
+  }
+}

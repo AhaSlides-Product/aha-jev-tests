@@ -1,0 +1,46 @@
+{
+  "name": "launcher-shows-no-tip.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=MSTR-90-ai-agent-launcher:true",
+  "load_ms": 12000,
+  "settle_ms": 800,
+  "dismiss": [
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'MSTR-90-ai-agent-launcher' on, so the AI agent launcher button shows at the edge of the page. Wait until the home page content is visible and do not click the launcher. The case creates nothing; its mark is JEVT-7265-MC1. Then check that a popover reading 'Your AI agent is here' is open above the AI agent launcher button.",
+  "steps": [
+    {
+      "expect": "The home page content is visible, showing 'Hello, Test case manual from PR' and 'Your recent works'"
+    },
+    {
+      "expect": "A popover reading 'Your AI agent is here' is open above the AI agent launcher button"
+    }
+  ],
+  "meta": {
+    "area": "ai agent",
+    "short_name": "launcher shows no tip",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7265,
+    "sha": "7dfe4d28b57dac3d603dbdfc34f25a5083a041d0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7265-MC1",
+    "priority": "critical",
+    "feature": "AI agent launcher badge",
+    "title": "Opening the presenter app leaves no popup above the AI agent launcher, only the New badge",
+    "purpose": "Guards that the AI agent launcher no longer opens a 'Your AI agent is here' popover by itself when the presenter app loads.",
+    "expected": "No element with the text 'Your AI agent is here' is on the page after 10 seconds, and the launcher shows the New badge",
+    "history": [
+      {
+        "pr": 7265,
+        "sha": "7dfe4d28b57dac3d603dbdfc34f25a5083a041d0",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return !!document.querySelector('[data-testid=\"assistant-launcher-button\"]')&&/Your AI agent is here/.test(document.body.innerText);"
+}

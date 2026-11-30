@@ -1,0 +1,73 @@
+{
+  "name": "pro-yearly-adds-locked",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro yearly presenter account on staging with a presentation open in the editor, the same slide type and the same editor URL as MC-1. Start every presentation title you create with 'JEVT-7427-MC2'. Steps: 1. In the presenter editor left column, click New slide. 2. Find the configured slide type. 3. Click its row. Then check that one slide of that type is added and no upgrade modal appears.",
+  "meta": {
+    "area": "add slide",
+    "short_name": "pro yearly adds locked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7427,
+    "sha": "67e8fed1b79c515d77501876f84574a3169c71ba",
+    "case_id": "MC-2",
+    "mark": "JEVT-7427-MC2",
+    "priority": "critical",
+    "feature": "Add slide / switch slide type",
+    "title": "Clicking the same slide type on a Pro yearly plan adds the slide with no crown and no modal",
+    "purpose": "Guards that a Pro yearly account can still add a plan-locked slide type with no crown and no upgrade modal.",
+    "expected": "One slide of that type is added and no upgrade modal appears",
+    "history": [
+      {
+        "pr": 7427,
+        "sha": "67e8fed1b79c515d77501876f84574a3169c71ba",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Add slide / switch slide type",
+      "title": "Clicking the same slide type on a Pro yearly plan adds the slide with no crown and no modal",
+      "preconditions": "A Pro yearly presenter account on staging with a presentation open in the editor, the same slide type and the same editor URL as MC-1.",
+      "guards": "src/vuex/modules/plan.module.js: slideTypePlanUpgrade returns null for Pro yearly, so selectSlideType adds the slide",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1546-xmas-pick-answer",
+      "beyond_unit": "the real billing cycle of a Pro yearly account",
+      "steps": [
+        {
+          "action": "In the presenter editor left column, click New slide",
+          "data": null,
+          "expected": "The slide type picker opens"
+        },
+        {
+          "action": "Find the configured slide type",
+          "data": null,
+          "expected": "No crown on its row"
+        },
+        {
+          "action": "Click its row",
+          "data": null,
+          "expected": "The picker closes and a new slide appears in the left column"
+        }
+      ],
+      "expected": "One slide of that type is added and no upgrade modal appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Gen 4 slide type whose slide-plugin config sets ahaConfig.requiredPlan to essential-yearly, which only a slide-type owner can configure on staging; without it a Pro yearly add proves nothing about the lock"
+  }
+}

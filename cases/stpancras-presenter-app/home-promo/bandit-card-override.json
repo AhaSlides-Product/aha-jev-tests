@@ -1,0 +1,70 @@
+{
+  "name": "bandit-card-override",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account registered today on the new Home (DABM-117 on), outside the EU region, with a live promo card the user has not dismissed. Open Home with ?unleashOverride=GRON-251-home-promo-bandit:<card id>. Start every presentation title you create with 'JEVT-7577-MC1'. Steps: 1. Open Home with the unleashOverride query parameter (?unleashOverride=GRON-251-home-promo-bandit:<card id>). 2. Read the promo slot's card title. 3. Reload Home without the override. Then check that with the override the slot shows the named card; without it the slot is unchanged from today.",
+  "meta": {
+    "area": "home promo",
+    "short_name": "bandit card override",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7577,
+    "sha": "3567133c939ef174cadfe6f82964bc57f345db6d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7577-MC1",
+    "priority": "normal",
+    "feature": "Home promo slot",
+    "title": "Bandit card shows for a new user with the flag on",
+    "purpose": "Guards that the promo bandit flag shows the named promo card on Home for a new user and leaves the regular pick otherwise.",
+    "expected": "With the override the slot shows the named card; without it the slot is unchanged from today",
+    "history": [
+      {
+        "pr": 7577,
+        "sha": "3567133c939ef174cadfe6f82964bc57f345db6d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home promo slot",
+      "title": "Bandit card shows for a new user with the flag on",
+      "preconditions": "Account registered today on the new Home (DABM-117 on), outside the EU region, with a live promo card the user has not dismissed. Open Home with ?unleashOverride=GRON-251-home-promo-bandit:<card id>",
+      "flag": "GRON-251-home-promo-bandit",
+      "steps": [
+        {
+          "action": "Open Home with the unleashOverride query parameter",
+          "data": "?unleashOverride=GRON-251-home-promo-bandit:<card id>",
+          "expected": "The promo slot renders"
+        },
+        {
+          "action": "Read the promo slot's card title",
+          "data": null,
+          "expected": "It is the overridden card"
+        },
+        {
+          "action": "Reload Home without the override",
+          "data": null,
+          "expected": "The slot shows today's regular pick"
+        }
+      ],
+      "expected": "With the override the slot shows the named card; without it the slot is unchanged from today",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the id of a live, undismissed promo card and an account registered today; neither is known to the QA manual login, and the card is only readable from analytics."
+  }
+}
