@@ -1,0 +1,98 @@
+{
+  "name": "expired-token-restarts-retake",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging and a second signed-in AhaSlides account for the learner, in Chrome. Unleash development env targeting: AHA-49118-replay at treatment 100% and AHA-50116-self-paced-report on at 100% (both already set; change nothing). As the presenter, create a presentation with slide 1 a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) and slide 2 an Open Ended slide \"Any comment?\", open Settings, turn on Retake, and press Present. In the learner browser, join at audience.staging.ahaslide.com with the access code, answer 2+2? with 4, then the presenter stops presenting and the learner clicks Play again (or Retake), which opens a new tab whose URL has retake=1 and a replayTicket parameter. Start every presentation title you create with 'JEVT-1359-MC1'. Steps: 1. In the Retake tab, choose 4 on 2+2? and click Submit, press Next, type ok on Any comment? and click Submit (4; ok). 2. Open DevTools > Application > Local Storage, open the key aha-presentation-<presentation id>-self-paced, and in selfPacedAttempt.token replace the middle segment between the two dots (eyJleHAiOjE3MDAwMDAwMDB9). 3. In DevTools Network, turn on Preserve log, then reload the Retake tab. 4. Look at the screen and the Network list. 5. On 2+2?, choose 4 and click Submit (4). 6. Press Next. Then check that after an expired token the Retake shows the toast, starts one new attempt (2xx), lands on slide 1 with the quiz answerable again, and keeps the open-ended slide answered.",
+  "meta": {
+    "area": "retake attempt",
+    "short_name": "expired token restarts retake",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1359,
+    "sha": "5af588f743899cac497e137b01b4fbe6b8a4865f",
+    "case_id": "MC-1",
+    "mark": "JEVT-1359-MC1",
+    "priority": "critical",
+    "feature": "Retake attempt restore on expiry",
+    "title": "Reopening a Retake whose stored attempt token has expired restarts from slide 1 with the expiry note",
+    "purpose": "Guards that a Retake whose stored attempt token has expired restarts from slide 1 with the expiry note instead of failing.",
+    "expected": "After an expired token the Retake shows the toast, starts one new attempt (2xx), lands on slide 1 with the quiz answerable again, and keeps the open-ended slide answered",
+    "history": [
+      {
+        "pr": 1359,
+        "sha": "5af588f743899cac497e137b01b4fbe6b8a4865f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake attempt restore on expiry",
+      "title": "Reopening a Retake whose stored attempt token has expired restarts from slide 1 with the expiry note",
+      "preconditions": "A Pro presenter account on staging and a second signed-in AhaSlides account for the learner, in Chrome. Unleash development env targeting: AHA-49118-replay at treatment 100% and AHA-50116-self-paced-report on at 100% (both already set; change nothing). As the presenter, create a presentation with slide 1 a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) and slide 2 an Open Ended slide \"Any comment?\", open Settings, turn on Retake, and press Present. In the learner browser, join at audience.staging.ahaslide.com with the access code, answer 2+2? with 4, then the presenter stops presenting and the learner clicks Play again (or Retake), which opens a new tab whose URL has retake=1 and a replayTicket parameter.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: restoreOrStartAttemptAction hasExpired branch (exp + 60 s leeway) calling resetAttemptProgress, showFirstSlide and the toast before startAttemptAction",
+      "risk_kind": "logic",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "a real browser reload with the slide list arriving after the restore, so the deferred open-ended filter and the popstate to #1 run against the real store and the live attempt-start endpoint",
+      "steps": [
+        {
+          "action": "In the Retake tab, choose 4 on 2+2? and click Submit, press Next, type ok on Any comment? and click Submit",
+          "data": "4; ok",
+          "expected": "both answers are accepted"
+        },
+        {
+          "action": "Open DevTools > Application > Local Storage, open the key aha-presentation-<presentation id>-self-paced, and in selfPacedAttempt.token replace the middle segment between the two dots",
+          "data": "eyJleHAiOjE3MDAwMDAwMDB9",
+          "expected": "the edited value is saved"
+        },
+        {
+          "action": "In DevTools Network, turn on Preserve log, then reload the Retake tab",
+          "data": null,
+          "expected": "the page reloads"
+        },
+        {
+          "action": "Look at the screen and the Network list",
+          "data": null,
+          "expected": "the toast Your last attempt expired. Starting a new one. shows, the URL ends in #1, and one POST ending in /self-paced-attempts returns 2xx"
+        },
+        {
+          "action": "On 2+2?, choose 4 and click Submit",
+          "data": "4",
+          "expected": "the answer is accepted; the slide is not locked as answered"
+        },
+        {
+          "action": "Press Next",
+          "data": null,
+          "expected": "Any comment? still shows as already answered"
+        }
+      ],
+      "expected": "After an expired token the Retake shows the toast, starts one new attempt (2xx), lands on slide 1 with the quiz answerable again, and keeps the open-ended slide answered",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the stored attempt token edited to an expired one in DevTools, and Retake opens in a new tab the driver does not follow"
+  }
+}

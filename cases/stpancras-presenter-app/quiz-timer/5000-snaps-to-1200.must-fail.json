@@ -1,0 +1,40 @@
+{
+    "name": "5000-snaps-to-1200.must-fail",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPV-420-time-limit-clamp:off",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "The start URL forces SLPV-420-time-limit-clamp off. Start on the home page and click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7643-MC2 timer' and press Enter. Add a 'Pick Answer' slide (use 'New slide' if the picker is closed). In the slide's right-hand panel find the 'Time limit' field (seconds; it shows a number such as 25). Type 5000 into the 'Time limit' field (typing replaces the number), then press the Tab key once. Wait 3 seconds, then reload the editor page, select the Pick Answer slide in the left column again if it is not selected, and find the 'Time limit' field. Then check that the 'Time limit' field shows 1200.",
+    "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const val=(e)=>{if(typeof e.value==='string'||typeof e.value==='number')return String(e.value);const i=e.querySelector('input')||(e.shadowRoot&&e.shadowRoot.querySelector('input'));return i?String(i.value):String(e.getAttribute('value')||'')};const v=all(document,'[data-testid=editor-side-right-time-to-answer-input]').filter(vis).map((e)=>val(e).trim());return v.length>0&&v.includes('1200');",
+    "meta": {
+        "area": "quiz timer",
+        "short_name": "5000 snaps to 1200",
+        "status": "skipped",
+        "kind": "must-fail",
+        "repo": "stpancras-presenter-app",
+        "pr": 7643,
+        "sha": "baf1483e58a828dff3fc3cc39e92b06fede77b18",
+        "case_id": "MC-2",
+        "mark": "JEVT-7643-MC2",
+        "priority": "critical",
+        "feature": "Quiz slide settings - Time to answer",
+        "title": "Typing 5000 in Time to answer and tabbing out shows 1200 and saves it",
+        "purpose": "Guards that an out-of-range Time limit is snapped to 1200 and saved, instead of leaving an error and no saved timer.",
+        "expected": "The field shows 1200 after blur and after reload.",
+        "history": [
+            {
+                "pr": 7643,
+                "sha": "baf1483e58a828dff3fc3cc39e92b06fede77b18",
+                "case_id": "MC-2"
+            }
+        ],
+        "skip_reason": "The 'Time limit' field has role spinbutton and the Jev driver only types into textbox roles, so it cannot enter the value (2 runs on 1 Dec 2026 stopped at that step)."
+    }
+}

@@ -1,0 +1,74 @@
+{
+    "name": "type-names-stay-english",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Presenter account with a built 2026 recap (GET /api/year-recap/2026 returns eligible: true) that has used at least 2 slide types; flag AHA-48191-release-recap-2026 on (100% on prod/staging); presenter UI language set to Tiếng Việt in account settings; aha-year-recap-sound-muted cleared from localStorage. Start every presentation title you create with 'JEVT-7651-MC1'. Steps: 1. Open /recap/2026 in desktop Chrome. 2. Watch the intro slide without tapping. 3. Let the story auto-advance to the slide types / favourite slide type slide. 4. Continue to the standout slide, if shown. Then check that every story slide holds about 5 s or longer; the intro never shows an empty pink frame; the owner view starts muted; every slide type name in the story is in English while the rest of the copy is Vietnamese.",
+    "meta": {
+        "area": "year recap",
+        "short_name": "type names stay english",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7651,
+        "sha": "c34aa5dd1b6e514adbb91b6593e482de34a5f2ae",
+        "case_id": "MC-1",
+        "mark": "JEVT-7651-MC1",
+        "priority": "normal",
+        "feature": "Year Recap story",
+        "title": "Recap story in Vietnamese: intro text stays on screen and slide type names stay English",
+        "purpose": "Guards that slide type names stay in English inside a translated recap story.",
+        "expected": "Every story slide holds about 5 s or longer; the intro never shows an empty pink frame; the owner view starts muted; every slide type name in the story is in English while the rest of the copy is Vietnamese",
+        "history": [
+            {
+                "pr": 7651,
+                "sha": "c34aa5dd1b6e514adbb91b6593e482de34a5f2ae",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "normal",
+            "feature": "Year Recap story",
+            "title": "Recap story in Vietnamese: intro text stays on screen and slide type names stay English",
+            "preconditions": "Presenter account with a built 2026 recap (GET /api/year-recap/2026 returns eligible: true) that has used at least 2 slide types; flag AHA-48191-release-recap-2026 on (100% on prod/staging); presenter UI language set to Tiếng Việt in account settings; aha-year-recap-sound-muted cleared from localStorage",
+            "steps": [
+                {
+                    "action": "Open /recap/2026 in desktop Chrome",
+                    "data": null,
+                    "expected": "Story starts on the pink intro slide; after the first tap the mute button shows sound off and no music plays"
+                },
+                {
+                    "action": "Watch the intro slide without tapping",
+                    "data": null,
+                    "expected": "Intro text stays visible until just before the slide advances (about 4.5 s); no empty pink frame before the next slide"
+                },
+                {
+                    "action": "Let the story auto-advance to the slide types / favourite slide type slide",
+                    "data": null,
+                    "expected": "Chip and favourite slide type names are in English (e.g. Word Cloud, Quiz); surrounding copy is Vietnamese"
+                },
+                {
+                    "action": "Continue to the standout slide, if shown",
+                    "data": null,
+                    "expected": "The standout slide type name is in English"
+                }
+            ],
+            "expected": "Every story slide holds about 5 s or longer; the intro never shows an empty pink frame; the owner view starts muted; every slide type name in the story is in English while the rest of the copy is Vietnamese",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs the account's interface language switched to Vietnamese, which leaks into every other case on the shared QA account, and a built 2026 recap for it."
+    }
+}

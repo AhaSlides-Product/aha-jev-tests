@@ -1,0 +1,73 @@
+{
+  "name": "convert-to-lesson-from",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with the aha-elearning add-on and a presentation with at least 2 slides; open the presenter with ?unleashOverride=AHA-47904-editor-convert-to-lesson:true. Start every presentation title you create with 'JEVT-7581-MC2'. Steps: 1. On the presenter editor of that presentation, click the presentation name in the top bar. 2. Click Convert to lesson. 3. Wait up to 30 s on the course editor. Then check that the docked assistant receives the conversion request and the course-conversion progress card appears and advances.",
+  "meta": {
+    "area": "convert to",
+    "short_name": "convert to lesson from",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7581,
+    "sha": "53ae662f5f9d08b08191074fe30263d0a5a61eca",
+    "case_id": "MC-2",
+    "mark": "JEVT-7581-MC2",
+    "priority": "critical",
+    "feature": "Convert to lesson hand-off",
+    "title": "Convert to lesson from the editor still hands off to the assistant and shows the course-conversion progress card",
+    "purpose": "Guards converting a deck to a lesson from the editor.",
+    "expected": "The docked assistant receives the conversion request and the course-conversion progress card appears and advances",
+    "history": [
+      {
+        "pr": 7581,
+        "sha": "53ae662f5f9d08b08191074fe30263d0a5a61eca",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Convert to lesson hand-off",
+      "title": "Convert to lesson from the editor still hands off to the assistant and shows the course-conversion progress card",
+      "preconditions": "A Pro presenter account on staging with the aha-elearning add-on and a presentation with at least 2 slides; open the presenter with ?unleashOverride=AHA-47904-editor-convert-to-lesson:true",
+      "guards": "src/vuex/modules/aha-ai/ai-chatbot.module.js: settleHostRequestAction starts the course conversion task only when the acked request intent is convert_presentation",
+      "risk_kind": "logic",
+      "flag": "AHA-47904-editor-convert-to-lesson",
+      "beyond_unit": "the cross-app round trip editor to e-learning embed to docked assistant ack, and the progress card rendering in the presenter",
+      "steps": [
+        {
+          "action": "On the presenter editor of that presentation, click the presentation name in the top bar",
+          "data": null,
+          "expected": "The file menu opens"
+        },
+        {
+          "action": "Click Convert to lesson",
+          "data": null,
+          "expected": "The app navigates to the aha-elearning course editor of a new draft course"
+        },
+        {
+          "action": "Wait up to 30 s on the course editor",
+          "data": null,
+          "expected": "The docked AI assistant panel opens with the conversion request"
+        }
+      ],
+      "expected": "The docked assistant receives the conversion request and the course-conversion progress card appears and advances",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the aha-elearning add-on, the TMPL-296 embedded app deploy and the docked AI assistant"
+  }
+}

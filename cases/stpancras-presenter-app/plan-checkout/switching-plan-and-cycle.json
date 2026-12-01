@@ -1,0 +1,68 @@
+{
+  "name": "switching-plan-and-cycle",
+  "meta": {
+    "area": "plan checkout",
+    "short_name": "switching plan and cycle",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7575,
+    "sha": "cc72de51d071da0d540d5764ddcd3f9420e69a5d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7575-MC2",
+    "priority": "critical",
+    "feature": "Plan checkout",
+    "title": "Switching plan and cycle in a booked variant opens checkout for that plan and cycle",
+    "purpose": "Guards that switching plan and billing cycle in a booked upgrade offer opens checkout for the chosen plan and cycle.",
+    "expected": "Stripe checkout shows the chosen plan, billed monthly, at the price the popup showed",
+    "history": [
+      {
+        "pr": 7575,
+        "sha": "cc72de51d071da0d540d5764ddcd3f9420e69a5d",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a publicly hosted booking file and an account outside the holdout",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Plan checkout",
+      "title": "Switching plan and cycle in a booked variant opens checkout for that plan and cycle",
+      "preconditions": "Staging presenter app, English UI, a newly signed-up Free account. Open any presenter page with the header using ?unleashOverride=release-BOO-1580-segment-upgrade-popup:true&homeLayoutUrl=<URL>&upgradePopupSegment=individual.free_new, where <URL> is a public HTTPS JSON file you host (with CORS allowed) in the sample format from the PR description, containing one booking with id mc-booking, segments [\"individual.free_new\"], startsAt and endsAt covering today, headline \"Make every session count\", benefits \"Unlimited participants\", \"Export results to Excel\", \"Custom branding\", cycleLayout \"both\", defaultCycle \"yearly\". If the popup that opens is the usual one or a Christmas one, sign up another account: the 20% holdout and the Christmas test arms never see variants. The booking has plans \"all\" and no offer. The account's pricing lineup sells at least two paid plans.",
+      "guards": "src/pages/home/ext_home/upgrade-popup/SegmentUpgradeModal.vue: targetPlan built from selectedPlan and selectedCycle",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1580-segment-upgrade-popup",
+      "beyond_unit": "the real DS segmented controls driving a real checkout session",
+      "steps": [
+        {
+          "action": "On the presenter page header, click the Upgrade button",
+          "data": null,
+          "expected": "the popup titled Make every session count shows a plan switch and a Monthly / Yearly switch"
+        },
+        {
+          "action": "In the plan switch, choose the plan that is not preselected",
+          "data": null,
+          "expected": "the price and the purchase button name follow the chosen plan"
+        },
+        {
+          "action": "In the cycle switch, choose Monthly",
+          "data": null,
+          "expected": "the price line reads per month"
+        },
+        {
+          "action": "Note the plan name and price, then click the purchase button",
+          "data": null,
+          "expected": "checkout.stripe.com opens for the noted plan, billed monthly, at the noted price"
+        }
+      ],
+      "expected": "Stripe checkout shows the chosen plan, billed monthly, at the price the popup showed",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a publicly hosted booking file and an account outside the holdout"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

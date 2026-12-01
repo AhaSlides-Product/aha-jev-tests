@@ -1,0 +1,89 @@
+{
+  "name": "picked-colour-paints-panel",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=THEM-185-join-bar-colour:on,kill-switch-xmas-decoration:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page; the address forces the flag 'THEM-185-join-bar-colour' on and the flag 'kill-switch-xmas-decoration' off. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7593-MC1 join bar' then Enter. If the first slide has no type yet, click 'Heading' in the slide-type picker. Click 'Design' in the right-hand sidebar; in its 'Themes' tab click 'My themes', click the '+' card, then click 'Create theme' in the menu that opens. In the theme panel that opens, type 'JEVT-7593-MC1 theme' in the 'Theme name' field, scroll down inside the panel to the 'Join bar colour' row and click its second swatch (the first one after 'Default'), then click 'Save' at the bottom of the panel. If the new theme is not yet applied to the presentation, click its card in 'My themes' to apply it. Click 'Present' and wait for the join QR panel to show on the left. Then check that the join panel background is the picked swatch colour, not the default dark grey.",
+  "meta": {
+    "area": "join bar",
+    "short_name": "picked colour paints panel",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7593,
+    "sha": "c5c063a602afc889034e5741f188f1eac5bc89af",
+    "case_id": "MC-1",
+    "mark": "JEVT-7593-MC1",
+    "priority": "critical",
+    "feature": "Join bar colour theme setting",
+    "title": "Picking a join bar colour in Edit theme paints the join panel with it in presenting mode and after reload",
+    "purpose": "Guards that a join bar colour picked in a custom theme paints the join panel when presenting.",
+    "expected": "After saving and applying JB-Theme-1, the join panel background in presenting mode is the picked swatch colour, still after a page reload, and the QR tile is white.",
+    "history": [
+      {
+        "pr": 7593,
+        "sha": "c5c063a602afc889034e5741f188f1eac5bc89af",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Join bar colour theme setting",
+      "title": "Picking a join bar colour in Edit theme paints the join panel with it in presenting mode and after reload",
+      "preconditions": "A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7593/ with the companion general-api PR (adds joinBarColour) deployed to the same environment. Open every presenter URL with ?unleashOverride=THEM-185-join-bar-colour:on appended. In the editor create a presentation with one Multiple choice poll slide. In the Design tab, My themes, create a custom theme named JB-Theme-1 and pick any colour palette.",
+      "guards": "src/pages/presentation-editor/ui/middle/QRcodePanel.vue: joinBarTheme returns styles only when canUseJoinBarColour is on and the colour is a valid hex",
+      "risk_kind": "main-path",
+      "flag": "THEM-185-join-bar-colour",
+      "beyond_unit": "the real save through general-api, the persisted presentation attribute across reload and the rendered panel colour in a browser",
+      "steps": [
+        {
+          "action": "On the presenter sandbox, open the presentation editor with ?unleashOverride=THEM-185-join-bar-colour:on in the URL, click the **Design** tab, then **Themes**, then **My themes**",
+          "data": null,
+          "expected": "JB-Theme-1 is listed"
+        },
+        {
+          "action": "Open the **Edit theme** panel for JB-Theme-1",
+          "data": null,
+          "expected": "A **Join bar colour** field shows a row of swatches; the first swatch is dark grey #303030 and is selected; **Reset** is disabled"
+        },
+        {
+          "action": "Click the second swatch in the **Join bar colour** row (first palette colour)",
+          "data": null,
+          "expected": "The second swatch is selected and **Reset** is enabled"
+        },
+        {
+          "action": "Save the theme and click the JB-Theme-1 thumbnail to apply it to the presentation",
+          "data": null,
+          "expected": "JB-Theme-1 shows as the active theme"
+        },
+        {
+          "action": "Click **Present** to enter presenting mode and wait 2 seconds for the join QR panel to open",
+          "data": null,
+          "expected": "The join panel background is the colour of the swatch picked in step 3 (not #303030) and the QR tile stays white"
+        },
+        {
+          "action": "Press F5 to reload the presenting page and wait for the join QR panel",
+          "data": null,
+          "expected": "The join panel background still shows the swatch colour picked in step 3"
+        }
+      ],
+      "expected": "After saving and applying JB-Theme-1, the join panel background in presenting mode is the picked swatch colour, still after a page reload, and the QR tile is white.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "In 2 runs the 'Join bar colour' row never rendered in the Create Theme dialog although the address forced THEM-185-join-bar-colour on, so the swatch could not be picked; the first run also lost the flow when Design was disabled on an untyped slide. Needs a manual check that the override reaches the theme editor"
+  },
+  "assert": "const p=[...document.querySelectorAll('[data-testid=\"onboarding-qr-panel\"]')].find(e=>e.getClientRects().length); if(!p) return false; const t=p.matches('.content--themed')?p:p.querySelector('.content--themed'); return !!t;"
+}

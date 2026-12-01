@@ -1,0 +1,74 @@
+{
+  "name": "a-free-other-user",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7588/ whose Home group is free_other: signed up more than 14 days ago, or host a session on a second day. Home on the new Home treatment (DABM-117-new-home-and-screening). Pick any booked card id from `promos.cards` and call it CARD. Open the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7588/home?unleashOverride=GRON-251-home-promo-bandit:CARD. Start every presentation title you create with 'JEVT-7588-MC2'. Steps: 1. Open the sandbox Home URL with ?unleashOverride=GRON-251-home-promo-bandit:CARD appended, signed in as the free_other account (CARD = a booked card id from promos.cards). 2. Look at the Home promo slot. 3. Open devtools Network, filter `track`, and reload Home. Then check that the promo slot shows the track-ranked card and the view event carries bandit_arm=null.",
+  "meta": {
+    "area": "home promo",
+    "short_name": "a free other user",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7588,
+    "sha": "20d106bd34d2128ed4bd1b1857406e73b0ebb0c8",
+    "case_id": "MC-2",
+    "mark": "JEVT-7588-MC2",
+    "priority": "critical",
+    "feature": "Home promo bandit",
+    "title": "A free_other user assigned a bandit arm still sees today's pick, not the arm card",
+    "purpose": "Guards the Home promo bandit for Free presenters in the free_other group.",
+    "expected": "the promo slot shows the track-ranked card and the view event carries bandit_arm=null",
+    "history": [
+      {
+        "pr": 7588,
+        "sha": "20d106bd34d2128ed4bd1b1857406e73b0ebb0c8",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home promo bandit",
+      "title": "A free_other user assigned a bandit arm still sees today's pick, not the arm card",
+      "preconditions": "A Free presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7588/ whose Home group is free_other: signed up more than 14 days ago, or host a session on a second day. Home on the new Home treatment (DABM-117-new-home-and-screening). Pick any booked card id from `promos.cards` and call it CARD. Open the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7588/home?unleashOverride=GRON-251-home-promo-bandit:CARD.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homePromoBandit.js: homeGroupOf(segmentState) must be free_new for the bandit arm",
+      "risk_kind": "permission",
+      "flag": "GRON-251-home-promo-bandit",
+      "beyond_unit": "the real Home group derived from /api/user-track and the segment in a live session",
+      "steps": [
+        {
+          "action": "Open the sandbox Home URL with ?unleashOverride=GRON-251-home-promo-bandit:CARD appended, signed in as the free_other account",
+          "data": "CARD = a booked card id from promos.cards",
+          "expected": "Home finishes loading"
+        },
+        {
+          "action": "Look at the Home promo slot",
+          "data": null,
+          "expected": "the slot does not show CARD; it shows the card ranked first for the account's track and segment"
+        },
+        {
+          "action": "Open devtools Network, filter `track`, and reload Home",
+          "data": null,
+          "expected": "the Home promo view event carries bandit_arm=null"
+        }
+      ],
+      "expected": "the promo slot shows the track-ranked card and the view event carries bandit_arm=null",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account in the free_other group; the QA manual account is Pro yearly"
+  }
+}

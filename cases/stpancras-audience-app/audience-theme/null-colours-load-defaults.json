@@ -1,0 +1,51 @@
+{
+  "name": "null-colours-load-defaults",
+  "meta": {
+    "area": "audience theme",
+    "short_name": "null colours load defaults",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1361,
+    "sha": "63499e796cf34e71dc1fc5212f77c25b4de10f64",
+    "case_id": "MC-1",
+    "mark": "JEVT-1361-MC1",
+    "priority": "critical",
+    "feature": "Audience theme colours / page load",
+    "title": "Audience page loads for a deck with NULL theme colours",
+    "purpose": "Guards that an audience page for a deck with no stored colours loads with the default theme instead of hanging on the spinner.",
+    "expected": "The audience page shows the first slide with the default colours (text #313131 on #ffffff); it does not stay on the loading spinner",
+    "history": [
+      {
+        "pr": 1361,
+        "sha": "63499e796cf34e71dc1fc5212f77c25b4de10f64",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a persisted deck with NULL colours, which the API test objects cannot create",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience theme colours / page load",
+      "title": "Audience page loads for a deck with NULL theme colours",
+      "preconditions": "A deck whose saved textColour and baseColour are NULL (a legacy deck such as the affected customer deck 11014248), presented with an access code. No feature flag involved.",
+      "guards": "src/store/modules/presentation/theme.module.js: currentPresentationTheme drops NULL textColour/baseColour so the defaults apply",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "The real audience page rendering with a persisted NULL-colour deck from the backend; the unit spec only feeds a mocked store",
+      "steps": [
+        {
+          "action": "Present the deck from the presenter app, then open the audience join link in a second browser",
+          "data": "Deck with NULL textColour and baseColour",
+          "expected": "The audience page shows the first slide with text #313131 on background #ffffff and no loading spinner remains"
+        }
+      ],
+      "expected": "The audience page shows the first slide with the default colours (text #313131 on #ffffff); it does not stay on the loading spinner",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a persisted deck with NULL colours, which the API test objects cannot create"
+    }
+  }
+}

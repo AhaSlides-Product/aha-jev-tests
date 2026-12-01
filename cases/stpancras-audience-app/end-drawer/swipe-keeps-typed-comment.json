@@ -1,0 +1,76 @@
+{
+  "name": "swipe-keeps-typed-comment",
+  "meta": {
+    "area": "end drawer",
+    "short_name": "swipe keeps typed comment",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1370,
+    "sha": "3afdd1db8f53d4f2505344c48ee8ed76c2a35f35",
+    "case_id": "MC-1",
+    "mark": "JEVT-1370-MC1",
+    "priority": "critical",
+    "feature": "Before you go drawer",
+    "title": "Swiping down on the open Before you go drawer does not reload the page or lose the typed comment",
+    "purpose": "Guards that swiping down on the open end-of-session drawer does not trigger a page reload that loses a half-typed comment.",
+    "expected": "Neither phone reloads while the drawer is open: the typed text half typed comment stays in the field after every swipe on the drawer body",
+    "history": [
+      {
+        "pr": 1370,
+        "sha": "3afdd1db8f53d4f2505344c48ee8ed76c2a35f35",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "pull-to-refresh needs a touch gesture on a physical phone",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Before you go drawer",
+      "title": "Swiping down on the open Before you go drawer does not reload the page or lose the typed comment",
+      "preconditions": "A real iPhone (iOS 16 or later, Safari) and a real Android phone (Chrome). A presenter account on staging with a presentation of 2 Poll slides, private feedback enabled in its settings. Start presenting from the presenter app on staging and move to slide 2. Each phone joins at audience.staging.ahaslide.com with the access code. Flag AHA-50067-before-you-go-drawer=enabled (the staging Unleash development environment serves it to 100% with no targeting).",
+      "guards": "src/components/end-actions/EndActionsDrawer.vue: togglePageOverscroll(isExpanded) page class and overscroll-behavior: contain on .end-actions-drawer__sheet",
+      "risk_kind": "logic",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "beyond_unit": "real mobile browser touch scroll chaining and pull-to-refresh",
+      "steps": [
+        {
+          "action": "On the phone's audience page, tap the bar at the bottom of slide 2 (Before you go)",
+          "data": null,
+          "expected": "the drawer opens with a 5-star rating"
+        },
+        {
+          "action": "Tap the 4th star",
+          "data": "4 of 5",
+          "expected": "a comment field and a Send button appear"
+        },
+        {
+          "action": "Tap the comment field, type the text, then close the keyboard",
+          "data": "half typed comment",
+          "expected": null
+        },
+        {
+          "action": "With a finger on the stars area of the drawer body, swipe down quickly and far, twice",
+          "data": null,
+          "expected": "no pull-to-refresh spinner or reload; the drawer stays open and the field still reads half typed comment"
+        },
+        {
+          "action": "With a finger on the Send button area, swipe down quickly and far without lifting on the button",
+          "data": null,
+          "expected": "no reload; the field still reads half typed comment"
+        },
+        {
+          "action": "Drag the drawer's top handle down more than half of the drawer height",
+          "data": null,
+          "expected": "the drawer closes to the bottom bar and the page has not reloaded"
+        }
+      ],
+      "expected": "Neither phone reloads while the drawer is open: the typed text half typed comment stays in the field after every swipe on the drawer body",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "pull-to-refresh needs a touch gesture on a physical phone"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "old-segment-id-resolves.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.active&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces 'DABM-117-new-home-and-screening' to treatment and previews the old segment id individual.active, so the 'Preview of the new Home' box is open with a list labelled 'homeSegment'. The case creates nothing; its mark is JEVT-7563-MC1. Wait for Home to load. Then check that Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.active' as the selected segment.",
+  "steps": [
+    {
+      "expect": "Home has loaded and shows its sections: the greeting, 'New presentation', 'Your recent works' and the 'Preview of the new Home' box with the 'homeSegment' list"
+    },
+    {
+      "expect": "Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.active' as the selected segment"
+    }
+  ],
+  "meta": {
+    "area": "home preview",
+    "short_name": "old segment id resolves",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7563,
+    "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7563-MC1",
+    "priority": "critical",
+    "feature": "Home user segments",
+    "title": "Previewing an education free-active segment on Home shows that group's cards, and an old individual.active id still resolves",
+    "purpose": "Guards that an old individual.active segment id in a preview link still resolves to the individual.free_other Home group instead of an empty preview.",
+    "expected": "Education preview shows the education group's cards; the old individual.active id lands on individual.free_other and never on an empty Home",
+    "history": [
+      {
+        "pr": 7563,
+        "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const s=document.querySelector('[data-testid=\"home-segment-preview-select\"]'); return !!s && s.value==='individual.active';"
+}

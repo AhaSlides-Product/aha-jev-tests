@@ -1,0 +1,80 @@
+{
+    "name": "host-bonus-scoreboard",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "capture": {
+        "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+    },
+    "tabs": {
+        "audience": {
+            "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+            "open": "https://audience.dev.ahaslide.com/{join}"
+        }
+    },
+    "goal": "Starting point: Presenter account on dev/sandbox; deck with a Pick Answer quiz slide then a Leaderboard slide; open the presentation with ?unleashOverride=AHA-49277-native-seed-read-gate:off so the new leaderboard path is off; quiz v2 and the presenting toggle on; AHA-49277-native-bonus-write not set or off for the account. Start every presentation title you create with 'JEVT-7647-MC1'. Steps: 1. Present the deck and join as one audience participant, answer the quiz. 2. Go to the Leaderboard slide and add 10 points to the participant with the host add points control (10 points). 3. In DevTools Network, look for the request after POST /api/score. Then check that POST /api/score returns 200, then POST /api/live/answers/results with resultId bonus-<Scores id> returns 200.",
+    "meta": {
+        "area": "leaderboard",
+        "short_name": "host bonus scoreboard",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7647,
+        "sha": "0a8dee163dcb3e1e3e2e927f3ef0c97d4eaf0c4a",
+        "case_id": "MC-1",
+        "mark": "JEVT-7647-MC1",
+        "priority": "normal",
+        "feature": "Host manual points on the Leaderboard slide",
+        "title": "Host manual points reach the scoreboard",
+        "purpose": "Guards that a host's manual points are always written to the scoreboard, not only to Scores.",
+        "expected": "POST /api/score returns 200, then POST /api/live/answers/results with resultId bonus-<Scores id> returns 200",
+        "history": [
+            {
+                "pr": 7647,
+                "sha": "0a8dee163dcb3e1e3e2e927f3ef0c97d4eaf0c4a",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "normal",
+            "feature": "Host manual points on the Leaderboard slide",
+            "title": "Host manual points reach the scoreboard",
+            "preconditions": "Presenter account on dev/sandbox; deck with a Pick Answer quiz slide then a Leaderboard slide; open the presentation with ?unleashOverride=AHA-49277-native-seed-read-gate:off so the new leaderboard path is off; quiz v2 and the presenting toggle on; AHA-49277-native-bonus-write not set or off for the account",
+            "risk_kind": "state",
+            "flag": "AHA-49277-native-seed-read-gate",
+            "steps": [
+                {
+                    "action": "Present the deck and join as one audience participant, answer the quiz",
+                    "data": null,
+                    "expected": "Answer accepted"
+                },
+                {
+                    "action": "Go to the Leaderboard slide and add 10 points to the participant with the host add points control",
+                    "data": "10 points",
+                    "expected": "The leaderboard shows the extra 10 points"
+                },
+                {
+                    "action": "In DevTools Network, look for the request after POST /api/score",
+                    "data": null,
+                    "expected": "A POST /api/live/answers/results is sent"
+                }
+            ],
+            "expected": "POST /api/score returns 200, then POST /api/live/answers/results with resultId bonus-<Scores id> returns 200",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "The change is the bonus request itself (POST /api/live/answers/results); the presenter leaderboard shows the points either way, so only a network read can tell (same as leaderboard/manual point retry)."
+    }
+}

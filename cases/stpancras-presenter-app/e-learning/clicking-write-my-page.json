@@ -1,0 +1,73 @@
+{
+  "name": "clicking-write-my-page",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with the aha-elearning add-on; this PR plus the matching aha-chatbot-app and aha-elearning TMPL-296 changes deployed to staging; open the presenter with ?unleashOverride=AHA-49297-course-templates:true; in Apps open aha-elearning and create a new course so its course editor is open. Start every presentation title you create with 'JEVT-7581-MC1'. Steps: 1. In the presenter, on the aha-elearning course editor (/apps/addons/aha-elearning/course/<id>/...), open the course template dialog. 2. Pick a template category and click Write my page (any template category). 3. Wait up to 30 s in the docked assistant panel. Then check that the docked assistant opens and starts writing the page draft for the open course; no Converting course-conversion progress card appears in the presenter.",
+  "meta": {
+    "area": "e learning",
+    "short_name": "clicking write my page",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7581,
+    "sha": "53ae662f5f9d08b08191074fe30263d0a5a61eca",
+    "case_id": "MC-1",
+    "mark": "JEVT-7581-MC1",
+    "priority": "critical",
+    "feature": "E-learning course template \"Write my page\" hand-off",
+    "title": "Clicking Write my page in the course template dialog opens the docked assistant and it starts writing the page draft, with no course-conversion progress card",
+    "purpose": "Guards the e-learning Write my page action producing page content.",
+    "expected": "The docked assistant opens and starts writing the page draft for the open course; no Converting course-conversion progress card appears in the presenter",
+    "history": [
+      {
+        "pr": 7581,
+        "sha": "53ae662f5f9d08b08191074fe30263d0a5a61eca",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "E-learning course template \"Write my page\" hand-off",
+      "title": "Clicking Write my page in the course template dialog opens the docked assistant and it starts writing the page draft, with no course-conversion progress card",
+      "preconditions": "A Pro presenter account on staging with the aha-elearning add-on; this PR plus the matching aha-chatbot-app and aha-elearning TMPL-296 changes deployed to staging; open the presenter with ?unleashOverride=AHA-49297-course-templates:true; in Apps open aha-elearning and create a new course so its course editor is open",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: handleAskMasterAgent queues buildWriteTemplatePageRequest for the write_template_page intent",
+      "risk_kind": "main-path",
+      "flag": "AHA-49297-course-templates",
+      "beyond_unit": "the real zoid askMasterAgent call from the e-learning embed and the docked assistant iframe acking the bridge host-request",
+      "steps": [
+        {
+          "action": "In the presenter, on the aha-elearning course editor (/apps/addons/aha-elearning/course/<id>/...), open the course template dialog",
+          "data": null,
+          "expected": "The dialog lists template categories"
+        },
+        {
+          "action": "Pick a template category and click Write my page",
+          "data": "any template category",
+          "expected": "The docked AI assistant panel opens on the right"
+        },
+        {
+          "action": "Wait up to 30 s in the docked assistant panel",
+          "data": null,
+          "expected": "A request to write the page for this course appears and the assistant starts replying"
+        }
+      ],
+      "expected": "The docked assistant opens and starts writing the page draft for the open course; no Converting course-conversion progress card appears in the presenter",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the aha-elearning add-on, the TMPL-296 embedded app deploy and the docked AI assistant"
+  }
+}

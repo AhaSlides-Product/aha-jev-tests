@@ -1,0 +1,85 @@
+{
+  "name": "popup-param-opens-bar",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?upgradePopupSegment=individual.free_new&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and carries the older parameter upgradePopupSegment=individual.free_new, so the Home preview bar is pinned to the bottom of the window (it shows a role list, the 'homeSegment' list, the popup readout and a 'Preview' button; it has no heading). The case creates nothing; its mark is JEVT-7612-MC5. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Click the list labelled 'homeSegment', then click the option 'champion_indie_trainer'. Then check that the address contains homeSegment=champion_indie_trainer and no longer contains upgradePopupSegment.",
+  "steps": [
+    {
+      "do": "If a 'Season's greetings' or other upgrade promo dialog is open, click its 'Close' (X) button",
+      "expect": "No promo dialog is open and the Home page with the preview bar at the bottom is shown"
+    },
+    {
+      "do": "Click the list labelled 'homeSegment' in the preview bar at the bottom of the window",
+      "expect": "The 'homeSegment' list opens and shows its options, including 'champion_indie_trainer'"
+    },
+    {
+      "do": "Click the option 'champion_indie_trainer'",
+      "expect": "The 'homeSegment' list shows 'champion_indie_trainer'"
+    },
+    {
+      "expect": "The address contains homeSegment=champion_indie_trainer and no longer contains upgradePopupSegment"
+    }
+  ],
+  "meta": {
+    "area": "home segment",
+    "short_name": "popup param opens bar",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7612,
+    "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+    "case_id": "MC-5",
+    "mark": "JEVT-7612-MC5",
+    "priority": "normal",
+    "feature": "Home segment preview",
+    "title": "On Home, ?upgradePopupSegment= opens the same preview bar and a pick swaps it for ?homeSegment=",
+    "purpose": "Guards that Home still opens the preview bar from the older upgradePopupSegment link and swaps it for homeSegment once a segment is picked.",
+    "expected": "The popup's own parameter opens the same preview bar on Home, and picking a segment replaces it with homeSegment",
+    "history": [
+      {
+        "pr": 7612,
+        "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+        "case_id": "MC-5"
+      }
+    ],
+    "source_case": {
+      "id": "MC-5",
+      "priority": "normal",
+      "feature": "Home segment preview",
+      "title": "On Home, ?upgradePopupSegment= opens the same preview bar and a pick swaps it for ?homeSegment=",
+      "preconditions": "A presenter account on non-EU staging. Open https://presenter.dev.ahaslide.com/apps/home?upgradePopupSegment=individual.free_new&unleashOverride=DABM-117-new-home-and-screening:treatment.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: segmentPreviewParam falls back to upgradePopupSegment and a pick deletes it from the query",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real router rewriting the address bar and the panel rendering in a browser",
+      "steps": [
+        {
+          "action": "Scroll Home to the bottom",
+          "data": null,
+          "expected": "the preview bar is shown with individual.free_new picked in the homeSegment list"
+        },
+        {
+          "action": "Pick another segment in the homeSegment list",
+          "data": null,
+          "expected": "the address now carries ?homeSegment= with the picked segment and no upgradePopupSegment"
+        }
+      ],
+      "expected": "The popup's own parameter opens the same preview bar on Home, and picking a segment replaces it with homeSegment",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const q=new URLSearchParams(location.search); return q.get('homeSegment')==='champion_indie_trainer' && !q.has('upgradePopupSegment');"
+}

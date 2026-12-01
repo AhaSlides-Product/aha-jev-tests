@@ -1,0 +1,48 @@
+{
+  "name": "preview-disables-upgrade.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it"
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and sets homeSegment=individual.free_new, so the Home preview bar is pinned to the bottom of the window (it shows a role list, the 'homeSegment' list, the popup readout and a 'Preview' button; it has no heading). The case creates nothing; its mark is JEVT-7612-MC3. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Then click the 'Preview' button in the preview bar. An upgrade dialog opens; do not click anything inside it. Then check that the dialog's upgrade or purchase button is shown enabled and can be clicked.",
+  "steps": [
+    {
+      "do": "If a 'Season's greetings' or other upgrade promo dialog is open, click its 'Close' (X) button",
+      "expect": "No promo dialog is open and the Home page with the preview bar at the bottom is shown"
+    },
+    {
+      "do": "Click the 'Preview' button in the preview bar",
+      "expect": "An upgrade dialog opens"
+    },
+    {
+      "expect": "The dialog's upgrade or purchase button is shown enabled and can be clicked"
+    }
+  ],
+  "meta": {
+    "area": "home segment",
+    "short_name": "preview disables upgrade",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7612,
+    "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+    "case_id": "MC-3",
+    "mark": "JEVT-7612-MC3",
+    "priority": "critical",
+    "feature": "Home segment preview",
+    "title": "Previewing a segment with no booking shows the default header popup with no tracking, no checkout and no pricing page",
+    "purpose": "Guards that a staff preview of a segment's upgrade popup from Home can never start a real purchase.",
+    "expected": "The default popup previews with a disabled Upgrade button and inert View all plans; no popup view, switch, purchase or dismiss event is sent",
+    "history": [
+      {
+        "pr": 7612,
+        "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+        "case_id": "MC-3"
+      }
+    ]
+  },
+  "assert": "const b=[...document.querySelectorAll('[data-testid=\"header-upgrade-purchase-button\"],[data-testid=\"segment-upgrade-purchase\"]')].find(e=>e.getClientRects().length); return !!b && !(b.disabled===true || b.hasAttribute('disabled'));"
+}

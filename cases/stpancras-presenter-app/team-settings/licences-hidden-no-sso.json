@@ -1,0 +1,68 @@
+{
+    "name": "licences-hidden-no-sso",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Staging presenter, the owner account of a team with no SSO configured. Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on. Start every presentation title you create with 'JEVT-7624-MC3'. Steps: 1. On Team settings, look at the page contents menu. 2. Scroll the Team settings page to the bottom. Then check that no Licences card and no menu entry are shown.",
+    "meta": {
+        "area": "team settings",
+        "short_name": "licences hidden no sso",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7624,
+        "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+        "case_id": "MC-3",
+        "mark": "JEVT-7624-MC3",
+        "priority": "normal",
+        "feature": "Team settings - Licences card",
+        "title": "Licences card is hidden for the owner of a team without SSO",
+        "purpose": "Guards that a team owner without SSO is not offered the SSO Licences card.",
+        "expected": "no Licences card and no menu entry are shown",
+        "history": [
+            {
+                "pr": 7624,
+                "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+                "case_id": "MC-3"
+            }
+        ],
+        "source_case": {
+            "id": "MC-3",
+            "priority": "normal",
+            "feature": "Team settings - Licences card",
+            "title": "Licences card is hidden for the owner of a team without SSO",
+            "preconditions": "Staging presenter, the owner account of a team with no SSO configured. Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on",
+            "guards": "src/features/sso-auto-licence/teamHasSso.js: Boolean(config?.method) is false without a SAML or Entra connection",
+            "risk_kind": "logic",
+            "flag": "RPRT-732-sso-no-auto-licence",
+            "beyond_unit": "the real sso-config answer for a team with no connection",
+            "steps": [
+                {
+                    "action": "On Team settings, look at the page contents menu",
+                    "data": null,
+                    "expected": "no Licences entry is listed"
+                },
+                {
+                    "action": "Scroll the Team settings page to the bottom",
+                    "data": null,
+                    "expected": "no Licences card is shown"
+                }
+            ],
+            "expected": "no Licences card and no menu entry are shown",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs the owner account of a team without SSO; the QA manual account belongs to no team."
+    }
+}

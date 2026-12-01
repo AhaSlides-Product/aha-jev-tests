@@ -1,0 +1,57 @@
+{
+    "name": "pass-offered-pro-yearly",
+    "meta": {
+        "area": "slide type",
+        "short_name": "pass offered pro yearly",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7652,
+        "sha": "b27d27ebb66983cfa0c5cb7d176d427a495ed9c3",
+        "case_id": "MC-1",
+        "mark": "JEVT-7652-MC1",
+        "priority": "normal",
+        "feature": "Slide-type upgrade lock for one-time passes",
+        "title": "A 2500-person one-time pass is offered Pro yearly again when picking a Christmas slide type",
+        "purpose": "Guards that after the revert a one-time pass holder is again offered Pro yearly for a Pro-yearly Christmas slide type.",
+        "expected": "The Christmas type is locked for the pass holder and the upgrade prompt offers Pro yearly",
+        "history": [
+            {
+                "pr": 7652,
+                "sha": "b27d27ebb66983cfa0c5cb7d176d427a495ed9c3",
+                "case_id": "MC-1"
+            }
+        ],
+        "skip_reason": "needs an account holding a 2500-person one-time pass, bought through a hosted Stripe checkout",
+        "source_case": {
+            "id": "MC-1",
+            "priority": "normal",
+            "feature": "Slide-type upgrade lock for one-time passes",
+            "title": "A 2500-person one-time pass is offered Pro yearly again when picking a Christmas slide type",
+            "preconditions": "A presenter account on staging (USD, no local currency) holding a 2500-person one-time pass (One-time Pro or Christmas Party Pack) bought in Stripe test mode; My Plan shows the pass. This PR deployed to staging. A presentation with one Heading slide.",
+            "steps": [
+                {
+                    "action": "In the presenter editor, click New slide in the left column",
+                    "data": null,
+                    "expected": "the new slide picker opens"
+                },
+                {
+                    "action": "In the picker, find a Christmas slide type whose plugin requiredPlan is pro-yearly",
+                    "data": null,
+                    "expected": "its row shows the editor-new-slide-type-item-v2-upgrade-mark element"
+                },
+                {
+                    "action": "Click that Christmas slide type",
+                    "data": null,
+                    "expected": "an upgrade prompt opens offering Pro yearly and no slide is added to the left column"
+                }
+            ],
+            "expected": "The Christmas type is locked for the pass holder and the upgrade prompt offers Pro yearly",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": true,
+            "needs_human_reason": "needs an account holding a 2500-person one-time pass, bought through a hosted Stripe checkout"
+        }
+    }
+}

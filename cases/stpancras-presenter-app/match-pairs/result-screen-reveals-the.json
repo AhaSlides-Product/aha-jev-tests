@@ -1,0 +1,62 @@
+{
+  "name": "result-screen-reveals-the",
+  "meta": {
+    "area": "match pairs",
+    "short_name": "result screen reveals the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7583,
+    "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+    "case_id": "MC-1",
+    "mark": "JEVT-7583-MC1",
+    "priority": "normal",
+    "feature": "Match Pairs / Correct Order in the PowerPoint add-in",
+    "title": "Result screen reveals the answer after the frame mounts at results",
+    "purpose": "Guards that a Match Pairs result screen reveals the answer when its frame mounts straight at results.",
+    "expected": "Both slide types show the correct pairs or order and the answer counts after the frame mounts at the result screen; the result panel is not blank.",
+    "history": [
+      {
+        "pr": 7583,
+        "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Match Pairs / Correct Order in the PowerPoint add-in",
+      "title": "Result screen reveals the answer after the frame mounts at results",
+      "preconditions": "Add `?unleashOverride=AHA-50204-ppt-match-pairs-reveal-on-mount:treatment` to the add-in page URL (flag AHA-50204-ppt-match-pairs-reveal-on-mount on); a deck with a Match Pairs and a Correct Order slide in PowerPoint with the add-in",
+      "guards": "src/features/quiz-result-reveal-on-mount/model/revealOnMount.js: reveal only when presenting and quizStatus is RESULT_SCREEN",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-match-pairs-reveal-on-mount",
+      "beyond_unit": "Needs the real PowerPoint add-in frame and host deck, which jest cannot drive.",
+      "steps": [
+        {
+          "action": "Start the slide show on the Match Pairs slide and run the quiz until the timer ends",
+          "data": null,
+          "expected": "Result screen shows pairs and counts"
+        },
+        {
+          "action": "Reload the add-in frame while the result screen is up",
+          "data": null,
+          "expected": "Pairs and counts are still shown after the reload"
+        },
+        {
+          "action": "On the Correct Order slide, click Start show, then Start quiz, then wait for the timer to end",
+          "data": null,
+          "expected": "Correct order is shown after the reload"
+        }
+      ],
+      "expected": "Both slide types show the correct pairs or order and the answer counts after the frame mounts at the result screen; the result panel is not blank.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

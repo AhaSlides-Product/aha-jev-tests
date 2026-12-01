@@ -1,0 +1,92 @@
+{
+  "name": "switching-to-a-theme",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7593/ with the companion general-api PR deployed. Open every presenter URL with ?unleashOverride=THEM-185-join-bar-colour:on appended. Create a presentation with one Multiple choice poll slide. In My themes create a custom theme JB-Theme-1 and set its **Join bar colour** to its second swatch (save it); create a second custom theme JB-Theme-2 and leave **Join bar colour** on the first swatch (default). Start every presentation title you create with 'JEVT-7593-MC2'. Steps: 1. On the presenter sandbox, open the presentation editor with ?unleashOverride=THEM-185-join-bar-colour:on in the URL, click the **Design** tab, then **Themes**, then **My themes**. 2. Click the JB-Theme-1 thumbnail to apply it. 3. Click the JB-Theme-2 thumbnail to apply it. 4. Click **Present** to enter presenting mode and wait 2 seconds for the join QR panel to open. 5. Press F5 to reload the presenting page and wait for the join QR panel. Then check that after switching from a theme with a join bar colour to a theme without one, the join panel background is #303030 in presenting mode and after reload.",
+  "meta": {
+    "area": "join bar",
+    "short_name": "switching to a theme",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7593,
+    "sha": "c5c063a602afc889034e5741f188f1eac5bc89af",
+    "case_id": "MC-2",
+    "mark": "JEVT-7593-MC2",
+    "priority": "critical",
+    "feature": "Join bar colour theme setting",
+    "title": "Switching to a theme without a join bar colour returns the join panel to dark grey",
+    "purpose": "Guards the join bar colour following a switch between two custom themes.",
+    "expected": "After switching from a theme with a join bar colour to a theme without one, the join panel background is #303030 in presenting mode and after reload.",
+    "history": [
+      {
+        "pr": 7593,
+        "sha": "c5c063a602afc889034e5741f188f1eac5bc89af",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Join bar colour theme setting",
+      "title": "Switching to a theme without a join bar colour returns the join panel to dark grey",
+      "preconditions": "A Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7593/ with the companion general-api PR deployed. Open every presenter URL with ?unleashOverride=THEM-185-join-bar-colour:on appended. Create a presentation with one Multiple choice poll slide. In My themes create a custom theme JB-Theme-1 and set its **Join bar colour** to its second swatch (save it); create a second custom theme JB-Theme-2 and leave **Join bar colour** on the first swatch (default).",
+      "guards": "src/vuex/modules/presentation/theme.module.js: setThemeAction sends joinBarColour ?? null when THEM-185-join-bar-colour is on, clearing the deck's stale value",
+      "risk_kind": "data",
+      "flag": "THEM-185-join-bar-colour",
+      "beyond_unit": "the null actually being persisted by general-api and read back after reload",
+      "steps": [
+        {
+          "action": "On the presenter sandbox, open the presentation editor with ?unleashOverride=THEM-185-join-bar-colour:on in the URL, click the **Design** tab, then **Themes**, then **My themes**",
+          "data": null,
+          "expected": "JB-Theme-1 and JB-Theme-2 are listed"
+        },
+        {
+          "action": "Click the JB-Theme-1 thumbnail to apply it",
+          "data": null,
+          "expected": "JB-Theme-1 is the active theme"
+        },
+        {
+          "action": "Click the JB-Theme-2 thumbnail to apply it",
+          "data": null,
+          "expected": "JB-Theme-2 is the active theme"
+        },
+        {
+          "action": "Click **Present** to enter presenting mode and wait 2 seconds for the join QR panel to open",
+          "data": null,
+          "expected": "The join panel background is dark grey #303030, not the JB-Theme-1 swatch colour"
+        },
+        {
+          "action": "Press F5 to reload the presenting page and wait for the join QR panel",
+          "data": null,
+          "expected": "The join panel background is still #303030"
+        }
+      ],
+      "expected": "After switching from a theme with a join bar colour to a theme without one, the join panel background is #303030 in presenting mode and after reload.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two custom themes built in one run, which goes past the driver's 25-action cap"
+  }
+}

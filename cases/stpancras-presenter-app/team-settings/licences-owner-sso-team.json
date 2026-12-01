@@ -1,0 +1,74 @@
+{
+    "name": "licences-owner-sso-team",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Staging presenter, the owner account of a team with SAML (or Entra) SSO configured under Team settings > Single sign-on (SSO). Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on. Start every presentation title you create with 'JEVT-7624-MC1'. Steps: 1. On Team settings, look at the page contents menu. 2. Click Licences in the page contents menu. 3. Open devtools Network and filter sso-config, then reload the page (sso-config). Then check that the Licences card is visible with the switch and one sso-config request returned 200.",
+    "meta": {
+        "area": "team settings",
+        "short_name": "licences owner sso team",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7624,
+        "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+        "case_id": "MC-1",
+        "mark": "JEVT-7624-MC1",
+        "priority": "critical",
+        "feature": "Team settings - Licences card",
+        "title": "Licences card and menu entry show for the owner of a SAML team",
+        "purpose": "Guards that the owner of an SSO team can still find and use the automatic Licences card.",
+        "expected": "the Licences card is visible with the switch and one sso-config request returned 200",
+        "history": [
+            {
+                "pr": 7624,
+                "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Team settings - Licences card",
+            "title": "Licences card and menu entry show for the owner of a SAML team",
+            "preconditions": "Staging presenter, the owner account of a team with SAML (or Entra) SSO configured under Team settings > Single sign-on (SSO). Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on",
+            "guards": "src/components-v2/my-team/TeamSettings.vue: showSsoAutoLicence true only when flag, owner and teamHasSso all hold",
+            "risk_kind": "permission",
+            "flag": "RPRT-732-sso-no-auto-licence",
+            "beyond_unit": "the real GET /api/accounts/sso-config answer for an owner of a configured SAML team",
+            "steps": [
+                {
+                    "action": "On Team settings, look at the page contents menu",
+                    "data": null,
+                    "expected": "a Licences entry is listed"
+                },
+                {
+                    "action": "Click Licences in the page contents menu",
+                    "data": null,
+                    "expected": "the page scrolls to the Licences card showing the switch Automatic licence for members who join through SSO or SCIM"
+                },
+                {
+                    "action": "Open devtools Network and filter sso-config, then reload the page",
+                    "data": "sso-config",
+                    "expected": "one GET /api/accounts/sso-config returns 200"
+                }
+            ],
+            "expected": "the Licences card is visible with the switch and one sso-config request returned 200",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs the owner account of a team with SAML or Entra SSO; the QA manual account belongs to no team."
+    }
+}

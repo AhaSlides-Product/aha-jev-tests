@@ -1,0 +1,62 @@
+{
+    "name": "poll-as-pick-answer",
+    "meta": {
+        "area": "participant report",
+        "short_name": "poll as pick answer",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7650,
+        "sha": "720a8812de4687a720999a4ea700af600bb428a0",
+        "case_id": "MC-2",
+        "mark": "JEVT-7650-MC2",
+        "priority": "normal",
+        "feature": "Poll reported as Pick Answer",
+        "title": "A Poll that the older report returns as Pick Answer shows its response with no \"Correct answer\" heading, badge or points",
+        "purpose": "Guards that a Poll the older report types as Pick Answer shows no Correct answer heading, badge or points.",
+        "expected": "The Poll card lists the voted option under Response and has no Correct answer heading, no result badge, no time and no points",
+        "history": [
+            {
+                "pr": 7650,
+                "sha": "720a8812de4687a720999a4ea700af600bb428a0",
+                "case_id": "MC-2"
+            }
+        ],
+        "skip_reason": "needs report data where a Poll is typed Pick Answer; no known UI route creates it on demand",
+        "source_case": {
+            "id": "MC-2",
+            "priority": "normal",
+            "feature": "Poll reported as Pick Answer",
+            "title": "A Poll that the older report returns as Pick Answer shows its response with no \"Correct answer\" heading, badge or points",
+            "preconditions": "Presenter account on staging (presenter.dev.ahaslide.com) owning a presentation whose Poll slide is returned by the audience-info-report-v2 request with question type \"Pick Answer\" and an empty answers list, with at least one participant vote on it. Report URL: https://presenter.dev.ahaslide.com/apps/report/<presentationId>?unleashOverride=AHA-40593-session-report:off,release-data-mart-individual-report-v5:off,release-data-mart-individual-report-v2:on,AHA-50167-poll-report-no-correct-heading:on",
+            "guards": "src/components-v2/presentation-report/ReportAudienceDetail/AnswersAndSubmissions.vue: answerComponent and scoring branch on isPollReportedAsPickAnswer",
+            "risk_kind": "main-path",
+            "flag": "AHA-50167-poll-report-no-correct-heading",
+            "beyond_unit": "the real warehouse row shape from the older report endpoint, rendered in the browser",
+            "steps": [
+                {
+                    "action": "Open the report URL from the precondition with browser devtools Network open",
+                    "data": null,
+                    "expected": "The Participants list loads"
+                },
+                {
+                    "action": "Click the voter's row",
+                    "data": null,
+                    "expected": "The audience-info-report-v2 response has that Poll typed Pick Answer with no answers"
+                },
+                {
+                    "action": "Scroll to the Poll card",
+                    "data": null,
+                    "expected": "Response lists the voted option without a check mark"
+                }
+            ],
+            "expected": "The Poll card lists the voted option under Response and has no Correct answer heading, no result badge, no time and no points",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": true,
+            "needs_human_reason": "needs report data where a Poll is typed Pick Answer; no known UI route creates it on demand"
+        }
+    }
+}

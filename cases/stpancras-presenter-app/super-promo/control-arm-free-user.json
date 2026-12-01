@@ -1,0 +1,73 @@
+{
+  "name": "control-arm-free-user",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: PR sandbox or staging after merge. A Free account that is not in the 20% holdout (any Free account where the Christmas banner shows with treatment), with one existing presentation. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control&homeLayoutUrl=<build origin>/home-promo-preview/christmas-pro-layout.json&promoClock=2026-12-10. Start every presentation title you create with 'JEVT-7608-MC2'. Steps: 1. From Home, close the pop-up if it shows, then open any presentation. 2. Look above the slide work area. 3. Click the row's call to action. Then check that the Editor shows exactly one Christmas super promo row above the work area for the control arm, and its CTA opens the Christmas Pro pop-up.",
+  "meta": {
+    "area": "super promo",
+    "short_name": "control arm free user",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7608,
+    "sha": "fd8026e38e49da44bfb06ae0e1fd20028d2572da",
+    "case_id": "MC-2",
+    "mark": "JEVT-7608-MC2",
+    "priority": "critical",
+    "feature": "Super promo gate (pop-up + Editor row)",
+    "title": "Control-arm Free user sees the Christmas promo row in the Editor",
+    "purpose": "Guards the super promo control arm for Free presenters outside the holdout.",
+    "expected": "The Editor shows exactly one Christmas super promo row above the work area for the control arm, and its CTA opens the Christmas Pro pop-up",
+    "history": [
+      {
+        "pr": 7608,
+        "sha": "fd8026e38e49da44bfb06ae0e1fd20028d2572da",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Super promo gate (pop-up + Editor row)",
+      "title": "Control-arm Free user sees the Christmas promo row in the Editor",
+      "preconditions": "PR sandbox or staging after merge. A Free account that is not in the 20% holdout (any Free account where the Christmas banner shows with treatment), with one existing presentation. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control&homeLayoutUrl=<build origin>/home-promo-preview/christmas-pro-layout.json&promoClock=2026-12-10.",
+      "guards": "src/vuex/modules/featureToggles.module.js: canUseSuperPromoOffer is true for control while isChristmasOfferOpen(Date.now())",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the PresentationEditorWrapper.vue EditorSuperPromo mount and its layout above the real Editor work area",
+      "steps": [
+        {
+          "action": "From Home, close the pop-up if it shows, then open any presentation",
+          "data": null,
+          "expected": "The Editor opens"
+        },
+        {
+          "action": "Look above the slide work area",
+          "data": null,
+          "expected": "One compact Christmas super promo row shows"
+        },
+        {
+          "action": "Click the row's call to action",
+          "data": null,
+          "expected": "The Christmas Pro pop-up opens"
+        }
+      ],
+      "expected": "The Editor shows exactly one Christmas super promo row above the work area for the control arm, and its CTA opens the Christmas Pro pop-up",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account outside the holdout; the QA manual account is Pro yearly"
+  }
+}

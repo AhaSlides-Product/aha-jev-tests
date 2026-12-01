@@ -1,0 +1,47 @@
+{
+  "name": "education-new-hides-reports.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?workspaceSegment=education.free_new&unleashOverride=RPRT-737-workspace-menu:treatment,RPRT-756-sidebar-segment-defaults:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the new workspace sidebar ('RPRT-737-workspace-menu') and its segment defaults ('RPRT-756-sidebar-segment-defaults') to treatment, and previews the sidebar of a new free education user. The case creates nothing; its mark is JEVT-7563-MC2. Wait for the page to load. Then check that the left sidebar shows a 'Home' row and a 'Reports' row.",
+  "steps": [
+    {
+      "expect": "The presenter home page has loaded, showing a greeting line at the top, the 'New presentation' button and the left sidebar"
+    },
+    {
+      "expect": "The left sidebar shows a 'Home' row and a 'Reports' row"
+    }
+  ],
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "education new hides reports",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7563,
+    "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7563-MC2",
+    "priority": "normal",
+    "feature": "Workspace sidebar defaults",
+    "title": "A sales lead user gets the organisation sidebar defaults and an education user gets the individual ones",
+    "purpose": "Guards that an education user gets the individual free-new sidebar defaults instead of falling back to the all-users default that shows Reports.",
+    "expected": "sales_lead resolves the organisation defaults and education the individual defaults; neither track falls back to the single all-users default",
+    "history": [
+      {
+        "pr": 7563,
+        "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const vis=s=>[...document.querySelectorAll(s)].some(e=>e.checkVisibility()); return vis('[data-testid=\"sidebar-home-link\"]') && vis('[data-testid=\"sidebar-reports-link\"], [data-testid=\"sidebar-reports-locked-link\"]');"
+}

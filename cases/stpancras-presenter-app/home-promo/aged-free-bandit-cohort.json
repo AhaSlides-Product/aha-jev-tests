@@ -1,0 +1,57 @@
+{
+    "name": "aged-free-bandit-cohort",
+    "meta": {
+        "area": "home promo",
+        "short_name": "aged free bandit cohort",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7615,
+        "sha": "244d338216599942c0293585abb593f569bf282c",
+        "case_id": "MC-1",
+        "mark": "JEVT-7615-MC1",
+        "priority": "critical",
+        "feature": "Home promo slot (bandit card selection)",
+        "title": "A free user whose account is 30 days old sees the forced promo card on Home and its tracking carries bandit_cohort free_age_4_5w",
+        "purpose": "Guards that an aged Free user's forced promo card is tracked with the right bandit cohort.",
+        "expected": "The promo slot shows the overridden card and view_home_card carries bandit_cohort = free_age_4_5w.",
+        "history": [
+            {
+                "pr": 7615,
+                "sha": "244d338216599942c0293585abb593f569bf282c",
+                "case_id": "MC-1"
+            }
+        ],
+        "skip_reason": "needs an existing free account aged 28 to 34 days; a sign-up cannot create one on demand",
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Home promo slot (bandit card selection)",
+            "title": "A free user whose account is 30 days old sees the forced promo card on Home and its tracking carries bandit_cohort free_age_4_5w",
+            "preconditions": "A free presenter account on staging, on the individual track, created 30 days ago (an existing aged QA account; a fresh sign-up cannot reach this state), with Home group free_other. Open Home with ?unleashOverride=GRON-251-home-promo-bandit-aged:<promo card id from the Home promo booking> appended to the Home URL, with browser devtools Network open and filtered on track.",
+            "guards": "src/pages/home/ext_home/launchpad-shelves/homePromoBandit.js: homePromoBanditAgedArm age window 28 to 34 days and the bandit_cohort tracking field",
+            "risk_kind": "logic",
+            "flag": "GRON-251-home-promo-bandit-aged",
+            "beyond_unit": "the real Home render with the Unleash override resolved in the session and the tracking request sent to the network",
+            "steps": [
+                {
+                    "action": "On staging, open the Home URL with the ?unleashOverride=GRON-251-home-promo-bandit-aged:<promo card id> parameter, signed in as the 30-day-old free account",
+                    "data": "<promo card id from the Home promo booking>",
+                    "expected": "Home renders and the promo slot shows the card whose id is in the override"
+                },
+                {
+                    "action": "In devtools Network, open the view_home_card request",
+                    "data": null,
+                    "expected": "the payload has bandit_arm equal to the card id, bandit_source bandit and bandit_cohort free_age_4_5w"
+                }
+            ],
+            "expected": "The promo slot shows the overridden card and view_home_card carries bandit_cohort = free_age_4_5w.",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": true,
+            "needs_human_reason": "needs an existing free account aged 28 to 34 days; a sign-up cannot create one on demand"
+        }
+    }
+}

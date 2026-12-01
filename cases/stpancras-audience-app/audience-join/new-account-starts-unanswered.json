@@ -1,0 +1,93 @@
+{
+  "name": "new-account-starts-unanswered",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging only, after the general-api participant-identity change is deployed there (the PR body says dev01 does not have it yet). Two staff test accounts A and B whose emails match the AhaSliders segment of AHA-49277-live-participant-token (the flag's staging strategy; audience-app has no unleashOverride query param, so the flag is reached by signing in as a staff account). In the presenter at presenter.staging.ahaslide.com create a presentation with one Poll slide titled \"Favourite colour\" (options Red, Blue) and start presenting to get its access code. Use a fresh Chrome profile on staging. Both accounts sign in from the same browser. Start every presentation title you create with 'JEVT-1336-MC3'. Steps: 1. Open audience.staging.ahaslide.com, click Log in, sign in as account A and join the presentation by its access code (account A and the access code). 2. Click Red and press Submit on the Poll slide (Red). 3. Open presenter.staging.ahaslide.com in the same browser, open the profile menu and click Log out, then sign in as account B (account B). 4. Open the audience tab, filter devtools Network by participant-tokens and reload the page. 5. Read the Poll slide on the audience screen. Then check that account B sees the Poll slide with no previous answer from account A and one participant-tokens request was sent.",
+  "meta": {
+    "area": "audience join",
+    "short_name": "new account starts unanswered",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1336,
+    "sha": "7bed78143d17a97661fae5768d2c915e95c7b2d9",
+    "case_id": "MC-3",
+    "mark": "JEVT-1336-MC3",
+    "priority": "critical",
+    "feature": "Joining a presentation as an audience member",
+    "title": "A different account signing in on the same browser starts with the Poll slide unanswered instead of the previous account's answer",
+    "purpose": "Guards that a second account signing in on the same browser does not inherit the previous account's Poll answer.",
+    "expected": "Account B sees the Poll slide with no previous answer from account A and one participant-tokens request was sent",
+    "history": [
+      {
+        "pr": 1336,
+        "sha": "7bed78143d17a97661fae5768d2c915e95c7b2d9",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Joining a presentation as an audience member",
+      "title": "A different account signing in on the same browser starts with the Poll slide unanswered instead of the previous account's answer",
+      "preconditions": "Staging only, after the general-api participant-identity change is deployed there (the PR body says dev01 does not have it yet). Two staff test accounts A and B whose emails match the AhaSliders segment of AHA-49277-live-participant-token (the flag's staging strategy; audience-app has no unleashOverride query param, so the flag is reached by signing in as a staff account). In the presenter at presenter.staging.ahaslide.com create a presentation with one Poll slide titled \"Favourite colour\" (options Red, Blue) and start presenting to get its access code. Use a fresh Chrome profile on staging. Both accounts sign in from the same browser.",
+      "guards": "src/views/Presentation.vue: storage.dropParticipantByPresentation when the minted participant differs from the stored audienceId",
+      "risk_kind": "permission",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "the server deciding the participant for a second account on a shared browser",
+      "steps": [
+        {
+          "action": "Open audience.staging.ahaslide.com, click Log in, sign in as account A and join the presentation by its access code",
+          "data": "account A and the access code",
+          "expected": "the Poll slide is shown"
+        },
+        {
+          "action": "Click Red and press Submit on the Poll slide",
+          "data": "Red",
+          "expected": "the audience screen shows the answer was submitted"
+        },
+        {
+          "action": "Open presenter.staging.ahaslide.com in the same browser, open the profile menu and click Log out, then sign in as account B",
+          "data": "account B",
+          "expected": "the presenter home shows account B"
+        },
+        {
+          "action": "Open the audience tab, filter devtools Network by participant-tokens and reload the page",
+          "data": null,
+          "expected": "exactly one POST to participant-tokens whose body has deviceId and no previousToken"
+        },
+        {
+          "action": "Read the Poll slide on the audience screen",
+          "data": null,
+          "expected": "the Poll slide shows its options Red and Blue unselected and no submitted state, as for a first visit"
+        }
+      ],
+      "expected": "Account B sees the Poll slide with no previous answer from account A and one participant-tokens request was sent",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs two different accounts signing in one after the other on the same audience browser"
+  }
+}
