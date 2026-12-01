@@ -1,0 +1,66 @@
+{
+  "name": "csat-after-slideshow",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "csat after slideshow",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7585,
+    "sha": "076c585df6237a8d6a64b50bf6dd1599ad8c3abf",
+    "case_id": "MC-2",
+    "mark": "JEVT-7585-MC2",
+    "priority": "critical",
+    "feature": "PowerPoint add-in in-flow CSAT",
+    "title": "After a slideshow in real PowerPoint the CSAT shows as the first row of the canvas menu and the menu items still work",
+    "purpose": "Guards that the CSAT row shows once at the top of the canvas menu after a real PowerPoint slideshow and the menu items still work.",
+    "expected": "The CSAT row appears once above the menu items after the show, Edit slides opens its dialog, and Not now removes only the row",
+    "history": [
+      {
+        "pr": 7585,
+        "sha": "076c585df6237a8d6a64b50bf6dd1599ad8c3abf",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a real PowerPoint host with the add-in; the browser suite cannot boot Office.js",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PowerPoint add-in in-flow CSAT",
+      "title": "After a slideshow in real PowerPoint the CSAT shows as the first row of the canvas menu and the menu items still work",
+      "preconditions": "PowerPoint desktop or web with the AhaSlides staging add-in, signed in to a presenter account that has not rated or dismissed this CSAT in the last 30 days. Insert one AhaSlides Poll slide into a PowerPoint deck through the add-in. Flags for that account, set by Unleash targeting: RPRT-815-ppt-addin-inflow-csat on and AHA2-434-design-system-csat = treatment",
+      "guards": "src/pages/presentation-editor/ui/middle/PptAddinCanvasMenu.vue: PortalTarget rendered as the menu's first child when RPRT-815-ppt-addin-inflow-csat is on",
+      "risk_kind": "main-path",
+      "flag": "RPRT-815-ppt-addin-inflow-csat",
+      "beyond_unit": "the menu remounting after a real slideshow and receiving the portal content inside the Office add-in",
+      "steps": [
+        {
+          "action": "In PowerPoint, press Slide Show > From Beginning with the AhaSlides slide on screen",
+          "data": null,
+          "expected": "the AhaSlides slide is shown in the show"
+        },
+        {
+          "action": "Press Esc to return to Normal view on that slide",
+          "data": null,
+          "expected": "the canvas menu shows \"Did AhaSlides work OK?\" as its first row, above Edit slides and Add slides"
+        },
+        {
+          "action": "Click Edit slides in the same canvas menu",
+          "data": null,
+          "expected": "the AhaSlides edit dialog opens"
+        },
+        {
+          "action": "Close the dialog, then click the dismiss button labelled \"Not now\" in the CSAT row",
+          "data": null,
+          "expected": "the row disappears and Edit slides and Add slides remain"
+        }
+      ],
+      "expected": "The CSAT row appears once above the menu items after the show, Edit slides opens its dialog, and Not now removes only the row",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a real PowerPoint host with the add-in; the browser suite cannot boot Office.js"
+    }
+  }
+}

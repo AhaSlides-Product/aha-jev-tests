@@ -1,0 +1,84 @@
+{
+  "name": "cold-load-general-api",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A staging presenter account with a company email, which the Unleash targeting used for slide-catalogue-general-api on development (AhaSliders segment) turns on. While signed in, create a presentation, add a True or False slide from the slide picker and copy the editor URL. Do not use unleashOverride: it would also change the anonymous answer this case is about. Start every presentation title you create with 'JEVT-7580-MC1'. Steps: 1. In a new incognito window, sign in on the staging presenter app with that account, then in DevTools Application click Clear site data with cookies left unticked. 2. Open DevTools Network and tick Preserve log. 3. Paste the copied editor URL into the address bar and wait for the True or False slide. 4. Type staging-slides-marketplace in the Network filter box (staging-slides-marketplace). 5. Look at the editor canvas. Then check that only general-api serves the catalogue, fields, seasons and plugin frame, and the True or False slide shows two answer cards.",
+  "meta": {
+    "area": "slide catalogue",
+    "short_name": "cold load general api",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7580,
+    "sha": "0bcd36e5917ef990b42ee5b31b0e7ad66846df73",
+    "case_id": "MC-1",
+    "mark": "JEVT-7580-MC1",
+    "priority": "critical",
+    "feature": "Slide type catalogue load (signed-in user)",
+    "title": "A cold first load with the general-api catalogue on reads only general-api and renders the plugin slide",
+    "purpose": "Guards that a cold first load with the general-api catalogue on reads only general-api and still renders the plugin slide.",
+    "expected": "Only general-api serves the catalogue, fields, seasons and plugin frame, and the True or False slide shows two answer cards",
+    "history": [
+      {
+        "pr": 7580,
+        "sha": "0bcd36e5917ef990b42ee5b31b0e7ad66846df73",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type catalogue load (signed-in user)",
+      "title": "A cold first load with the general-api catalogue on reads only general-api and renders the plugin slide",
+      "preconditions": "A staging presenter account with a company email, which the Unleash targeting used for slide-catalogue-general-api on development (AhaSliders segment) turns on. While signed in, create a presentation, add a True or False slide from the slide picker and copy the editor URL. Do not use unleashOverride: it would also change the anonymous answer this case is about.",
+      "guards": "src/vuex/modules/slideMarketplace.module.js: the await on featureToggles/whenAuthFlagsReady when rootState.isAuthenticated, before the catalogue source is chosen",
+      "risk_kind": "logic",
+      "flag": "slide-catalogue-general-api",
+      "beyond_unit": "the real Unleash sequence of anonymous then signed-in answers on a cold browser, and the plugin frame URL taken from the catalogue entry",
+      "steps": [
+        {
+          "action": "In a new incognito window, sign in on the staging presenter app with that account, then in DevTools Application click Clear site data with cookies left unticked",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Open DevTools Network and tick Preserve log",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Paste the copied editor URL into the address bar and wait for the True or False slide",
+          "data": null,
+          "expected": "requests to /api/slide/catalogue, /api/slide/catalogue/fields and /api/slide/catalogue/seasons return 200"
+        },
+        {
+          "action": "Type staging-slides-marketplace in the Network filter box",
+          "data": "staging-slides-marketplace",
+          "expected": "no request to /api/slide-types, /api/slide-type-fields, /api/slide-types/seasons or a plugin frame page"
+        },
+        {
+          "action": "Look at the editor canvas",
+          "data": null,
+          "expected": "the True or False slide shows two answer cards"
+        }
+      ],
+      "expected": "Only general-api serves the catalogue, fields, seasons and plugin frame, and the True or False slide shows two answer cards",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account in the AhaSliders Unleash segment without an override, a cleared-site-data incognito session and a network request list, which the driver cannot read."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "survey-after-screening",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-35-home-survey-block on. Start on the home page with an account that has both Home screening questions unanswered, answer both, navigate away and back to Home in the same tab. Then check that the Home survey block shows on the second Home view.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "survey after screening",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7556,
+    "sha": "fbe09be572fda166dbe60e571e7f7d0c0bb18491",
+    "case_id": "MC-1",
+    "mark": "JEVT-7556-MC1",
+    "priority": "high",
+    "feature": "Home survey block gate",
+    "title": "Survey returns after both screening questions are answered",
+    "purpose": "Guards the Home survey block showing on the next Home view once both screening questions are answered.",
+    "expected": "The Home survey block shows on the second Home view",
+    "history": [
+      {
+        "pr": 7556,
+        "sha": "fbe09be572fda166dbe60e571e7f7d0c0bb18491",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "high",
+      "feature": "Home survey block gate",
+      "title": "Survey returns after both screening questions are answered",
+      "preconditions": "Flag PRHO-35-home-survey-block ON (development); a user who has had a prior Home visit with both screening questions unanswered",
+      "guards": "src/features/home-survey-block/model/screeningGate.js: asked-this-session only holds the survey back while a question is pending",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "Real store update of userTags after answering on Home and the rendered survey block on the next Home view",
+      "steps": [
+        {
+          "action": "Open Home and answer both screening questions",
+          "data": null,
+          "expected": "Screening card completes"
+        },
+        {
+          "action": "Navigate away and back to Home in the same tab",
+          "data": null,
+          "expected": "Home loads"
+        }
+      ],
+      "expected": "The Home survey block shows on the second Home view",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account with both screening questions unanswered and a survey shortCode; the shared QA account already answered them and cannot be reset (see home-screening/home-card-saves-the)."
+  }
+}

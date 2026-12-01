@@ -1,0 +1,93 @@
+{
+  "name": "login-switch-in-advanced",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CURE-102-join-form-login-option:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "The start URL forces CURE-102-join-form-login-option on. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7570-MC1 advanced login' into the name box and press Enter. If the slide-type picker is open, pick 'Poll'. Open 'Settings' and its 'Collect audience info' tab, turn on 'Ask participants for info before they join' (if it is already on, leave it on) and read the options listed there. Then open the 'Advanced' tab and find the row below 'Manage Account tab on audience's device'. Then check that the 'Log in button on join form' switch is shown in the 'Advanced' tab.",
+  "meta": {
+    "area": "join form",
+    "short_name": "login switch in advanced",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7570,
+    "sha": "cf5faac80f8ab9bc79bea53914880af3b23dfa57",
+    "case_id": "MC-1",
+    "mark": "JEVT-7570-MC1",
+    "priority": "critical",
+    "feature": "Join form Login switch visibility and lock",
+    "title": "Turning the Advanced tab Log in switch off removes the Log in button from the audience join form",
+    "purpose": "Guards the join form Log in switch moving out of Collect audience info into the Advanced tab.",
+    "expected": "The switch sits in the Advanced tab, is absent from Collect audience info, and turning it off removes the Log in button from the audience join form",
+    "history": [
+      {
+        "pr": 7570,
+        "sha": "cf5faac80f8ab9bc79bea53914880af3b23dfa57",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Join form Login switch visibility and lock",
+      "title": "Turning the Advanced tab Log in switch off removes the Log in button from the audience join form",
+      "preconditions": "A Pro presenter account on the presenter app. In the editor open a presentation with one Poll slide and, in the Audience tab of settings, switch Collect audience info on. Open the editor URL with ?unleashOverride=CURE-102-join-form-login-option:on appended and reload the page. Have a second browser ready at the audience app join page.",
+      "guards": "src/features/settings-modal/ui/ds/SettingJoinFormLoginOptionDS.vue: onChange saves isLoginOptionHidden when the switch is enabled",
+      "risk_kind": "data",
+      "flag": "CURE-102-join-form-login-option",
+      "beyond_unit": "the saved isLoginOptionHidden value reaching the real audience app join form in a second browser",
+      "steps": [
+        {
+          "action": "In the presenter editor, click the settings gear, then open the Advanced tab",
+          "data": null,
+          "expected": "the Advanced tab opens and lists Manage Account tab on audience's device"
+        },
+        {
+          "action": "Find the row Log in button on join form directly below Manage Account tab on audience's device",
+          "data": null,
+          "expected": "the switch is on and enabled"
+        },
+        {
+          "action": "Open the Audience tab and look for Log in button on join form",
+          "data": null,
+          "expected": "the switch is not listed under Collect audience info"
+        },
+        {
+          "action": "Back in the Advanced tab, click the Log in button on join form switch",
+          "data": null,
+          "expected": "the switch turns off"
+        },
+        {
+          "action": "In the second browser open the audience app join page and enter the presentation access code",
+          "data": "the presentation access code",
+          "expected": "the join form opens with no Log in button"
+        }
+      ],
+      "expected": "The switch sits in the Advanced tab, is absent from Collect audience info, and turning it off removes the Log in button from the audience join form",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first staging run failed: the audit rejected opening 'My new presentation'; goal needs rework"
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const s=all(document,'[data-testid=editor-header-setting-join-form-login-option-checkbox]')[0];return !!s&&vis(s)&&!s.disabled;"
+}

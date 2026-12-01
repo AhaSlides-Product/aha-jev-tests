@@ -1,0 +1,73 @@
+{
+  "name": "shift-click-range",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with at least 5 presentations in My presentations, all owned by the account (create them from New presentation if needed), on a desktop-width browser. Open https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment so the multi-select flag PLCO-59-presentation-list-multi-select is on. Start every presentation title you create with 'JEVT-7522-MC1'. Steps: 1. On the My presentations list, click the select checkbox of the 2nd row. 2. Hold Shift and click the name cell of the 4th row (Shift+click). 3. Hold Shift and click the select checkbox of the 1st row (Shift+click). Then check that rows 1 to 4 are selected, row 5 is not, the bulk bar shows 4 selected and the URL is still the presentation list.",
+  "meta": {
+    "area": "presentation list",
+    "short_name": "shift click range",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7522,
+    "sha": "7667ddb2102fc59a90aee2c3f770f692ccb8d4a0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7522-MC1",
+    "priority": "critical",
+    "feature": "Presentation list multi-select",
+    "title": "Shift-click on a row selects every row between the last ticked row and the clicked row in the bulk bar",
+    "purpose": "Guards that Shift-clicking a presentation row selects every row between the last ticked row and the clicked row in the bulk bar.",
+    "expected": "Rows 1 to 4 are selected, row 5 is not, the bulk bar shows 4 selected and the URL is still the presentation list",
+    "history": [
+      {
+        "pr": 7522,
+        "sha": "7667ddb2102fc59a90aee2c3f770f692ccb8d4a0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presentation list multi-select",
+      "title": "Shift-click on a row selects every row between the last ticked row and the clicked row in the bulk bar",
+      "preconditions": "A Pro presenter account on staging with at least 5 presentations in My presentations, all owned by the account (create them from New presentation if needed), on a desktop-width browser. Open https://presenter.staging.ahaslide.com/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment so the multi-select flag PLCO-59-presentation-list-multi-select is on.",
+      "guards": "src/components-v2/my-presentations/main-table/MainTableWithMultiSession/index.vue: handleModifierSelect range branch using selectionAnchorId and isPresentationSelectable",
+      "risk_kind": "logic",
+      "flag": "PLCO-59-presentation-list-multi-select",
+      "beyond_unit": "real row click events and the bulk bar count rendered from the store in a browser",
+      "steps": [
+        {
+          "action": "On the My presentations list, click the select checkbox of the 2nd row",
+          "data": null,
+          "expected": "the 2nd row is highlighted and the bulk bar shows 1 selected"
+        },
+        {
+          "action": "Hold Shift and click the name cell of the 4th row",
+          "data": "Shift+click",
+          "expected": "rows 2, 3 and 4 are highlighted and the bulk bar shows 3 selected; no presentation editor opens"
+        },
+        {
+          "action": "Hold Shift and click the select checkbox of the 1st row",
+          "data": "Shift+click",
+          "expected": "rows 1 to 4 are highlighted and the bulk bar shows 4 selected"
+        }
+      ],
+      "expected": "Rows 1 to 4 are selected, row 5 is not, the bulk bar shows 4 selected and the URL is still the presentation list",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the driver can only click, type and press Enter; it cannot hold Shift during a click"
+  }
+}

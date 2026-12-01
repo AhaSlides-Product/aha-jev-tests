@@ -1,0 +1,73 @@
+{
+  "name": "recent-card-opens-editor",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-49373-presentation-drawer on and DABM-117-new-home-and-screening to treatment, so Home shows 'Your recent works'. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7555-MC1 recent' into the name box and press Enter. Go back to the home page with the back button at the top left of the editor. Scroll to 'Your recent works' and click the card of 'JEVT-7555-MC1 recent'. Then check that the editor opens on that presentation at an address path starting with /presentation/ and no preview sheet with a 'Present' button is shown.",
+  "meta": {
+    "area": "open presentation",
+    "short_name": "recent card opens editor",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7555,
+    "sha": "dd6deebd47b7a66996f3fb1ce15b4a476a6d2dd1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7555-MC1",
+    "priority": "critical",
+    "feature": "Open presentation from lists",
+    "title": "Clicking a Home recent-work card with no saved choice opens the editor, not the preview sheet",
+    "purpose": "Guards a Home recent-work card opening the editor, not the preview sheet, for a user who never chose how a click opens a presentation.",
+    "expected": "Both clicks land on /presentation/<id> in the editor and the Workspace sheet is never shown",
+    "history": [
+      {
+        "pr": 7555,
+        "sha": "dd6deebd47b7a66996f3fb1ce15b4a476a6d2dd1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Open presentation from lists",
+      "title": "Clicking a Home recent-work card with no saved choice opens the editor, not the preview sheet",
+      "preconditions": "A Pro presenter account on staging that has never changed Advanced settings > Clicking a presentation opens the editor, with at least one presentation in Recent works. Flag AHA-49373-presentation-drawer on: append ?unleashOverride=AHA-49373-presentation-drawer:true to the presenter URL.",
+      "guards": "src/business-logic/user-preferences/settings/openPresentationInEditor.js: default true makes prefersEditorOnClick() skip the Workspace sheet for a user with no saved preference",
+      "risk_kind": "main-path",
+      "flag": "AHA-49373-presentation-drawer",
+      "beyond_unit": "the real Home and My Files click routing in a browser with the Workspace embed app loaded and the flag resolved in the session",
+      "steps": [
+        {
+          "action": "Open https://presenter.staging.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:true",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click the first card under Recent works",
+          "data": null,
+          "expected": "the URL changes to /presentation/<id> and the editor canvas loads; no sheet with Edit and Preview buttons appears"
+        },
+        {
+          "action": "Open My Files and click the first presentation row",
+          "data": null,
+          "expected": "the URL changes to /presentation/<id> with the editor loaded"
+        }
+      ],
+      "expected": "Both clicks land on /presentation/<id> in the editor and the Workspace sheet is never shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return window.top===window&&/^\\/presentation\\/[^/]+/.test(location.pathname)&&!/[?&]deck=/.test(location.search);"
+}

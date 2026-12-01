@@ -1,0 +1,89 @@
+{
+  "name": "splash-clears-on-join",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=DESY-539-splash-loader:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1340-MC1 splash' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1340-MC1 Pick one' and the options 'Yes' and 'No'. Click 'Present' and wait for the join code. In the audience tab, which opens with the splash flag forced on, wait for the question to show (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join the game!'; once joined do not repeat the step). Click 'Yes' and then the submit button. Then check that the audience page shows the question 'JEVT-1340-MC1 Pick one' with no splash animation covering it and shows that the vote was accepted.",
+  "meta": {
+    "area": "audience entry",
+    "short_name": "splash clears on join",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1340,
+    "sha": "793a08080d744ac657e3fb0ba5f704be58e8a8b5",
+    "case_id": "MC-1",
+    "mark": "JEVT-1340-MC1",
+    "priority": "critical",
+    "feature": "Audience entry splash cover",
+    "title": "Joining a presentation clears the splash cover and the slide can be answered",
+    "purpose": "Guards that the audience splash cover lifts once the deck owner's flag answer arrives, so a joiner can see and answer the first slide.",
+    "expected": "On both visits the slide is visible within 10 s, no [data-splash-entry-gate] element remains and the vote is accepted",
+    "history": [
+      {
+        "pr": 1340,
+        "sha": "793a08080d744ac657e3fb0ba5f704be58e8a8b5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience entry splash cover",
+      "title": "Joining a presentation clears the splash cover and the slide can be answered",
+      "preconditions": "A presenter account on staging with a presentation holding one Poll slide \"Favourite colour\" (options Red, Blue), opened in presenting mode so its access code is joinable. A private browser window with empty site data. Unleash targeting used: the staging (development) environment serves DESY-539-splash-loader=treatment to 100% of visitors.",
+      "guards": "src/utils/splashLoader/entryGate.js: splashAnswer stays pending or provisional until hasPresentationFeatureContext, and the cover must still be removed",
+      "risk_kind": "main-path",
+      "flag": "DESY-539-splash-loader",
+      "beyond_unit": "the real Unleash anonymous answer followed by the deck owner context update in a browser; the unit spec stubs that getter",
+      "steps": [
+        {
+          "action": "In the private window open DevTools on the Network tab, then open https://audience.dev.ahaslide.com/sandbox/audience/pr-1340/<access code>",
+          "data": "the presentation access code",
+          "expected": "a splash animation shows on a white page"
+        },
+        {
+          "action": "Wait for the Poll slide, then in the DevTools Console enter document.querySelector('[data-splash-entry-gate]')",
+          "data": null,
+          "expected": "the slide Favourite colour is visible within 10 s and the console prints null"
+        },
+        {
+          "action": "Click Red and then the submit button",
+          "data": "Red",
+          "expected": "the answer request returns 200 and the page shows the submitted state"
+        },
+        {
+          "action": "Reload the page, wait for the slide, then in the DevTools Console enter document.querySelector('[data-splash-entry-gate]')",
+          "data": null,
+          "expected": "the slide is visible within 10 s and the console prints null"
+        }
+      ],
+      "expected": "On both visits the slide is visible within 10 s, no [data-splash-entry-gate] element remains and the vote is accepted",
+      "evidence": [
+        "screenshot",
+        "console",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first staging run failed: the audit rejected the 'Pick Answer' and 'Present' steps, so the final check was never reached; goal needs rework"
+  }
+}

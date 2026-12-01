@@ -1,0 +1,93 @@
+{
+  "name": "leaderboard-popup-scores",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter app on staging, signed in with a test account whose email is outside the Unleash AhaSliders segment, so AHA-49277-replayable-self-paced is off for it. Open the presenter URL with ?unleashOverride=AHA-49277-native-seed-read-gate:on appended (the flag is also at 100% on staging today). In My presentations create a new presentation named \"SP board plain\" (never reset) holding only a Pick Answer slide \"2+2?\" with options 3 and 4 (4 marked correct), then a Leaderboard slide. In the editor open Settings > Who takes the lead and choose Audience (self-paced). One participant uses a separate private browser window on the staging audience app with the presentation's access code. Start every presentation title you create with 'JEVT-7579-MC1'. Steps: 1. In the private window open the audience link for the presentation and join with the name Lily (Lily). 2. As Lily, tap option 4 and Submit (4). 3. On the presenter editor, click Present (if the \"Who leads this presentation?\" dialog opens, keep Audience (self-paced) and click Start presenting), then move to the Leaderboard slide. 4. On the presenter, go to the \"2+2?\" slide and press L to open the leaderboard popup (L). 5. Open browser devtools Network on the presenter, filter answers/leaderboard, reload and return to the Leaderboard slide (answers/leaderboard). Then check that the Leaderboard slide and the L popup both list Lily with the points shown on Lily's screen.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "leaderboard popup scores",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7579,
+    "sha": "545daa033de88241e010fa153b008273aa34a85c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7579-MC1",
+    "priority": "critical",
+    "feature": "Self-paced presenter leaderboard",
+    "title": "On a self-paced native-only deck the presenter leaderboard slide and L popup list the participant's points from the scoreboard",
+    "purpose": "Guards that on a self-paced native-only deck the leaderboard slide and the L popup list the participant points from the scoreboard.",
+    "expected": "The Leaderboard slide and the L popup both list Lily with the points shown on Lily's screen",
+    "history": [
+      {
+        "pr": 7579,
+        "sha": "545daa033de88241e010fa153b008273aa34a85c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced presenter leaderboard",
+      "title": "On a self-paced native-only deck the presenter leaderboard slide and L popup list the participant's points from the scoreboard",
+      "preconditions": "Presenter app on staging, signed in with a test account whose email is outside the Unleash AhaSliders segment, so AHA-49277-replayable-self-paced is off for it. Open the presenter URL with ?unleashOverride=AHA-49277-native-seed-read-gate:on appended (the flag is also at 100% on staging today). In My presentations create a new presentation named \"SP board plain\" (never reset) holding only a Pick Answer slide \"2+2?\" with options 3 and 4 (4 marked correct), then a Leaderboard slide. In the editor open Settings > Who takes the lead and choose Audience (self-paced). One participant uses a separate private browser window on the staging audience app with the presentation's access code.",
+      "guards": "src/vuex/modules/leaderboard.module.js: canUseNewLeaderboardByTurnOnDate returns true for a self-paced presentation now that the audiencePacing condition is removed",
+      "risk_kind": "main-path",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "a real self-paced answer written by the audience app and read back from the real scoreboard",
+      "steps": [
+        {
+          "action": "In the private window open the audience link for the presentation and join with the name Lily",
+          "data": "Lily",
+          "expected": "Lily sees the Pick Answer slide \"2+2?\""
+        },
+        {
+          "action": "As Lily, tap option 4 and Submit",
+          "data": "4",
+          "expected": "Lily's screen shows a correct answer with a points value above 0; note that value"
+        },
+        {
+          "action": "On the presenter editor, click Present (if the \"Who leads this presentation?\" dialog opens, keep Audience (self-paced) and click Start presenting), then move to the Leaderboard slide",
+          "data": null,
+          "expected": "the Leaderboard slide lists Lily with the points value noted from Lily's screen"
+        },
+        {
+          "action": "On the presenter, go to the \"2+2?\" slide and press L to open the leaderboard popup",
+          "data": "L",
+          "expected": "the popup lists Lily with the same points value"
+        },
+        {
+          "action": "Open browser devtools Network on the presenter, filter answers/leaderboard, reload and return to the Leaderboard slide",
+          "data": "answers/leaderboard",
+          "expected": "a request under /api/aha-sync/answers/ for the leaderboard returns 200 and its body contains Lily's entry"
+        }
+      ],
+      "expected": "The Leaderboard slide and the L popup both list Lily with the points shown on Lily's screen",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second audience tab joined as a participant and a network read of answers/leaderboard; the similar self-paced leaderboard case never reached its final check in 3 runs."
+  }
+}

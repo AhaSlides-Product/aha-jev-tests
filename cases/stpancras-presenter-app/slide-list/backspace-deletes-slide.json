@@ -1,0 +1,56 @@
+{
+  "name": "backspace-deletes-slide",
+  "meta": {
+    "area": "slide list",
+    "short_name": "backspace deletes slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7584,
+    "sha": "79fd2633b91fa6c77244fb697be028d5e92ed0e6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7584-MC1",
+    "priority": "normal",
+    "feature": "Editor slide list keyboard delete",
+    "title": "Pressing Backspace on a selected slide deletes it and the browser stays in the editor",
+    "purpose": "Guards that Backspace on a selected slide deletes it without the browser going back to the dashboard.",
+    "expected": "the slide list shows 2 slides and the browser stays on the editor URL instead of returning to the dashboard",
+    "history": [
+      {
+        "pr": 7584,
+        "sha": "79fd2633b91fa6c77244fb697be028d5e92ed0e6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a browser that binds Backspace to History Back (Vivaldi or a Mac browser); headless Chrome has no such binding, so no outcome differs with the fix.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Editor slide list keyboard delete",
+      "title": "Pressing Backspace on a selected slide deletes it and the browser stays in the editor",
+      "preconditions": "A presenter account on staging, using Vivaldi (or any browser where Backspace is bound to History Back). From the dashboard, open a presentation with 3 slides. Open the editor URL with ?unleashOverride=AHA-48948-slide-list-delete-no-back appended.",
+      "guards": "src/pages/presentation-editor/ui/side-left/SideLeft.vue: the Backspace/Delete branch of keyDownHandlerForSlideList calls preventDefault under AHA-48948-slide-list-delete-no-back",
+      "risk_kind": "logic",
+      "flag": "AHA-48948-slide-list-delete-no-back",
+      "beyond_unit": "the browser's own Backspace to History Back binding, which only a real Vivaldi or Mac browser session shows",
+      "steps": [
+        {
+          "action": "In the presenter editor, click slide 2 in the left slide list",
+          "data": null,
+          "expected": "slide 2 is highlighted and the list shows 3 slides"
+        },
+        {
+          "action": "Press the Backspace key",
+          "data": "Backspace",
+          "expected": "slide 2 is removed, the list shows 2 slides, and the browser URL is still the editor URL"
+        }
+      ],
+      "expected": "the slide list shows 2 slides and the browser stays on the editor URL instead of returning to the dashboard",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the browser Backspace to History Back binding only exists in Vivaldi or a Mac browser, which the headless gate does not use"
+    }
+  }
+}

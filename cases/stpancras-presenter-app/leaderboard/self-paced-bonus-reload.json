@@ -1,0 +1,92 @@
+{
+  "name": "self-paced-bonus-reload",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter app on staging, signed in with a test account whose email is outside the Unleash AhaSliders segment, so AHA-49277-replayable-self-paced is off for it. Open the presenter URL with ?unleashOverride=AHA-49277-native-seed-read-gate:on appended (the flag is also at 100% on staging today). In My presentations create a new presentation named \"SP board bonus\" (never reset) holding only a Pick Answer slide \"2+2?\" with options 3 and 4 (4 marked correct), then a Leaderboard slide. In the editor open Settings > Who takes the lead and choose Audience (self-paced). One participant uses a separate private browser window on the staging audience app with the presentation's access code. Start every presentation title you create with 'JEVT-7579-MC3'. Steps: 1. In the private window open the audience link for the presentation and join with the name Lily (Lily). 2. As Lily, tap option 4 and Submit (4). 3. On the presenter editor, click Present (if the \"Who leads this presentation?\" dialog opens, keep Audience (self-paced) and click Start presenting), then move to the Leaderboard slide. 4. On the Leaderboard slide close the winner popup if shown, hover Lily's row, click the add points button, type 50 in the points field and click the submit button, then Done (50). 5. Reload the presenter page, present again and move to the Leaderboard slide. Then check that after the reload Lily's total equals the points shown on Lily's screen plus 50.",
+  "meta": {
+    "area": "leaderboard",
+    "short_name": "self paced bonus reload",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7579,
+    "sha": "545daa033de88241e010fa153b008273aa34a85c",
+    "case_id": "MC-3",
+    "mark": "JEVT-7579-MC3",
+    "priority": "critical",
+    "feature": "Leaderboard manual points",
+    "title": "Manual points added on a self-paced leaderboard stay on the participant after a page reload",
+    "purpose": "Guards that manual points added on a self-paced leaderboard stay on the participant after the presenter reloads.",
+    "expected": "After the reload Lily's total equals the points shown on Lily's screen plus 50",
+    "history": [
+      {
+        "pr": 7579,
+        "sha": "545daa033de88241e010fa153b008273aa34a85c",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Leaderboard manual points",
+      "title": "Manual points added on a self-paced leaderboard stay on the participant after a page reload",
+      "preconditions": "Presenter app on staging, signed in with a test account whose email is outside the Unleash AhaSliders segment, so AHA-49277-replayable-self-paced is off for it. Open the presenter URL with ?unleashOverride=AHA-49277-native-seed-read-gate:on appended (the flag is also at 100% on staging today). In My presentations create a new presentation named \"SP board bonus\" (never reset) holding only a Pick Answer slide \"2+2?\" with options 3 and 4 (4 marked correct), then a Leaderboard slide. In the editor open Settings > Who takes the lead and choose Audience (self-paced). One participant uses a separate private browser window on the staging audience app with the presentation's access code.",
+      "guards": "src/vuex/modules/leaderboard.module.js: canUseNewLeaderboardByTurnOnDate result also routes sendBonusResult, so self-paced manual points now go to the new leaderboard store",
+      "risk_kind": "state",
+      "flag": "AHA-49277-native-seed-read-gate",
+      "beyond_unit": "the bonus write and the later read hitting the same real store across a reload",
+      "steps": [
+        {
+          "action": "In the private window open the audience link for the presentation and join with the name Lily",
+          "data": "Lily",
+          "expected": "Lily sees the Pick Answer slide \"2+2?\""
+        },
+        {
+          "action": "As Lily, tap option 4 and Submit",
+          "data": "4",
+          "expected": "Lily's screen shows a correct answer with a points value above 0; note that value"
+        },
+        {
+          "action": "On the presenter editor, click Present (if the \"Who leads this presentation?\" dialog opens, keep Audience (self-paced) and click Start presenting), then move to the Leaderboard slide",
+          "data": null,
+          "expected": "the Leaderboard slide lists Lily with the points value noted from Lily's screen"
+        },
+        {
+          "action": "On the Leaderboard slide close the winner popup if shown, hover Lily's row, click the add points button, type 50 in the points field and click the submit button, then Done",
+          "data": "50",
+          "expected": "Lily's total is the noted value plus 50"
+        },
+        {
+          "action": "Reload the presenter page, present again and move to the Leaderboard slide",
+          "data": null,
+          "expected": "Lily's total is still the noted value plus 50"
+        }
+      ],
+      "expected": "After the reload Lily's total equals the points shown on Lily's screen plus 50",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second audience tab joined as a participant, a hover action on the leaderboard row and a reload; the similar self-paced leaderboard case never reached its final check in 3 runs."
+  }
+}

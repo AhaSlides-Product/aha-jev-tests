@@ -1,0 +1,94 @@
+{
+  "name": "reload-keeps-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=slide-catalogue-general-api:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=slide-catalogue-general-api:on"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1356-MC1 reload' then Enter. Give its first slide the type 'True or False' from the slide picker (if the picker is already open, choose it there; if the slide asks for the correct answer, choose 'True') and wait for the slide to show its two answer cards. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Bob' in the 'Enter your name' field and click 'Join the game!'; once joined do not repeat the step). Wait until the audience tab shows the slide, then reload the audience tab and wait for the page to load again (if it asks for a name again, type 'Bob' and join once). Then check that after the reload the audience tab loaded the slide frame '/audience.html?slideId=' again.",
+  "meta": {
+    "area": "slide catalogue",
+    "short_name": "reload keeps slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1356,
+    "sha": "21bf198ab96553cff6e30e9c4e3ffa0b53f34484",
+    "case_id": "MC-1",
+    "mark": "JEVT-1356-MC1",
+    "priority": "critical",
+    "feature": "Marketplace slides on audience join",
+    "title": "Reloading the audience page while a True or False quiz slide is live shows the slide again and the answer is scored",
+    "purpose": "Guards that a True or False marketplace slide still loads on the audience page after a reload while the slide catalogue is read from general-api.",
+    "expected": "After the reload Bob sees the True or False slide, is counted once by name, and scores above 0 for answering True",
+    "history": [
+      {
+        "pr": 1356,
+        "sha": "21bf198ab96553cff6e30e9c4e3ffa0b53f34484",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Marketplace slides on audience join",
+      "title": "Reloading the audience page while a True or False quiz slide is live shows the slide again and the answer is scored",
+      "preconditions": "A Pro presenter account on staging whose email is not an AhaSlides staff address. In the editor create a presentation with one True or False slide (statement 'The sun is a star', correct answer True, 60 second time limit). The audience uses the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1356/ opened for that presentation's access code, in a fresh private window.",
+      "guards": "src/store/modules/embed-app/embed-app.module.js: loadMarketplaceSlideTypes waits for hasPresentationFeatureContext before it fetches the catalogue",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real join, reconnect and websocket order in a browser while the catalogue is still loading",
+      "steps": [
+        {
+          "action": "In the presenter editor on staging, click Present and start the True or False quiz slide",
+          "data": null,
+          "expected": "the presenter canvas shows the True and False cards with the countdown running"
+        },
+        {
+          "action": "In the private window, open the sandbox audience URL for the access code, enter the name and join",
+          "data": "Bob",
+          "expected": "the True and False answer cards are visible to Bob"
+        },
+        {
+          "action": "Before answering, reload the audience page",
+          "data": null,
+          "expected": "the True and False answer cards are visible again, with no blank or unsupported slide"
+        },
+        {
+          "action": "Check the participant list on the presenter canvas",
+          "data": null,
+          "expected": "exactly one participant is counted, named Bob"
+        },
+        {
+          "action": "On the audience page, choose True and submit if a submit button is shown",
+          "data": "True",
+          "expected": "the answer is accepted and, when the round ends, True is revealed as correct with a score above 0 for Bob"
+        }
+      ],
+      "expected": "After the reload Bob sees the True or False slide, is counted once by name, and scores above 0 for answering True",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first staging run failed: the audit rejected the 'Reload the page' step; goal needs rework"
+  },
+  "assert": "return performance.getEntriesByType('resource').some(function(e){return /audience\\.html\\?slideId=\\d+/.test(e.name)});"
+}

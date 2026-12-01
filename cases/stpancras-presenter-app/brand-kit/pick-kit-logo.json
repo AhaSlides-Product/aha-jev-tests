@@ -1,0 +1,83 @@
+{
+  "name": "pick-kit-logo",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Logos click Upload logo and add one PNG logo. Create a presentation with one Poll slide and no custom logo, and open it in the editor. Start every presentation title you create with 'JEVT-7574-MC1'. Steps: 1. In the presenter editor, click the logo area at the top of the slide canvas. 2. Click Change. 3. Click the kit logo card, then click Select (the uploaded PNG). 4. Click Save in the crop window. 5. Reload the editor page. Then check that the canvas header shows the chosen kit logo before and after reload.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "pick kit logo",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7574,
+    "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7574-MC1",
+    "priority": "critical",
+    "feature": "Brand kit logo library",
+    "title": "Picking a Brand kit logo from the canvas logo crops it, saves it and keeps it after reload",
+    "purpose": "Guards that a logo chosen from the Brand kit library on the canvas is cropped, saved and still shown after a reload.",
+    "expected": "The canvas header shows the chosen kit logo before and after reload",
+    "history": [
+      {
+        "pr": 7574,
+        "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "feature": "Brand kit logo library",
+      "title": "Picking a Brand kit logo from the canvas logo crops it, saves it and keeps it after reload",
+      "preconditions": "A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Logos click Upload logo and add one PNG logo. Create a presentation with one Poll slide and no custom logo, and open it in the editor.",
+      "guards": "src/components/presentations/CanvasLogo.vue: openKitLogoLibrary then useKitLogo passes the kit logo URL into handleUploadImageForm",
+      "risk_kind": "main-path",
+      "beyond_unit": "cropping and saving a remote kit image in a real browser, then persistence across reload",
+      "steps": [
+        {
+          "action": "In the presenter editor, click the logo area at the top of the slide canvas",
+          "data": null,
+          "expected": "a menu with Change opens"
+        },
+        {
+          "action": "Click Change",
+          "data": null,
+          "expected": "a Logo library dialog opens showing the uploaded kit logo"
+        },
+        {
+          "action": "Click the kit logo card, then click Select",
+          "data": "the uploaded PNG",
+          "expected": "the crop window opens with that logo"
+        },
+        {
+          "action": "Click Save in the crop window",
+          "data": null,
+          "expected": "the canvas header shows the kit logo"
+        },
+        {
+          "action": "Reload the editor page",
+          "data": null,
+          "expected": "the canvas header still shows the kit logo"
+        }
+      ],
+      "expected": "The canvas header shows the chosen kit logo before and after reload",
+      "priority": "critical",
+      "flag": "THEM-122-brand-kit-customise",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a PNG uploaded to the Brand kit Logos list first, and the driver cannot upload files."
+  }
+}

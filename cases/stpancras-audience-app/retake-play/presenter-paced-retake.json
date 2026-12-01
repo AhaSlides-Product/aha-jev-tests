@@ -1,0 +1,83 @@
+{
+  "name": "presenter-paced-retake",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Multiple Choice slide \"2+2?\" (options 3 and 4) with audience pacing switched off, then publish and present it once so it has a Retake link. Copy the Retake link from the presentation settings Review and Retake tab. Start every presentation title you create with 'JEVT-1357-MC1'. Steps: 1. In a fresh browser window paste the Retake link containing retake=1 into the address bar. 2. Open browser devtools, Application tab, Local Storage of the audience origin. 3. Tap option 4 and click Submit (4). Then check that slide navigation buttons are shown and the storage key ends in -self-paced.",
+  "meta": {
+    "area": "retake play",
+    "short_name": "presenter paced retake",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1357,
+    "sha": "ed97e8d3ac1e0c8e7d1b74a62711ab36e579fb33",
+    "case_id": "MC-1",
+    "mark": "JEVT-1357-MC1",
+    "priority": "critical",
+    "feature": "Retake on the original presentation",
+    "title": "Opening a presenter-paced presentation through its Retake link plays it as a self-paced attempt",
+    "purpose": "Guards that opening a presenter-paced presentation through its Retake link plays it as a self-paced attempt with navigation buttons.",
+    "expected": "slide navigation buttons are shown and the storage key ends in -self-paced",
+    "history": [
+      {
+        "pr": 1357,
+        "sha": "ed97e8d3ac1e0c8e7d1b74a62711ab36e579fb33",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake on the original presentation",
+      "title": "Opening a presenter-paced presentation through its Retake link plays it as a self-paced attempt",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Multiple Choice slide \"2+2?\" (options 3 and 4) with audience pacing switched off, then publish and present it once so it has a Retake link. Copy the Retake link from the presentation settings Review and Retake tab.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: isSelfPacedAttempt is true for the Retake marker on a presentation that is not a Retake copy, whatever the pacing",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real Retake link resolved in a browser with the real storage namespace",
+      "steps": [
+        {
+          "action": "In a fresh browser window paste the Retake link containing retake=1 into the address bar",
+          "data": null,
+          "expected": "the audience page loads the slide 2+2?"
+        },
+        {
+          "action": "Open browser devtools, Application tab, Local Storage of the audience origin",
+          "data": null,
+          "expected": "a key aha-presentation-<id>-self-paced exists"
+        },
+        {
+          "action": "Tap option 4 and click Submit",
+          "data": "4",
+          "expected": "the answer is accepted and the slide shows a result"
+        }
+      ],
+      "expected": "slide navigation buttons are shown and the storage key ends in -self-paced",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the Retake link needs a finished live session and is copied from the Review and Retake settings tab, then opened by a learner in a fresh window; no fixture reaches it on staging"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "single-splash-owner-only",
+  "meta": {
+    "area": "audience entry",
+    "short_name": "single splash owner only",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1340,
+    "sha": "793a08080d744ac657e3fb0ba5f704be58e8a8b5",
+    "case_id": "MC-2",
+    "mark": "JEVT-1340-MC2",
+    "priority": "normal",
+    "feature": "Audience entry splash cover",
+    "title": "One splash and no trophy loader when only the deck owner is targeted",
+    "purpose": "Guards that when only the deck owner is targeted for the splash flag, joiners see one uninterrupted splash and no kit-loader flash.",
+    "expected": "A single uninterrupted splash, then the slide; no trophy-icon loader at any frame",
+    "history": [
+      {
+        "pr": 1340,
+        "sha": "793a08080d744ac657e3fb0ba5f704be58e8a8b5",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs an Unleash targeting change that only the flag owner can make (the flag must target the deck owner's email only), and a frame-by-frame screen recording the driver cannot judge",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Audience entry splash cover",
+      "title": "One splash and no trophy loader when only the deck owner is targeted",
+      "preconditions": "A presenter account on staging with a presentation holding one Poll slide, in presenting mode. An environment where Unleash targeting gives DESY-539-splash-loader=treatment only to the deck owner's email (presentationCreatorEmail) and off to anonymous visitors. A private browser window with empty site data.",
+      "flag": "DESY-539-splash-loader",
+      "steps": [
+        {
+          "action": "In the private window open DevTools, set Network throttling to Slow 4G and start a screen recording",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Open the sandbox audience link with the access code",
+          "data": "the presentation access code",
+          "expected": "one splash plays from the first cover until the slide shows"
+        },
+        {
+          "action": "Replay the recording frame by frame",
+          "data": null,
+          "expected": "no trophy-icon loader appears and the splash does not restart"
+        }
+      ],
+      "expected": "A single uninterrupted splash, then the slide; no trophy-icon loader at any frame",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an Unleash targeting change that only the flag owner can make"
+    }
+  }
+}

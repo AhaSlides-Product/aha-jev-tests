@@ -1,0 +1,78 @@
+{
+  "name": "ctrl-click-toggle",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with at least 5 presentations in My presentations, all owned by the account (create them from New presentation if needed), on a desktop-width browser. Open https://presenter.dev.ahaslide.com/apps/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment so the multi-select flag PLCO-59-presentation-list-multi-select is on. Start every presentation title you create with 'JEVT-7522-MC2'. Steps: 1. On the My presentations list, hold Ctrl (Windows/Linux) or Cmd (macOS) and click the name of the 3rd row (Ctrl/Cmd+click). 2. Hold Ctrl or Cmd and click the thumbnail of the 5th row (Ctrl/Cmd+click). 3. Hold Ctrl or Cmd and click the name of the 3rd row again (Ctrl/Cmd+click). 4. Press Escape with focus on the page body. Then check that after the four steps no row is selected, the bulk bar is hidden and no presentation was opened.",
+  "meta": {
+    "area": "presentation list",
+    "short_name": "ctrl click toggle",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7522,
+    "sha": "7667ddb2102fc59a90aee2c3f770f692ccb8d4a0",
+    "case_id": "MC-2",
+    "mark": "JEVT-7522-MC2",
+    "priority": "critical",
+    "feature": "Presentation list multi-select",
+    "title": "Ctrl-click or Cmd-click on a row name toggles that row's selection and does not open the presentation",
+    "purpose": "Guards that Ctrl or Cmd-clicking a row toggles its selection without opening the presentation.",
+    "expected": "After the four steps no row is selected, the bulk bar is hidden and no presentation was opened",
+    "history": [
+      {
+        "pr": 7522,
+        "sha": "7667ddb2102fc59a90aee2c3f770f692ccb8d4a0",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Presentation list multi-select",
+      "title": "Ctrl-click or Cmd-click on a row name toggles that row's selection and does not open the presentation",
+      "preconditions": "A Pro presenter account on staging with at least 5 presentations in My presentations, all owned by the account (create them from New presentation if needed), on a desktop-width browser. Open https://presenter.staging.ahaslide.com/presentations?unleashOverride=PLCO-59-presentation-list-multi-select:treatment so the multi-select flag PLCO-59-presentation-list-multi-select is on.",
+      "guards": "src/components-v2/my-presentations/main-table/MainTableWithMultiSession/PresentationListRowDesktop.vue: onRowClickCapture stops the row click when getRowModifier returns toggle",
+      "risk_kind": "main-path",
+      "flag": "PLCO-59-presentation-list-multi-select",
+      "beyond_unit": "the capture-phase click handler stopping the row's own open-presentation click in a real browser",
+      "steps": [
+        {
+          "action": "On the My presentations list, hold Ctrl (Windows/Linux) or Cmd (macOS) and click the name of the 3rd row",
+          "data": "Ctrl/Cmd+click",
+          "expected": "the 3rd row is highlighted, the bulk bar shows 1 selected and the URL is still the presentation list"
+        },
+        {
+          "action": "Hold Ctrl or Cmd and click the thumbnail of the 5th row",
+          "data": "Ctrl/Cmd+click",
+          "expected": "rows 3 and 5 are highlighted and the bulk bar shows 2 selected"
+        },
+        {
+          "action": "Hold Ctrl or Cmd and click the name of the 3rd row again",
+          "data": "Ctrl/Cmd+click",
+          "expected": "row 3 is no longer highlighted and the bulk bar shows 1 selected"
+        },
+        {
+          "action": "Press Escape with focus on the page body",
+          "data": null,
+          "expected": "no row is highlighted and the bulk bar is hidden"
+        }
+      ],
+      "expected": "After the four steps no row is selected, the bulk bar is hidden and no presentation was opened",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the driver can only click, type and press Enter; it cannot hold Ctrl or Cmd during a click, nor press Escape"
+  }
+}

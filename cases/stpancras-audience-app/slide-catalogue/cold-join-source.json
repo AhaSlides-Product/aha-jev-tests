@@ -1,0 +1,68 @@
+{
+  "name": "cold-join-source",
+  "meta": {
+    "area": "slide catalogue",
+    "short_name": "cold join source",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1356,
+    "sha": "21bf198ab96553cff6e30e9c4e3ffa0b53f34484",
+    "case_id": "MC-2",
+    "mark": "JEVT-1356-MC2",
+    "priority": "critical",
+    "feature": "Slide catalogue source",
+    "title": "A cold anonymous join on a staff-owned presentation loads the catalogue only from general-api and renders the marketplace slide",
+    "purpose": "Guards that a cold anonymous audience reads the slide catalogue only from general-api once the presentation owner's flags have loaded, with no portal request.",
+    "expected": "The True or False slide renders, with one general-api catalogue request and no portal catalogue request",
+    "history": [
+      {
+        "pr": 1356,
+        "sha": "21bf198ab96553cff6e30e9c4e3ffa0b53f34484",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a presentation owned by an AhaSlides staff account (the flag is targeted by owner email, and a URL override would hide the cold first-flag race), and a Network request list the driver cannot read",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide catalogue source",
+      "title": "A cold anonymous join on a staff-owned presentation loads the catalogue only from general-api and renders the marketplace slide",
+      "preconditions": "A presenter account on staging with an AhaSlides staff email, so the Unleash targeting used applies: slide-catalogue-general-api is on in development for the AhaSliders email segment, matched on the presentation owner. In the editor create a presentation with one True or False slide (statement 'The sun is a star', correct answer True) and start presenting it. The audience uses the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1356/ opened for that access code, in a fresh private window.",
+      "guards": "src/store/modules/embed-app/embed-app.module.js: source chosen from slide-catalogue-general-api only after the presentation feature context has loaded",
+      "risk_kind": "main-path",
+      "flag": "slide-catalogue-general-api",
+      "beyond_unit": "the real order of Unleash ready, presentation load and context update in a browser",
+      "steps": [
+        {
+          "action": "In a fresh private window, open browser devtools Network, then open the sandbox audience URL for the access code",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Enter the name and join",
+          "data": "Alice",
+          "expected": "the True and False answer cards are visible to Alice"
+        },
+        {
+          "action": "In Network, filter by catalogue",
+          "data": "catalogue",
+          "expected": "exactly one request to /api/slide/catalogue/audience, answered 200"
+        },
+        {
+          "action": "In Network, filter by slide-types-audience",
+          "data": "slide-types-audience",
+          "expected": "no request to staging-slides-marketplace.ahaslides.io/api/slide-types-audience"
+        }
+      ],
+      "expected": "The True or False slide renders, with one general-api catalogue request and no portal catalogue request",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a presentation owned by an AhaSlides staff account; the checked QA presenter account is not targeted by the flag"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
