@@ -1,0 +1,78 @@
+{
+  "name": "party-pack-auto-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on staging that signed up more than 14 days ago and has never paid. Sign in on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/ and open Home with ?homeLayoutUrl=https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/home-promo-preview/christmas-party-pack-layout.json&promoClock=2026-12-01&homeSegment=individual.active&promoLastPaidDays=never (the preview layout carries the festive_spotlight_v1 booking with festiveOffer party-pack; promoClock puts today inside the Christmas offer window). If no Christmas banner shows, the account fell in the 20% Christmas holdout: sign in with another Free account. Use a fresh browser profile (no earlier Christmas show-days stored in this browser) and sign in, so Home is the first page of the log-in. Start every presentation title you create with 'JEVT-7558-MC2'. Steps: 1. In a fresh browser profile, sign in on the PR sandbox and open Home with the preview query from the precondition. 2. Read the opened pop-up. 3. Read the second plan card. 4. Click Close in the pop-up. Then check that the auto pop-up on Home is the Christmas Party Pack pop-up (6 slide tiles, \"One-time Pro\" card with the pack included), never the Christmas Pro pop-up.",
+  "meta": {
+    "area": "home super",
+    "short_name": "party pack auto popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7558,
+    "sha": "dc91f97c518548996891235978bd870d4a07f62d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7558-MC2",
+    "priority": "critical",
+    "feature": "Auto pop-up on Home (Christmas Party Pack)",
+    "title": "The pop-up that opens by itself on Home is the Party Pack pop-up for a Party Pack booking",
+    "purpose": "Guards that the pop-up opening by itself on Home for a Party Pack booking is the Party Pack pop-up, not the Christmas Pro one.",
+    "expected": "The auto pop-up on Home is the Christmas Party Pack pop-up (6 slide tiles, \"One-time Pro\" card with the pack included), never the Christmas Pro pop-up",
+    "history": [
+      {
+        "pr": 7558,
+        "sha": "dc91f97c518548996891235978bd870d4a07f62d",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Auto pop-up on Home (Christmas Party Pack)",
+      "title": "The pop-up that opens by itself on Home is the Party Pack pop-up for a Party Pack booking",
+      "preconditions": "A Free presenter account on staging that signed up more than 14 days ago and has never paid. Sign in on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/ and open Home with ?homeLayoutUrl=https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/home-promo-preview/christmas-party-pack-layout.json&promoClock=2026-12-01&homeSegment=individual.active&promoLastPaidDays=never (the preview layout carries the festive_spotlight_v1 booking with festiveOffer party-pack; promoClock puts today inside the Christmas offer window). If no Christmas banner shows, the account fell in the 20% Christmas holdout: sign in with another Free account. Use a fresh browser profile (no earlier Christmas show-days stored in this browser) and sign in, so Home is the first page of the log-in.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/SuperPromoAutoShow.vue: christmasModal = isPartyPackBooking(shown.card) ? 'ChristmasPartyPackModal' : 'ChristmasProModal'",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "SuperPromoAutoShow has no changed unit spec; the auto-show schedule (first Home page of the log-in, show-day cap) only runs in a real session.",
+      "steps": [
+        {
+          "action": "In a fresh browser profile, sign in on the PR sandbox and open Home with the preview query from the precondition",
+          "data": null,
+          "expected": "Within a few seconds a pop-up opens by itself without any click"
+        },
+        {
+          "action": "Read the opened pop-up",
+          "data": null,
+          "expected": "Its gallery heading is \"Christmas Party Pack: only with these 2 plans\" with the 6-tile slide gallery (data-testid party-pack-slide x6); the hero keeps the campaign copy \"Merry Christmas and Happy New Year\""
+        },
+        {
+          "action": "Read the second plan card",
+          "data": null,
+          "expected": "It is named \"One-time Pro\" (the plan name is unchanged) and lists \"6 Christmas slide types.\""
+        },
+        {
+          "action": "Click Close in the pop-up",
+          "data": null,
+          "expected": "The pop-up closes and Home shows the Christmas banner"
+        }
+      ],
+      "expected": "The auto pop-up on Home is the Christmas Party Pack pop-up (6 slide tiles, \"One-time Pro\" card with the pack included), never the Christmas Pro pop-up",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "auto-show depends on account-wide show-day state on the shared QA account and on the first Home visit of a login, which a repeat run cannot reset"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "next-key-reveals-pending",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "next key reveals pending",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7583,
+    "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+    "case_id": "MC-3",
+    "mark": "JEVT-7583-MC3",
+    "priority": "normal",
+    "feature": "PowerPoint add-in manual reveal",
+    "title": "Next key reveals pending answers before moving the deck",
+    "purpose": "Guards that the Next key in the PowerPoint add-in reveals pending answers before moving the deck on.",
+    "expected": "The first next key shows the answers and the deck stays; the second ArrowRight moves the deck to the next slide.",
+    "history": [
+      {
+        "pr": 7583,
+        "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver.",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "PowerPoint add-in manual reveal",
+      "title": "Next key reveals pending answers before moving the deck",
+      "preconditions": "Add `?unleashOverride=AHA-50204-ppt-reveal-before-relay:treatment` to the add-in page URL (flag AHA-50204-ppt-reveal-before-relay on); quiz with Reveal answers manually on; single-slide binding in the add-in",
+      "guards": "src/business-logic/ppt-keyboard-handover.js: a next key is held back when a manual reveal is pending",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-reveal-before-relay",
+      "beyond_unit": "Needs the real PowerPoint add-in frame and host deck, which jest cannot drive.",
+      "steps": [
+        {
+          "action": "Click Start quiz on the quiz slide, then wait for the timer to end",
+          "data": null,
+          "expected": "Answers are hidden"
+        },
+        {
+          "action": "Press ArrowRight",
+          "data": null,
+          "expected": "Answers are revealed and the PowerPoint deck stays on this slide"
+        },
+        {
+          "action": "Press ArrowRight again",
+          "data": null,
+          "expected": "Deck moves to the next slide"
+        },
+        {
+          "action": "Click Start quiz again on a fresh result screen, then press Space",
+          "data": null,
+          "expected": "Answers revealed once and the deck stays on this slide"
+        }
+      ],
+      "expected": "The first next key shows the answers and the deck stays; the second ArrowRight moves the deck to the next slide.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

@@ -1,0 +1,74 @@
+{
+  "name": "opening-home-as-an",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging on the Pro Monthly plan (Stripe test mode) that has hosted at least one live session. Open Home at presenter.staging.ahaslide.com with ?unleashOverride=AHA-40735-abtest-discount-coupon:discount-20pct appended. Browser devtools open on the Network tab, filtered by mixpanel. Start every presentation title you create with 'JEVT-7578-MC1'. Steps: 1. Open Home at presenter.staging.ahaslide.com with the override URL (?unleashOverride=AHA-40735-abtest-discount-coupon:discount-20pct). 2. In devtools Network, find the Mixpanel track request for event monthly_to_yearly_banner_eligible. 3. Look at the top of the Home page for the Monthly-to-Yearly banner with the Claim it now button. Then check that one monthly_to_yearly_banner_eligible event with a shared_promo_holdout value; the Claim it now banner is visible if and only if that value is exposed.",
+  "meta": {
+    "area": "monthly to",
+    "short_name": "opening home as an",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7578,
+    "sha": "d0b69b9e2cf396754ea7e3eb651783cbee1b3eeb",
+    "case_id": "MC-1",
+    "mark": "JEVT-7578-MC1",
+    "priority": "critical",
+    "feature": "Monthly-to-Yearly upgrade banner",
+    "title": "Opening Home as an eligible Monthly user logs the eligible event with a cohort, and the banner shows only when the cohort is exposed",
+    "purpose": "Guards the Monthly-to-Yearly Home promo reaching Pro Monthly presenters.",
+    "expected": "One monthly_to_yearly_banner_eligible event with a shared_promo_holdout value; the Claim it now banner is visible if and only if that value is exposed",
+    "history": [
+      {
+        "pr": 7578,
+        "sha": "d0b69b9e2cf396754ea7e3eb651783cbee1b3eeb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Monthly-to-Yearly upgrade banner",
+      "title": "Opening Home as an eligible Monthly user logs the eligible event with a cohort, and the banner shows only when the cohort is exposed",
+      "preconditions": "A presenter account on staging on the Pro Monthly plan (Stripe test mode) that has hosted at least one live session. Open Home at presenter.staging.ahaslide.com with ?unleashOverride=AHA-40735-abtest-discount-coupon:discount-20pct appended. Browser devtools open on the Network tab, filtered by mixpanel.",
+      "guards": "src/components-v2/common/global-notification/MonthlyToYearlyPromoContainer.vue: the isHomeHoldout early return in shouldShowBanner and the isEligibleBeforeHoldout watcher that logs monthly_to_yearly_banner_eligible",
+      "risk_kind": "logic",
+      "flag": "AHA-40735-abtest-discount-coupon",
+      "beyond_unit": "the real per-user holdout hash and the real Mixpanel call in a live session; the unit test mocks isHomeHoldout and mixpanelTracking",
+      "steps": [
+        {
+          "action": "Open Home at presenter.staging.ahaslide.com with the override URL",
+          "data": "?unleashOverride=AHA-40735-abtest-discount-coupon:discount-20pct",
+          "expected": "the Home page loads"
+        },
+        {
+          "action": "In devtools Network, find the Mixpanel track request for event monthly_to_yearly_banner_eligible",
+          "data": null,
+          "expected": "exactly one such request; its shared_promo_holdout property is exposed, holdout or holdout_added"
+        },
+        {
+          "action": "Look at the top of the Home page for the Monthly-to-Yearly banner with the Claim it now button",
+          "data": null,
+          "expected": "if shared_promo_holdout is exposed the banner with Claim it now is visible and a Banner Visible event is sent; if it is holdout or holdout_added there is no such banner and no Banner Visible event"
+        }
+      ],
+      "expected": "One monthly_to_yearly_banner_eligible event with a shared_promo_holdout value; the Claim it now banner is visible if and only if that value is exposed",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro Monthly account (the QA manual account is Pro yearly) and the cohort is only visible in a Mixpanel request"
+  }
+}

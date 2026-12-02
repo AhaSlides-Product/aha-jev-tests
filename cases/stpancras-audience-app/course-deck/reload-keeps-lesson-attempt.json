@@ -1,0 +1,88 @@
+{
+  "name": "reload-keeps-lesson-attempt",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Unleash targeting on staging: AHA-50116-self-paced-report=on (on for everyone) and AHA-49277-live-participant-token=on (AhaSliders segment, so the course and deck owner must be an AhaSlides staff account). As that owner, create a presentation in the staging presenter app with audience pacing off (presenter-paced) and two Poll slides in this order: \"Favourite colour\" (options Red, Blue) and \"Favourite animal\" (options Cat, Dog). Do not present it live. In AhaSlides courses on staging, as the same owner, create a course, add a lesson with Add presentation, pick that presentation, publish the course and enrol a second account as the learner. The learner has not opened the lesson before. Start every presentation title you create with 'JEVT-1354-MC2'. Steps: 1. Sign in to AhaSlides courses on staging as the learner, open the course and open the presentation lesson, with browser devtools Network open and filtered on self-paced-attempts. 2. In the deck inside the lesson, choose Red on Favourite colour and submit (Red). 3. Clear the Network log, then reload the lesson page in the browser. 4. If the deck is not on Favourite colour, use the deck's back button to return to it. Then check that after the reload no second POST to .../self-paced-attempts is sent and Favourite colour is still shown as voted Red.",
+  "meta": {
+    "area": "course deck",
+    "short_name": "reload keeps lesson attempt",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1354,
+    "sha": "bf34baadfe3a3cec7c7be8d3fd5fbab593c718dc",
+    "case_id": "MC-2",
+    "mark": "JEVT-1354-MC2",
+    "priority": "critical",
+    "feature": "Course deck play",
+    "title": "Reloading a course lesson mid-deck keeps the same self-paced attempt and the voted slide stays voted",
+    "purpose": "Guards that reloading a course lesson restores the same self-paced attempt with its votes intact.",
+    "expected": "after the reload no second POST to .../self-paced-attempts is sent and Favourite colour is still shown as voted Red",
+    "history": [
+      {
+        "pr": 1354,
+        "sha": "bf34baadfe3a3cec7c7be8d3fd5fbab593c718dc",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Course deck play",
+      "title": "Reloading a course lesson mid-deck keeps the same self-paced attempt and the voted slide stays voted",
+      "preconditions": "Unleash targeting on staging: AHA-50116-self-paced-report=on (on for everyone) and AHA-49277-live-participant-token=on (AhaSliders segment, so the course and deck owner must be an AhaSlides staff account). As that owner, create a presentation in the staging presenter app with audience pacing off (presenter-paced) and two Poll slides in this order: \"Favourite colour\" (options Red, Blue) and \"Favourite animal\" (options Cat, Dog). Do not present it live. In AhaSlides courses on staging, as the same owner, create a course, add a lesson with Add presentation, pick that presentation, publish the course and enrol a second account as the learner. The learner has not opened the lesson before.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: decideCourseDeckAttempt runs again on reload so restoreOrStartAttemptAction restores the stored attempt",
+      "risk_kind": "state",
+      "flag": "AHA-50116-self-paced-report",
+      "beyond_unit": "a real reload of the framed deck with browser storage and the stored participant token",
+      "steps": [
+        {
+          "action": "Sign in to AhaSlides courses on staging as the learner, open the course and open the presentation lesson, with browser devtools Network open and filtered on self-paced-attempts",
+          "data": null,
+          "expected": "one POST to .../self-paced-attempts succeeds and Favourite colour is shown"
+        },
+        {
+          "action": "In the deck inside the lesson, choose Red on Favourite colour and submit",
+          "data": "Red",
+          "expected": "the slide shows the vote as submitted"
+        },
+        {
+          "action": "Clear the Network log, then reload the lesson page in the browser",
+          "data": null,
+          "expected": "the deck loads again inside the lesson and no new POST to .../self-paced-attempts appears"
+        },
+        {
+          "action": "If the deck is not on Favourite colour, use the deck's back button to return to it",
+          "data": null,
+          "expected": "Favourite colour still shows the learner's Red vote as submitted and offers no second vote"
+        }
+      ],
+      "expected": "after the reload no second POST to .../self-paced-attempts is sent and Favourite colour is still shown as voted Red",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a published course with an enrolled second learner account and a read of the Self-paced deck report"
+  }
+}

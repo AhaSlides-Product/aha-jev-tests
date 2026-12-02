@@ -1,0 +1,68 @@
+{
+  "name": "with-pop-ups-blocked",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com), signed in, in desktop Chrome. Create a presentation named \"Backstage check\" with two Heading slides titled \"First\" and \"Second\" and note its id from the editor URL. In Chrome Settings > Privacy and security > Site settings > Pop-ups and redirects, make sure https://presenter.staging.ahaslide.com is not on the allowed list (default: blocked). Turn the flag on by adding &unleashOverride=AHA-50193-sheet-backstage:on to the URL in step 1 (full page load). Start every presentation title you create with 'JEVT-7569-MC2'. Steps: 1. In a new Chrome tab, open the editor URL (https://presenter.staging.ahaslide.com/presentation/<id>?presenting=true&backstage=true&unleashOverride=AHA-50193-sheet-backstage:on). 2. Click Open Backstage on the notification. Then check that the warning appears when the window is blocked, and clicking Open Backstage opens the Backstage window.",
+  "meta": {
+    "area": "open backstage",
+    "short_name": "with pop ups blocked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7569,
+    "sha": "468c0b98778d5ed7ff460a7013c49e7caeb0895a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7569-MC2",
+    "priority": "critical",
+    "feature": "Open Backstage from the presentation sheet link",
+    "title": "With pop-ups blocked, the editor shows the Backstage didn't open warning and its Open Backstage action opens the window",
+    "purpose": "Guards the Backstage fallback when the browser blocks pop-ups.",
+    "expected": "The warning appears when the window is blocked, and clicking Open Backstage opens the Backstage window",
+    "history": [
+      {
+        "pr": 7569,
+        "sha": "468c0b98778d5ed7ff460a7013c49e7caeb0895a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Open Backstage from the presentation sheet link",
+      "title": "With pop-ups blocked, the editor shows the Backstage didn't open warning and its Open Backstage action opens the window",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com), signed in, in desktop Chrome. Create a presentation named \"Backstage check\" with two Heading slides titled \"First\" and \"Second\" and note its id from the editor URL. In Chrome Settings > Privacy and security > Site settings > Pop-ups and redirects, make sure https://presenter.staging.ahaslide.com is not on the allowed list (default: blocked). Turn the flag on by adding &unleashOverride=AHA-50193-sheet-backstage:on to the URL in step 1 (full page load).",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: the wasPopupBlocked(...) branch that calls promptToOpenBackstage",
+      "risk_kind": "logic",
+      "flag": "AHA-50193-sheet-backstage",
+      "beyond_unit": "Chrome's real pop-up blocker, the rendered design-system notification, and the click counting as a user gesture",
+      "steps": [
+        {
+          "action": "In a new Chrome tab, open the editor URL",
+          "data": "https://presenter.staging.ahaslide.com/presentation/<id>?presenting=true&backstage=true&unleashOverride=AHA-50193-sheet-backstage:on",
+          "expected": "no second window opens; a warning notification reads Backstage didn’t open / Your browser blocked the Backstage window. with an Open Backstage action"
+        },
+        {
+          "action": "Click Open Backstage on the notification",
+          "data": null,
+          "expected": "a second window opens with the Backstage view of Backstage check"
+        }
+      ],
+      "expected": "The warning appears when the window is blocked, and clicking Open Backstage opens the Backstage window",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the browser pop-up blocking setting, which the driver cannot change"
+  }
+}

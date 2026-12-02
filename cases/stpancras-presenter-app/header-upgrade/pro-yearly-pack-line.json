@@ -1,0 +1,75 @@
+{
+    "name": "pro-yearly-pack-line",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: A Free presenter account on the PR sandbox or staging, before 25 Dec 2026 00:00 UTC. Open the app with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-party-pack and reload so the override is read. Start every presentation title you create with 'JEVT-7617-MC1'. Steps: 1. Header: click the Upgrade button. 2. Read the Pro Yearly card under the billed-yearly line. 3. Read the Party Pack pass card. 4. Switch the presenter language to Vietnamese and reopen the popover (Vietnamese). Then check that the Pro Yearly card shows the gift-icon line 'Christmas Party Pack slides included' between the billed-yearly terms and the Get Pro Yearly button, the pass card does not, and the Vietnamese bundle shows the translated line.",
+    "meta": {
+        "area": "header upgrade",
+        "short_name": "pro yearly pack line",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7617,
+        "sha": "dd33a3d472e60704812ca25e4bd64bc4525a96e6",
+        "case_id": "MC-1",
+        "mark": "JEVT-7617-MC1",
+        "priority": "normal",
+        "feature": "Christmas header upgrade popover - Party Pack variant",
+        "title": "Party Pack popover shows the restored line on the Pro Yearly card",
+        "purpose": "Guards that the Pro Yearly card of the Party Pack popover names the Christmas Party Pack slides it includes.",
+        "expected": "The Pro Yearly card shows the gift-icon line 'Christmas Party Pack slides included' between the billed-yearly terms and the Get Pro Yearly button, the pass card does not, and the Vietnamese bundle shows the translated line",
+        "history": [
+            {
+                "pr": 7617,
+                "sha": "dd33a3d472e60704812ca25e4bd64bc4525a96e6",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "normal",
+            "feature": "Christmas header upgrade popover - Party Pack variant",
+            "title": "Party Pack popover shows the restored line on the Pro Yearly card",
+            "preconditions": "A Free presenter account on the PR sandbox or staging, before 25 Dec 2026 00:00 UTC. Open the app with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-party-pack and reload so the override is read.",
+            "flag": "experiment-BOO-1548-header-christmas-package",
+            "steps": [
+                {
+                    "action": "Header: click the Upgrade button",
+                    "data": null,
+                    "expected": "The Christmas Party Pack popover opens with a Pro Yearly card and a Party Pack pass card"
+                },
+                {
+                    "action": "Read the Pro Yearly card under the billed-yearly line",
+                    "data": null,
+                    "expected": "A line with a gift icon reads 'Christmas Party Pack slides included'"
+                },
+                {
+                    "action": "Read the Party Pack pass card",
+                    "data": null,
+                    "expected": "It does not contain 'slides included'"
+                },
+                {
+                    "action": "Switch the presenter language to Vietnamese and reopen the popover",
+                    "data": "Vietnamese",
+                    "expected": "The line reads 'Đã bao gồm slide của Gói tiệc Giáng sinh'"
+                }
+            ],
+            "expected": "The Pro Yearly card shows the gift-icon line 'Christmas Party Pack slides included' between the billed-yearly terms and the Get Pro Yearly button, the pass card does not, and the Vietnamese bundle shows the translated line",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs a Free-plan account (the QA manual login is Pro yearly and has no header Upgrade button)."
+    }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "control-arm-free-user",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: PR sandbox or staging after merge. A Free account that is not in the 20% holdout (any Free account where the Christmas banner shows with treatment). Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control&homeLayoutUrl=<build origin>/home-promo-preview/christmas-pro-layout.json&promoClock=2026-12-10, in a fresh browser profile (no show-days spent). Start every presentation title you create with 'JEVT-7608-MC1'. Steps: 1. Log in and open Home with the override and preview URL from the preconditions (hard reload) (unleashOverride=DABM-117-new-home-and-screening:control, promoClock=2026-12-10). 2. Wait up to 10 s on Home without clicking. 3. Read the plans listed in the pop-up. Then check that on the control arm, the Christmas Pro pop-up (christmas-pro-modal-super_promo_auto) opens by itself on Home without any click, and the old Home shows no super promo banner.",
+  "meta": {
+    "area": "home super",
+    "short_name": "control arm free user",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7608,
+    "sha": "fd8026e38e49da44bfb06ae0e1fd20028d2572da",
+    "case_id": "MC-1",
+    "mark": "JEVT-7608-MC1",
+    "priority": "critical",
+    "feature": "Home super promo, control arm",
+    "title": "Control-arm Free user gets the Christmas Pro pop-up by itself on Home",
+    "purpose": "Guards the Home super promo control arm for Free presenters outside the holdout.",
+    "expected": "On the control arm, the Christmas Pro pop-up (christmas-pro-modal-super_promo_auto) opens by itself on Home without any click, and the old Home shows no super promo banner",
+    "history": [
+      {
+        "pr": 7608,
+        "sha": "fd8026e38e49da44bfb06ae0e1fd20028d2572da",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home super promo, control arm",
+      "title": "Control-arm Free user gets the Christmas Pro pop-up by itself on Home",
+      "preconditions": "PR sandbox or staging after merge. A Free account that is not in the 20% holdout (any Free account where the Christmas banner shows with treatment). Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control&homeLayoutUrl=<build origin>/home-promo-preview/christmas-pro-layout.json&promoClock=2026-12-10, in a fresh browser profile (no show-days spent).",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: isOutsideControlArm lets a CHRISTMAS_FEATURE booking through when isControlArm",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the control arm resolved in a real session and the App.vue SuperPromoAutoShow mount opening the real pop-up on the old Home",
+      "steps": [
+        {
+          "action": "Log in and open Home with the override and preview URL from the preconditions (hard reload)",
+          "data": "unleashOverride=DABM-117-new-home-and-screening:control, promoClock=2026-12-10",
+          "expected": "The old Home shows: no launchpad shelves, no super promo banner"
+        },
+        {
+          "action": "Wait up to 10 s on Home without clicking",
+          "data": null,
+          "expected": "The Christmas Pro pop-up opens by itself"
+        },
+        {
+          "action": "Read the plans listed in the pop-up",
+          "data": null,
+          "expected": "Yearly Pro first with 20% off its first year, One-time Pro second at full price"
+        }
+      ],
+      "expected": "On the control arm, the Christmas Pro pop-up (christmas-pro-modal-super_promo_auto) opens by itself on Home without any click, and the old Home shows no super promo banner",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account outside the holdout; the QA manual account is Pro yearly"
+  }
+}

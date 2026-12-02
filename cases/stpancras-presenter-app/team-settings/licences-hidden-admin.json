@@ -1,0 +1,74 @@
+{
+    "name": "licences-hidden-admin",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Staging presenter, an admin (not owner) account of a team with SAML SSO configured. Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on. Start every presentation title you create with 'JEVT-7624-MC2'. Steps: 1. On Team settings, look at the page contents menu. 2. Scroll the Team settings page to the bottom. 3. Open devtools Network, filter sso-config, then reload the page (sso-config). Then check that no Licences card, no menu entry and zero sso-config requests.",
+    "meta": {
+        "area": "team settings",
+        "short_name": "licences hidden admin",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7624,
+        "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+        "case_id": "MC-2",
+        "mark": "JEVT-7624-MC2",
+        "priority": "critical",
+        "feature": "Team settings - Licences card",
+        "title": "Licences card is hidden for an admin of an SSO team and no SSO read is made",
+        "purpose": "Guards that a team admin who is not the owner never sees the Licences card or triggers the owner-only SSO read.",
+        "expected": "no Licences card, no menu entry and zero sso-config requests",
+        "history": [
+            {
+                "pr": 7624,
+                "sha": "6eeec25ab8664e4c4dbf8248380f01e2c874e28e",
+                "case_id": "MC-2"
+            }
+        ],
+        "source_case": {
+            "id": "MC-2",
+            "priority": "critical",
+            "feature": "Team settings - Licences card",
+            "title": "Licences card is hidden for an admin of an SSO team and no SSO read is made",
+            "preconditions": "Staging presenter, an admin (not owner) account of a team with SAML SSO configured. Open https://presenter.staging.ahaslide.com/team/settings?unleashOverride=RPRT-732-sso-no-auto-licence:on",
+            "guards": "src/components-v2/my-team/TeamSettings.vue: loadTeamHasSso returns early when the user is not the owner",
+            "risk_kind": "permission",
+            "flag": "RPRT-732-sso-no-auto-licence",
+            "beyond_unit": "the real session role of an admin and the absence of the network call in a browser",
+            "steps": [
+                {
+                    "action": "On Team settings, look at the page contents menu",
+                    "data": null,
+                    "expected": "no Licences entry is listed"
+                },
+                {
+                    "action": "Scroll the Team settings page to the bottom",
+                    "data": null,
+                    "expected": "no Licences card is shown"
+                },
+                {
+                    "action": "Open devtools Network, filter sso-config, then reload the page",
+                    "data": "sso-config",
+                    "expected": "no request to /api/accounts/sso-config is listed"
+                }
+            ],
+            "expected": "no Licences card, no menu entry and zero sso-config requests",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs an admin (not owner) account of a team with SSO and a network read; the QA manual account belongs to no team."
+    }
+}

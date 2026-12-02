@@ -1,0 +1,88 @@
+{
+  "name": "content-text-brand-font",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A staging presenter account whose team has a Brand kit with at least one uploaded font (Brand kit > Fonts > upload a .ttf or .woff2 file). In Unleash, THEM-122-brand-kit-customise is enabled for that team on staging (enable it for the team if not). One presentation with a Content slide holding a text block \"Body text check\". Start every presentation title you create with 'JEVT-1369-MC2'. Steps: 1. In the presenter editor, click into the Content slide's text block and select all of its text (Body text check). 2. In the text toolbar, open Fonts and choose the uploaded font under Brand kit. 3. Click Present. 4. In a separate browser, open audience.staging.ahaslide.com, enter the access code and join (Name: Tester). 5. In the audience browser devtools Elements tab, inspect the text. Then check that the audience text \"Body text check\" renders in the Brand kit font: a style[data-aha-custom-font=\"ahacf-...\"] element is in the audience page <head> and the span's font-family starts with ahacf-.",
+  "meta": {
+    "area": "brand font",
+    "short_name": "content text brand font",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1369,
+    "sha": "b2f8790cad58f8097fecfaa5ef681aa737097eed",
+    "case_id": "MC-2",
+    "mark": "JEVT-1369-MC2",
+    "priority": "normal",
+    "feature": "Content (freestyle) rich-text blocks on audience",
+    "title": "A Content slide text block styled with a Brand kit font from the toolbar shows in that font on the audience screen",
+    "purpose": "Guards that Content slide text styled with a Brand kit font renders in that font on the audience screen.",
+    "expected": "The audience text \"Body text check\" renders in the Brand kit font: a style[data-aha-custom-font=\"ahacf-...\"] element is in the audience page <head> and the span's font-family starts with ahacf-.",
+    "history": [
+      {
+        "pr": 1369,
+        "sha": "b2f8790cad58f8097fecfaa5ef681aa737097eed",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Content (freestyle) rich-text blocks on audience",
+      "title": "A Content slide text block styled with a Brand kit font from the toolbar shows in that font on the audience screen",
+      "preconditions": "A staging presenter account whose team has a Brand kit with at least one uploaded font (Brand kit > Fonts > upload a .ttf or .woff2 file). In Unleash, THEM-122-brand-kit-customise is enabled for that team on staging (enable it for the team if not). One presentation with a Content slide holding a text block \"Body text check\".",
+      "steps": [
+        {
+          "action": "In the presenter editor, click into the Content slide's text block and select all of its text",
+          "data": "Body text check",
+          "expected": null
+        },
+        {
+          "action": "In the text toolbar, open Fonts and choose the uploaded font under Brand kit",
+          "data": null,
+          "expected": "The text on the canvas switches to the Brand kit font"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In a separate browser, open audience.staging.ahaslide.com, enter the access code and join",
+          "data": "Name: Tester",
+          "expected": "The Content slide shows \"Body text check\""
+        },
+        {
+          "action": "In the audience browser devtools Elements tab, inspect the text",
+          "data": null,
+          "expected": "The inline span's computed font-family starts with ahacf- and <head> holds a style[data-aha-custom-font=\"ahacf-...\"] element"
+        }
+      ],
+      "expected": "The audience text \"Body text check\" renders in the Brand kit font: a style[data-aha-custom-font=\"ahacf-...\"] element is in the audience page <head> and the span's font-family starts with ahacf-.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the QA account has no uploaded Brand kit font (GET /api/custom-fonts returns none) and the driver cannot upload a font file"
+  }
+}

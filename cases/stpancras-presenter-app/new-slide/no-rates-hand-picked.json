@@ -1,0 +1,84 @@
+{
+    "name": "no-rates-hand-picked",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: A presenter account logged in on staging (https://presenter.dev.ahaslide.com) with a new blank presentation open in the editor, using Chrome, and the New slide sort menu left on Recommended (the default). Append ?unleashOverride=scalable-slide-type-picker:on,SLPL-1078-slide-type-picker-sort:on,CORE-75-fair-picker-short-list:on,AHA-49482-rollback-no-rates-fallback:off to the editor URL and load it. Start every presentation title you create with 'JEVT-7642-MC1'. Steps: 1. In Chrome DevTools on the editor tab, open the Network request blocking panel, add the pattern and enable blocking (*slide-types-hosting-rate*). 2. Reload the editor tab with DevTools still open. 3. In the editor, click New slide. 4. In the picker, read the For you section headings and the first cards of each section. 5. In the Quiz section, click the Pick Answer card (Pick Answer). Then check that for you shows the headings Quiz, Game, Poll and Content: Quiz starts with Pick Answer then Short Answer, Game lists Duck Race and Spinner Wheel, Poll starts with Poll, Open Ended, Word Cloud, and Content lists Content, Interactive Image, YouTube, List; clicking Pick Answer adds that slide.",
+    "meta": {
+        "area": "new slide",
+        "short_name": "no rates hand picked",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7642,
+        "sha": "6e062f3fd42229d4bb25d588af54cc83c17b9d31",
+        "case_id": "MC-1",
+        "mark": "JEVT-7642-MC1",
+        "priority": "critical",
+        "feature": "New slide picker For you view",
+        "title": "With hosting rates failing, New slide For you shows the hand-picked list and Pick Answer can be added",
+        "purpose": "Guards that the For you picker falls back to the hand-picked sections when the hosting-rate data cannot load.",
+        "expected": "For you shows the headings Quiz, Game, Poll and Content: Quiz starts with Pick Answer then Short Answer, Game lists Duck Race and Spinner Wheel, Poll starts with Poll, Open Ended, Word Cloud, and Content lists Content, Interactive Image, YouTube, List; clicking Pick Answer adds that slide",
+        "history": [
+            {
+                "pr": 7642,
+                "sha": "6e062f3fd42229d4bb25d588af54cc83c17b9d31",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "New slide picker For you view",
+            "title": "With hosting rates failing, New slide For you shows the hand-picked list and Pick Answer can be added",
+            "preconditions": "A presenter account logged in on staging (https://presenter.dev.ahaslide.com) with a new blank presentation open in the editor, using Chrome, and the New slide sort menu left on Recommended (the default). Append ?unleashOverride=scalable-slide-type-picker:on,SLPL-1078-slide-type-picker-sort:on,CORE-75-fair-picker-short-list:on,AHA-49482-rollback-no-rates-fallback:off to the editor URL and load it.",
+            "guards": "src/pages/presentation-editor/ui/new-slide/SlideTypePickerV2.vue: forYouSections canRankForYou gate when hostingRatesSettledEmpty is true",
+            "risk_kind": "main-path",
+            "flag": "SLPL-1078-slide-type-picker-sort",
+            "beyond_unit": "the real editor picker built from the live slide catalogue after a really failed request, then adding the slide",
+            "steps": [
+                {
+                    "action": "In Chrome DevTools on the editor tab, open the Network request blocking panel, add the pattern and enable blocking",
+                    "data": "*slide-types-hosting-rate*",
+                    "expected": null
+                },
+                {
+                    "action": "Reload the editor tab with DevTools still open",
+                    "data": null,
+                    "expected": "the editor loads the presentation"
+                },
+                {
+                    "action": "In the editor, click New slide",
+                    "data": null,
+                    "expected": "the picker opens on For you and DevTools Network shows the slide-types-hosting-rate request as blocked"
+                },
+                {
+                    "action": "In the picker, read the For you section headings and the first cards of each section",
+                    "data": null,
+                    "expected": "For you shows the headings Quiz, Game, Poll and Content: Quiz starts with Pick Answer then Short Answer, Game lists Duck Race and Spinner Wheel, Poll starts with Poll, Open Ended, Word Cloud, and Content lists Content, Interactive Image, YouTube, List"
+                },
+                {
+                    "action": "In the Quiz section, click the Pick Answer card",
+                    "data": "Pick Answer",
+                    "expected": "a new Pick Answer slide is added to the presentation and selected"
+                }
+            ],
+            "expected": "For you shows the headings Quiz, Game, Poll and Content: Quiz starts with Pick Answer then Short Answer, Game lists Duck Race and Spinner Wheel, Poll starts with Poll, Open Ended, Word Cloud, and Content lists Content, Interactive Image, YouTube, List; clicking Pick Answer adds that slide",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs the slide-types-hosting-rate request blocked; staging answered it with data on 1 Dec 2026 and the driver cannot block a request."
+    }
+}

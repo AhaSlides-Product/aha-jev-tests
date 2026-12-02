@@ -1,0 +1,69 @@
+{
+  "name": "lock-booking-opens-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free (effective plan) account with a personal email, signed up more than 14 days ago, on the PR sandbox. Open /apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&promoClock=2026-12-10&promoPassEnded=25:essential:3 with the homeLayoutUrl param set to the published layout holding the six pass-to-Yearly bookings. Use a user whose auto-open count is 0. Start every presentation title you create with 'JEVT-7592-MC2'. Steps: 1. Load the Home URL from the precondition. 2. Close the pop-up with its close button and reload the page. 3. Close the pop-up again and reload the page a third time. Then check that the pop-up auto-opens on at most 2 days in total per user.",
+  "meta": {
+    "area": "pass to",
+    "short_name": "lock booking opens the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7592,
+    "sha": "4c06eca5660d5befbcdf88a595f6efc7aad58210",
+    "case_id": "MC-2",
+    "mark": "JEVT-7592-MC2",
+    "priority": "normal",
+    "feature": "Pass-to-Yearly offer pop-up",
+    "title": "Lock booking opens the pop-up by itself on the first two loads and not on the third",
+    "purpose": "Guards the locked booking offer opening the pass purchase for a Free presenter with an ended pass.",
+    "expected": "The pop-up auto-opens on at most 2 days in total per user.",
+    "history": [
+      {
+        "pr": 7592,
+        "sha": "4c06eca5660d5befbcdf88a595f6efc7aad58210",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Pass-to-Yearly offer pop-up",
+      "title": "Lock booking opens the pop-up by itself on the first two loads and not on the third",
+      "preconditions": "Free (effective plan) account with a personal email, signed up more than 14 days ago, on the PR sandbox. Open /apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&promoClock=2026-12-10&promoPassEnded=25:essential:3 with the homeLayoutUrl param set to the published layout holding the six pass-to-Yearly bookings. Use a user whose auto-open count is 0.",
+      "steps": [
+        {
+          "action": "Load the Home URL from the precondition",
+          "data": null,
+          "expected": "The pass-to-Yearly pop-up opens by itself"
+        },
+        {
+          "action": "Close the pop-up with its close button and reload the page",
+          "data": null,
+          "expected": "The pop-up opens again"
+        },
+        {
+          "action": "Close the pop-up again and reload the page a third time",
+          "data": null,
+          "expected": "No pop-up opens"
+        }
+      ],
+      "expected": "The pop-up auto-opens on at most 2 days in total per user.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account with an ended pass; the QA manual account is Pro yearly"
+  }
+}

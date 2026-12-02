@@ -1,0 +1,69 @@
+{
+  "name": "a-deck-reloaded-offline",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A staging presenter account with a company email, targeted by slide-catalogue-general-api (Unleash targeting used: AhaSliders segment on development), with PRE-204-offline-presenting on for it. A presentation with one True or False slide added from the slide picker. Start every presentation title you create with 'JEVT-7580-MC2'. Steps: 1. Open the presentation in the staging editor and wait for the True or False slide. 2. Wait 30 seconds, then in DevTools Network choose Offline in the throttling list. 3. Reload the editor page. Then check that the True or False slide shows two answer cards while the browser is offline.",
+  "meta": {
+    "area": "offline deck",
+    "short_name": "a deck reloaded offline",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7580,
+    "sha": "0bcd36e5917ef990b42ee5b31b0e7ad66846df73",
+    "case_id": "MC-2",
+    "mark": "JEVT-7580-MC2",
+    "priority": "normal",
+    "feature": "Offline deck open",
+    "title": "A deck reloaded offline renders its True or False slide from the saved general-api catalogue",
+    "purpose": "Guards a deck still opening after a reload while offline.",
+    "expected": "The True or False slide shows two answer cards while the browser is offline",
+    "history": [
+      {
+        "pr": 7580,
+        "sha": "0bcd36e5917ef990b42ee5b31b0e7ad66846df73",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Offline deck open",
+      "title": "A deck reloaded offline renders its True or False slide from the saved general-api catalogue",
+      "preconditions": "A staging presenter account with a company email, targeted by slide-catalogue-general-api (Unleash targeting used: AhaSliders segment on development), with PRE-204-offline-presenting on for it. A presentation with one True or False slide added from the slide picker.",
+      "steps": [
+        {
+          "action": "Open the presentation in the staging editor and wait for the True or False slide",
+          "data": null,
+          "expected": "two answer cards are visible"
+        },
+        {
+          "action": "Wait 30 seconds, then in DevTools Network choose Offline in the throttling list",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload the editor page",
+          "data": null,
+          "expected": "the True or False slide shows two answer cards"
+        }
+      ],
+      "expected": "The True or False slide shows two answer cards while the browser is offline",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs DevTools offline mode and a targeted account"
+  }
+}

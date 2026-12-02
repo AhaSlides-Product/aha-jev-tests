@@ -1,0 +1,90 @@
+{
+  "name": "party-pack-banner-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/christmas-party-pack-layout.json&promoClock=2026-12-01&homeSegment=individual.active&promoLastPaidDays=never&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the new Home ('DABM-117-new-home-and-screening' treatment), loads the Christmas Party Pack preview layout, sets the promo clock inside the Christmas offer and previews a Free user who never paid, so the super promo banner near the top of Home shows the Christmas offer with a button 'Enjoy 20% off Pro Yearly'. The case creates nothing; its mark is JEVT-7558-MC1. If a Christmas pop-up opens by itself when Home loads, close it with its X first. Then click the banner button 'Enjoy 20% off Pro Yearly'. Then check that a pop-up opens with the heading 'Christmas Party Pack: only with these 2 plans' above a gallery of 6 Christmas slide tiles.",
+  "meta": {
+    "area": "home super",
+    "short_name": "party pack banner popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7558,
+    "sha": "dc91f97c518548996891235978bd870d4a07f62d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7558-MC1",
+    "priority": "critical",
+    "feature": "Home super promo banner (Christmas Party Pack)",
+    "title": "The Party Pack banner opens the Party Pack pop-up and its two buttons go to the Pro Yearly (with the Christmas promo) and one-time Pro checkouts",
+    "purpose": "Guards that a Party Pack booking on the Home super promo banner opens the Party Pack pop-up with its 6 slide types, not the plain Christmas Pro pop-up.",
+    "expected": "The banner keeps the Christmas Pro campaign copy with the two plan chips, the pop-up shows the 6 Party Pack slide types under \"Christmas Party Pack: only with these 2 plans\" and two priced cards, Get Pro Yearly opens checkout with promo=christmas_2026_pro_20 and Get One-time Pro opens the ahaslides-onetime-pro-20261711 pass checkout with no promo",
+    "history": [
+      {
+        "pr": 7558,
+        "sha": "dc91f97c518548996891235978bd870d4a07f62d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home super promo banner (Christmas Party Pack)",
+      "title": "The Party Pack banner opens the Party Pack pop-up and its two buttons go to the Pro Yearly (with the Christmas promo) and one-time Pro checkouts",
+      "preconditions": "A Free presenter account on staging that signed up more than 14 days ago and has never paid. Sign in on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/ and open Home with ?homeLayoutUrl=https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7558/home-promo-preview/christmas-party-pack-layout.json&promoClock=2026-12-01&homeSegment=individual.active&promoLastPaidDays=never (the preview layout carries the festive_spotlight_v1 booking with festiveOffer party-pack; promoClock puts today inside the Christmas offer window). If no Christmas banner shows, the account fell in the 20% Christmas holdout: sign in with another Free account.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeSuperPromo.vue: isPartyPack -> christmasModal = 'ChristmasPartyPackModal'",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Real Home render of the parsed booking, the lazily loaded christmas-party-pack-modal chunk and the real price lineup from the API; the unit spec mounts the components with stubbed prices.",
+      "steps": [
+        {
+          "action": "On sandbox Home, look at the super promo banner (data-testid home-super-promo)",
+          "data": null,
+          "expected": "The badge reads \"Season's greetings\", the title \"Merry Christmas and Happy New Year\", and the two plan chips read \"Pro Yearly\" and \"One-time Pro\"; the Pro Yearly chip shows the monthly price with \"/month\" and the full monthly price struck through (no chip says \"Party Pack\"). The detail reads \"6 Christmas games included. Save 20% on Pro Yearly, or get One-time Pro for 24 hours.\", the end date sits on its own line under the detail (no \"·\" before it) and reads \"Ends <date>. Only N days left.\" (\"Ends <date>. Last day.\" on the final day), and no snow falls across the text"
+        },
+        {
+          "action": "Click the banner button Enjoy 20% off Pro Yearly",
+          "data": null,
+          "expected": "A pop-up opens (data-testid christmas-party-pack) with the hero \"Merry Christmas and Happy New Year\" and, above the gallery, the heading \"Christmas Party Pack: only with these 2 plans\""
+        },
+        {
+          "action": "In the pop-up, read the slide gallery",
+          "data": null,
+          "expected": "6 tiles, each with an image, named in order: Grab a Christmas Gift, Christmas Zombie, Santa Rush, Naughty or Nice, Christmas Bauble Quiz, Gingerbread House Quiz"
+        },
+        {
+          "action": "Read the two plan cards",
+          "data": null,
+          "expected": "The pop-up shows the same \"Ends <date>. Only N days left.\" line as the banner. Card 1 \"Pro Yearly\" with a \"20% off\" tag, the monthly price first with \"/month\", the full monthly price struck through, then below it \"<first-year total> for the first year, then <full yearly price> a year.\"; card 2 \"One-time Pro\" with a price and the text \"One-time payment. No subscription, no auto-renewal.\" and \"Every Pro feature for 24 hours. Starts when 4 or more participants join.\"; both list \"6 Christmas slide types.\""
+        },
+        {
+          "action": "Click Get Pro Yearly",
+          "data": null,
+          "expected": "The browser navigates to checkout with promo=christmas_2026_pro_20 in the URL query"
+        },
+        {
+          "action": "Go back to sandbox Home with the same preview query, click Enjoy 20% off Pro Yearly, then click Get One-time Pro",
+          "data": null,
+          "expected": "The browser navigates to the one-time pass checkout; the checkout page path is /apps/upgrade/pass/ahaslides-onetime-pro-20261711 (it then redirects to Stripe) and the query has no promo parameter"
+        }
+      ],
+      "expected": "The banner keeps the Christmas Pro campaign copy with the two plan chips, the pop-up shows the 6 Party Pack slide types under \"Christmas Party Pack: only with these 2 plans\" and two priced cards, Get Pro Yearly opens checkout with promo=christmas_2026_pro_20 and Get One-time Pro opens the ahaslides-onetime-pro-20261711 pass checkout with no promo",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "on the shared QA account the same Christmas booking also opens its pop-up by itself on every fresh Home load, and once that pop-up is closed the banner is gone for the booking (closeScope booking), so the banner button cannot be reached (run 2026-12-01)"
+  },
+  "assert": "const m=[...document.querySelectorAll('[data-testid^=\"christmas-pro-modal-super_promo_\"]')].filter(e=>e.getAttribute('data-testid')!=='christmas-pro-modal-super_promo_auto'); const p=m.map(e=>e.querySelector('[data-testid=\"christmas-party-pack\"]')||e.closest('[data-testid=\"christmas-party-pack\"]')).find(e=>e&&e.checkVisibility()); return !!p && p.querySelectorAll('[data-testid=\"party-pack-slide\"]').length===6;"
+}

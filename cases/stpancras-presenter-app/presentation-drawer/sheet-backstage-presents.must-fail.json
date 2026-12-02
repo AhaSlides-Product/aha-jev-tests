@@ -1,0 +1,40 @@
+{
+    "name": "sheet-backstage-presents.must-fail",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:on,DABM-117-new-home-and-screening:treatment",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "The start URL forces AHA-49373-presentation-drawer on and DABM-117-new-home-and-screening to treatment. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open (close it). Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7648-MC1 backstage' and press Enter. Go back with the back button at the top left of the editor, then click 'My files' in the left menu. In the file list click the name of the row 'JEVT-7648-MC1 backstage' (a plain click, not the kebab menu): a sheet (drawer) for that presentation opens over the list; the editor must NOT open. In the sheet click 'Present with Backstage' (it may sit in the menu beside 'Present'). If a 'Backstage didn't open' warning appears, leave it. Then check that this tab is in presenting mode and its address contains presenting=true and still contains backstage=true.",
+    "assert": "return /[?&]presenting=true/.test(location.search)&&/[?&]backstage=true/.test(location.search);",
+    "meta": {
+        "area": "presentation drawer",
+        "short_name": "sheet backstage presents",
+        "status": "skipped",
+        "kind": "must-fail",
+        "repo": "stpancras-presenter-app",
+        "pr": 7648,
+        "sha": "b97221a224edbe5ecac0c9b94d89f2193de2b0b2",
+        "case_id": "MC-1",
+        "mark": "JEVT-7648-MC1",
+        "priority": "critical",
+        "feature": "Present with Backstage from the presentation sheet",
+        "title": "Present with Backstage on the presentation sheet opens presenting mode and the Backstage window under the drawer flag alone",
+        "purpose": "Guards that Present with Backstage on the presentation sheet starts presenting under the drawer flag alone and clears the backstage request from the address.",
+        "expected": "One Backstage window opens from the sheet button and backstage=true leaves the address bar",
+        "history": [
+            {
+                "pr": 7648,
+                "sha": "b97221a224edbe5ecac0c9b94d89f2193de2b0b2",
+                "case_id": "MC-1"
+            }
+        ],
+        "skip_reason": "No stable route to the presentation sheet: on staging the Home 'Your recent works' card opens the editor, not the sheet, and the My files route stalled in the driver (4 runs on 1 Dec 2026). The sheet needs a deck id in /apps/addons/aha-workspace/?deck=<id>, which the driver cannot build; retry once a case can start from a known deck."
+    }
+}

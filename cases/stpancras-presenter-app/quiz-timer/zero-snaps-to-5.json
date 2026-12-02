@@ -1,0 +1,74 @@
+{
+    "name": "zero-snaps-to-5",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPV-420-time-limit-clamp:on",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "The start URL forces SLPV-420-time-limit-clamp on. Start on the home page and click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7643-MC1 timer' and press Enter. Add a 'Pick Answer' slide (use 'New slide' if the picker is closed). In the slide's right-hand panel find the 'Time limit' field (seconds; it shows a number such as 25). Type 0 into the 'Time limit' field (typing replaces the number), then press the Tab key once. Wait 3 seconds, then reload the editor page, select the Pick Answer slide in the left column again if it is not selected, and find the 'Time limit' field. Then check that the 'Time limit' field shows 5.",
+    "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};const val=(e)=>{if(typeof e.value==='string'||typeof e.value==='number')return String(e.value);const i=e.querySelector('input')||(e.shadowRoot&&e.shadowRoot.querySelector('input'));return i?String(i.value):String(e.getAttribute('value')||'')};const v=all(document,'[data-testid=editor-side-right-time-to-answer-input]').filter(vis).map((e)=>val(e).trim());return v.length>0&&v.includes('5');",
+    "meta": {
+        "area": "quiz timer",
+        "short_name": "zero snaps to 5",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7643,
+        "sha": "baf1483e58a828dff3fc3cc39e92b06fede77b18",
+        "case_id": "MC-1",
+        "mark": "JEVT-7643-MC1",
+        "priority": "critical",
+        "feature": "Quiz slide settings - Time to answer",
+        "title": "Typing 0 in Time to answer and tabbing out shows 5 and saves it",
+        "purpose": "Guards that an out-of-range Time limit is snapped to 5 and saved, instead of leaving an error and no saved timer.",
+        "expected": "The field shows 5 after blur and after reload, so the slide has a saved 5-second timer.",
+        "history": [
+            {
+                "pr": 7643,
+                "sha": "baf1483e58a828dff3fc3cc39e92b06fede77b18",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Quiz slide settings - Time to answer",
+            "title": "Typing 0 in Time to answer and tabbing out shows 5 and saves it",
+            "preconditions": "Presenter account on staging (the Unleash flag SLPV-420-time-limit-clamp is already ON at 100% in the staging Unleash environment, so no URL override is needed; on production it is OFF). In the editor create a Quiz slide \"2+2?\" with options 3 and 4 (4 correct) and select it.",
+            "guards": "src/components-v2/presentation-editor/side-right/TimeToAnswerConfig.vue: commitTimeLimit clamps and saves when the value differs from the slide's saved time",
+            "risk_kind": "data",
+            "flag": "SLPV-420-time-limit-clamp",
+            "beyond_unit": "Component wiring of the change/blur event and the save through the real slide API are not unit-tested; only the clamp helper is.",
+            "steps": [
+                {
+                    "action": "Right panel, Content tab, Time to answer field: clear it and type 0",
+                    "data": "0",
+                    "expected": "The field shows 0"
+                },
+                {
+                    "action": "Press Tab to leave the field",
+                    "data": null,
+                    "expected": "The field shows 5"
+                },
+                {
+                    "action": "Reload the editor and select the slide again",
+                    "data": null,
+                    "expected": "The Time to answer field shows 5"
+                }
+            ],
+            "expected": "The field shows 5 after blur and after reload, so the slide has a saved 5-second timer.",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "The 'Time limit' field has role spinbutton and the Jev driver only types into textbox roles, so it cannot enter the value (2 runs on 1 Dec 2026 stopped at that step)."
+    }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "old-segment-id-resolves",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.active&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces 'DABM-117-new-home-and-screening' to treatment and previews the old segment id individual.active, so the 'Preview of the new Home' box is open with a list labelled 'homeSegment'. The case creates nothing; its mark is JEVT-7563-MC1. Wait for Home to load. Then check that Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.free_other' as the selected segment.",
+  "steps": [
+    {
+      "expect": "Home has loaded and shows its sections: the greeting, 'New presentation', 'Your recent works' and the 'Preview of the new Home' box with the 'homeSegment' list"
+    },
+    {
+      "expect": "Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.free_other' as the selected segment"
+    }
+  ],
+  "meta": {
+    "area": "home preview",
+    "short_name": "old segment id resolves",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7563,
+    "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7563-MC1",
+    "priority": "critical",
+    "feature": "Home user segments",
+    "title": "Previewing an education free-active segment on Home shows that group's cards, and an old individual.active id still resolves",
+    "purpose": "Guards that an old individual.active segment id in a preview link still resolves to the individual.free_other Home group instead of an empty preview.",
+    "expected": "Education preview shows the education group's cards; the old individual.active id lands on individual.free_other and never on an empty Home",
+    "history": [
+      {
+        "pr": 7563,
+        "sha": "1ae0db6e3e2ccd4d07ab85862491781c1777054d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home user segments",
+      "title": "Previewing an education free-active segment on Home shows that group's cards, and an old individual.active id still resolves",
+      "preconditions": "A Pro-free presenter account signed in on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/ (non-prod preview, so ?homeSegment= is honoured); no extra flag needed, preview params override the segment",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSegments.js: homeSegmentFromFine and the old-id alias in user-segment-keys/index.js map each id to one Home group",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Which cards and section headings actually render on the live Home for a previewed group, which unit specs on the pure mapping functions cannot see",
+      "steps": [
+        {
+          "action": "In the browser address bar open the sandbox Home URL with ?homeSegment=education.free_active",
+          "data": "?homeSegment=education.free_active",
+          "expected": "Home loads without an error page"
+        },
+        {
+          "action": "Read the section headings and promo cards on Home",
+          "data": null,
+          "expected": "They are the education free group's set, not the individual set"
+        },
+        {
+          "action": "Reload the sandbox Home URL with ?homeSegment=individual.active",
+          "data": "?homeSegment=individual.active",
+          "expected": "Home shows the individual.free_other set"
+        }
+      ],
+      "expected": "Education preview shows the education group's cards; the old individual.active id lands on individual.free_other and never on an empty Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const s=document.querySelector('[data-testid=\"home-segment-preview-select\"]'); return !!s && s.value==='individual.free_other';"
+}

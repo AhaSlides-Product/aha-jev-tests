@@ -1,0 +1,87 @@
+{
+  "name": "caret-folds-the-bar",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and carries an empty homeSegment parameter, so the Home preview bar is pinned to the bottom of the window (it shows a role list, the 'homeSegment' list, the popup readout and a 'Preview' button; it has no heading). The case creates nothing; its mark is JEVT-7612-MC4. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Click the caret button once: it is the small down-arrow button labelled 'Preview of the new Home', directly right of the 'Preview' button inside the bar. It is not the round pink chat button in the bottom-right corner of the window, and if a help centre panel opens, close it and click the caret instead. Then check that the bar has folded: its role list, 'homeSegment' list and 'Preview' button are no longer shown, and only a small up-arrow caret is left at the bottom edge of the page (partly beside the pink chat button).",
+  "steps": [
+    {
+      "expect": "The Home preview bar is shown at the bottom of the window with a role list, the 'homeSegment' list, the popup readout and a 'Preview' button"
+    },
+    {
+      "do": "Click the small down-arrow caret button labelled 'Preview of the new Home', directly right of the 'Preview' button inside the bar",
+      "expect": "The Home preview bar folds away"
+    },
+    {
+      "expect": "The bar has folded: its role list, 'homeSegment' list and 'Preview' button are no longer shown, and only a small up-arrow caret is left at the bottom edge of the page (partly beside the pink chat button)"
+    }
+  ],
+  "meta": {
+    "area": "home segment",
+    "short_name": "caret folds the bar",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7612,
+    "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+    "case_id": "MC-4",
+    "mark": "JEVT-7612-MC4",
+    "priority": "normal",
+    "feature": "Home segment preview",
+    "title": "The Home preview bar appears only with a preview parameter and folds from its caret",
+    "purpose": "Guards that staff can fold the Home preview bar out of the way from its caret.",
+    "expected": "The preview bar is absent without a preview parameter, present with homeSegment, and folds and unfolds from its caret",
+    "history": [
+      {
+        "pr": 7612,
+        "sha": "507336b71b573ff445ff2aa76676a3fc3cb4848f",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "normal",
+      "feature": "Home segment preview",
+      "title": "The Home preview bar appears only with a preview parameter and folds from its caret",
+      "preconditions": "A presenter account on non-EU staging. Open https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment with no homeSegment or homeTrack parameter.",
+      "flag": "DABM-117-new-home-and-screening",
+      "steps": [
+        {
+          "action": "Scroll Home to the bottom",
+          "data": null,
+          "expected": "no preview bar is on the page"
+        },
+        {
+          "action": "Change the address to https://presenter.dev.ahaslide.com/apps/home?homeSegment= and press Enter",
+          "data": null,
+          "expected": "the preview bar sits flush with the bottom of the Home column with the switch, the homeSegment list with nothing picked and the popup readout"
+        },
+        {
+          "action": "Click the caret button at the end of the bar",
+          "data": null,
+          "expected": "the switch, the homeSegment list and the popup readout are hidden and only the caret button stays"
+        },
+        {
+          "action": "Click the caret button again",
+          "data": null,
+          "expected": "the switch, the homeSegment list and the popup readout are visible again"
+        }
+      ],
+      "expected": "The preview bar is absent without a preview parameter, present with homeSegment, and folds and unfolds from its caret",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const t=document.querySelector('[data-testid=\"home-preview-widget-toggle\"]'); const s=document.querySelector('[data-testid=\"home-segment-preview-select\"]'); return !!t && t.getAttribute('aria-expanded')==='false' && (!s || !s.getClientRects().length);"
+}

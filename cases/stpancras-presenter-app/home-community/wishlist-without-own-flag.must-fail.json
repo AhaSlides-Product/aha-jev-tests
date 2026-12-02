@@ -1,0 +1,48 @@
+{
+    "name": "wishlist-without-own-flag.must-fail",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-25-community-wishlist-cards:off",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "The start URL forces DABM-117-new-home-and-screening to treatment and the old Wishlist flag PRHO-25-community-wishlist-cards off. Start on the Home page and scroll down to the shelf headed 'AhaSlides community'; wait until its cards have loaded. Do not click any card. This case creates nothing; any title you type starts with 'JEVT-7622-MC1'. Then check that the 'AhaSlides community' shelf shows at most 7 cards and none of them is a Wishlist (feature request) post.",
+    "steps": [
+        {
+            "do": "Scroll to 'AhaSlides community'",
+            "expect": "The 'AhaSlides community' shelf is in view with its cards loaded"
+        },
+        {
+            "expect": "The 'AhaSlides community' shelf shows at most 7 cards and none of them is a Wishlist (feature request) post"
+        }
+    ],
+    "assert": "const w=document.querySelectorAll('[data-testid^=\"home-community-post-community-wishlist-\"]');const gr=w.length?w[0].closest('.home-shelf__grid'):null;return w.length===0&&document.body.innerText.includes('AhaSlides community');",
+    "meta": {
+        "area": "home community",
+        "short_name": "wishlist without own flag",
+        "status": "ready",
+        "kind": "must-fail",
+        "repo": "stpancras-presenter-app",
+        "pr": 7622,
+        "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+        "case_id": "MC-1",
+        "mark": "JEVT-7622-MC1",
+        "priority": "critical",
+        "feature": "Home community shelf - Wishlist posts without their own flag",
+        "title": "Wishlist posts show with status badges on the Home community shelf with the old Wishlist flag off, and open their topic",
+        "purpose": "Guards that Wishlist posts keep showing on the Home community shelf now that their own flag is gone and only the new-Home flag gates them.",
+        "expected": "With PRHO-25-community-wishlist-cards forced off, the community shelf still shows QA wish A and QA wish B with their badges, at most 7 cards in total, and the card opens its community topic",
+        "history": [
+            {
+                "pr": 7622,
+                "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+                "case_id": "MC-1"
+            }
+        ]
+    }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "cold-link-no-crown",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/addons/aha-workspace?unleashOverride=PLCO-79-embed-late-current-user:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL is a cold direct link to My Files with PLCO-79-embed-late-current-user forced on; the account is on a paid Pro plan. Wait until the My Files folder list has finished loading and the 'New folder' button is visible. Do not click anything. This case creates nothing; any title you type starts with 'JEVT-7641-MC1'. Then check that the 'New folder' button is visible and shows no upgrade crown icon.",
+  "steps": [
+    {
+      "expect": "The My Files folder list has finished loading and the 'New folder' button is visible"
+    },
+    {
+      "expect": "The 'New folder' button is visible and shows no upgrade crown icon"
+    }
+  ],
+  "meta": {
+    "area": "my files",
+    "short_name": "cold link no crown",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7641,
+    "sha": "a1d757fc8a26c2b6ba897da38682903ea3221a2a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7641-MC1",
+    "priority": "critical",
+    "feature": "Embedded app container (My Files, certificates)",
+    "title": "Cold link to My Files shows the Free plan upgrade crown on the New folder button when the flag is on",
+    "purpose": "Guards that a paid user opening My Files from a direct link gets their real plan in the embedded app, so New folder is not shown as locked.",
+    "expected": "an upgrade crown icon is shown on the New folder button of My Files on the cold link",
+    "history": [
+      {
+        "pr": 7641,
+        "sha": "a1d757fc8a26c2b6ba897da38682903ea3221a2a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Embedded app container (My Files, certificates)",
+      "title": "Cold link to My Files shows the Free plan upgrade crown on the New folder button when the flag is on",
+      "preconditions": "A Free presenter account on staging with no paid plan. Sign in at presenter.staging.ahaslide.com, click My Files in the sidebar and copy the page URL from the address bar. Close the tab. Open a new browser tab (the cold link) to that copied URL with &unleashOverride=PLCO-79-embed-late-current-user appended (use ? if the URL has no query string).",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: updateLateCurrentUser pushes currentUser to the live iframe when currentUserProps changes under canUseEmbedLateCurrentUser",
+      "risk_kind": "state",
+      "flag": "PLCO-79-embed-late-current-user",
+      "beyond_unit": "the real zoid iframe in a browser receiving the user after a real get-profile response on a cold load",
+      "steps": [
+        {
+          "action": "In the new browser tab on the cold link, wait for the My Files page to finish loading",
+          "data": null,
+          "expected": "the My Files folder list is shown"
+        },
+        {
+          "action": "On My Files, look at the New folder button",
+          "data": null,
+          "expected": "an upgrade crown icon is shown on the New folder button"
+        }
+      ],
+      "expected": "an upgrade crown icon is shown on the New folder button of My Files on the cold link",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

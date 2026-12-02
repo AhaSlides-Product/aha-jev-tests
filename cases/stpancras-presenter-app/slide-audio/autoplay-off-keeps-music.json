@@ -1,0 +1,73 @@
+{
+    "name": "autoplay-off-keeps-music",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Pro presenter account on staging; open the editor URL with ?unleashOverride=AHA-42126-separate-the-volume-control:true. Deck with slide 1 a Content slide without audio and slide 2 a Content slide; in Settings > Music & sound pick a background music track; on slide 2 add slide audio in the Content panel Audio section and turn its Autoplay switch off. Start every presentation title you create with 'JEVT-7628-MC2'. Steps: 1. In the editor select slide 2 and open the Content panel Audio section. 2. Click Present, stay on slide 1 and start the background music from the music toggle. 3. Press Next to go to slide 2. Then check that on slide 2 .audio-controls audio keeps playing (paused === false) and the slide's own audio does not start.",
+    "meta": {
+        "area": "slide audio",
+        "short_name": "autoplay off keeps music",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7628,
+        "sha": "3844708d83b8b65d27196c9e57b2f48c70239a83",
+        "case_id": "MC-2",
+        "mark": "JEVT-7628-MC2",
+        "priority": "critical",
+        "feature": "Deck background music silencing",
+        "title": "A slide with Autoplay turned off keeps the deck music playing and stays silent",
+        "purpose": "Guards that an explicit Autoplay off on a slide's audio leaves the deck music playing.",
+        "expected": "On slide 2 .audio-controls audio keeps playing (paused === false) and the slide's own audio does not start",
+        "history": [
+            {
+                "pr": 7628,
+                "sha": "3844708d83b8b65d27196c9e57b2f48c70239a83",
+                "case_id": "MC-2"
+            }
+        ],
+        "source_case": {
+            "id": "MC-2",
+            "priority": "critical",
+            "feature": "Deck background music silencing",
+            "title": "A slide with Autoplay turned off keeps the deck music playing and stays silent",
+            "preconditions": "Pro presenter account on staging; open the editor URL with ?unleashOverride=AHA-42126-separate-the-volume-control:true. Deck with slide 1 a Content slide without audio and slide 2 a Content slide; in Settings > Music & sound pick a background music track; on slide 2 add slide audio in the Content panel Audio section and turn its Autoplay switch off.",
+            "guards": "src/vuex/modules/presentation/audio.module.js: shouldSilencePresentationAudio returns isSlideAudioAutoPlayOn(slide) instead of true for a content slide with explicit audioAutoPlay false",
+            "risk_kind": "logic",
+            "flag": "AHA-42126-separate-the-volume-control",
+            "beyond_unit": "The real deck music element keeps playing across a real slide navigation in presenting mode",
+            "steps": [
+                {
+                    "action": "In the editor select slide 2 and open the Content panel Audio section",
+                    "data": null,
+                    "expected": "The Autoplay switch is off"
+                },
+                {
+                    "action": "Click Present, stay on slide 1 and start the background music from the music toggle",
+                    "data": null,
+                    "expected": "In the Console, document.querySelector('.audio-controls audio').paused returns false"
+                },
+                {
+                    "action": "Press Next to go to slide 2",
+                    "data": null,
+                    "expected": "document.querySelector('.audio-controls audio').paused still returns false"
+                }
+            ],
+            "expected": "On slide 2 .audio-controls audio keeps playing (paused === false) and the slide's own audio does not start",
+            "evidence": [
+                "console"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs slide audio uploaded from a file and background music started while presenting; the driver cannot upload an audio file or hear playback."
+    }
+}

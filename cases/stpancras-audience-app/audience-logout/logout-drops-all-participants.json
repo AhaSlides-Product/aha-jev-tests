@@ -1,0 +1,92 @@
+{
+  "name": "logout-drops-all-participants",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging only, after the general-api participant-identity change is deployed there (the PR body says dev01 does not have it yet). Two staff test accounts A and B whose emails match the AhaSliders segment of AHA-49277-live-participant-token (the flag's staging strategy; audience-app has no unleashOverride query param, so the flag is reached by signing in as a staff account). In the presenter at presenter.staging.ahaslide.com create a presentation with one Poll slide titled \"Favourite colour\" (options Red, Blue) and start presenting to get its access code. Create a second presentation with one Poll slide, start presenting it and note its access code. Use a fresh Chrome profile on staging. Start every presentation title you create with 'JEVT-1336-MC2'. Steps: 1. On audience.staging.ahaslide.com click Log in, sign in as account A, then open the first presentation by its access code (account A and the first access code). 2. Open a second tab on audience.staging.ahaslide.com and join the second presentation by its access code (the second access code). 3. In devtools Application > Local Storage list the keys that start with aha-presentation- or aha-live-token-. 4. In the audience app click the My account tab, click the profile toggle and click Log out. 5. In devtools Application > Local Storage list the keys that start with aha-presentation- or aha-live-token- again. Then check that after logout no aha-presentation- or aha-live-token- key remains for either presentation and the Log in button is visible.",
+  "meta": {
+    "area": "audience logout",
+    "short_name": "logout drops all participants",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1336,
+    "sha": "7bed78143d17a97661fae5768d2c915e95c7b2d9",
+    "case_id": "MC-2",
+    "mark": "JEVT-1336-MC2",
+    "priority": "critical",
+    "feature": "Audience logout",
+    "title": "Logging out from the audience profile removes the participant and token of every presentation on the browser",
+    "purpose": "Guards that logging out of the audience profile forgets the participant of every presentation on the browser, not only the current one.",
+    "expected": "After logout no aha-presentation- or aha-live-token- key remains for either presentation and the Log in button is visible",
+    "history": [
+      {
+        "pr": 1336,
+        "sha": "7bed78143d17a97661fae5768d2c915e95c7b2d9",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Audience logout",
+      "title": "Logging out from the audience profile removes the participant and token of every presentation on the browser",
+      "preconditions": "Staging only, after the general-api participant-identity change is deployed there (the PR body says dev01 does not have it yet). Two staff test accounts A and B whose emails match the AhaSliders segment of AHA-49277-live-participant-token (the flag's staging strategy; audience-app has no unleashOverride query param, so the flag is reached by signing in as a staff account). In the presenter at presenter.staging.ahaslide.com create a presentation with one Poll slide titled \"Favourite colour\" (options Red, Blue) and start presenting to get its access code. Create a second presentation with one Poll slide, start presenting it and note its access code. Use a fresh Chrome profile on staging.",
+      "guards": "src/pages/profile/ui/ProfileUser.vue: storage.dropAllParticipants() after logout instead of clearing only the current presentation",
+      "risk_kind": "data",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "real localStorage across two presentations in one browser and the redirect after logout",
+      "steps": [
+        {
+          "action": "On audience.staging.ahaslide.com click Log in, sign in as account A, then open the first presentation by its access code",
+          "data": "account A and the first access code",
+          "expected": "the Poll slide is shown"
+        },
+        {
+          "action": "Open a second tab on audience.staging.ahaslide.com and join the second presentation by its access code",
+          "data": "the second access code",
+          "expected": "its Poll slide is shown"
+        },
+        {
+          "action": "In devtools Application > Local Storage list the keys that start with aha-presentation- or aha-live-token-",
+          "data": null,
+          "expected": "at least two aha-presentation- keys and two aha-live-token- keys are listed"
+        },
+        {
+          "action": "In the audience app click the My account tab, click the profile toggle and click Log out",
+          "data": null,
+          "expected": "the audience app shows the Log in button"
+        },
+        {
+          "action": "In devtools Application > Local Storage list the keys that start with aha-presentation- or aha-live-token- again",
+          "data": null,
+          "expected": "no key starting with aha-presentation- or aha-live-token- remains, for either presentation"
+        }
+      ],
+      "expected": "After logout no aha-presentation- or aha-live-token- key remains for either presentation and the Log in button is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a staff account signed in on the audience app across two joined decks and a Local Storage read, beyond the driver"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "the-monthly-participant-banner",
+  "meta": {
+    "area": "monthly participant",
+    "short_name": "the monthly participant banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7575,
+    "sha": "cc72de51d071da0d540d5764ddcd3f9420e69a5d",
+    "case_id": "MC-3",
+    "mark": "JEVT-7575-MC3",
+    "priority": "critical",
+    "feature": "Monthly participant banner upgrade",
+    "title": "The monthly participant banner opens the same booked variant as the header button",
+    "purpose": "Guards that the monthly participant banner opens the same booked upgrade variant as the header button.",
+    "expected": "The booked variant opens from the banner with the headline Make every session count",
+    "history": [
+      {
+        "pr": 7575,
+        "sha": "cc72de51d071da0d540d5764ddcd3f9420e69a5d",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs an account over the monthly participant limit and a publicly hosted booking file",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Monthly participant banner upgrade",
+      "title": "The monthly participant banner opens the same booked variant as the header button",
+      "preconditions": "Staging presenter app, English UI, a newly signed-up Free account. Open any presenter page with the header using ?unleashOverride=release-BOO-1580-segment-upgrade-popup:true&homeLayoutUrl=<URL>&upgradePopupSegment=individual.free_new, where <URL> is a public HTTPS JSON file you host (with CORS allowed) in the sample format from the PR description, containing one booking with id mc-booking, segments [\"individual.free_new\"], startsAt and endsAt covering today, headline \"Make every session count\", benefits \"Unlimited participants\", \"Export results to Excel\", \"Custom branding\", cycleLayout \"both\", defaultCycle \"yearly\". If the popup that opens is the usual one or a Christmas one, sign up another account: the 20% holdout and the Christmas test arms never see variants. The booking has plans \"pro\". The account has exceeded the Free monthly participant limit (host a session on this account and have audience browsers join with the access code until the banner appears).",
+      "guards": "src/components-v2/my-plan/MonthlyParticipantBanner.vue: v-else-if canUseSegmentUpgradePopup mounts SegmentUpgradePopup",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1580-segment-upgrade-popup",
+      "beyond_unit": "the banner wiring to the new popup in a real session, which no changed unit spec mounts",
+      "steps": [
+        {
+          "action": "On the presenter Home page, find the monthly participant banner",
+          "data": null,
+          "expected": "the banner shows an upgrade button"
+        },
+        {
+          "action": "Click the upgrade button on the banner",
+          "data": null,
+          "expected": "the popup titled Make every session count opens"
+        }
+      ],
+      "expected": "The booked variant opens from the banner with the headline Make every session count",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an account over the monthly participant limit and a publicly hosted booking file"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

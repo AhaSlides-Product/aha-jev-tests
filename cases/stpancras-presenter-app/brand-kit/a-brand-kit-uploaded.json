@@ -1,0 +1,83 @@
+{
+  "name": "a-brand-kit-uploaded",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Fonts upload a TTF font with a distinctive shape and set it as the Heading font. Create a presentation with one Poll slide titled Brand font check and open it in the editor. Start every presentation title you create with 'JEVT-7574-MC3'. Steps: 1. In the editor, click into the slide title and select all of its text (Brand font check). 2. Open the Fonts menu in the text toolbar. 3. Click the uploaded font in the Brand kit group. 4. Reload the editor page. 5. Click Present. Then check that the title renders in the uploaded font in the editor after reload and in the presenting view.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "a brand kit uploaded",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7574,
+    "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+    "case_id": "MC-3",
+    "mark": "JEVT-7574-MC3",
+    "priority": "critical",
+    "feature": "Brand kit fonts in the text toolbar",
+    "title": "A Brand kit uploaded font applied from the text toolbar survives reload and shows when presenting",
+    "purpose": "Guards a brand kit font uploaded as a file being applied to slides.",
+    "expected": "The title renders in the uploaded font in the editor after reload and in the presenting view",
+    "history": [
+      {
+        "pr": 7574,
+        "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "feature": "Brand kit fonts in the text toolbar",
+      "title": "A Brand kit uploaded font applied from the text toolbar survives reload and shows when presenting",
+      "preconditions": "A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Fonts upload a TTF font with a distinctive shape and set it as the Heading font. Create a presentation with one Poll slide titled Brand font check and open it in the editor.",
+      "guards": "src/features/font/model/inlineCustomFonts.js: store watcher loads each ahacf- token found in slide text",
+      "risk_kind": "data",
+      "beyond_unit": "real font file loading and rendering in the editor and presenting view after a reload",
+      "steps": [
+        {
+          "action": "In the editor, click into the slide title and select all of its text",
+          "data": "Brand font check",
+          "expected": "the text toolbar appears"
+        },
+        {
+          "action": "Open the Fonts menu in the text toolbar",
+          "data": null,
+          "expected": "a Brand kit group is listed first with the uploaded font marked Heading"
+        },
+        {
+          "action": "Click the uploaded font in the Brand kit group",
+          "data": null,
+          "expected": "the title renders in the uploaded font's shapes"
+        },
+        {
+          "action": "Reload the editor page",
+          "data": null,
+          "expected": "the title still renders in the uploaded font's shapes"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "the presenting view renders the title in the uploaded font's shapes"
+        }
+      ],
+      "expected": "The title renders in the uploaded font in the editor after reload and in the presenting view",
+      "priority": "critical",
+      "flag": "THEM-122-brand-kit-customise",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a TTF font file uploaded through the brand kit picker"
+  }
+}

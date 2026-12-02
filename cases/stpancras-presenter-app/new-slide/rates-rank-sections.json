@@ -1,0 +1,79 @@
+{
+    "name": "rates-rank-sections",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: A presenter account logged in on staging (https://presenter.dev.ahaslide.com) with a new blank presentation open in the editor, using Chrome, and the New slide sort menu left on Recommended (the default). Append ?unleashOverride=scalable-slide-type-picker:on,SLPL-1078-slide-type-picker-sort:on,CORE-75-fair-picker-short-list:on,AHA-49482-rollback-no-rates-fallback:off to the editor URL and load it. Have a request-mocking tool that can set both status code and body (for example the Requestly Chrome extension) installed, with DevTools request blocking off. Start every presentation title you create with 'JEVT-7642-MC2'. Steps: 1. In the request-mocking tool, add a rule that answers GET requests whose URL contains /api/slide/slide-types-hosting-rate with HTTP 200, content type application/json and the body in Test data, then enable it ({\"data\":{\"name:word cloud\":{\"hostingRatePercent\":90,\"pickCount\":1000,\"hostedCount\":900},\"name:poll\":{\"hostingRatePercent\":10,\"pickCount\":1000,\"hostedCount\":100}}}). 2. Reload the editor tab. 3. In the editor, click New slide. 4. In the picker, read the order of the Quiz, Game, Poll and Content sections and the cards inside Poll. Then check that poll is listed above Quiz, Game and Content, with Word Cloud before Poll inside it.",
+    "meta": {
+        "area": "new slide",
+        "short_name": "rates rank sections",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7642,
+        "sha": "6e062f3fd42229d4bb25d588af54cc83c17b9d31",
+        "case_id": "MC-2",
+        "mark": "JEVT-7642-MC2",
+        "priority": "critical",
+        "feature": "New slide picker For you view",
+        "title": "With hosting rates returned, New slide For you ranks sections by those rates",
+        "purpose": "Guards that For you still ranks its sections by hosting rates when the rates load.",
+        "expected": "Poll is listed above Quiz, Game and Content, with Word Cloud before Poll inside it",
+        "history": [
+            {
+                "pr": 7642,
+                "sha": "6e062f3fd42229d4bb25d588af54cc83c17b9d31",
+                "case_id": "MC-2"
+            }
+        ],
+        "source_case": {
+            "id": "MC-2",
+            "priority": "critical",
+            "feature": "New slide picker For you view",
+            "title": "With hosting rates returned, New slide For you ranks sections by those rates",
+            "preconditions": "A presenter account logged in on staging (https://presenter.dev.ahaslide.com) with a new blank presentation open in the editor, using Chrome, and the New slide sort menu left on Recommended (the default). Append ?unleashOverride=scalable-slide-type-picker:on,SLPL-1078-slide-type-picker-sort:on,CORE-75-fair-picker-short-list:on,AHA-49482-rollback-no-rates-fallback:off to the editor URL and load it. Have a request-mocking tool that can set both status code and body (for example the Requestly Chrome extension) installed, with DevTools request blocking off.",
+            "guards": "src/pages/presentation-editor/ui/new-slide/SlideTypePickerV2.vue: hostingRatesSettledEmpty false once rates load, so meritForYouSections is used",
+            "risk_kind": "logic",
+            "flag": "SLPL-1078-slide-type-picker-sort",
+            "beyond_unit": "an HTTP response of the real shape flowing through the store into the live editor's ranked sections",
+            "steps": [
+                {
+                    "action": "In the request-mocking tool, add a rule that answers GET requests whose URL contains /api/slide/slide-types-hosting-rate with HTTP 200, content type application/json and the body in Test data, then enable it",
+                    "data": "{\"data\":{\"name:word cloud\":{\"hostingRatePercent\":90,\"pickCount\":1000,\"hostedCount\":900},\"name:poll\":{\"hostingRatePercent\":10,\"pickCount\":1000,\"hostedCount\":100}}}",
+                    "expected": null
+                },
+                {
+                    "action": "Reload the editor tab",
+                    "data": null,
+                    "expected": "the editor loads the presentation"
+                },
+                {
+                    "action": "In the editor, click New slide",
+                    "data": null,
+                    "expected": "the picker opens on For you and DevTools Network shows slide-types-hosting-rate returning 200 with the mocked body"
+                },
+                {
+                    "action": "In the picker, read the order of the Quiz, Game, Poll and Content sections and the cards inside Poll",
+                    "data": null,
+                    "expected": "Poll is the first of the four sections, Word Cloud sits before Poll inside it, and the section header offers See all"
+                }
+            ],
+            "expected": "Poll is listed above Quiz, Game and Content, with Word Cloud before Poll inside it",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs a mocked slide-types-hosting-rate response with a known body; the driver cannot mock a request."
+    }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "upload-inside-the-logo",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Logos click Upload logo and add one PNG logo. Have a second, different PNG logo file on disk. Start every presentation title you create with 'JEVT-7574-MC2'. Steps: 1. Open /apps/brand-kit and in Themes click Create theme. 2. In the Logo section click Add. 3. Click Upload in the dialog footer. 4. Upload the second PNG file and click Save in the crop window (second PNG logo). Then check that the theme's Logo section shows the second uploaded logo.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "upload inside the logo",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7574,
+    "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+    "case_id": "MC-2",
+    "mark": "JEVT-7574-MC2",
+    "priority": "critical",
+    "feature": "Brand kit logo library",
+    "title": "Upload inside the logo library of a brand theme opens the picker and the new logo lands on the theme",
+    "purpose": "Guards uploading a logo from inside the brand kit logo picker.",
+    "expected": "The theme's Logo section shows the second uploaded logo",
+    "history": [
+      {
+        "pr": 7574,
+        "sha": "18ffb73be9545c3e7577e8ac1c7ecf643a4111f7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "feature": "Brand kit logo library",
+      "title": "Upload inside the logo library of a brand theme opens the picker and the new logo lands on the theme",
+      "preconditions": "A Pro presenter account on staging with edit rights on its Brand kit. Open the editor URL with ?unleashOverride=THEM-122-brand-kit-customise:on appended. At /apps/brand-kit, in Logos click Upload logo and add one PNG logo. Have a second, different PNG logo file on disk.",
+      "guards": "src/components-v2/brand-kit/BrandThemeDesignEditor.vue: uploadNewLogo routes to settingsPanel.openPicker when isSettingsParity",
+      "risk_kind": "logic",
+      "beyond_unit": "the hand-off from the library to the upload picker and crop window across three components",
+      "steps": [
+        {
+          "action": "Open /apps/brand-kit and in Themes click Create theme",
+          "data": null,
+          "expected": "the theme editor opens with a Logo section"
+        },
+        {
+          "action": "In the Logo section click Add",
+          "data": null,
+          "expected": "the Logo library dialog opens showing the kit logo"
+        },
+        {
+          "action": "Click Upload in the dialog footer",
+          "data": null,
+          "expected": "the library closes and the image upload picker opens"
+        },
+        {
+          "action": "Upload the second PNG file and click Save in the crop window",
+          "data": "second PNG logo",
+          "expected": "the Logo section shows the second logo"
+        }
+      ],
+      "expected": "The theme's Logo section shows the second uploaded logo",
+      "priority": "critical",
+      "flag": "THEM-122-brand-kit-customise",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a PNG uploaded through the brand kit logo picker"
+  }
+}

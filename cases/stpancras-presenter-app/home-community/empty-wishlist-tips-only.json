@@ -1,0 +1,60 @@
+{
+    "name": "empty-wishlist-tips-only",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Chrome, a presenter account on staging data that has finished the Home screening questions and has never clicked a wishlist card. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7622/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment and sign in. In DevTools > Network right-click the home-tips request, choose Override content, and set its top-level \"wishlist\" to an empty array []. Keep \"items\" as staging sends it. Save the override. Start every presentation title you create with 'JEVT-7622-MC2'. Steps: 1. On the sandbox Home, reload the page with the home-tips override active and scroll to the AhaSlides community shelf. Then check that the community shelf renders the tips from items only, at most 7 cards, with no Wishlist status badge.",
+    "meta": {
+        "area": "home community",
+        "short_name": "empty wishlist tips only",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7622,
+        "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+        "case_id": "MC-2",
+        "mark": "JEVT-7622-MC2",
+        "priority": "normal",
+        "feature": "Home community shelf - tips with no Wishlist posts",
+        "title": "A home-tips feed with an empty wishlist still shows the tips shelf with no Wishlist cards",
+        "purpose": "Guards that the community shelf still shows its tips when the Wishlist list comes back empty.",
+        "expected": "The community shelf renders the tips from items only, at most 7 cards, with no Wishlist status badge",
+        "history": [
+            {
+                "pr": 7622,
+                "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+                "case_id": "MC-2"
+            }
+        ],
+        "source_case": {
+            "id": "MC-2",
+            "priority": "normal",
+            "feature": "Home community shelf - tips with no Wishlist posts",
+            "title": "A home-tips feed with an empty wishlist still shows the tips shelf with no Wishlist cards",
+            "preconditions": "Chrome, a presenter account on staging data that has finished the Home screening questions and has never clicked a wishlist card. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7622/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment and sign in. In DevTools > Network right-click the home-tips request, choose Override content, and set its top-level \"wishlist\" to an empty array []. Keep \"items\" as staging sends it. Save the override.",
+            "flag": "DABM-117-new-home-and-screening",
+            "steps": [
+                {
+                    "action": "On the sandbox Home, reload the page with the home-tips override active and scroll to the AhaSlides community shelf",
+                    "data": null,
+                    "expected": "the shelf shows between 1 and 7 tip cards and none of them carries a Wishlist status badge (Built from your request, In progress, Under review)"
+                }
+            ],
+            "expected": "The community shelf renders the tips from items only, at most 7 cards, with no Wishlist status badge",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs the home-tips response edited to an empty wishlist (DevTools content override); the driver cannot change a network response and staging returns Wishlist posts."
+    }
+}

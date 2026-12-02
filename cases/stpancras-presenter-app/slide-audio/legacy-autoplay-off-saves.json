@@ -1,0 +1,70 @@
+{
+    "name": "legacy-autoplay-off-saves",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Pro presenter account on staging; open the editor URL with ?unleashOverride=AHA-42126-separate-the-volume-control:true. Deck with a Content slide that has slide audio and audioAutoPlay set to null (copy its PATCH /api/slide/ request as fetch in DevTools, set audioAutoPlay: null, run it, reload). Start every presentation title you create with 'JEVT-7628-MC3'. Steps: 1. In the editor select that slide and open the Content panel Audio section. 2. Click the Autoplay switch. 3. Reload the editor and open the same slide's Content panel Audio section. Then check that the switch reads off after reload and the saved slide has audioAutoPlay: false.",
+    "meta": {
+        "area": "slide audio",
+        "short_name": "legacy autoplay off saves",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7628,
+        "sha": "3844708d83b8b65d27196c9e57b2f48c70239a83",
+        "case_id": "MC-3",
+        "mark": "JEVT-7628-MC3",
+        "priority": "normal",
+        "feature": "Editor slide Audio panel - Autoplay switch",
+        "title": "Turning Autoplay off on a legacy slide saves false and survives a reload",
+        "purpose": "Guards that a pre-revamp slide's Autoplay switch reads on and turning it off is saved.",
+        "expected": "The switch reads off after reload and the saved slide has audioAutoPlay: false",
+        "history": [
+            {
+                "pr": 7628,
+                "sha": "3844708d83b8b65d27196c9e57b2f48c70239a83",
+                "case_id": "MC-3"
+            }
+        ],
+        "source_case": {
+            "id": "MC-3",
+            "priority": "normal",
+            "feature": "Editor slide Audio panel - Autoplay switch",
+            "title": "Turning Autoplay off on a legacy slide saves false and survives a reload",
+            "preconditions": "Pro presenter account on staging; open the editor URL with ?unleashOverride=AHA-42126-separate-the-volume-control:true. Deck with a Content slide that has slide audio and audioAutoPlay set to null (copy its PATCH /api/slide/ request as fetch in DevTools, set audioAutoPlay: null, run it, reload).",
+            "steps": [
+                {
+                    "action": "In the editor select that slide and open the Content panel Audio section",
+                    "data": null,
+                    "expected": "The Autoplay switch is on"
+                },
+                {
+                    "action": "Click the Autoplay switch",
+                    "data": null,
+                    "expected": "A PATCH /api/slide/ request carries audioAutoPlay: false"
+                },
+                {
+                    "action": "Reload the editor and open the same slide's Content panel Audio section",
+                    "data": null,
+                    "expected": "The Autoplay switch is off"
+                }
+            ],
+            "expected": "The switch reads off after reload and the saved slide has audioAutoPlay: false",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "Needs a pre-revamp slide (audioAutoPlay null), which only a hand-made API request creates, plus an uploaded audio file."
+    }
+}

@@ -1,0 +1,87 @@
+{
+    "name": "quiz-card-unchanged",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "capture": {
+        "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+    },
+    "tabs": {
+        "audience": {
+            "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+            "open": "https://audience.dev.ahaslide.com/{join}"
+        }
+    },
+    "goal": "Starting point: Presenter account on staging (presenter.dev.ahaslide.com). A new presentation with one Pick Answer slide \"2+2?\", options 3 and 4, with 4 marked correct. Present it, join one audience browser at audience.dev.ahaslide.com with the access code as \"Alice\", answer 4, then end the session. Report URL: https://presenter.dev.ahaslide.com/apps/report/<presentationId>?unleashOverride=AHA-40593-session-report:off,release-data-mart-individual-report-v5:off,release-data-mart-individual-report-v2:on,AHA-50167-poll-report-no-correct-heading:on. Start every presentation title you create with 'JEVT-7650-MC1'. Steps: 1. Open the report URL from the precondition and reload until Alice is listed under Participants. 2. Click the Alice row. 3. Scroll to the \"2+2?\" card. 4. Read the answer columns of the \"2+2?\" card. Then check that the \"2+2?\" card shows the Correct badge, points above 0, 4 under Response and 4 under the green Correct answer heading.",
+    "meta": {
+        "area": "participant report",
+        "short_name": "quiz card unchanged",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7650,
+        "sha": "720a8812de4687a720999a4ea700af600bb428a0",
+        "case_id": "MC-1",
+        "mark": "JEVT-7650-MC1",
+        "priority": "critical",
+        "feature": "Pick Answer quiz card",
+        "title": "A Pick Answer quiz with a correct option still shows its result, points and \"Correct answer\" in the participant report with the flag on",
+        "purpose": "Guards that a real Pick Answer quiz keeps its correct answer, badge and points in the participant report with the poll-report flag on.",
+        "expected": "The \"2+2?\" card shows the Correct badge, points above 0, 4 under Response and 4 under the green Correct answer heading",
+        "history": [
+            {
+                "pr": 7650,
+                "sha": "720a8812de4687a720999a4ea700af600bb428a0",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Pick Answer quiz card",
+            "title": "A Pick Answer quiz with a correct option still shows its result, points and \"Correct answer\" in the participant report with the flag on",
+            "preconditions": "Presenter account on staging (presenter.dev.ahaslide.com). A new presentation with one Pick Answer slide \"2+2?\", options 3 and 4, with 4 marked correct. Present it, join one audience browser at audience.dev.ahaslide.com with the access code as \"Alice\", answer 4, then end the session. Report URL: https://presenter.dev.ahaslide.com/apps/report/<presentationId>?unleashOverride=AHA-40593-session-report:off,release-data-mart-individual-report-v5:off,release-data-mart-individual-report-v2:on,AHA-50167-poll-report-no-correct-heading:on",
+            "guards": "src/components-v2/presentation-report/ReportAudienceDetail/AnswersAndSubmissions.vue: isPollReportedAsPickAnswer requires an empty answers list before hiding the quiz scoring and correct answer",
+            "risk_kind": "logic",
+            "flag": "AHA-50167-poll-report-no-correct-heading",
+            "beyond_unit": "the real v2 participant report endpoint returning a non-empty answers list for a quiz, rendered in the browser",
+            "steps": [
+                {
+                    "action": "Open the report URL from the precondition and reload until Alice is listed under Participants",
+                    "data": null,
+                    "expected": "The Participants list shows Alice"
+                },
+                {
+                    "action": "Click the Alice row",
+                    "data": null,
+                    "expected": "The participant panel opens"
+                },
+                {
+                    "action": "Scroll to the \"2+2?\" card",
+                    "data": null,
+                    "expected": "The card shows the badge Correct, a time and points above 0"
+                },
+                {
+                    "action": "Read the answer columns of the \"2+2?\" card",
+                    "data": null,
+                    "expected": "Response shows 4 with a check mark and the Correct answer column shows 4"
+                }
+            ],
+            "expected": "The \"2+2?\" card shows the Correct badge, points above 0, 4 under Response and 4 under the green Correct answer heading",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "The flow needs about 20 actions (a quiz deck, a live session with a named audience participant, the report with four flag overrides); the same flow for #7544 failed before reaching the report."
+    }
+}

@@ -1,0 +1,78 @@
+{
+    "name": "csat-feedback-popover",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "Starting point: Staging presenter, signed in as any presenter. Open a presenter route with ?unleashOverride=RPRT-815-ppt-addin-inflow-csat:on&unleashOverride=AHA2-434-design-system-csat:treatment&pptInflowCsatPreview=after_add_slides. Start every presentation title you create with 'JEVT-7629-MC1'. Steps: 1. Open the canvas menu in the preview. 2. Rate the card with a star or face. 3. Click the Feedback button. 4. Narrow the window to about 320px (320px width). Then check that the Feedback button is visible, the free-text box opens in its own popover, and nothing scrolls inside the menu.",
+    "meta": {
+        "area": "powerpoint add",
+        "short_name": "csat feedback popover",
+        "status": "skipped",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7629,
+        "sha": "34fbd4b59c3a2c2bee4ca55be14e04e9d1b27481",
+        "case_id": "MC-1",
+        "mark": "JEVT-7629-MC1",
+        "priority": "normal",
+        "feature": "PowerPoint add-in CSAT row (Feedback button)",
+        "title": "Feedback button and popover on the add-in CSAT row",
+        "purpose": "Guards that the add-in CSAT row keeps its Feedback button and opens the free-text box in its own popover.",
+        "expected": "The Feedback button is visible, the free-text box opens in its own popover, and nothing scrolls inside the menu",
+        "history": [
+            {
+                "pr": 7629,
+                "sha": "34fbd4b59c3a2c2bee4ca55be14e04e9d1b27481",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "normal",
+            "feature": "PowerPoint add-in CSAT row (Feedback button)",
+            "title": "Feedback button and popover on the add-in CSAT row",
+            "preconditions": "Staging presenter, signed in as any presenter. Open a presenter route with ?unleashOverride=RPRT-815-ppt-addin-inflow-csat:on&unleashOverride=AHA2-434-design-system-csat:treatment&pptInflowCsatPreview=after_add_slides",
+            "guards": "src/features/ppt-addin-inflow-csat/ui/PptAddinInflowCsat.vue: feedback-button no longer false and feedback-display no longer inline, so the DS popover renders",
+            "risk_kind": "state",
+            "flag": "RPRT-815-ppt-addin-inflow-csat",
+            "beyond_unit": "The unit spec asserts the props; only a browser shows the popover placement and clipping in a narrow panel",
+            "steps": [
+                {
+                    "action": "Open the canvas menu in the preview",
+                    "data": null,
+                    "expected": "The CSAT row is the first row"
+                },
+                {
+                    "action": "Rate the card with a star or face",
+                    "data": null,
+                    "expected": "The Feedback button is visible"
+                },
+                {
+                    "action": "Click the Feedback button",
+                    "data": null,
+                    "expected": "The free-text box opens in a popover, not inline inside the menu"
+                },
+                {
+                    "action": "Narrow the window to about 320px",
+                    "data": "320px width",
+                    "expected": "The popover stays inside the viewport and does not clip"
+                }
+            ],
+            "expected": "The Feedback button is visible, the free-text box opens in its own popover, and nothing scrolls inside the menu",
+            "evidence": [
+                "screenshot"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        },
+        "skip_reason": "The CSAT row only shows with ?pptInflowCsatPreview on the editor address, which is lost when the editor opens from Home (same as powerpoint add/thumbs down csat feedback)."
+    }
+}

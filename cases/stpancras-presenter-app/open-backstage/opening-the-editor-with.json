@@ -1,0 +1,78 @@
+{
+  "name": "opening-the-editor-with",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com), signed in, in desktop Chrome. Create a presentation named \"Backstage check\" with two Heading slides titled \"First\" and \"Second\" and note its id from the editor URL. In Chrome Settings > Privacy and security > Site settings > Pop-ups and redirects, add https://presenter.staging.ahaslide.com to the allowed list. Turn the flag on by adding &unleashOverride=AHA-50193-sheet-backstage:on to the URL in step 1 (full page load). Start every presentation title you create with 'JEVT-7569-MC1'. Steps: 1. In a new Chrome tab, open the editor URL (https://presenter.staging.ahaslide.com/presentation/<id>?presenting=true&backstage=true&unleashOverride=AHA-50193-sheet-backstage:on). 2. Read the address bar of the first tab. 3. Close the Backstage window. 4. Reload the first tab with the browser Reload button. Then check that one Backstage window opens on the first load, backstage=true leaves the URL, and the reload opens no window.",
+  "meta": {
+    "area": "open backstage",
+    "short_name": "opening the editor with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7569,
+    "sha": "468c0b98778d5ed7ff460a7013c49e7caeb0895a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7569-MC1",
+    "priority": "critical",
+    "feature": "Open Backstage from the presentation sheet link",
+    "title": "Opening the editor with ?backstage=true and pop-ups allowed starts presenting, opens the Backstage window once, and a reload does not reopen it",
+    "purpose": "Guards the editor opening Backstage when asked to from the presentation link.",
+    "expected": "One Backstage window opens on the first load, backstage=true leaves the URL, and the reload opens no window",
+    "history": [
+      {
+        "pr": 7569,
+        "sha": "468c0b98778d5ed7ff460a7013c49e7caeb0895a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Open Backstage from the presentation sheet link",
+      "title": "Opening the editor with ?backstage=true and pop-ups allowed starts presenting, opens the Backstage window once, and a reload does not reopen it",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com), signed in, in desktop Chrome. Create a presentation named \"Backstage check\" with two Heading slides titled \"First\" and \"Second\" and note its id from the editor URL. In Chrome Settings > Privacy and security > Site settings > Pop-ups and redirects, add https://presenter.staging.ahaslide.com to the allowed list. Turn the flag on by adding &unleashOverride=AHA-50193-sheet-backstage:on to the URL in step 1 (full page load).",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: openBackstageFromSheetQuery() after whenAuthFlagsReady, including the getRemoteLink wait and router.replace of the query",
+      "risk_kind": "main-path",
+      "flag": "AHA-50193-sheet-backstage",
+      "beyond_unit": "flag resolution and remote-link generation on a real full page load, and a real second window",
+      "steps": [
+        {
+          "action": "In a new Chrome tab, open the editor URL",
+          "data": "https://presenter.staging.ahaslide.com/presentation/<id>?presenting=true&backstage=true&unleashOverride=AHA-50193-sheet-backstage:on",
+          "expected": "presenting mode shows slide First and a second window opens with the Backstage view of Backstage check"
+        },
+        {
+          "action": "Read the address bar of the first tab",
+          "data": null,
+          "expected": "the URL still contains presenting=true and no longer contains backstage=true"
+        },
+        {
+          "action": "Close the Backstage window",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload the first tab with the browser Reload button",
+          "data": null,
+          "expected": "presenting mode loads and no second window opens"
+        }
+      ],
+      "expected": "One Backstage window opens on the first load, backstage=true leaves the URL, and the reload opens no window",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the deck-id editor URL with ?presenting=true&backstage=true, which the driver cannot type, and opens a second window"
+  }
+}

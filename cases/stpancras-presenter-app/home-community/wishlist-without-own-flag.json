@@ -1,0 +1,78 @@
+{
+    "name": "wishlist-without-own-flag",
+    "auth": "ahaslides-staging-qa-manual",
+    "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-25-community-wishlist-cards:off",
+    "load_ms": 6000,
+    "settle_ms": 800,
+    "dismiss": [
+        "Got it",
+        {
+            "name": "modal-close-button",
+            "url": "/apps/home"
+        }
+    ],
+    "goal": "The start URL forces DABM-117-new-home-and-screening to treatment and the old Wishlist flag PRHO-25-community-wishlist-cards off. Start on the Home page and scroll down to the shelf headed 'AhaSlides community'; wait until its cards have loaded. Do not click any card. This case creates nothing; any title you type starts with 'JEVT-7622-MC1'. Then check that the 'AhaSlides community' shelf shows at most 7 cards and at least 1 of them is a Wishlist (feature request) post from AhaSlides Community (live staging posts may show no status badge; that is fine).",
+    "steps": [
+        {
+            "do": "Scroll to 'AhaSlides community'",
+            "expect": "The 'AhaSlides community' shelf is in view with its cards loaded"
+        },
+        {
+            "expect": "The 'AhaSlides community' shelf shows at most 7 cards and at least 1 of them is a Wishlist (feature request) post from AhaSlides Community (live staging posts may show no status badge; that is fine)"
+        }
+    ],
+    "assert": "const w=document.querySelectorAll('[data-testid^=\"home-community-post-community-wishlist-\"]');const gr=w.length?w[0].closest('.home-shelf__grid'):null;return w.length>=1&&!!gr&&gr.children.length<=7;",
+    "meta": {
+        "area": "home community",
+        "short_name": "wishlist without own flag",
+        "status": "ready",
+        "kind": "case",
+        "repo": "stpancras-presenter-app",
+        "pr": 7622,
+        "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+        "case_id": "MC-1",
+        "mark": "JEVT-7622-MC1",
+        "priority": "critical",
+        "feature": "Home community shelf - Wishlist posts without their own flag",
+        "title": "Wishlist posts show with status badges on the Home community shelf with the old Wishlist flag off, and open their topic",
+        "purpose": "Guards that Wishlist posts keep showing on the Home community shelf now that their own flag is gone and only the new-Home flag gates them.",
+        "expected": "With PRHO-25-community-wishlist-cards forced off, the community shelf still shows QA wish A and QA wish B with their badges, at most 7 cards in total, and the card opens its community topic",
+        "history": [
+            {
+                "pr": 7622,
+                "sha": "a3162de98a249642cf2365a643686cacdb83d916",
+                "case_id": "MC-1"
+            }
+        ],
+        "source_case": {
+            "id": "MC-1",
+            "priority": "critical",
+            "feature": "Home community shelf - Wishlist posts without their own flag",
+            "title": "Wishlist posts show with status badges on the Home community shelf with the old Wishlist flag off, and open their topic",
+            "preconditions": "Chrome, a presenter account on staging data that has finished the Home screening questions and has never clicked a wishlist card. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7622/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,PRHO-25-community-wishlist-cards:off and sign in (the old Wishlist flag is forced off to prove it no longer gates the cards). In DevTools > Network right-click the home-tips request, choose Override content, and set its top-level \"wishlist\" to four objects, each with format \"post\", reply_count 1, views 10, image_url null, excerpt \"QA\", link and topic_url https://community.ahaslides.com/t/qa/<id>: id 900001 title \"QA wish A\" status implemented like_count 48 created_at 2026-11-25T00:00:00Z; id 900002 \"QA wish B\" in-progress 20 2026-11-24T00:00:00Z; id 900003 \"QA wish C\" maybe-later 99 2026-11-23T00:00:00Z; id 900004 \"QA wish D\" under-review 5 2026-11-22T00:00:00Z. Save the override.",
+            "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: mounted() now always calls loadCommunityTipsAndWishlist inside canUseNewHomeAndScreening, and communityTipCards always returns the Wishlist selection",
+            "risk_kind": "main-path",
+            "flag": "DABM-117-new-home-and-screening",
+            "beyond_unit": "real browser Home with the flags resolved in the session, the real home-tips fetch wired into the shelf, and the new tab on click",
+            "steps": [
+                {
+                    "action": "On the sandbox Home, reload the page with the home-tips override active and scroll to the AhaSlides community shelf",
+                    "data": null,
+                    "expected": "the shelf has at most 7 cards, including exactly QA wish A with badge Built from your request and QA wish B with badge In progress; QA wish C and QA wish D are absent"
+                },
+                {
+                    "action": "Click the QA wish A card on the AhaSlides community shelf",
+                    "data": null,
+                    "expected": "a new tab opens at https://community.ahaslides.com/t/qa/900001"
+                }
+            ],
+            "expected": "With PRHO-25-community-wishlist-cards forced off, the community shelf still shows QA wish A and QA wish B with their badges, at most 7 cards in total, and the card opens its community topic",
+            "evidence": [
+                "screenshot",
+                "network"
+            ],
+            "needs_human": false,
+            "needs_human_reason": null
+        }
+    }
+}

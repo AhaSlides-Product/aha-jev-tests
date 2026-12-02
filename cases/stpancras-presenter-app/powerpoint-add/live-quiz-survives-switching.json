@@ -1,0 +1,62 @@
+{
+  "name": "live-quiz-survives-switching",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "live quiz survives switching",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7583,
+    "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+    "case_id": "MC-2",
+    "mark": "JEVT-7583-MC2",
+    "priority": "normal",
+    "feature": "PowerPoint add-in live quiz sync",
+    "title": "Live quiz survives switching tab or window and coming back",
+    "purpose": "Guards that a live quiz in the PowerPoint add-in keeps running after the presenter switches tab or window.",
+    "expected": "A running quiz keeps its countdown or result screen on tab return; an ended show shows the lobby screen with the Start quiz button.",
+    "history": [
+      {
+        "pr": 7583,
+        "sha": "662d46c7244db11bac94e0f8d428ea8400e0f710",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver.",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "PowerPoint add-in live quiz sync",
+      "title": "Live quiz survives switching tab or window and coming back",
+      "preconditions": "Add `?unleashOverride=AHA-50204-ppt-keep-live-quiz-on-view-return:treatment` to the add-in page URL (flag AHA-50204-ppt-keep-live-quiz-on-view-return on); PowerPoint for the web with the add-in",
+      "guards": "src/vuex/modules/ppt-addin/ppt-addin.actions.js: Reload sync skips the lobby stamp when the frame's quiz is live and the show heartbeat is fresh",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-keep-live-quiz-on-view-return",
+      "beyond_unit": "Needs the real PowerPoint add-in frame and host deck, which jest cannot drive.",
+      "steps": [
+        {
+          "action": "Start a Match Pairs quiz from the add-in and let it run past the lobby",
+          "data": null,
+          "expected": "Question is live"
+        },
+        {
+          "action": "Switch to another browser tab for 10 seconds, then return",
+          "data": null,
+          "expected": "Quiz is still live, not back at its lobby"
+        },
+        {
+          "action": "End the show, wait, reopen a new show on the same frame, switch tab and return",
+          "data": null,
+          "expected": "Quiz shows the lobby screen with the Start quiz button"
+        }
+      ],
+      "expected": "A running quiz keeps its countdown or result screen on tab return; an ended show shows the lobby screen with the Start quiz button.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs PowerPoint (desktop or web) with the AhaSlides add-in; the E2E suite has no add-in driver."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
