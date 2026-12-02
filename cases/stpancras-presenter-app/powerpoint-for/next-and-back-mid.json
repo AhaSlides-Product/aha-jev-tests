@@ -1,0 +1,61 @@
+{
+  "name": "next-and-back-mid",
+  "meta": {
+    "area": "powerpoint for",
+    "short_name": "next and back mid",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7680,
+    "sha": "3b3b4e6dff8f2a70e04ef408dadd48b220cbd91b",
+    "case_id": "MC-2",
+    "mark": "JEVT-7680-MC2",
+    "priority": "critical",
+    "feature": "PowerPoint for the web quiz resume",
+    "title": "Next and back mid-question resumes with the server's time",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The question screen returns with the seconds the server has left and the result is saved when the time ends\"",
+    "expected": "The question screen returns with the seconds the server has left and the result is saved when the time ends",
+    "history": [
+      {
+        "pr": 7680,
+        "sha": "3b3b4e6dff8f2a70e04ef408dadd48b220cbd91b",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs real PowerPoint for the web; the suite cannot drive the add-in",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PowerPoint for the web quiz resume",
+      "title": "Next and back mid-question resumes with the server's time",
+      "preconditions": "Presenter account in PowerPoint for the web (Edge), add-in sandbox build of this PR, flag on with ?unleashOverride=AHA-50204-ppt-quiz-results-fix:on, a Pick Answer slide with a 60 s limit, one audience joined",
+      "guards": "src/features/ppt-quiz-web-reload-resume/model/web-quiz-resume.js: a new frame keeps the quiz while the show heartbeat says the show is running, else only inside the question plus the fallback window",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-quiz-results-fix",
+      "beyond_unit": "PowerPoint for the web builds a new add-in frame for every slide visit, which only the real host does",
+      "steps": [
+        {
+          "action": "PowerPoint for the web: start the slide show and click Start quiz in the add-in",
+          "data": null,
+          "expected": "The question screen shows with the countdown at 60 seconds"
+        },
+        {
+          "action": "Wait 20 seconds, press Next in the show, then press Previous",
+          "data": "20 seconds",
+          "expected": "The slide reloads in a new frame"
+        },
+        {
+          "action": "Read the countdown on the reloaded slide",
+          "data": null,
+          "expected": "The question screen shows about 40 seconds left, not 60, and not the lobby"
+        }
+      ],
+      "expected": "The question screen returns with the seconds the server has left and the result is saved when the time ends",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs real PowerPoint for the web; the suite cannot drive the add-in"
+    }
+  }
+}

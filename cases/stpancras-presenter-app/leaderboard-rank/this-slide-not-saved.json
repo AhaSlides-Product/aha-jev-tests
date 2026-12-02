@@ -1,0 +1,87 @@
+{
+  "name": "this-slide-not-saved",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the staging Home page with ?unleashOverride=AHA-48820-leaderboard-scope appended to the presenter URL. Start every presentation title with 'JEVT-7675-MC2'. Steps: 1. Present a quiz and a Leaderboard slide set to Whole quiz, with one audience participant answering. 2. On the Leaderboard slide click 'This slide', stop presenting and open the slide in the editor. Then check that Rank by in the right column still reads Whole quiz.",
+  "meta": {
+    "area": "leaderboard rank",
+    "short_name": "this slide not saved",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7675,
+    "sha": "8120c16b07651a0471b2a858413ecf46c9a83348",
+    "case_id": "MC-2",
+    "mark": "JEVT-7675-MC2",
+    "priority": "critical",
+    "feature": "Leaderboard rank-by switch",
+    "title": "A This slide choice on the leaderboard slide is not saved: reopening the deck shows the saved Whole quiz scope again",
+    "purpose": "Guards that a This slide choice made while presenting is a session override and is never saved into the slide's Rank by setting.",
+    "expected": "Rank by still reads Whole quiz in the editor and the control bar opens with Whole quiz selected after the page reload",
+    "history": [
+      {
+        "pr": 7675,
+        "sha": "8120c16b07651a0471b2a858413ecf46c9a83348",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Leaderboard rank-by switch",
+      "title": "A This slide choice on the leaderboard slide is not saved: reopening the deck shows the saved Whole quiz scope again",
+      "preconditions": "A Pro presenter account on staging. A presentation with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct) and a Leaderboard slide whose Rank by setting in the editor right column is Whole quiz. Open the presenter URL with ?unleashOverride=AHA-48820-leaderboard-scope appended (the account must also have canUseNewLeaderboard on). One audience browser joins at audience.staging.ahaslide.com with the access code as Alice and answers option 4.",
+      "guards": "src/vuex/modules/leaderboard.module.js: scopeOverrides is a session override that is never written back to slide metadata",
+      "risk_kind": "data",
+      "flag": "AHA-48820-leaderboard-scope",
+      "beyond_unit": "persistence across a real editor reload with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter, click Present, start the Quiz slide, then press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "the control bar centre shows Whole quiz, This slide and Since last with Whole quiz selected"
+        },
+        {
+          "action": "In the control bar centre, click This slide",
+          "data": "This slide",
+          "expected": "This slide is now the selected option"
+        },
+        {
+          "action": "Click Stop presenting, then open the Leaderboard slide in the editor and read Rank by in the right column",
+          "data": null,
+          "expected": "Rank by reads Whole quiz"
+        },
+        {
+          "action": "Reload the editor page and present again to the Leaderboard slide",
+          "data": null,
+          "expected": "the control bar centre has Whole quiz selected, not This slide"
+        }
+      ],
+      "expected": "Rank by still reads Whole quiz in the editor and the control bar opens with Whole quiz selected after the page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a live audience participant answering a quiz; the Jev driver cannot play audience tabs."
+  }
+}

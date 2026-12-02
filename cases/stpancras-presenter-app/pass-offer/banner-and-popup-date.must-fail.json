@@ -1,0 +1,51 @@
+{
+  "name": "banner-and-popup-date.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,BOO-1584-pass-to-yearly-offer:on&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-10&promoPassEnded=35:essential:-5&homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/pass-to-yearly-layout.json",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address forces the pass-to-Yearly offer on and previews a Free individual whose one-time pass ended 35 days ago on Essential. The case creates nothing; its mark is JEVT-7605-MC2. If a pop-up opens by itself as the page loads, close it with its close button or 'Not now' first. Read the badge on the pink promo banner (it reads '30% off' then 'ends' and a date), then click 'Get 30% off Pro' on the banner to open the pop-up. Then check that the pop-up shows a pill reading 'Pass results lock' and a date.",
+  "steps": [
+    {
+      "expect": "The pink promo banner shows a badge reading '30% off · ends 17 Dec' and a 'Get 30% off Pro' button"
+    },
+    {
+      "do": "Click 'Get 30% off Pro' on the pink promo banner",
+      "expect": "A pop-up opens showing the pass-to-Yearly offer"
+    },
+    {
+      "expect": "The pop-up shows a pill reading 'Pass results lock' and a date"
+    }
+  ],
+  "meta": {
+    "area": "pass offer",
+    "short_name": "banner and popup date",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7605,
+    "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+    "case_id": "MC-2",
+    "mark": "JEVT-7605-MC2",
+    "priority": "critical",
+    "feature": "Pass to Yearly banner",
+    "title": "A dated results booking shows the banner and the same offer end date on banner and pop-up",
+    "purpose": "Guards that the banner badge and the pop-up pill promise the same offer end date.",
+    "expected": "The banner badge and the pop-up pill name the same end date, also after a reload",
+    "history": [
+      {
+        "pr": 7605,
+        "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "const d=document.querySelector('[data-testid=\"pass-to-yearly-date\"]');return !!d&&/^pass results lock/i.test(d.textContent.trim());"
+}

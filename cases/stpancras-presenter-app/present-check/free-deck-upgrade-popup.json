@@ -1,0 +1,73 @@
+{
+  "name": "free-deck-upgrade-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:true on a Free account. Set a time limit on one slide of a deck titled 'JEVT-7668-MC1 deck', click 'Present' and then 'Back to edit'. Then check that the popup listed the time limit with its slide, and Back to edit returned to the editor with no live session started.",
+  "meta": {
+    "area": "present check",
+    "short_name": "free deck upgrade popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7668,
+    "sha": "b14113819c5efd4be8760504f1bd536dd264a919",
+    "case_id": "MC-1",
+    "mark": "JEVT-7668-MC1",
+    "priority": "critical",
+    "feature": "Present check popup",
+    "title": "Free deck with a paid feature: Present opens the upgrade popup and starts no session",
+    "purpose": "Guards a Free user's Present on a deck with a paid feature opening the upgrade popup instead of starting a live session.",
+    "expected": "Popup lists the paid feature with its slide; Back to edit returns to the editor and no live session starts.",
+    "history": [
+      {
+        "pr": 7668,
+        "sha": "b14113819c5efd4be8760504f1bd536dd264a919",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present check popup",
+      "title": "Free deck with a paid feature: Present opens the upgrade popup and starts no session",
+      "preconditions": "Free-plan, non-EU account outside the 20% holdout. Turn on experiment-BOO-1602-present-check-popup for the user, or add ?unleashOverride=experiment-BOO-1602-present-check-popup:true to the sandbox URL. Deck has one slide with a time limit set (a paid feature while editing).",
+      "guards": "src/features/present-check/model/presentCheck.store.js: interceptPresent blocks Present when the deck has any paid-feature reason",
+      "risk_kind": "main-path",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "the real general-api present-check response, the lazy popup mount and the backstage window not opening need a live editor",
+      "steps": [
+        {
+          "action": "Open the deck in the editor",
+          "data": null,
+          "expected": "The time limit control is unlocked and editable"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "Popup titled 'Upgrade to present this presentation' lists Time limit with slide 1 and a 'Go to slide' button"
+        },
+        {
+          "action": "Click 'Back to edit'",
+          "data": null,
+          "expected": "Popup closes, the editor is still shown, no presenting screen and no backstage window"
+        }
+      ],
+      "expected": "Popup lists the paid feature with its slide; Back to edit returns to the editor and no live session starts.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The popup only arms for a Free-plan account outside the holdout, and the QA manual login is Pro yearly; no Free login is available to the driver."
+  }
+}

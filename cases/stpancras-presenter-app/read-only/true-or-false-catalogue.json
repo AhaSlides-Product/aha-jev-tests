@@ -1,0 +1,79 @@
+{
+  "name": "true-or-false-catalogue",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (https://presenter.dev.ahaslide.com). In the editor create a presentation \"RO catalogue check\", add a True or False slide with the question \"Sky is blue?\", save. Copy its share link from Share (the part after /share/ is the share link id) and note the slide id from the editor URL. Use a fresh incognito browser with DevTools Network open. Start every presentation title you create with 'JEVT-7653-MC1'. Steps: 1. In the incognito browser open https://presenter.dev.ahaslide.com/slide/<share link id>/<slide id> (share link id and slide id from the precondition). 2. In DevTools Network filter by catalogue (catalogue). 3. In DevTools Network filter by slides-marketplace (slides-marketplace). 4. Look at the slide area. Then check that the True or False slide renders with \"Sky is blue?\" and its two options; the catalogue is fetched only from /api/slide/catalogue* and zero requests go to any slides-marketplace host.",
+  "meta": {
+    "area": "read only",
+    "short_name": "true or false catalogue",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7653,
+    "sha": "71f937759905238f2d7967570b3bd7594d35d8c8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7653-MC1",
+    "priority": "critical",
+    "feature": "Read-only slide view",
+    "title": "Opening a True or False slide in the read-only slide view loads it from general-api and renders the question",
+    "purpose": "Guards that the read-only slide view renders a True or False slide from the general-api catalogue and never calls the slides marketplace.",
+    "expected": "The True or False slide renders with \"Sky is blue?\" and its two options; the catalogue is fetched only from /api/slide/catalogue* and zero requests go to any slides-marketplace host.",
+    "history": [
+      {
+        "pr": 7653,
+        "sha": "71f937759905238f2d7967570b3bd7594d35d8c8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Read-only slide view",
+      "title": "Opening a True or False slide in the read-only slide view loads it from general-api and renders the question",
+      "preconditions": "A Pro presenter account on staging (https://presenter.dev.ahaslide.com). In the editor create a presentation \"RO catalogue check\", add a True or False slide with the question \"Sky is blue?\", save. Copy its share link from Share (the part after /share/ is the share link id) and note the slide id from the editor URL. Use a fresh incognito browser with DevTools Network open.",
+      "guards": "src/vuex/store-read-only.js: isFeatureEnabled returns true for slide-catalogue-general-api, so canUseSlideCatalogueGeneralApi routes the marketplace catalogue to general-api",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "The unit spec mocks fetch; only a real read-only bundle shows general-api serving the catalogue same-origin to an anonymous viewer and the Gen 3 slide actually rendering from the new frame host.",
+      "steps": [
+        {
+          "action": "In the incognito browser open https://presenter.dev.ahaslide.com/slide/<share link id>/<slide id>",
+          "data": "share link id and slide id from the precondition",
+          "expected": "The read-only slide view loads"
+        },
+        {
+          "action": "In DevTools Network filter by catalogue",
+          "data": "catalogue",
+          "expected": "Requests to /api/slide/catalogue, /api/slide/catalogue/fields and /api/slide/catalogue/seasons return 200"
+        },
+        {
+          "action": "In DevTools Network filter by slides-marketplace",
+          "data": "slides-marketplace",
+          "expected": "No request is listed"
+        },
+        {
+          "action": "Look at the slide area",
+          "data": null,
+          "expected": "The question \"Sky is blue?\" and the True and False options are shown"
+        }
+      ],
+      "expected": "The True or False slide renders with \"Sky is blue?\" and its two options; the catalogue is fetched only from /api/slide/catalogue* and zero requests go to any slides-marketplace host.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the share link id (Share dialog) and the slide id (editor URL) to open /slide/<share link id>/<slide id>; the driver cannot copy ids into a computed URL, and the check reads the Network panel"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "no-session-no-skeleton",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Open Presenter Home as a new Free account that has never hosted a session, then reload it. Then check that no survey block and no skeleton card render on either visit.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "no session no skeleton",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7661,
+    "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+    "case_id": "MC-3",
+    "mark": "JEVT-7661-MC3",
+    "priority": "critical",
+    "feature": "Home survey block visibility",
+    "title": "A user with no hosted session sees no survey block, and the next visit shows no skeleton either",
+    "purpose": "Guards a presenter who never hosted a session seeing no survey card or skeleton on Home, on both visits.",
+    "expected": "No survey block and no skeleton card render for the account on both visits and the no-session key stays set to 1",
+    "history": [
+      {
+        "pr": 7661,
+        "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Home survey block visibility",
+      "title": "A user with no hosted session sees no survey block, and the next visit shows no skeleton either",
+      "preconditions": "A newly registered Free presenter account on staging that has never hosted a presentation session. Flag PRHO-35-home-survey-block is at 100% treatment on staging, so the Unleash targeting used is its 100% treatment strategy and no unleashOverride is needed. Delete any Local Storage key starting with home-survey-block: before step 1.",
+      "guards": "src/features/home-survey-block/model/lastSessionMemory.js: isNoLastSessionRemembered lets Home skip the loading card",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "real last-session API response for an account with no sessions",
+      "steps": [
+        {
+          "action": "Sign in and open the presenter Home page",
+          "data": null,
+          "expected": "no element with data-testid home-survey-block is in the page once loading ends"
+        },
+        {
+          "action": "In DevTools Application, open Local Storage and read the key starting with home-survey-block:no-session:",
+          "data": null,
+          "expected": "the key exists with value 1"
+        },
+        {
+          "action": "Reload the Home page and watch the survey block position",
+          "data": null,
+          "expected": "no skeleton card appears at any moment and no element with data-testid home-survey-block exists"
+        }
+      ],
+      "expected": "No survey block and no skeleton card render for the account on both visits and the no-session key stays set to 1",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account that has never hosted a session; the QA manual account has hosted sessions and a fresh account cannot be registered by the driver."
+  }
+}

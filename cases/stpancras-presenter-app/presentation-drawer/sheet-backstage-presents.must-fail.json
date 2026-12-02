@@ -33,6 +33,11 @@
                 "pr": 7648,
                 "sha": "b97221a224edbe5ecac0c9b94d89f2193de2b0b2",
                 "case_id": "MC-1"
+            },
+            {
+                "pr": 7664,
+                "sha": "0f2e7b0678bf9a0212a7e398408373bc8bb60f22",
+                "case_id": "MC-2"
             }
         ],
         "skip_reason": "No stable route to the presentation sheet: on staging the Home 'Your recent works' card opens the editor, not the sheet, and the My files route stalled in the driver (4 runs on 1 Dec 2026). The sheet needs a deck id in /apps/addons/aha-workspace/?deck=<id>, which the driver cannot build; retry once a case can start from a known deck."

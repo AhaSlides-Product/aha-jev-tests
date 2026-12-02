@@ -1,0 +1,87 @@
+{
+  "name": "embed-join-hides-bar",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}?embed=1"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1380-MC1 embed' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1380-MC1 Pick one' and the options 'Yes' and 'No'. Click the 'Settings' button, then the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons; the line 'To invite your audience, please go to Share' then appears under the options. Close the settings. Click 'Present' and wait for the join code. In the audience tab, which opens the embed link, look at the bottom of the phone screen while the 'Join the game' form shows, then type 'Jev tester' in the 'Enter your name' field, click the first emoji in the list and click 'Join the game!'. Then check that no bar with Back and Next buttons was shown at the bottom while the 'Join the game' form showed, and that the bar with Back and Next buttons is shown at the bottom after joining.",
+  "meta": {
+    "area": "audience pacing",
+    "short_name": "embed join hides bar",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1380,
+    "sha": "e6a386805ca10e27857896ed085ea5a8c7d909e5",
+    "case_id": "MC-1",
+    "mark": "JEVT-1380-MC1",
+    "priority": "critical",
+    "feature": "Audience self-paced navigation bar in embed mode",
+    "title": "Embedded self-paced quiz hides the pacing bar on the Join the game screen and shows it after joining",
+    "purpose": "Guards that an embedded self-paced quiz shows no Back and Next bar on the Join the game form but still shows it after joining.",
+    "expected": "The bar is absent while the join form shows and present after joining, with no layout shift.",
+    "history": [
+      {
+        "pr": 1380,
+        "sha": "e6a386805ca10e27857896ed085ea5a8c7d909e5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience self-paced navigation bar in embed mode",
+      "title": "Embedded self-paced quiz hides the pacing bar on the Join the game screen and shows it after joining",
+      "preconditions": "Presenter account on staging with a self-paced (audience-paced) deck whose first slide is a Pick Answer quiz and a second content slide. The flag AUAP-61-embed-join-hide-pacing-nav must be on in Unleash for the tester (the audience app has no unleashOverride URL param). Open https://audience.staging.ahaslide.com/<access code>?embed=1 in a fresh browser profile.",
+      "guards": "src/views/Presentation.vue: bar v-else-if condition with hidesAudiencePacingNavigationOnEmbedJoin",
+      "risk_kind": "logic",
+      "flag": "AUAP-61-embed-join-hide-pacing-nav",
+      "beyond_unit": "Real embed iframe context, the live Join the game form and the bar reappearing after joining without a layout jump.",
+      "steps": [
+        {
+          "action": "Open the embed link https://audience.staging.ahaslide.com/<access code>?embed=1 in a fresh browser profile",
+          "data": null,
+          "expected": "The Join the game form shows"
+        },
+        {
+          "action": "Look at the bottom of the screen",
+          "data": null,
+          "expected": "No Back / 1 / N / Next bar is rendered"
+        },
+        {
+          "action": "Enter a name, pick an emoji and press Join",
+          "data": "name Alice",
+          "expected": "The quiz question shows"
+        },
+        {
+          "action": "Look at the bottom of the screen",
+          "data": null,
+          "expected": "The Back / 1 / N / Next bar is visible and nothing jumped"
+        }
+      ],
+      "expected": "The bar is absent while the join form shows and present after joining, with no layout shift.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Four staging runs never reached the join page of the self-paced embed: the setup (rename, then Who takes the lead) stalled at the rename step, and an earlier run hit a Jev HTTP 400 on emoji text; needs a goal that sets up the self-paced deck more reliably."
+  }
+}

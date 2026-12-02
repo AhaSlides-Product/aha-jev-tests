@@ -1,0 +1,77 @@
+{
+  "name": "web-quiz-timeout-results",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-7603-MC5 timeout' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-7603-MC5 2+2?' and the options '3' and '4', marking '4' as the correct answer (click the mark next to '4' once only; if '4' already shows as correct, do not click again); leave the time limit as it is. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Alice' in the 'Enter your name' field and click 'Join the game!'; once joined the page says 'Get ready to play!', so do not repeat the step). In the presenter tab click 'Start' on the quiz lobby once (the screen then says 'Quiz question 1 of 1' and the countdown begins, so do not click again), then do not click anything else on the presenter or the audience tab and let the countdown run out. Then check that the presenter shows the results with '4' marked as the correct answer and the 'End now' button is gone.",
+  "meta": {
+    "area": "quiz presenting",
+    "short_name": "web quiz timeout results",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7603,
+    "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+    "case_id": "MC-5",
+    "mark": "JEVT-7603-MC5",
+    "priority": "critical",
+    "feature": "Quiz presenting (web presenter)",
+    "title": "A web quiz left to time out moves to results without clicking End now",
+    "purpose": "Guards that a web quiz whose timer runs out moves to its results by itself, with no click on End now.",
+    "expected": "Results appear on the presenter with \"4\" marked correct and Alice sees Time's up!, with no click after Start",
+    "history": [
+      {
+        "pr": 7603,
+        "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+        "case_id": "MC-5"
+      }
+    ],
+    "source_case": {
+      "id": "MC-5",
+      "priority": "critical",
+      "feature": "Quiz presenting (web presenter)",
+      "title": "A web quiz left to time out moves to results without clicking End now",
+      "preconditions": "A presenter account on staging, in a browser (not the PowerPoint add-in), with a presentation holding one classic Pick Answer slide (options \"3\" and \"4\", \"4\" correct), time limit 20 s, manual answer reveal off. One audience browser has joined on audience.staging.ahaslide.com with the access code, name \"Alice\".",
+      "guards": "src/components/presentations/contents/QuizSlideContent.vue: the times-up branch of the countdown step, now also requiring !isStandDownPending()",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real animation-frame countdown with DOM lookups, which has no unit test, and the audience result",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present, then click Start on the quiz lobby",
+          "data": null,
+          "expected": "the question appears with a countdown starting at 20 s and an End now button"
+        },
+        {
+          "action": "Wait 30 s without clicking anything on the presenter or on Alice's screen",
+          "data": null,
+          "expected": "the presenter shows the results with \"4\" marked correct and Alice sees Time's up!"
+        }
+      ],
+      "expected": "Results appear on the presenter with \"4\" marked correct and Alice sees Time's up!, with no click after Start",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The check needs the driver to wait out the quiz timer with no click, which the driver cannot do: the audit rejects the wait step and the results check ran before the countdown ended (setup through Start works)."
+  }
+}

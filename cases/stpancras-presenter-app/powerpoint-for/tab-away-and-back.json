@@ -1,0 +1,61 @@
+{
+  "name": "tab-away-and-back",
+  "meta": {
+    "area": "powerpoint for",
+    "short_name": "tab away and back",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7680,
+    "sha": "3b3b4e6dff8f2a70e04ef408dadd48b220cbd91b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7680-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint for the web quiz resume",
+    "title": "Tab away and back mid-question keeps the quiz",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The question screen stays up with the countdown continuing; the lobby never reappears\"",
+    "expected": "The question screen stays up with the countdown continuing; the lobby never reappears",
+    "history": [
+      {
+        "pr": 7680,
+        "sha": "3b3b4e6dff8f2a70e04ef408dadd48b220cbd91b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs real PowerPoint for the web; the suite cannot drive the add-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint for the web quiz resume",
+      "title": "Tab away and back mid-question keeps the quiz",
+      "preconditions": "Presenter account in PowerPoint for the web (Edge), add-in sandbox build of this PR, flag on with ?unleashOverride=AHA-50204-ppt-quiz-results-fix:on, a Pick Answer slide with a 60 s limit, one audience joined",
+      "guards": "src/vuex/modules/ppt-addin/ppt-addin.actions.js: Reload sync must not stamp the lobby while the server holds a quiz past the lobby",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-quiz-results-fix",
+      "beyond_unit": "Needs real PowerPoint for the web visibilitychange and its normal-view frame, which no unit spec or headless browser reproduces",
+      "steps": [
+        {
+          "action": "PowerPoint for the web: start the slide show on the Pick Answer slide",
+          "data": null,
+          "expected": "The lobby shows"
+        },
+        {
+          "action": "Add-in show frame: click Start quiz",
+          "data": null,
+          "expected": "The question screen shows with the countdown running"
+        },
+        {
+          "action": "Switch to another browser tab, wait 10 seconds, then switch back",
+          "data": "10 seconds away",
+          "expected": "The question screen is still up and the countdown has kept running"
+        }
+      ],
+      "expected": "The question screen stays up with the countdown continuing; the lobby never reappears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs real PowerPoint for the web; the suite cannot drive the add-in"
+    }
+  }
+}

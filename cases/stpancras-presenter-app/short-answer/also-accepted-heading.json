@@ -1,0 +1,82 @@
+{
+  "name": "also-accepted-heading",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging (presenter.dev.ahaslide.com). A new presentation with one Short Answer slide \"Capital of France?\" whose main correct answer is empty and whose \"also accepted\" answer is \"Paris\". Present it, join one audience browser at audience.dev.ahaslide.com with the access code as \"Alice\", submit \"Paris\", then end the session. Report URL: https://presenter.dev.ahaslide.com/apps/report/<presentationId>?unleashOverride=AHA-40593-session-report:off,release-data-mart-individual-report-v5:off,release-data-mart-individual-report-v2:on,AHA-50167-poll-report-no-correct-heading:on. Start every presentation title you create with 'JEVT-7655-MC2'. Steps: 1. Open the report URL from the precondition and reload until Alice is listed under Participants. 2. Click the Alice row. 3. Scroll to the \"Capital of France?\" card. Then check that the \"Capital of France?\" card shows Paris under Response and a green Correct answer heading.",
+  "meta": {
+    "area": "short answer",
+    "short_name": "also accepted heading",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7655,
+    "sha": "0eccb7cd574a7b919156b524af67b705a60be359",
+    "case_id": "MC-2",
+    "mark": "JEVT-7655-MC2",
+    "priority": "normal",
+    "feature": "Short Answer participant report",
+    "title": "A Short Answer slide with only an \"also accepted\" answer still shows the \"Correct answer\" heading in the participant drawer",
+    "purpose": "Guards that a Short Answer slide with only an also-accepted answer still shows the Correct answer heading in the participant report.",
+    "expected": "The \"Capital of France?\" card shows Paris under Response and a green Correct answer heading",
+    "history": [
+      {
+        "pr": 7655,
+        "sha": "0eccb7cd574a7b919156b524af67b705a60be359",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Short Answer participant report",
+      "title": "A Short Answer slide with only an \"also accepted\" answer still shows the \"Correct answer\" heading in the participant drawer",
+      "preconditions": "Presenter account on staging (presenter.dev.ahaslide.com). A new presentation with one Short Answer slide \"Capital of France?\" whose main correct answer is empty and whose \"also accepted\" answer is \"Paris\". Present it, join one audience browser at audience.dev.ahaslide.com with the access code as \"Alice\", submit \"Paris\", then end the session. Report URL: https://presenter.dev.ahaslide.com/apps/report/<presentationId>?unleashOverride=AHA-40593-session-report:off,release-data-mart-individual-report-v5:off,release-data-mart-individual-report-v2:on,AHA-50167-poll-report-no-correct-heading:on",
+      "guards": "src/components-v2/presentation-report/ReportAudienceDetail/AnswersAndSubmissions.vue: isShortAnswerWithoutCorrectAnswer is false when other_accepted_answers has a title",
+      "risk_kind": "logic",
+      "flag": "AHA-50167-poll-report-no-correct-heading",
+      "beyond_unit": "the real shape of other_accepted_answers in the report payload, rendered in the browser",
+      "steps": [
+        {
+          "action": "Open the report URL from the precondition and reload until Alice is listed under Participants",
+          "data": null,
+          "expected": "The Participants list shows Alice"
+        },
+        {
+          "action": "Click the Alice row",
+          "data": null,
+          "expected": "The participant panel opens"
+        },
+        {
+          "action": "Scroll to the \"Capital of France?\" card",
+          "data": null,
+          "expected": "A green Correct answer heading is shown beside Response"
+        }
+      ],
+      "expected": "The \"Capital of France?\" card shows Paris under Response and a green Correct answer heading",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs ~20 actions (a Short Answer deck, a live session with a named audience participant, then the session report opened with four unleashOverride flags in its URL, which the driver cannot type); the same flow for #7544 and #7650 never reached the report"
+  }
+}

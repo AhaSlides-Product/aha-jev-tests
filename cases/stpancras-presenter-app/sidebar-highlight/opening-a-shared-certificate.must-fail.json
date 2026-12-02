@@ -1,0 +1,39 @@
+{
+  "name": "opening-a-shared-certificate.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Two Pro presenter accounts, A and B, on staging. A creates a certificate under My Files > Certificates and shares it with B's email with edit access from the certificate's share dialog. B signs in and opens the presenter app with ?unleashOverride=AHA-46433-my-files-menu:treatment,release-AHA2-402-reports-v2:treatment,AHA-46648-workspace-shared-sidebar:treatment,AHA-49775-certificate-redesign:treatment appended to the URL (flag AHA-49775-certificate-redesign on). Start every presentation title you create with 'JEVT-7705-MC1'. Steps: 1. As B, in the presenter sidebar under My Files, click Shared with Me. 2. Click that certificate in the list. 3. Reload the browser page on the certificate editor. Then check that the opposite holds, contradicting \"In the certificate editor only Shared with Me is highlighted, not Certificates\".",
+  "meta": {
+    "area": "sidebar highlight",
+    "short_name": "opening a shared certificate",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7705,
+    "sha": "0dc21c9c548ca6c9f1bcea1821ac2648de9b9e41",
+    "case_id": "MC-1",
+    "mark": "JEVT-7705-MC1",
+    "priority": "critical",
+    "feature": "Sidebar highlight in the certificate editor",
+    "title": "Opening a shared certificate from Shared with me keeps Shared with me highlighted",
+    "purpose": "Guards against Shared with me losing its sidebar highlight when a shared certificate is opened in the certificate editor.",
+    "expected": "In the certificate editor only Shared with Me is highlighted, not Certificates",
+    "history": [
+      {
+        "pr": 7705,
+        "sha": "0dc21c9c548ca6c9f1bcea1821ac2648de9b9e41",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a second account that has been shared a certificate, and the driver runs a single QA manual login"
+  }
+}

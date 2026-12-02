@@ -1,0 +1,85 @@
+{
+  "name": "banner-and-popup-date",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,BOO-1584-pass-to-yearly-offer:on&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-10&promoPassEnded=35:essential:-5&homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/pass-to-yearly-layout.json",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address forces the pass-to-Yearly offer on and previews a Free individual whose one-time pass ended 35 days ago on Essential. The case creates nothing; its mark is JEVT-7605-MC2. If a pop-up opens by itself as the page loads, close it with its close button or 'Not now' first. Read the badge on the pink promo banner (it reads '30% off' then 'ends' and a date), then click 'Get 30% off Pro' on the banner to open the pop-up. Then check that the pop-up shows a pill reading 'Offer ends' and a date, and that the date is the same day as in the banner badge.",
+  "steps": [
+    {
+      "expect": "The pink promo banner shows a badge reading '30% off · ends 17 Dec' and a 'Get 30% off Pro' button"
+    },
+    {
+      "do": "Click 'Get 30% off Pro' on the pink promo banner",
+      "expect": "A pop-up opens showing the pass-to-Yearly offer"
+    },
+    {
+      "expect": "The pop-up shows a pill reading 'Offer ends' and a date, and that the date is the same day as in the banner badge (17 Dec)"
+    }
+  ],
+  "meta": {
+    "area": "pass offer",
+    "short_name": "banner and popup date",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7605,
+    "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+    "case_id": "MC-2",
+    "mark": "JEVT-7605-MC2",
+    "priority": "critical",
+    "feature": "Pass to Yearly banner",
+    "title": "A dated results booking shows the banner and the same offer end date on banner and pop-up",
+    "purpose": "Guards that the banner badge and the pop-up pill promise the same offer end date.",
+    "expected": "The banner badge and the pop-up pill name the same end date, also after a reload",
+    "history": [
+      {
+        "pr": 7605,
+        "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Pass to Yearly banner",
+      "title": "A dated results booking shows the banner and the same offer end date on banner and pop-up",
+      "preconditions": "A Free presenter account on the PR sandbox, signed up more than 14 days ago, in a fresh browser profile, with the flag BOO-1584-pass-to-yearly-offer forced on by the unleashOverride parameter already in the URL. The account has never been shown the pass offer. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7605/apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-10&promoPassEnded=35:essential:-5&homeLayoutUrl=https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7605/home-promo-preview/pass-to-yearly-layout.json",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSuperPromo.js: toBadge allows 24 characters on a oneTimePass booking",
+      "risk_kind": "logic",
+      "flag": "BOO-1584-pass-to-yearly-offer",
+      "beyond_unit": "the real formatted date in the browser fitting the badge, and matching the pop-up",
+      "steps": [
+        {
+          "action": "On the presenter Home page, read the super promo banner badge",
+          "data": null,
+          "expected": "the banner shows with a badge reading '30% off · ends <date>'"
+        },
+        {
+          "action": "Click Get 30% off Pro on the banner",
+          "data": null,
+          "expected": "the pop-up shows a pill reading 'Offer ends <date>' with the same day as the banner badge, beside a -30% 'first year' block"
+        },
+        {
+          "action": "Click Not now, reload the page and read the banner badge again",
+          "data": null,
+          "expected": "the badge reads '30% off · ends <date>' with the day noted in the first step"
+        }
+      ],
+      "expected": "The banner badge and the pop-up pill name the same end date, also after a reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const b=document.querySelector('[data-testid=\"super-promo-badge\"]');const d=document.querySelector('[data-testid=\"pass-to-yearly-date\"]');const day=(s)=>(s||'').replace(/^[\\s\\S]*ends\\s*/i,'').trim();return !!b&&!!d&&/ends/i.test(b.textContent)&&/^offer ends/i.test(d.textContent.trim())&&day(b.textContent)!==''&&day(b.textContent)===day(d.textContent);"
+}

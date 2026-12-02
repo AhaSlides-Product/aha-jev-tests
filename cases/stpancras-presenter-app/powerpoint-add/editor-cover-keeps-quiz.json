@@ -1,0 +1,66 @@
+{
+  "name": "editor-cover-keeps-quiz",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "editor cover keeps quiz",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7603,
+    "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+    "case_id": "MC-1",
+    "mark": "JEVT-7603-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in live quiz",
+    "title": "Bringing the PowerPoint editor on another slide in front of a running quiz keeps the same question live on return",
+    "purpose": "Guards that a live PowerPoint quiz keeps its question after the editor is brought in front of the slide show and back.",
+    "expected": "The Match Pairs question carries on after the editor cover and ends on its results; the lobby with the Start button never appears",
+    "history": [
+      {
+        "pr": 7603,
+        "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in live quiz",
+      "title": "Bringing the PowerPoint editor on another slide in front of a running quiz keeps the same question live on return",
+      "preconditions": "PowerPoint for Windows desktop; load the add-in build that contains this PR with ?unleashOverride=AHA-50204-ppt-quiz-results-fix:on on the manifest SourceLocation. A Pro AhaSlides presenter account on staging with a presentation holding a Match Pairs slide (slide 1) and a Correct Order slide (slide 2), each quiz slide with a 60 s time limit, inserted into a PowerPoint deck as one add-in per slide. One audience browser has joined on audience.staging.ahaslide.com with the presentation's access code, name \"Alice\".",
+      "guards": "src/features/ppt-quiz-cover-resume/model/cover-aware-show-handlers.js: a not-mine verdict with the committed view 'edit' keeps the quiz",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-quiz-results-fix",
+      "beyond_unit": "real Office.js view and tag events across the editor and slide show windows, and the audience screen via the real backend",
+      "steps": [
+        {
+          "action": "In PowerPoint, start the slide show on slide 1 and click Start in the add-in",
+          "data": null,
+          "expected": "the Match Pairs question appears with a countdown, on the presenter and on Alice's screen"
+        },
+        {
+          "action": "With about 45 s left, click the PowerPoint editor window and select slide 2 in the thumbnail list",
+          "data": "slide 2",
+          "expected": "the editor is in front of the slide show"
+        },
+        {
+          "action": "After 5 s, click the slide show window to bring it back",
+          "data": null,
+          "expected": "the show displays the Match Pairs question with a lower countdown value, not the lobby; Alice is on the Match Pairs question"
+        },
+        {
+          "action": "Wait for the countdown to reach 0",
+          "data": null,
+          "expected": "the presenter shows the Match Pairs results and Alice sees Time's up!"
+        }
+      ],
+      "expected": "The Match Pairs question carries on after the editor cover and ends on its results; the lobby with the Start button never appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs real PowerPoint for Windows desktop with the add-in and its editor and slide show windows"
+    },
+    "skip_reason": "needs real PowerPoint for Windows desktop with the add-in and its editor and slide show windows"
+  }
+}

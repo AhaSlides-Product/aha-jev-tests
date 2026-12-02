@@ -1,0 +1,61 @@
+{
+  "name": "esc-then-restart-lobby",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "esc then restart lobby",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7603,
+    "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+    "case_id": "MC-4",
+    "mark": "JEVT-7603-MC4",
+    "priority": "critical",
+    "feature": "PowerPoint add-in live quiz",
+    "title": "Ending the show with Esc during a question and starting it again opens the quiz lobby",
+    "purpose": "Guards that ending the slide show with Esc during a question and starting it again opens the quiz lobby, not the old question.",
+    "expected": "The new show opens on the Pick Answer lobby with the Start button",
+    "history": [
+      {
+        "pr": 7603,
+        "sha": "e91cf490bab3e6982ef64e3cc7e4dcb6a661fb15",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "critical",
+      "feature": "PowerPoint add-in live quiz",
+      "title": "Ending the show with Esc during a question and starting it again opens the quiz lobby",
+      "preconditions": "PowerPoint for Windows desktop; load the add-in build that contains this PR with ?unleashOverride=AHA-50204-ppt-quiz-results-fix:on on the manifest SourceLocation. A Pro AhaSlides presenter account on staging with a presentation holding a Pick Answer slide (slide 1), each quiz slide with a 60 s time limit, inserted into a PowerPoint deck as one add-in per slide. One audience browser has joined on audience.staging.ahaslide.com with the presentation's access code, name \"Alice\". The slide show window size differs from the add-in frame size in the editor.",
+      "guards": "src/features/ppt-quiz-cover-resume/model/frame-show-handlers.js: returnedToShow calls showRestarted when the frame size is not the last show size",
+      "risk_kind": "state",
+      "flag": "AHA-50204-ppt-quiz-results-fix",
+      "beyond_unit": "real PowerPoint window sizes and event order that tell a new show from a returning one",
+      "steps": [
+        {
+          "action": "In PowerPoint, start the slide show on slide 1 and click Start in the add-in",
+          "data": null,
+          "expected": "the Pick Answer question appears with a countdown"
+        },
+        {
+          "action": "With about 45 s left, press Esc",
+          "data": null,
+          "expected": "the slide show closes and the editor is shown"
+        },
+        {
+          "action": "After 5 s, start the slide show again from slide 1",
+          "data": null,
+          "expected": "the add-in shows the Pick Answer lobby with the Start button, and Alice is on the waiting screen, not the old question"
+        }
+      ],
+      "expected": "The new show opens on the Pick Answer lobby with the Start button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs real PowerPoint for Windows desktop with the add-in and its editor and slide show windows"
+    },
+    "skip_reason": "needs real PowerPoint for Windows desktop with the add-in and its editor and slide show windows"
+  }
+}

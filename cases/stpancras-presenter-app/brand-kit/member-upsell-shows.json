@@ -1,0 +1,69 @@
+{
+  "name": "member-upsell-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/brand-kit?unleashOverride=release-brand-kit-paywall",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Brand kit page; the address forces the flag 'release-brand-kit-paywall' on. Wait for the page to load and look at the empty state under the picture. This case creates nothing; its mark is JEVT-7669-MC1. Then check that the empty state shows an upsell box with an ask-your-admin message and no purchase button.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "member upsell shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7669,
+    "sha": "f8fa2b068f004226580ceabef06e07534a4663b3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7669-MC1",
+    "priority": "critical",
+    "feature": "Brand kit paywall - empty state for a member without Brand kit",
+    "title": "Brand kit panel shows the ask-your-admin upsell for a team member without Brand kit when the paywall flag is on",
+    "purpose": "Guards against the Brand kit upsell rendering at 0x0 for a team member without Brand kit, so the paywall shows no ask-your-admin message.",
+    "expected": "The empty state shows the picture and the upsell box with the ask-your-admin message, and no purchase button",
+    "history": [
+      {
+        "pr": 7669,
+        "sha": "f8fa2b068f004226580ceabef06e07534a4663b3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Brand kit paywall - empty state for a member without Brand kit",
+      "title": "Brand kit panel shows the ask-your-admin upsell for a team member without Brand kit when the paywall flag is on",
+      "preconditions": "A team member (editor, not admin) on a team with no Brand kit licence and no existing kit, signed in on the staging presenter app at presenter.staging.ahaslide.com; the panel is opened with ?unleashOverride=release-brand-kit-paywall added to the URL",
+      "guards": "src/components-v2/brand-kit/BrandKitPanel.vue: the kitUpsellSurface upsell must sit in the action slot of aha-ds-empty so it renders",
+      "risk_kind": "main-path",
+      "flag": "release-brand-kit-paywall",
+      "beyond_unit": "the real aha-ds-empty web component only lays out its image and action slots; the unit test checks the slot attribute in jsdom, not that the upsell has a visible size in a browser",
+      "steps": [
+        {
+          "action": "On the staging presenter app, open /apps/brand-kit?unleashOverride=release-brand-kit-paywall",
+          "data": null,
+          "expected": "The Brand kit panel loads"
+        },
+        {
+          "action": "Look at the empty state under the picture",
+          "data": null,
+          "expected": "An upsell box with the ask-your-admin message is visible and has a non-zero size"
+        }
+      ],
+      "expected": "The empty state shows the picture and the upsell box with the ask-your-admin message, and no purchase button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The QA manual login is a Pro yearly account that already has Brand kit (screenshot of run D-run shows the full Brand kit panel); the case needs a team member without a Brand kit licence, which this login cannot be"
+  },
+  "assert": "(()=>{const q=document.querySelector('[data-testid=\"brand-kit-upsell\"]');if(!q)return false;const r=q.getBoundingClientRect();return q.dataset.route==='ask-admin'&&r.width>0&&r.height>0;})()"
+}

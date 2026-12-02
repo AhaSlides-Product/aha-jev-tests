@@ -1,0 +1,61 @@
+{
+  "name": "a-100-person-one",
+  "meta": {
+    "area": "slide type",
+    "short_name": "a 100 person one",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7659,
+    "sha": "2c22575146e2da65ebb2a754c63b29846fcb2a5d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7659-MC1",
+    "priority": "normal",
+    "feature": "Slide-type plan lock for one-time pass holders",
+    "title": "A 100-person one-time pass opens an Essential-locked slide type while a Pro-locked one stays locked",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Essential-locked type is selectable and Pro-locked type stays locked for the 100-person pass\"",
+    "expected": "Essential-locked type is selectable and Pro-locked type stays locked for the 100-person pass",
+    "history": [
+      {
+        "pr": 7659,
+        "sha": "2c22575146e2da65ebb2a754c63b29846fcb2a5d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs an account holding a real one-time pass, which the suite has no fixture for",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide-type plan lock for one-time pass holders",
+      "title": "A 100-person one-time pass opens an Essential-locked slide type while a Pro-locked one stays locked",
+      "preconditions": "A presenter account on staging that holds an active One-time Small pass (live audience cap 100), open on staging with ?unleashOverride=release-BOO-1546-xmas-pick-answer:treatment appended to the URL; a slide type configured with ahaConfig.requiredPlan \"essential\" and another with \"pro\"",
+      "guards": "src/vuex/modules/plan.module.js: slideTypePlanUpgrade returns null when the pass level meets the requirement",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1546-xmas-pick-answer",
+      "beyond_unit": "The unit tests call the getter directly; they cannot show the picker rendering the lock state from the live entitlement",
+      "steps": [
+        {
+          "action": "Open the editor and click Add slide",
+          "data": null,
+          "expected": "The slide-type picker opens"
+        },
+        {
+          "action": "Look at the Essential-locked slide type in the picker",
+          "data": null,
+          "expected": "It shows no lock or upgrade badge"
+        },
+        {
+          "action": "Look at the Pro-locked slide type in the picker",
+          "data": null,
+          "expected": "It still shows the lock and offers an upgrade to Pro"
+        }
+      ],
+      "expected": "Essential-locked type is selectable and Pro-locked type stays locked for the 100-person pass",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs an account holding a real one-time pass, which the suite has no fixture for"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "poll-back-to-pick",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Open the editor with ?unleashOverride=AHA-50270-gen4-choice-switch-keeps-options:on. In a deck titled 'JEVT-7658-MC2 deck' build a Gen 4 Pick Answer slide with options Venus, Mars (marked correct) and Jupiter, switch it to Poll (Gen 4) and back to Pick Answer (Gen 4). Then check that the Pick Answer lists Venus, Mars and Jupiter with only Mars marked correct.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "poll back to pick",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7658,
+    "sha": "487c642b6c31bd4827821db4d1b1b8655fdc6cc2",
+    "case_id": "MC-2",
+    "mark": "JEVT-7658-MC2",
+    "priority": "critical",
+    "feature": "Gen 4 Pick Answer and Poll options",
+    "title": "Switching a Gen 4 Poll back to Gen 4 Pick Answer restores the earlier correct answer Mars",
+    "purpose": "Guards switching a Gen 4 Poll back to Gen 4 Pick Answer restoring the earlier correct answer instead of showing empty options.",
+    "expected": "The Gen 4 Pick Answer lists Venus, Mars and Jupiter with only Mars marked correct",
+    "history": [
+      {
+        "pr": 7658,
+        "sha": "487c642b6c31bd4827821db4d1b1b8655fdc6cc2",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Gen 4 Pick Answer and Poll options",
+      "title": "Switching a Gen 4 Poll back to Gen 4 Pick Answer restores the earlier correct answer Mars",
+      "preconditions": "Presenter account on the presenter sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7658/. Create a presentation with one Gen 4 Pick Answer slide with options Venus, Mars (marked correct) and Jupiter. Open the editor URL with ?unleashOverride=AHA-50270-gen4-choice-switch-keeps-options:on appended, select the slide and switch it to Poll (Gen 4) from the panel header dropdown.",
+      "guards": "src/features/gen4-choice-type-switch/model/carryChoiceOptions.js: previousCorrect map keeps a correct mark with the same option id when the target is Pick Answer",
+      "risk_kind": "state",
+      "flag": "AHA-50270-gen4-choice-switch-keeps-options",
+      "beyond_unit": "the real hosted Gen 4 Pick Answer page showing the stored correct mark",
+      "steps": [
+        {
+          "action": "In the presenter editor Content tab, click the slide type dropdown in the panel header and choose Pick Answer (Gen 4)",
+          "data": "Pick Answer",
+          "expected": "the panel header reads Pick Answer"
+        },
+        {
+          "action": "In the Pick Answer content, read the options list",
+          "data": null,
+          "expected": "the options are Venus, Mars and Jupiter with Mars marked correct"
+        }
+      ],
+      "expected": "The Gen 4 Pick Answer lists Venus, Mars and Jupiter with only Mars marked correct",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Same flow as the first case in PR 7658 plus a second switch; the marked-correct state is drawn inside the hosted slide-type frame and cannot be read, so it stays a manual round trip."
+  }
+}

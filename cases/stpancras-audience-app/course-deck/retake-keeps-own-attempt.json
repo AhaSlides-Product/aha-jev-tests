@@ -1,0 +1,78 @@
+{
+  "name": "retake-keeps-own-attempt",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Unleash targeting on staging: AHA-49118-replay=on, AHA-50116-self-paced-report=on and AHA-49277-live-participant-token=on (AhaSliders segment, so the course and deck owner must be an AhaSlides staff account); the audience app has no URL override, set them in Unleash. As that owner, create a presentation in the staging presenter app with audience pacing on (self-paced), Settings > After the session > Review and retake set to Retake, and two Poll slides in this order: \"Favourite colour\" (options Red, Blue) and \"Favourite animal\" (options Cat, Dog). In AhaSlides courses on staging, as the same owner, create a course, add a lesson with Add presentation, pick that presentation, publish the course and enrol a second account as the learner. In one browser, signed in as the learner, open the presentation by its join code, reach the end, click the Retake button (audience-footer-retake-button) and sign in as the learner to start a Retake; in the Retake vote Blue on Favourite colour, then leave the Retake unfinished. Then, in the same browser, open the course lesson for the presentation once and vote Red on Favourite colour there. Start every presentation title you create with 'JEVT-1372-MC2'. Steps: 1. In the same browser, open the Retake again from the presentation's end screen Retake button, with devtools Network filtered on self-paced-attempts. 2. Go to Favourite colour in the Retake. Then check that the Retake resumes its own attempt with no new attempt request and still shows Blue on Favourite colour.",
+  "meta": {
+    "area": "course deck",
+    "short_name": "retake keeps own attempt",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1372,
+    "sha": "49218a1c38ff05021d8d6eb0be27b655b5421186",
+    "case_id": "MC-2",
+    "mark": "JEVT-1372-MC2",
+    "priority": "critical",
+    "feature": "Retake on the original",
+    "title": "After a course play in the same browser, reopening the Retake resumes the Retake's own attempt and its Blue vote",
+    "purpose": "Guards that reopening a Retake after a course play resumes the Retake's own attempt and its earlier vote.",
+    "expected": "the Retake resumes its own attempt with no new attempt request and still shows Blue on Favourite colour",
+    "history": [
+      {
+        "pr": 1372,
+        "sha": "49218a1c38ff05021d8d6eb0be27b655b5421186",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Retake on the original",
+      "title": "After a course play in the same browser, reopening the Retake resumes the Retake's own attempt and its Blue vote",
+      "preconditions": "Unleash targeting on staging: AHA-49118-replay=on, AHA-50116-self-paced-report=on and AHA-49277-live-participant-token=on (AhaSliders segment, so the course and deck owner must be an AhaSlides staff account); the audience app has no URL override, set them in Unleash. As that owner, create a presentation in the staging presenter app with audience pacing on (self-paced), Settings > After the session > Review and retake set to Retake, and two Poll slides in this order: \"Favourite colour\" (options Red, Blue) and \"Favourite animal\" (options Cat, Dog). In AhaSlides courses on staging, as the same owner, create a course, add a lesson with Add presentation, pick that presentation, publish the course and enrol a second account as the learner. In one browser, signed in as the learner, open the presentation by its join code, reach the end, click the Retake button (audience-footer-retake-button) and sign in as the learner to start a Retake; in the Retake vote Blue on Favourite colour, then leave the Retake unfinished. Then, in the same browser, open the course lesson for the presentation once and vote Red on Favourite colour there.",
+      "guards": "src/services/storage.js: presentationStorageKey keeps the -self-paced key for a Retake, so a course play does not overwrite the Retake's attempt",
+      "risk_kind": "state",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "a real Retake reopened after a real course play wrote to the same browser storage",
+      "steps": [
+        {
+          "action": "In the same browser, open the Retake again from the presentation's end screen Retake button, with devtools Network filtered on self-paced-attempts",
+          "data": null,
+          "expected": "the Retake opens and no new POST to .../self-paced-attempts is sent"
+        },
+        {
+          "action": "Go to Favourite colour in the Retake",
+          "data": null,
+          "expected": "Favourite colour shows the Blue vote as submitted, not Red"
+        }
+      ],
+      "expected": "the Retake resumes its own attempt with no new attempt request and still shows Blue on Favourite colour",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a published AhaSlides course with an enrolled second learner account, a staff-owned deck and the Network panel; not drivable on the QA manual login"
+  }
+}

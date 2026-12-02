@@ -1,0 +1,52 @@
+{
+  "name": "zoom-audience-events-reach",
+  "meta": {
+    "area": "integration audience",
+    "short_name": "zoom audience events reach",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1374,
+    "sha": "c076bc4dd88679e4f580e1e4f2267d3fa67ba379",
+    "case_id": "MC-1",
+    "mark": "JEVT-1374-MC1",
+    "priority": "normal",
+    "feature": "Integration audience analytics",
+    "title": "Zoom audience events reach AhaBigQ",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"view_integration_audience_app and submit_integration_audience_response appear once each in events_staging in AhaBigQ\"",
+    "expected": "view_integration_audience_app and submit_integration_audience_response appear once each in events_staging in AhaBigQ",
+    "history": [
+      {
+        "pr": 1374,
+        "sha": "c076bc4dd88679e4f580e1e4f2267d3fa67ba379",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "AhaBigQ events_staging is read in the BigQuery console",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Integration audience analytics",
+      "title": "Zoom audience events reach AhaBigQ",
+      "preconditions": "Staging audience app, flag ZOIN-31-audience-integration-tracking on in Unleash",
+      "steps": [
+        {
+          "action": "Open the presentation join link inside the Zoom app (?zoomApp=true)",
+          "data": null,
+          "expected": "Audience app loads"
+        },
+        {
+          "action": "Answer one poll slide",
+          "data": null,
+          "expected": "Answer is accepted"
+        }
+      ],
+      "expected": "view_integration_audience_app and submit_integration_audience_response appear once each in events_staging in AhaBigQ",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "AhaBigQ events_staging is read in the BigQuery console"
+    }
+  }
+}
