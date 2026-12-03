@@ -1,0 +1,67 @@
+{
+  "name": "after-one-change-the",
+  "meta": {
+    "area": "public profile",
+    "short_name": "after one change the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7696,
+    "sha": "db26f8e9c928c9850bb1fc70ee4a1d23aaecd89c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7696-MC2",
+    "priority": "critical",
+    "feature": "Public profile page address change",
+    "title": "After one change, the Change button is disabled with the next allowed date",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"**Change** is disabled and the date shown is 30 days after today.\"",
+    "expected": "**Change** is disabled and the date shown is 30 days after today.",
+    "history": [
+      {
+        "pr": 7696,
+        "sha": "db26f8e9c928c9850bb1fc70ee4a1d23aaecd89c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "aha-publisher#149 is merged; someone has to confirm it is live on staging with the knob on.",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Public profile page address change",
+      "title": "After one change, the Change button is disabled with the next allowed date",
+      "preconditions": "A throwaway non-guest presenter account on staging that has no public profile yet. Flag `NAWO-76-presenter-profile` on in Unleash (staging). The publisher service on staging must run aha-publisher#149 with `PROFILE_HANDLE_CHANGE=true`.",
+      "guards": "src/features/presenter-public-profile/ui/PublicProfileSection.vue: handleChange.allowed disables the Change button",
+      "risk_kind": "logic",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "The real `handle_change` cooldown values returned by the publisher service",
+      "steps": [
+        {
+          "action": "On the presenter app, signed in as the account, open the **Account settings** page (`/user-profile`) and find the **Public profile** section",
+          "data": null,
+          "expected": "The create form shows the **Page address** field"
+        },
+        {
+          "action": "In **Page address** type a unique handle and click **Create my public profile**",
+          "data": "qa-<timestamp>",
+          "expected": "A status badge and the address ending `p/qa-<timestamp>` appear, with a **Change** button"
+        },
+        {
+          "action": "Click **Change**, replace the address and click **Save address**",
+          "data": "qa-<timestamp>-new",
+          "expected": "The address ends `p/qa-<timestamp>-new`"
+        },
+        {
+          "action": "Reload the **Account settings** page",
+          "data": null,
+          "expected": "**Change** is disabled and the line **You can change it again on <date 30 days ahead>.** shows"
+        }
+      ],
+      "expected": "**Change** is disabled and the date shown is 30 days after today.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "aha-publisher#149 is merged; someone has to confirm it is live on staging with the knob on."
+    }
+  }
+}

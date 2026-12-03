@@ -1,0 +1,73 @@
+{
+  "name": "pick-answer-to-poll",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Open the editor with ?unleashOverride=AHA-50270-gen4-choice-switch-keeps-options:on. In a deck titled 'JEVT-7658-MC1 deck' build a Gen 4 Pick Answer slide with options Venus, Mars (marked correct) and Jupiter, then switch it to Poll (Gen 4) from the slide type dropdown in the panel header. Then check that the Poll lists Venus, Mars and Jupiter with no correct answer marked.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "pick answer to poll",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7658,
+    "sha": "487c642b6c31bd4827821db4d1b1b8655fdc6cc2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7658-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 Pick Answer and Poll options",
+    "title": "Switching a Gen 4 Pick Answer to Gen 4 Poll keeps the three option texts and drops the correct mark",
+    "purpose": "Guards switching a Gen 4 Pick Answer slide to Gen 4 Poll keeping the option texts instead of showing empty options.",
+    "expected": "The Gen 4 Poll lists Venus, Mars and Jupiter with no correct answer marked",
+    "history": [
+      {
+        "pr": 7658,
+        "sha": "487c642b6c31bd4827821db4d1b1b8655fdc6cc2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 4 Pick Answer and Poll options",
+      "title": "Switching a Gen 4 Pick Answer to Gen 4 Poll keeps the three option texts and drops the correct mark",
+      "preconditions": "Presenter account on the presenter sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7658/. Create a presentation with one Gen 4 Pick Answer slide with options Venus, Mars (marked correct) and Jupiter. Open the editor URL with ?unleashOverride=AHA-50270-gen4-choice-switch-keeps-options:on appended.",
+      "guards": "src/features/gen4-choice-type-switch/model/carryChoiceOptions.js: carriedChoiceConfig writes pollCloneConfig with correct false when the target is Poll",
+      "risk_kind": "data",
+      "flag": "AHA-50270-gen4-choice-switch-keeps-options",
+      "beyond_unit": "the real hosted Gen 4 Poll page rendering the options written to the slide attribute",
+      "steps": [
+        {
+          "action": "In the presenter editor, select the Gen 4 Pick Answer slide and open the Content tab",
+          "data": null,
+          "expected": "the panel header shows Pick Answer"
+        },
+        {
+          "action": "Click the slide type dropdown in the panel header and choose Poll (Gen 4)",
+          "data": "Poll",
+          "expected": "the panel header reads Poll"
+        },
+        {
+          "action": "In the Poll content, read the options list",
+          "data": null,
+          "expected": "the options are Venus, Mars and Jupiter, none marked correct"
+        }
+      ],
+      "expected": "The Gen 4 Poll lists Venus, Mars and Jupiter with no correct answer marked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The options are typed and shown inside the hosted Gen 4 slide-type frame (another origin), which the driver can neither fill nor read; needs a human."
+  }
+}

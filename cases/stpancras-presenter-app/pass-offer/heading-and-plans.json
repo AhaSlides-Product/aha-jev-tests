@@ -1,0 +1,79 @@
+{
+  "name": "heading-and-plans",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:treatment,BOO-1584-pass-to-yearly-offer:on&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-10&promoPassEnded=5:pro&homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/pass-to-yearly-layout.json",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address forces the pass-to-Yearly offer on and previews a Free individual whose one-time pass ended 5 days ago. The case creates nothing; its mark is JEVT-7605-MC1. If a pop-up opens by itself as the page loads, close it with its close button or 'Not now' first. Read the pink promo banner under the page heading, then click 'Get 30% off Pro' on it to open the pop-up. Then check that the pop-up heading reads 'A year of Pro = N passes' or 'A year of Pro for less than N passes' with the same N as the banner title, and that the pop-up shows a Pro card and an Essential card.",
+  "meta": {
+    "area": "pass offer",
+    "short_name": "heading and plans",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7605,
+    "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+    "case_id": "MC-1",
+    "mark": "JEVT-7605-MC1",
+    "priority": "critical",
+    "feature": "Pass to Yearly pop-up",
+    "title": "The pop-up heading shows the same true pass count as the banner, with Pro recommended and Essential beside it",
+    "purpose": "Guards that the pass-to-Yearly pop-up names the same pass count as its banner and offers both Pro and Essential.",
+    "expected": "Banner and pop-up show one pass count N that matches first-year Pro amount divided by Pro pass price, rounded up",
+    "history": [
+      {
+        "pr": 7605,
+        "sha": "241bea1f604714f3d5a4d5a88e56779856a15806",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pass to Yearly pop-up",
+      "title": "The pop-up heading shows the same true pass count as the banner, with Pro recommended and Essential beside it",
+      "preconditions": "A Free presenter account on the PR sandbox, signed up more than 14 days ago, in a fresh browser profile, with the flag BOO-1584-pass-to-yearly-offer forced on by the unleashOverride parameter already in the URL. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7605/apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-10&promoPassEnded=5:pro&homeLayoutUrl=https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7605/home-promo-preview/pass-to-yearly-layout.json",
+      "guards": "src/features/pass-to-yearly-offer/model/price.js: passesForFirstYear returns an exact count only on a whole multiple, else the next whole pass",
+      "risk_kind": "logic",
+      "flag": "BOO-1584-pass-to-yearly-offer",
+      "beyond_unit": "the count computed from the prices the sandbox actually serves, on both banner and pop-up",
+      "steps": [
+        {
+          "action": "On the presenter Home page, read the super promo banner title and chips",
+          "data": null,
+          "expected": "the title reads 'A year of Pro for the price of N passes' or 'A year of Pro for less than N passes'; each chip shows a monthly price followed by '/mo, first year' and no renewal price"
+        },
+        {
+          "action": "Click Get 30% off Pro on the banner",
+          "data": null,
+          "expected": "the pop-up heading reads 'A year of Pro = N passes' (banner said 'the price of') or 'A year of Pro for less than N passes' (banner said 'less than'), with the same N"
+        },
+        {
+          "action": "In the pop-up, read the reasons and both plan cards",
+          "data": null,
+          "expected": "reasons read 'Unlimited events for 12 months', 'Up to 2,500 people, not 100', 'Your logo on every slide'; the Pro card carries the Recommended ribbon; the Essential card ends with 'Need more than 100 people? Pro covers it.'"
+        },
+        {
+          "action": "Open the sandbox upgrade page (/apps/upgrade) one-time plans, note the Pro pass price and compare it with the first-year Pro amount on the pop-up card",
+          "data": null,
+          "expected": "first-year Pro amount divided by the Pro pass price equals N (heading with '=') or is above N-1 and below N (heading with 'less than')"
+        }
+      ],
+      "expected": "Banner and pop-up show one pass count N that matches first-year Pro amount divided by Pro pass price, rounded up",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "On staging the Yearly pop-up opens with the 'Get Yearly Pro and save' heading and has no 'A year of Pro = N passes' heading, so the pass-count check cannot be proven there; needs the PR 7605 build (sandbox) or a staging deploy of it, and a true pass price to compare."
+  },
+  "assert": "const h=document.querySelector('[data-testid=\"pass-to-yearly-heading\"]');const m=h&&h.textContent.match(/^\\s*A year of Pro (?:=|for less than) (\\d+) passes?\\s*$/);const t=document.querySelector('.spotlight__title');return !!m&&!!t&&new RegExp('\\\\b'+m[1]+' passes?').test(t.textContent)&&!!document.querySelector('[data-testid=\"pass-to-yearly-plan-pro\"]')&&!!document.querySelector('[data-testid=\"pass-to-yearly-plan-essential\"]');"
+}

@@ -1,0 +1,73 @@
+{
+  "name": "query-override-wins",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on,DABM-117-new-home-and-screening:treatment&homeSurvey=44pqmqc",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-35-home-survey-block on and the new Home, and carries homeSurvey=44pqmqc. Start on the home page, where the survey block sits above the promo. This case creates no presentation (any title would start with 'JEVT-7661-MC4'). Then check that the survey block iframe src path is /s/44pqmqc.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "query override wins",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7661,
+    "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+    "case_id": "MC-4",
+    "mark": "JEVT-7661-MC4",
+    "priority": "critical",
+    "feature": "Home survey preview",
+    "title": "Opening Home with ?homeSurvey=44pqmqc shows that survey instead of the survey set in the flag",
+    "purpose": "Guards the homeSurvey query code overriding the survey code the flag payload would show.",
+    "expected": "The iframe src path is /s/44pqmqc with the query and /s/7dzk97c without it",
+    "history": [
+      {
+        "pr": 7661,
+        "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "critical",
+      "feature": "Home survey preview",
+      "title": "Opening Home with ?homeSurvey=44pqmqc shows that survey instead of the survey set in the flag",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com) that has hosted at least one presentation session. Flag PRHO-35-home-survey-block is at 100% treatment on staging, so the Unleash targeting used is its 100% treatment strategy and no unleashOverride is needed. Open DevTools Application, Local Storage, and delete any key starting with home-survey-block: before step 1. The staging flag payload survey code is 7dzk97c, so a different code in the URL proves the override.",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: pickSurvey now prefers previewSurveyFromQuery over the flag payload",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the iframe src resolved on a real staging build",
+      "steps": [
+        {
+          "action": "Open presenter.staging.ahaslide.com/?homeSurvey=44pqmqc after signing in",
+          "data": "homeSurvey=44pqmqc",
+          "expected": "the Home page loads with the survey block"
+        },
+        {
+          "action": "In DevTools Elements, find the iframe inside data-testid home-survey-block and read its src",
+          "data": null,
+          "expected": "the src path ends with /s/44pqmqc"
+        },
+        {
+          "action": "Open presenter.staging.ahaslide.com/ without the query and read the iframe src again",
+          "data": null,
+          "expected": "the src path ends with /s/7dzk97c"
+        }
+      ],
+      "expected": "The iframe src path is /s/44pqmqc with the query and /s/7dzk97c without it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The survey block does not render for the QA manual login: with the flag forced on and homeSurvey set, Home on staging shows no block (run 2 Dec 2026), so the account has no last hosted session the block needs; needs an account that has hosted a session."
+  }
+}

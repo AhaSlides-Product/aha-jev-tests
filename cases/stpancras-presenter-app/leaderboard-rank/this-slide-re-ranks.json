@@ -1,0 +1,102 @@
+{
+  "name": "this-slide-re-ranks",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the staging Home page with ?unleashOverride=AHA-48820-leaderboard-scope appended to the presenter URL. Start every presentation title with 'JEVT-7675-MC1'. Steps: 1. Present a deck of two quiz slides and a Leaderboard slide set to Whole quiz, with two audience participants answering differently on slide 2. 2. On the Leaderboard slide click 'This slide' in the control bar centre. Then check that the board lists the participant who answered slide 2 wrongly with 0 points.",
+  "meta": {
+    "area": "leaderboard rank",
+    "short_name": "this slide re-ranks",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7675,
+    "sha": "8120c16b07651a0471b2a858413ecf46c9a83348",
+    "case_id": "MC-1",
+    "mark": "JEVT-7675-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard rank-by switch",
+    "title": "Choosing This slide on the leaderboard slide control bar re-ranks the board to the last quiz only",
+    "purpose": "Guards that choosing This slide on the leaderboard control bar re-ranks the board to the last quiz question only.",
+    "expected": "after clicking This slide, Bob's total on the board drops to 0 points while Alice keeps only her Quiz slide 2 points, on the presenter and on the live phone",
+    "history": [
+      {
+        "pr": 7675,
+        "sha": "8120c16b07651a0471b2a858413ecf46c9a83348",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard rank-by switch",
+      "title": "Choosing This slide on the leaderboard slide control bar re-ranks the board to the last quiz only",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with Quiz slide 1 \"2+2?\" (options 3 and 4, 4 correct), Quiz slide 2 \"Capital of France?\" (options Paris and Rome, Paris correct), then a Leaderboard slide whose Rank by setting is Whole quiz. Open the presenter URL for it with ?unleashOverride=AHA-48820-leaderboard-scope appended (the account must also have canUseNewLeaderboard on). Two audience browsers join at audience.staging.ahaslide.com with the access code as Alice and Bob.",
+      "guards": "src/vuex/modules/leaderboard.module.js: scopeOverrides entry for the current slide beats the saved Rank by scope when the ranking is fetched and the snapshot is posted",
+      "risk_kind": "state",
+      "flag": "AHA-48820-leaderboard-scope",
+      "beyond_unit": "the real control bar and the live audience phone following the snapshot",
+      "steps": [
+        {
+          "action": "On the presenter, click Present, then start Quiz slide 1",
+          "data": null,
+          "expected": "Alice and Bob see options 3 and 4"
+        },
+        {
+          "action": "Alice taps option 4 and Submit; Bob taps option 4 and Submit",
+          "data": "option 4",
+          "expected": "both phones show earned points"
+        },
+        {
+          "action": "On the presenter, press Next to reach Quiz slide 2 and start it",
+          "data": null,
+          "expected": "Alice and Bob see options Paris and Rome"
+        },
+        {
+          "action": "Alice taps Paris and Submit; Bob taps Rome and Submit",
+          "data": "Paris / Rome",
+          "expected": "both phones show earned points"
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "the board lists Alice above Bob, Bob with more than 0 points, and the presenter control bar centre shows Whole quiz, This slide and Since last"
+        },
+        {
+          "action": "In the control bar centre, click This slide",
+          "data": "This slide",
+          "expected": "the board lists Alice with points from Quiz slide 2 and Bob with 0 points"
+        },
+        {
+          "action": "On Alice's phone, read the leaderboard",
+          "data": null,
+          "expected": "Alice's phone ranks her 1st and Bob 2nd with Bob on 0 points"
+        }
+      ],
+      "expected": "after clicking This slide, Bob's total on the board drops to 0 points while Alice keeps only her Quiz slide 2 points, on the presenter and on the live phone",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two live audience participants answering a quiz; the Jev driver cannot play audience tabs."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "free-premium-font-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7701/ ; flag experiment-BOO-1602-present-check-popup on in Unleash (on in staging); a deck with one multiple-choice poll slide and the default font. Start every presentation title you create with 'JEVT-7701-MC1'. Steps: 1. Open the editor, Design tab, Customise panel and look at the Text row. 2. Click the crown. 3. Pick a font that is not the default or Nunito. 4. Click Present. 5. Click Go to setting on the Premium font row. Then check that the Premium font row appears only for a non-default, non-Nunito, non-theme font and Present is blocked.",
+  "meta": {
+    "area": "font picker",
+    "short_name": "free premium font popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7701,
+    "sha": "3571fcf9d76767282092c7c0be27378b324210a3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7701-MC1",
+    "priority": "critical",
+    "feature": "Font picker (Customise and Design panels)",
+    "title": "Free user edits with a premium font and sees it in the Present check",
+    "purpose": "Guards against a Free user presenting a deck with a premium font without the Present check listing a Premium font row.",
+    "expected": "The Premium font row appears only for a non-default, non-Nunito, non-theme font and Present is blocked",
+    "history": [
+      {
+        "pr": 7701,
+        "sha": "3571fcf9d76767282092c7c0be27378b324210a3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Font picker (Customise and Design panels)",
+      "title": "Free user edits with a premium font and sees it in the Present check",
+      "preconditions": "Free-plan account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7701/ ; flag experiment-BOO-1602-present-check-popup on in Unleash (on in staging); a deck with one multiple-choice poll slide and the default font",
+      "guards": "src/features/present-check/model/presentCheck.js: a deck font that is not the app default, Nunito or the official theme font adds a premium_font reason",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "The crown click opening the font menu and the popup row rendering with Go to setting routing across the real editor panels",
+      "steps": [
+        {
+          "action": "Open the editor, Design tab, Customise panel and look at the Text row",
+          "data": null,
+          "expected": "A crown shows beside Text"
+        },
+        {
+          "action": "Click the crown",
+          "data": null,
+          "expected": "The font menu opens"
+        },
+        {
+          "action": "Pick a font that is not the default or Nunito",
+          "data": null,
+          "expected": "The font applies and no upgrade popover appears"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "The Present check popup opens with a Premium font row"
+        },
+        {
+          "action": "Click Go to setting on the Premium font row",
+          "data": null,
+          "expected": "The Design panel opens"
+        }
+      ],
+      "expected": "The Premium font row appears only for a non-default, non-Nunito, non-theme font and Present is blocked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on the PR sandbox: the Present-check popup rows only apply to Free users, and the QA manual login is Pro yearly (the agent Free cookie is revoked)"
+  }
+}

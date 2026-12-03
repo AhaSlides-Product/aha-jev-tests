@@ -1,0 +1,79 @@
+{
+  "name": "avatar-syncs-to-profile",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on staging with no admin role. Flag NAWO-76-presenter-profile on (on in staging; or add ?unleashOverride=NAWO-76-presenter-profile:true). Open /apps/user-profile, and in the Public profile section enter a Page address and click Create my public profile so a draft profile exists. Have two clearly different image files ready, with the first already saved as the avatar. Start every presentation title you create with 'JEVT-7706-MC1'. Steps: 1. Open /apps/user-profile and open the browser Network tab. 2. Click Change avatar and upload the second image (second image file). 3. Click Save in the Crop and resize dialog. 4. In the Public profile section click Preview my page (click Hide preview first if it is already open). Then check that the sync request returns 200 and the public profile preview shows the second image, not the first.",
+  "meta": {
+    "area": "public profile",
+    "short_name": "avatar syncs to profile",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7706,
+    "sha": "15b0616e1e1fc3a7d4be68abb8946f881d8ce3c0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7706-MC1",
+    "priority": "critical",
+    "feature": "Public profile avatar sync",
+    "title": "New avatar reaches the library public profile",
+    "purpose": "Guards against a changed account avatar not reaching the public library profile because the sync request is never sent.",
+    "expected": "The sync request returns 200 and the public profile preview shows the second image, not the first.",
+    "history": [
+      {
+        "pr": 7706,
+        "sha": "15b0616e1e1fc3a7d4be68abb8946f881d8ce3c0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Public profile avatar sync",
+      "title": "New avatar reaches the library public profile",
+      "preconditions": "Presenter account on staging with no admin role. Flag NAWO-76-presenter-profile on (on in staging; or add ?unleashOverride=NAWO-76-presenter-profile:true). Open /apps/user-profile, and in the Public profile section enter a Page address and click Create my public profile so a draft profile exists. Have two clearly different image files ready, with the first already saved as the avatar.",
+      "guards": "src/components-v2/my-profile/components-202512/PersonalInfo.vue: if (this.canUsePresenterPublicProfile) syncPublicProfile()",
+      "risk_kind": "main-path",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "The real library sync route and photo copy; unit tests mock the request and its response.",
+      "steps": [
+        {
+          "action": "Open /apps/user-profile and open the browser Network tab",
+          "data": null,
+          "expected": "The Public profile section shows the draft profile"
+        },
+        {
+          "action": "Click Change avatar and upload the second image",
+          "data": "second image file",
+          "expected": "The Crop and resize dialog opens"
+        },
+        {
+          "action": "Click Save in the Crop and resize dialog",
+          "data": null,
+          "expected": "The avatar shows the second image and one POST /api/publisher/v1/me/profile/sync returns 200"
+        },
+        {
+          "action": "In the Public profile section click Preview my page (click Hide preview first if it is already open)",
+          "data": null,
+          "expected": "The preview avatar shows the second image"
+        }
+      ],
+      "expected": "The sync request returns 200 and the public profile preview shows the second image, not the first.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an image file uploaded through Change avatar, which the driver cannot do, and a network check"
+  }
+}

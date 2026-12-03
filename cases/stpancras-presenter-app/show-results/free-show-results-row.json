@@ -1,0 +1,73 @@
+{
+  "name": "free-show-results-row",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7701/ ; flag experiment-BOO-1602-present-check-popup on in Unleash (on in staging); a deck with a word cloud slide and a multiple-choice poll slide. Start every presentation title you create with 'JEVT-7701-MC2'. Steps: 1. Select the poll slide and open the Content tab. 2. Click the crown. 3. Click Present. Then check that the row lists exactly the slides with the setting on and omits bullet points, pick answer, leaderboard, open-ended and brainstorm slides.",
+  "meta": {
+    "area": "show results",
+    "short_name": "free show results row",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7701,
+    "sha": "3571fcf9d76767282092c7c0be27378b324210a3",
+    "case_id": "MC-2",
+    "mark": "JEVT-7701-MC2",
+    "priority": "critical",
+    "feature": "Show results manually setting",
+    "title": "Free user turns on Show results manually and sees the row with slide numbers",
+    "purpose": "Guards against a Free user turning on Show results manually without the Present check listing the slide number in a Show results manually row.",
+    "expected": "The row lists exactly the slides with the setting on and omits bullet points, pick answer, leaderboard, open-ended and brainstorm slides",
+    "history": [
+      {
+        "pr": 7701,
+        "sha": "3571fcf9d76767282092c7c0be27378b324210a3",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Show results manually setting",
+      "title": "Free user turns on Show results manually and sees the row with slide numbers",
+      "preconditions": "Free-plan account on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7701/ ; flag experiment-BOO-1602-present-check-popup on in Unleash (on in staging); a deck with a word cloud slide and a multiple-choice poll slide",
+      "guards": "src/components-v2/presentation-editor/side-right/ResultVisibilitySettings.vue: enableHideResultFromCrown turns the setting on and the popup lists the slides with it on",
+      "risk_kind": "state",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "The crown click persisting the slide setting and the popup naming the right slide numbers in the real editor",
+      "steps": [
+        {
+          "action": "Select the poll slide and open the Content tab",
+          "data": null,
+          "expected": "Show results manually shows a crown"
+        },
+        {
+          "action": "Click the crown",
+          "data": null,
+          "expected": "The setting turns on"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "The popup lists a Show results manually row naming that slide number"
+        }
+      ],
+      "expected": "The row lists exactly the slides with the setting on and omits bullet points, pick answer, leaderboard, open-ended and brainstorm slides",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on the PR sandbox: the Present-check popup rows only apply to Free users, and the QA manual login is Pro yearly (the agent Free cookie is revoked)"
+  }
+}

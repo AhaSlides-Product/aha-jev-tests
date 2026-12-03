@@ -1,0 +1,67 @@
+{
+  "name": "changing-the-page-address",
+  "meta": {
+    "area": "public profile",
+    "short_name": "changing the page address",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7696,
+    "sha": "db26f8e9c928c9850bb1fc70ee4a1d23aaecd89c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7696-MC1",
+    "priority": "critical",
+    "feature": "Public profile page address change",
+    "title": "Changing the page address saves it and it survives a reload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The new address is shown after reload and the editor is closed.\"",
+    "expected": "The new address is shown after reload and the editor is closed.",
+    "history": [
+      {
+        "pr": 7696,
+        "sha": "db26f8e9c928c9850bb1fc70ee4a1d23aaecd89c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "aha-publisher#149 is merged; someone has to confirm it is live on staging with the knob on.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Public profile page address change",
+      "title": "Changing the page address saves it and it survives a reload",
+      "preconditions": "A throwaway non-guest presenter account on staging that has no public profile yet. Flag `NAWO-76-presenter-profile` on in Unleash (staging). The publisher service on staging must run aha-publisher#149 with `PROFILE_HANDLE_CHANGE=true`.",
+      "guards": "src/features/presenter-public-profile/ui/PublicProfileSection.vue: saveHandle accepts the response of the handle change",
+      "risk_kind": "state",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "The real publisher response shape and persistence across reload",
+      "steps": [
+        {
+          "action": "On the presenter app, signed in as the account, open the **Account settings** page (`/user-profile`) and find the **Public profile** section",
+          "data": null,
+          "expected": "The create form shows the **Page address** field"
+        },
+        {
+          "action": "In **Page address** type a unique handle and click **Create my public profile**",
+          "data": "qa-<timestamp>",
+          "expected": "A status badge and the address ending `p/qa-<timestamp>` appear, with a **Change** button"
+        },
+        {
+          "action": "Click **Change**, replace the address and click **Save address**",
+          "data": "qa-<timestamp>-new",
+          "expected": "`POST .../me/profile/handle` returns 200 and the address ends `p/qa-<timestamp>-new`"
+        },
+        {
+          "action": "Reload the **Account settings** page",
+          "data": null,
+          "expected": "The address still ends `p/qa-<timestamp>-new`"
+        }
+      ],
+      "expected": "The new address is shown after reload and the editor is closed.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "aha-publisher#149 is merged; someone has to confirm it is live on staging with the knob on."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "skeleton-while-loading",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on,DABM-117-new-home-and-screening:treatment&homeSurvey=44pqmqc&homeSurveyBase=https://audience.dev.ahaslide.com/",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRHO-35-home-survey-block on and the new Home, and points homeSurveyBase at a page that never reports the survey as ready. Start on the home page, where the survey block sits above the promo. This case creates no presentation (any title would start with 'JEVT-7661-MC1'). Then check that the survey block is shown with a skeleton in its question area.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "skeleton while loading",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7661,
+    "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+    "case_id": "MC-1",
+    "mark": "JEVT-7661-MC1",
+    "priority": "critical",
+    "feature": "Home survey block loading state",
+    "title": "Home page shows a skeleton card for the survey block while the last session loads, then the survey replaces it",
+    "purpose": "Guards the survey card holding its place with a skeleton instead of staying blank and popping in later.",
+    "expected": "A skeleton card is visible first, then it is replaced by the survey question with the close button and the card is never blank or hidden while loading",
+    "history": [
+      {
+        "pr": 7661,
+        "sha": "a2e6fdb1bc9959fcbb1f96e4ddbbfa99f9a20877",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block loading state",
+      "title": "Home page shows a skeleton card for the survey block while the last session loads, then the survey replaces it",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com) that has hosted at least one presentation session. Flag PRHO-35-home-survey-block is at 100% treatment on staging, so the Unleash targeting used is its 100% treatment strategy and no unleashOverride is needed. Open DevTools Application, Local Storage, and delete any key starting with home-survey-block: before step 1. Throttle the network to Slow 3G in DevTools Network so the loading state stays visible.",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: isShown computed keeps the card mounted with skeletons while target is not yet loaded",
+      "risk_kind": "state",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "real iframe load timing and layout of the aha-survey app on the Home page",
+      "steps": [
+        {
+          "action": "In the browser, open the presenter Home page at presenter.staging.ahaslide.com after signing in",
+          "data": null,
+          "expected": "the Home page starts loading"
+        },
+        {
+          "action": "Watch the survey block position on Home before the survey loads",
+          "data": null,
+          "expected": "a card with grey skeleton bars for the title, the subtitle and the question is visible and has data-testid home-survey-block-skeleton"
+        },
+        {
+          "action": "Wait until the survey inside the card finishes loading",
+          "data": null,
+          "expected": "the skeleton bars disappear, the survey question renders and the close button appears"
+        }
+      ],
+      "expected": "A skeleton card is visible first, then it is replaced by the survey question with the close button and the card is never blank or hidden while loading",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The survey block does not render for the QA manual login: with the flag forced on and homeSurvey set, Home on staging shows no block (run 2 Dec 2026), so the account has no last hosted session the block needs; needs an account that has hosted a session."
+  }
+}

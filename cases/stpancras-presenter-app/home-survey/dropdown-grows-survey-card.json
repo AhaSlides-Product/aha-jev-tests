@@ -1,0 +1,82 @@
+{
+  "name": "dropdown-grows-survey-card",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the staging Home page of an account that has hosted a session and not closed the Home survey. Start every presentation title with 'JEVT-7700-MC1'. Steps: 1. Wait for the survey block to load a dropdown question. 2. Click the dropdown to open its list. Then check that the card grows so every option of the open list is visible inside it.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "dropdown grows survey card",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7700,
+    "sha": "d154950904f1340ca4e446b659447f1cdf39c43d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7700-MC1",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "Opening a dropdown in the Home survey grows the card, and a reload keeps the normal height",
+    "purpose": "Guards that an open dropdown in the Home survey block grows the card to show every option, and that a reload does not keep the taller height.",
+    "expected": "All options are reachable while the list is open, and after reload the block opens at the closed-list height",
+    "history": [
+      {
+        "pr": 7700,
+        "sha": "d154950904f1340ca4e446b659447f1cdf39c43d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "Opening a dropdown in the Home survey grows the card, and a reload keeps the normal height",
+      "preconditions": "A non-EU presenter account on staging that has hosted at least one presentation with one audience response. Unleash flag PRHO-35-home-survey-block on for that account (on in Unleash for 100% of staging on 2 Dec 2026, payload shortCode 7dzk97c). aha-survey PR #1246 deployed to staging. The survey in the flag payload has a question shown as a dropdown list (on the PR sandbox, append ?homeSurvey=<shortCode of such a survey> to the Home URL). The account has not closed or completed that survey; use a fresh browser tab so no survey pop-up was shown in the session.",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: if (!overlay) rememberFrameHeight on the aha-survey:height message",
+      "risk_kind": "state",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real cross-origin survey iframe sending overlay heights, list clipping in a real browser, and the height kept across a real reload",
+      "steps": [
+        {
+          "action": "Open the presenter Home page and wait for the survey block to finish loading",
+          "data": null,
+          "expected": "the survey block shows the dropdown question inside the card"
+        },
+        {
+          "action": "In the survey block, click the dropdown select to open its list",
+          "data": null,
+          "expected": "the block grows and every option of the list is visible inside it, up to a frame height of 560px"
+        },
+        {
+          "action": "With the list still open, reload the page",
+          "data": null,
+          "expected": "the loading placeholder of the survey side has the closed-list height, not the taller open-list height"
+        }
+      ],
+      "expected": "All options are reachable while the list is open, and after reload the block opens at the closed-list height",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a survey with a dropdown question inside a cross-origin iframe, which no QA manual survey provides; same blocker as the other home survey cases."
+  }
+}

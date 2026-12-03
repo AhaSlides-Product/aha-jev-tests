@@ -1,0 +1,40 @@
+{
+  "name": "member-upsell-shows.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/brand-kit?unleashOverride=release-brand-kit-paywall",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the Brand kit page; the address forces the flag 'release-brand-kit-paywall' on. Wait for the page to load and look at the empty state under the picture. This case creates nothing; its mark is JEVT-7669-MC1. Then check that the empty state shows a 'Buy Brand kit now' purchase button and no ask-your-admin message.",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "member upsell shows",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7669,
+    "sha": "f8fa2b068f004226580ceabef06e07534a4663b3",
+    "case_id": "MC-1",
+    "mark": "JEVT-7669-MC1",
+    "priority": "critical",
+    "feature": "Brand kit paywall - empty state for a member without Brand kit",
+    "title": "Brand kit panel shows the ask-your-admin upsell for a team member without Brand kit when the paywall flag is on",
+    "purpose": "Guards against the Brand kit upsell rendering at 0x0 for a team member without Brand kit, so the paywall shows no ask-your-admin message.",
+    "expected": "The empty state shows the picture and the upsell box with the ask-your-admin message, and no purchase button",
+    "history": [
+      {
+        "pr": 7669,
+        "sha": "f8fa2b068f004226580ceabef06e07534a4663b3",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The QA manual login is a Pro yearly account that already has Brand kit (screenshot of run D-run shows the full Brand kit panel); the case needs a team member without a Brand kit licence, which this login cannot be"
+  },
+  "assert": "(()=>{const q=document.querySelector('[data-testid=\"brand-kit-upsell\"]');if(!q)return false;return q.dataset.route==='purchase';})()"
+}

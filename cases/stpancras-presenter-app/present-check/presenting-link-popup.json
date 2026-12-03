@@ -1,0 +1,68 @@
+{
+  "name": "presenting-link-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Open the editor of a deck titled 'JEVT-7668-MC2 deck' with a time limit on slide 2, using ?presenting=true&unleashOverride=experiment-BOO-1602-present-check-popup:true on a Free account. Then check that the upgrade popup opens, the address no longer contains presenting=true and the deck is not presented.",
+  "meta": {
+    "area": "present check",
+    "short_name": "presenting link popup",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7668,
+    "sha": "b14113819c5efd4be8760504f1bd536dd264a919",
+    "case_id": "MC-2",
+    "mark": "JEVT-7668-MC2",
+    "priority": "critical",
+    "feature": "Present check popup",
+    "title": "Present link ?presenting=true on a Free deck with a paid feature opens the popup",
+    "purpose": "Guards the editor URL with presenting=true opening the upgrade popup on a Free deck with a paid feature instead of presenting it.",
+    "expected": "The popup opens, the URL no longer carries presenting=true and the deck is not presented.",
+    "history": [
+      {
+        "pr": 7668,
+        "sha": "b14113819c5efd4be8760504f1bd536dd264a919",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Present check popup",
+      "title": "Present link ?presenting=true on a Free deck with a paid feature opens the popup",
+      "preconditions": "Free-plan, non-EU account outside the 20% holdout. Turn on experiment-BOO-1602-present-check-popup for the user, or add ?unleashOverride=experiment-BOO-1602-present-check-popup:true to the sandbox URL. Deck with a time limit on slide 2; copy the editor URL and append ?presenting=true.",
+      "guards": "src/components-v2/presentation-editor/PresentationEditor.vue: the present-link branch calls interceptPresent before starting presenting",
+      "risk_kind": "state",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "the router query rewrite and window mode reset only show in a real browser load",
+      "steps": [
+        {
+          "action": "Open the editor URL with ?presenting=true appended",
+          "data": null,
+          "expected": "Popup 'Upgrade to present this presentation' opens"
+        },
+        {
+          "action": "Check the address bar and the page",
+          "data": null,
+          "expected": "The presenting query is gone and the presenting screen is not shown"
+        }
+      ],
+      "expected": "The popup opens, the URL no longer carries presenting=true and the deck is not presented.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The popup only arms for a Free-plan account outside the holdout, and the QA manual login is Pro yearly; no Free login is available to the driver."
+  }
+}

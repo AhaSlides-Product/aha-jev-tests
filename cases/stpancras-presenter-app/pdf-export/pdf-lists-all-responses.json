@@ -1,0 +1,77 @@
+{
+  "name": "pdf-lists-all-responses",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the staging Home page. The case needs an Open Ended first slide with 8 audience responses, which the driver cannot submit. Start every presentation title with 'JEVT-7685-MC2'. Steps: 1. Create the presentation, present it and submit 8 responses from an audience tab. 2. Export the presentation as PDF from the share dialog. Then check that the PDF page for the open-ended slide lists Idea 1 to Idea 8.",
+  "meta": {
+    "area": "pdf export",
+    "short_name": "pdf lists all responses",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7685,
+    "sha": "dfee543ef561c9e40cceef6f116266c3fee43d39",
+    "case_id": "MC-2",
+    "mark": "JEVT-7685-MC2",
+    "priority": "critical",
+    "feature": "PDF export of open-ended slides",
+    "title": "PDF export of an open-ended slide with 8 responses still includes all 8 responses",
+    "purpose": "Guards that the PDF export of an open-ended slide with 8 responses still lists every response after the cover thumbnail change.",
+    "expected": "The PDF's open-ended page lists all of Idea 1 to Idea 8",
+    "history": [
+      {
+        "pr": 7685,
+        "sha": "dfee543ef561c9e40cceef6f116266c3fee43d39",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PDF export of open-ended slides",
+      "title": "PDF export of an open-ended slide with 8 responses still includes all 8 responses",
+      "preconditions": "A presenter account on staging. Flag PLCO-19-1-cover-openended-height is on in Unleash (development, 100%). In the editor create a presentation whose first slide is Open Ended, present it, join the audience page with its access code and submit 8 responses (\"Idea 1\" to \"Idea 8\"), then stop presenting.",
+      "guards": "src/components/presentations/contents/OpenEndedContent.vue: the non-thumbnail path of _setPrintViewport with openededCount of 6 or more",
+      "risk_kind": "main-path",
+      "flag": "PLCO-19-1-cover-openended-height",
+      "beyond_unit": "the rendered PDF page from the real exporter",
+      "steps": [
+        {
+          "action": "Open the presentation in the staging editor and export it as PDF from the share dialog",
+          "data": null,
+          "expected": "a .pdf file downloads"
+        },
+        {
+          "action": "Open the downloaded PDF and read the open-ended page",
+          "data": null,
+          "expected": "the page lists Idea 1 through Idea 8, none cut off"
+        }
+      ],
+      "expected": "The PDF's open-ended page lists all of Idea 1 to Idea 8",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs 8 live audience responses and reading a downloaded PDF; the Jev driver cannot do either."
+  }
+}

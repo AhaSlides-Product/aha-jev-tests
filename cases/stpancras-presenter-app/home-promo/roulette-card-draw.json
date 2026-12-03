@@ -1,0 +1,74 @@
+{
+  "name": "roulette-card-draw",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7656/, a Free presenter account on the new Home treatment, open the sandbox URL with ?unleashOverride=DABM-117-home-promo-roulette&homeLayoutUrl=<staging layout file carrying rouletteVersion 1 and shares for the account's segment>. Start every presentation title you create with 'JEVT-7656-MC1'. Steps: 1. On the sandbox Home, open devtools Network and filter by track. 2. Reload Home with the unleashOverride and homeLayoutUrl query described in the precondition. 3. Find the promo card view event in the Network list. Then check that the promo slot shows exactly one card from the shares and its view event carries all five roulette fields.",
+  "meta": {
+    "area": "home promo",
+    "short_name": "roulette card draw",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7656,
+    "sha": "8eb8ec88a031aa8a8517110d1b4479f701dbbbee",
+    "case_id": "MC-1",
+    "mark": "JEVT-7656-MC1",
+    "priority": "normal",
+    "feature": "Home promo card",
+    "title": "Home shows a promo card drawn from the layout file shares when the roulette flag is on",
+    "purpose": "Guards that Home with the roulette on draws one promo card from the layout file's shares and logs the five roulette fields.",
+    "expected": "The promo slot shows exactly one card from the shares and its view event carries all five roulette fields",
+    "history": [
+      {
+        "pr": 7656,
+        "sha": "8eb8ec88a031aa8a8517110d1b4479f701dbbbee",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home promo card",
+      "title": "Home shows a promo card drawn from the layout file shares when the roulette flag is on",
+      "preconditions": "Staging or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7656/, a Free presenter account on the new Home treatment, open the sandbox URL with ?unleashOverride=DABM-117-home-promo-roulette&homeLayoutUrl=<staging layout file carrying rouletteVersion 1 and shares for the account's segment>",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homePromoRoulette.js: draw fills the promo slot only with rouletteVersion 1 and shares",
+      "risk_kind": "logic",
+      "flag": "DABM-117-home-promo-roulette",
+      "beyond_unit": "the real layout file, Home segment and tracking request on a built page",
+      "steps": [
+        {
+          "action": "On the sandbox Home, open devtools Network and filter by track",
+          "data": null,
+          "expected": "requests are listed"
+        },
+        {
+          "action": "Reload Home with the unleashOverride and homeLayoutUrl query described in the precondition",
+          "data": null,
+          "expected": "the promo slot shows one card whose id is in the segment's shares"
+        },
+        {
+          "action": "Find the promo card view event in the Network list",
+          "data": null,
+          "expected": "the request carries promo_group, promo_share, promo_draw_probability, promo_pick and roulette_version=1"
+        }
+      ],
+      "expected": "The promo slot shows exactly one card from the shares and its view event carries all five roulette fields",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "homeLayoutUrl needs a hosted layout file with rouletteVersion 1 and shares for the segment; no published preview file carries them, and the roulette fields are read from the Network panel"
+  }
+}
