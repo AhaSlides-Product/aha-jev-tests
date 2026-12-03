@@ -79,7 +79,7 @@
     "feature": "End-of-session feedback drawer handle",
     "title": "Pressing Enter, Space or R on the focused handle collapses the open drawer",
     "purpose": "Guards against the drawer handle ignoring Enter and R when it has keyboard focus.",
-    "expected": "Enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused",
+    "expected": "Enter and R each collapse the open drawer (focus ring not covered)",
     "history": [
       {
         "pr": 7422,

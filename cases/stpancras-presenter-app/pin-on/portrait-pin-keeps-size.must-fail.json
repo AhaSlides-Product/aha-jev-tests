@@ -11,7 +11,7 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "The start URL forces CUST-4133-crop-keep-resolution on. Create a Pin on Image presentation named 'JEVT-7495-MC1 pin', upload 'portrait-1500x1700.png', choose 'Free' in the crop popup and click 'Save', leave the editor and open the presentation again. Then check that the Pin on Image slide has no picture and shows only the upload area.",
+  "goal": "The start URL forces CUST-4133-crop-keep-resolution on. Create a Pin on Image presentation named 'JEVT-7495-MC1 pin', upload 'portrait-1500x1700.png', choose 'Free' in the crop popup and click 'Save', leave the editor and open the presentation again and click 'Present', then 'Start'. Then check that the Pin on Image slide has no picture and shows only the upload area.",
   "steps": [
     {
       "do": "Click 'New presentation'",
@@ -63,6 +63,10 @@
     {
       "do": "Open the presentation named 'JEVT-7495-MC1 pin'",
       "expect": "The editor shows the Pin on Image slide with the picture"
+    },
+    {
+      "expect": "The editor shows the Pin on Image slide with the picture",
+      "assert": "return [...document.querySelectorAll('img')].some(i=>i.naturalWidth===1500&&i.naturalHeight===1700);"
     },
     {
       "do": "Click the 'Present' button in the editor header",

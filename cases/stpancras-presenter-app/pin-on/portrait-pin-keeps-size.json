@@ -65,6 +65,10 @@
       "expect": "The editor shows the Pin on Image slide with the picture"
     },
     {
+      "expect": "The editor shows the Pin on Image slide with the picture",
+      "assert": "return [...document.querySelectorAll('img')].some(i=>i.naturalWidth===1500&&i.naturalHeight===1700);"
+    },
+    {
       "do": "Click the 'Present' button in the editor header",
       "expect": "The presenting screen is shown with the Pin on Image slide"
     },
