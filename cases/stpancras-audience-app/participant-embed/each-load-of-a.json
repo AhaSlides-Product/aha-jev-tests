@@ -1,0 +1,82 @@
+{
+  "name": "each-load-of-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. AUAP-62-library-game-new-attempt on in Unleash (development environment), and the presentation owner has the live participant token flag on. A published library game with a Multiple choice question and its access code. Anonymous browser, not signed in to AhaSlides, page opened inside an iframe. Start every presentation title you create with 'JEVT-1381-MC1'. Steps: 1. Embed https://audience.staging.ahaslide.com/<code>?embed=1&newAttempt=1 in an iframe and join (Alice). 2. Answer the first question and finish the game (option 1). 3. Load the same embed URL again with newAttempt=1 in a new iframe. Then check that the second load starts a new attempt for the same participant, with no earlier answer shown.",
+  "meta": {
+    "area": "participant embed",
+    "short_name": "each load of a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1381,
+    "sha": "e2e2751775e6132ceb7a1fad66353afa6ca8d8e5",
+    "case_id": "MC-1",
+    "mark": "JEVT-1381-MC1",
+    "priority": "critical",
+    "feature": "Participant embed mode",
+    "title": "Each load of a library game frame with newAttempt=1 starts a new self-paced attempt",
+    "purpose": "Guards that every load of a library game frame starts a fresh attempt instead of showing the earlier answers.",
+    "expected": "The second load starts a new attempt for the same participant, with no earlier answer shown",
+    "history": [
+      {
+        "pr": 1381,
+        "sha": "e2e2751775e6132ceb7a1fad66353afa6ca8d8e5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant embed mode",
+      "title": "Each load of a library game frame with newAttempt=1 starts a new self-paced attempt",
+      "preconditions": "Staging. AUAP-62-library-game-new-attempt on in Unleash (development environment), and the presentation owner has the live participant token flag on. A published library game with a Multiple choice question and its access code. Anonymous browser, not signed in to AhaSlides, page opened inside an iframe.",
+      "guards": "src/store/modules/libraryGameAttempt.plugin.js: marks the frame as a self-paced attempt, drops the stored attempt and progress, then sets newAttempt=resume",
+      "risk_kind": "logic",
+      "flag": "AUAP-62-library-game-new-attempt",
+      "beyond_unit": "The attempt start request, stored attempt and iframe reload are only observable together in a real browser against the live self-paced-attempts API",
+      "steps": [
+        {
+          "action": "Embed https://audience.staging.ahaslide.com/<code>?embed=1&newAttempt=1 in an iframe and join",
+          "data": "Alice",
+          "expected": "The first question is shown"
+        },
+        {
+          "action": "Answer the first question and finish the game",
+          "data": "option 1",
+          "expected": "The answer is accepted and the end screen is shown"
+        },
+        {
+          "action": "Load the same embed URL again with newAttempt=1 in a new iframe",
+          "data": null,
+          "expected": "The game starts on the first question with no option selected"
+        }
+      ],
+      "expected": "The second load starts a new attempt for the same participant, with no earlier answer shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the game inside an iframe on a host page; the driver opens staging presenter and audience pages only and cannot build or reload a frame."
+  }
+}

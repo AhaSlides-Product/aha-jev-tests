@@ -1,0 +1,63 @@
+{
+  "name": "paid-user-presents-normally",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Paid account (Pro) with a normal presentation; Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools. Start every presentation title you create with 'JEVT-7753-MC3'. Steps: 1. Editor header: click Present. Then check that the presentation canvas opens in presenting mode; no upgrade popover and no limit toast appears.",
+  "meta": {
+    "area": "present button",
+    "short_name": "paid user presents normally",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7753,
+    "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+    "case_id": "MC-3",
+    "mark": "JEVT-7753-MC3",
+    "priority": "normal",
+    "feature": "Present button control arm",
+    "title": "Paid user presents normally after the server answers control",
+    "purpose": "Guards that the fallback walls never block a paid user.",
+    "expected": "The presentation canvas opens in presenting mode; no upgrade popover and no limit toast appears.",
+    "history": [
+      {
+        "pr": 7753,
+        "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Present button control arm",
+      "title": "Paid user presents normally after the server answers control",
+      "preconditions": "Paid account (Pro) with a normal presentation; Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools.",
+      "guards": "src/components-v2/presentation-editor/editor-header/PresentButton.vue: interceptOnControlWalls returns false when no wall applies",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "Needs a real paid entitlement so that no wall fires.",
+      "steps": [
+        {
+          "action": "Editor header: click Present",
+          "data": null,
+          "expected": "Presenting starts with no popover or toast"
+        }
+      ],
+      "expected": "The presentation canvas opens in presenting mode; no upgrade popover and no limit toast appears.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the present-check request to answer enabled:false (server control); the experiment is at 100% treatment on staging and the driver cannot override a response."
+  }
+}

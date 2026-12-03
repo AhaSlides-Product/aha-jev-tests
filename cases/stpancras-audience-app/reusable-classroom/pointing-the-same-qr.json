@@ -1,0 +1,88 @@
+{
+  "name": "pointing-the-same-qr",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Create presentation Deck B with one Poll slide titled \"Deck B poll\" (options Cat, Dog). Open Deck A, choose Share > Get audience link > Reusable QR code and click Copy link; keep the copied /qr/<userId>/<token> link. Start every presentation title you create with 'JEVT-1376-MC2'. Steps: 1. In the presenter app open Deck A, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here. 2. In a private browser window open the copied link. 3. In the presenter app open Deck B, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here. 4. Within 5 seconds, in the same private window open the copied link again. Then check that the second open lands on /<Deck B access code> and shows Deck B.",
+  "meta": {
+    "area": "reusable classroom",
+    "short_name": "pointing the same qr",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1376,
+    "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+    "case_id": "MC-2",
+    "mark": "JEVT-1376-MC2",
+    "priority": "critical",
+    "feature": "Reusable classroom QR join",
+    "title": "Pointing the same QR link at another presentation takes effect on the next open",
+    "purpose": "Guards that re-pointing the printed QR code sends the next scan to the new presentation.",
+    "expected": "the second open lands on /<Deck B access code> and shows Deck B",
+    "history": [
+      {
+        "pr": 1376,
+        "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Reusable classroom QR join",
+      "title": "Pointing the same QR link at another presentation takes effect on the next open",
+      "preconditions": "Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Create presentation Deck B with one Poll slide titled \"Deck B poll\" (options Cat, Dog). Open Deck A, choose Share > Get audience link > Reusable QR code and click Copy link; keep the copied /qr/<userId>/<token> link.",
+      "guards": "src/pages/reusable-qr/model/resolveReusableQr.js: fetch with cache no-store on every open",
+      "risk_kind": "data",
+      "flag": "CURE-112-reusable-qr-code",
+      "beyond_unit": "CloudFront and browser caching of the real lookup response",
+      "steps": [
+        {
+          "action": "In the presenter app open Deck A, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here",
+          "data": null,
+          "expected": "the dialog reads This presentation"
+        },
+        {
+          "action": "In a private browser window open the copied link",
+          "data": null,
+          "expected": "the address becomes /<Deck A access code>"
+        },
+        {
+          "action": "In the presenter app open Deck B, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here",
+          "data": null,
+          "expected": "the dialog reads This presentation"
+        },
+        {
+          "action": "Within 5 seconds, in the same private window open the copied link again",
+          "data": null,
+          "expected": "the address becomes /<Deck B access code>"
+        }
+      ],
+      "expected": "the second open lands on /<Deck B access code> and shows Deck B",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The reusable QR link is only available through Copy link (clipboard) or the downloaded QR image, which the driver cannot read to open it in the audience tab."
+  }
+}

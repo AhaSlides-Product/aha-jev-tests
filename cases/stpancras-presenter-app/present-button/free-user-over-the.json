@@ -1,0 +1,68 @@
+{
+  "name": "free-user-over-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account with a presentation holding more slides than the Free slide limit (at least one locked slide). Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools. Start every presentation title you create with 'JEVT-7753-MC1'. Steps: 1. Editor header: click Present. 2. Look at the browser tab and the URL. Then check that present is blocked by the Free slide-limit upgrade popover and no presenting session starts.",
+  "meta": {
+    "area": "present button",
+    "short_name": "free user over the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7753,
+    "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7753-MC1",
+    "priority": "critical",
+    "feature": "Present button free-limit walls",
+    "title": "Free user over the slide limit is stopped on Present when the server answers control",
+    "purpose": "Guards that a Free user over the slide limit cannot present when the server says control.",
+    "expected": "Present is blocked by the Free slide-limit upgrade popover and no presenting session starts.",
+    "history": [
+      {
+        "pr": 7753,
+        "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present button free-limit walls",
+      "title": "Free user over the slide limit is stopped on Present when the server answers control",
+      "preconditions": "Free account with a presentation holding more slides than the Free slide limit (at least one locked slide). Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: interceptsOnControlWalls runs the control walls once the server answers control",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "Needs the real present-check response and the real locked-slide state together in the editor header; unit tests stub both.",
+      "steps": [
+        {
+          "action": "Editor header: click Present",
+          "data": null,
+          "expected": "The Free upgrade popover for the locked slides opens"
+        },
+        {
+          "action": "Look at the browser tab and the URL",
+          "data": null,
+          "expected": "No presenting session started; the editor stays on screen"
+        }
+      ],
+      "expected": "Present is blocked by the Free slide-limit upgrade popover and no presenting session starts.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the present-check request to answer enabled:false (server control); the experiment is at 100% treatment on staging and the driver cannot override a response. Also needs a Free account."
+  }
+}

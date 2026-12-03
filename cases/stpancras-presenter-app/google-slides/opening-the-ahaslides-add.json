@@ -1,0 +1,66 @@
+{
+  "name": "opening-the-ahaslides-add",
+  "meta": {
+    "area": "google slides",
+    "short_name": "opening the ahaslides add",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7745,
+    "sha": "dc7e3279c0223a612d546375e2227a782986cca4",
+    "case_id": "MC-1",
+    "mark": "JEVT-7745-MC1",
+    "priority": "critical",
+    "feature": "Google Slides add-on: loading the deck",
+    "title": "Opening the AhaSlides add-on on a Google Slides deck lists all its slides and Present shows the slide picture",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The sidebar shows the deck with 3 slides and no \"We couldn't load this presentation\" screen, and the presenting view shows Google slide \"One\" as a picture\"",
+    "expected": "The sidebar shows the deck with 3 slides and no \"We couldn't load this presentation\" screen, and the presenting view shows Google slide \"One\" as a picture",
+    "history": [
+      {
+        "pr": 7745,
+        "sha": "dc7e3279c0223a612d546375e2227a782986cca4",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a Google account signed in to Google Slides with the staging add-on installed; the gate browser cannot open the Apps Script sidebar",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Google Slides add-on: loading the deck",
+      "title": "Opening the AhaSlides add-on on a Google Slides deck lists all its slides and Present shows the slide picture",
+      "preconditions": "A Google account signed in at docs.google.com with the AhaSlides staging add-on test deployment installed (built from this PR after merge), and an AhaSlides staging presenter account. In Google Slides create a deck \"RTA-7745\" with 3 slides, each with a title text box \"One\", \"Two\", \"Three\".",
+      "guards": "apps-script/Code.js: getPresentationInfo now wraps getPresentationInfoViaRest_ in a try/catch that must return the REST result unchanged when the read succeeds",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "real Apps Script runtime and Slides REST call with a real Google OAuth token inside the Google Slides sidebar; no harness exists",
+      "steps": [
+        {
+          "action": "In Google Slides, open the deck \"RTA-7745\"",
+          "data": "deck RTA-7745",
+          "expected": "The deck opens on slide 1"
+        },
+        {
+          "action": "Open the menu Extensions > AhaSlides and open the add-on sidebar",
+          "data": null,
+          "expected": "The sidebar loads the AhaSlides editor for this deck, not the \"We couldn't load this presentation\" screen"
+        },
+        {
+          "action": "In the sidebar, read the Google slides list",
+          "data": null,
+          "expected": "3 Google slides listed, in order 1, 2, 3"
+        },
+        {
+          "action": "In the sidebar, click Present",
+          "data": null,
+          "expected": "The AhaSlides presenting view opens on slide 1 and shows the picture of Google slide \"One\", not a blank slide"
+        }
+      ],
+      "expected": "The sidebar shows the deck with 3 slides and no \"We couldn't load this presentation\" screen, and the presenting view shows Google slide \"One\" as a picture",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a Google account signed in to Google Slides with the staging add-on installed; the gate browser cannot open the Apps Script sidebar"
+    }
+  }
+}

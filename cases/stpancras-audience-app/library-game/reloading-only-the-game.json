@@ -1,0 +1,77 @@
+{
+  "name": "reloading-only-the-game",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1397/ ; flag AUAP-62-library-game-new-attempt on in Unleash for the session (the audience app has no URL override); a library game opened in an iframe host page whose iframe URL has embed=1&newAttempt=1. Start every presentation title you create with 'JEVT-1397-MC1'. Steps: 1. Open the host page, join the library game and answer the first question (embed=1&newAttempt=1 on the iframe URL). 2. Right click inside the iframe and choose Reload frame. Then check that after reloading only the iframe, the first answer is still counted and no new attempt starts.",
+  "meta": {
+    "area": "library game",
+    "short_name": "reloading only the game",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1397,
+    "sha": "25fa6c2caeb4d32f9df31efcb733768608527423",
+    "case_id": "MC-1",
+    "mark": "JEVT-1397-MC1",
+    "priority": "critical",
+    "feature": "Library game embed, resume after iframe reload",
+    "title": "Reloading only the game iframe resumes the attempt",
+    "purpose": "Guards that reloading only the library game frame keeps the attempt across the presentation-code redirect.",
+    "expected": "After reloading only the iframe, the first answer is still counted and no new attempt starts",
+    "history": [
+      {
+        "pr": 1397,
+        "sha": "25fa6c2caeb4d32f9df31efcb733768608527423",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Library game embed, resume after iframe reload",
+      "title": "Reloading only the game iframe resumes the attempt",
+      "preconditions": "Audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1397/ ; flag AUAP-62-library-game-new-attempt on in Unleash for the session (the audience app has no URL override); a library game opened in an iframe host page whose iframe URL has embed=1&newAttempt=1",
+      "guards": "src/views/Presentation.vue: router.replace query now goes through withLiveResumeMarker so the live newAttempt=resume is not overwritten by the stale route query",
+      "risk_kind": "state",
+      "flag": "AUAP-62-library-game-new-attempt",
+      "beyond_unit": "the real vue-router redirect inside a framed page after history.replaceState, which the unit cases on the helper do not exercise",
+      "steps": [
+        {
+          "action": "Open the host page, join the library game and answer the first question",
+          "data": "embed=1&newAttempt=1 on the iframe URL",
+          "expected": "Progress shows 1 question answered"
+        },
+        {
+          "action": "Right click inside the iframe and choose Reload frame",
+          "data": null,
+          "expected": "The game reopens in the same attempt and the iframe URL ends with newAttempt=resume"
+        }
+      ],
+      "expected": "After reloading only the iframe, the first answer is still counted and no new attempt starts",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the game inside an iframe on a host page; the driver opens staging presenter and audience pages only and cannot build or reload a frame."
+  }
+}

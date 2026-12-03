@@ -1,0 +1,78 @@
+{
+  "name": "presenting-inside-an-embed",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging, signed in at https://presenter.dev.ahaslide.com. Create a presentation with two Poll slides titled \"Slide one\" and \"Slide two\". In the editor open Share, choose Embed, open the tab \"Present from another app\" and click Copy to get the live presenting link. Open that link in a new tab with ?unleashOverride=RPRT-879-canva-embed-focus-hint:on appended. In the browser devtools Console run: document.body.innerHTML = '<iframe src=\"' + location.href + '\" width=\"960\" height=\"569\"></iframe><input id=\"outside\">' so the page is now framed. Start every presentation title you create with 'JEVT-7737-MC1'. Steps: 1. Inside the frame, click Start presenting. 2. On the outer page, click the text box below the frame. 3. Click Click to use keyboard controls. 4. Press the Right Arrow key (Right Arrow). Then check that the button appears only while the frame lacks focus; after clicking it, Right Arrow moves the frame to Slide two.",
+  "meta": {
+    "area": "canva embed",
+    "short_name": "presenting inside an embed",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7737,
+    "sha": "2db97c1c10f2192624e38aa2c1efd06aab47a335",
+    "case_id": "MC-1",
+    "mark": "JEVT-7737-MC1",
+    "priority": "critical",
+    "feature": "Canva embed presenting",
+    "title": "Presenting inside an embed frame offers the keyboard button after focus is lost, and clicking it restores arrow key control",
+    "purpose": "Guards that a presenter in a Canva embed can take keyboard control back after the frame loses focus.",
+    "expected": "The button appears only while the frame lacks focus; after clicking it, Right Arrow moves the frame to Slide two",
+    "history": [
+      {
+        "pr": 7737,
+        "sha": "2db97c1c10f2192624e38aa2c1efd06aab47a335",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Canva embed presenting",
+      "title": "Presenting inside an embed frame offers the keyboard button after focus is lost, and clicking it restores arrow key control",
+      "preconditions": "A Pro presenter account on staging, signed in at https://presenter.dev.ahaslide.com. Create a presentation with two Poll slides titled \"Slide one\" and \"Slide two\". In the editor open Share, choose Embed, open the tab \"Present from another app\" and click Copy to get the live presenting link. Open that link in a new tab with ?unleashOverride=RPRT-879-canva-embed-focus-hint:on appended. In the browser devtools Console run: document.body.innerHTML = '<iframe src=\"' + location.href + '\" width=\"960\" height=\"569\"></iframe><input id=\"outside\">' so the page is now framed.",
+      "guards": "src/components-v2/presentation-editor/middle/SlideWrapper.vue: canUseCanvaEmbedFocusHint && isPresenting && isPresentingFromEmbed",
+      "risk_kind": "main-path",
+      "flag": "RPRT-879-canva-embed-focus-hint",
+      "beyond_unit": "real iframe focus loss, the portal into the control bar and keyboard events reaching the frame",
+      "steps": [
+        {
+          "action": "Inside the frame, click Start presenting",
+          "data": null,
+          "expected": "the frame shows Slide one in presenting mode"
+        },
+        {
+          "action": "On the outer page, click the text box below the frame",
+          "data": null,
+          "expected": "within 1 second the button Click to use keyboard controls appears in the frame's control bar"
+        },
+        {
+          "action": "Click Click to use keyboard controls",
+          "data": null,
+          "expected": "the button disappears within 2 seconds"
+        },
+        {
+          "action": "Press the Right Arrow key",
+          "data": "Right Arrow",
+          "expected": "the frame shows Slide two"
+        }
+      ],
+      "expected": "The button appears only while the frame lacks focus; after clicking it, Right Arrow moves the frame to Slide two",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the page wrapped in an iframe from devtools and an arrow key press; the driver goal can do neither."
+  }
+}

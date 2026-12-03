@@ -1,0 +1,79 @@
+{
+  "name": "turning-participant-login-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-622-participant-domain-allowlist:off,AHA-49363-live-certificates:on,AHA-49775-certificate-redesign:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address sets the flags. Create a new presentation titled 'JEVT-7730-MC2 access'. In the editor open Settings, then 'Participant access', and click the words 'Participants must log in to join' (the label text, so its radio dot fills); wait 3 seconds, reload the page and open Settings, then 'Participant access' again, where that choice should be selected. Now click the words 'Participants are free to join', wait 3 seconds, reload the page and open Settings, then 'Participant access' once more. Then check that 'Participants are free to join' is selected.",
+  "meta": {
+    "area": "participant access",
+    "short_name": "turning participant login on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7730,
+    "sha": "c010fa26e3e3c514aaa7c0856da8590db993c02c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7730-MC2",
+    "priority": "critical",
+    "feature": "Participant access settings",
+    "title": "Turning participant login on and then off again is saved across reloads",
+    "purpose": "Guards that turning participant login on and off again is saved on the server with live certificates on.",
+    "expected": "Each choice is still selected after a reload",
+    "history": [
+      {
+        "pr": 7730,
+        "sha": "c010fa26e3e3c514aaa7c0856da8590db993c02c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Participant access settings",
+      "title": "Turning participant login on and then off again is saved across reloads",
+      "preconditions": "A presenter account on staging whose plan can use certificates. Open every editor tab with ?unleashOverride=RPRT-622-participant-domain-allowlist:off,AHA-49363-live-certificates:on,AHA-49775-certificate-redesign:off appended to the editor URL (the allowlist flag must be off, otherwise the changed branch is not reached). Create a new presentation with certificates off and passcode access off.",
+      "guards": "src/vuex/modules/presentation/setting.module.js: the AHA-49363-live-certificates branch now sends the write through queueParticipantVerificationWrite instead of updatePresentationAttributeAction",
+      "risk_kind": "main-path",
+      "flag": "AHA-49363-live-certificates",
+      "beyond_unit": "persistence in the real backend across a page reload",
+      "steps": [
+        {
+          "action": "In the editor, open Settings, then Participant access, and select Participants must log in to join",
+          "data": null,
+          "expected": "a participantVerification PATCH returns 200"
+        },
+        {
+          "action": "Reload the editor and open Settings, then Participant access",
+          "data": null,
+          "expected": "Participants must log in to join is selected"
+        },
+        {
+          "action": "Select Participants are free to join",
+          "data": null,
+          "expected": "a participantVerification PATCH returns 200"
+        },
+        {
+          "action": "Reload the editor and open Settings, then Participant access",
+          "data": null,
+          "expected": "Participants are free to join is selected"
+        }
+      ],
+      "expected": "Each choice is still selected after a reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver cannot select the Participant access radios: they have no accessible name and its clicks never change the choice (Participants are free to join stays selected after two runs)."
+  }
+}

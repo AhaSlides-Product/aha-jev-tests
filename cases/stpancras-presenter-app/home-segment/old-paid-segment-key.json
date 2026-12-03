@@ -1,0 +1,76 @@
+{
+  "name": "old-paid-segment-key",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.paid_or_before&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the old segment key individual.paid_or_before, so the 'Preview of the new Home' box is open with a list labelled 'homeSegment'. The case creates nothing; its mark is JEVT-7694-MC1. Wait for Home to load. Then check that Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.paid' (Individual Paying) as the selected segment.",
+  "steps": [
+    {
+      "expect": "Home loads showing its sections ('New presentation', 'Your recent works') and the 'Preview of the new Home' box with the 'homeSegment' list"
+    },
+    {
+      "expect": "Home shows its sections (no error page) and the 'homeSegment' list shows 'individual.paid' (Individual Paying) as the selected segment"
+    }
+  ],
+  "meta": {
+    "area": "home segment",
+    "short_name": "old paid segment key",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7694,
+    "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+    "case_id": "MC-1",
+    "mark": "JEVT-7694-MC1",
+    "priority": "normal",
+    "feature": "Home segment groups",
+    "title": "Old paid segment key previews as the new paid group",
+    "purpose": "Guards that a link or booking still using the old paid_or_before key resolves to the new Individual Paying group.",
+    "expected": "The segment picker shows Individual Paying (individual.paid) and Home renders without an error",
+    "history": [
+      {
+        "pr": 7694,
+        "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home segment groups",
+      "title": "Old paid segment key previews as the new paid group",
+      "preconditions": "Non-production build (PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7694/ or staging after deploy), any logged-in presenter account, flag DABM-117-new-home-and-screening on (variant treatment, ?unleashOverride=DABM-117-new-home-and-screening:treatment)",
+      "guards": "src/shared/lib/user-segment-keys/index.js: HOME_SEGMENT_ALIASES maps individual.paid_or_before to individual.paid",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "Real general-api response and deployed Home; unit specs mock both",
+      "steps": [
+        {
+          "action": "Open Home with ?homeSegment=individual.paid_or_before added to the URL",
+          "data": null,
+          "expected": "The new Home and the preview panel appear"
+        },
+        {
+          "action": "Read the selected value of the segment picker in the preview panel",
+          "data": null,
+          "expected": "Individual Paying (individual.paid)"
+        }
+      ],
+      "expected": "The segment picker shows Individual Paying (individual.paid) and Home renders without an error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const s=document.querySelector('[data-testid=\"home-segment-preview-select\"]'); return !!s && s.value==='individual.paid';"
+}

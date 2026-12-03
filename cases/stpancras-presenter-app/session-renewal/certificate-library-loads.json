@@ -1,0 +1,83 @@
+{
+  "name": "certificate-library-loads",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account signed in by email and password (cookie session, not Google Slides build) at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7750/ . Open the sandbox URL with ?unleashOverride=PRE-368-embedded-session-renewal:treatment (the override reaches the new arm on any environment where the flag is off). Have DevTools Network open with Preserve log on. The account has at least one certificate in the Certificate library. Start every presentation title you create with 'JEVT-7750-MC1'. Steps: 1. Sign in on the sandbox URL with the override, open Home, then go to the Certificate library from the left menu. 2. Leave the tab idle without clicking or navigating for 16 minutes (ahaToken lasts 900 s). 3. Click Certificate library in the left menu again, so the page calls /api/certificate/ with the expired token. 4. Look at the page after the list loads. 5. Open one certificate and click Preview (a raw fetch POST to the certificate preview path). Then check that after 16 idle minutes the next Certificate library call is renewed through one get-profile request and resent once, the list loads and no logged-out modal is shown.",
+  "meta": {
+    "area": "session renewal",
+    "short_name": "certificate library loads",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7750,
+    "sha": "4781f51589e79a90967de79230e11f26b511d509",
+    "case_id": "MC-1",
+    "mark": "JEVT-7750-MC1",
+    "priority": "critical",
+    "feature": "Session renewal on 401 for certificate, elearning, publisher and report-app calls",
+    "title": "Certificate library loads after 16 idle minutes without the logged-out modal, using a silent get-profile renewal",
+    "purpose": "Guards that an expired token is renewed silently instead of showing the logged-out modal.",
+    "expected": "After 16 idle minutes the next Certificate library call is renewed through one get-profile request and resent once, the list loads and no logged-out modal is shown",
+    "history": [
+      {
+        "pr": 7750,
+        "sha": "4781f51589e79a90967de79230e11f26b511d509",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Session renewal on 401 for certificate, elearning, publisher and report-app calls",
+      "title": "Certificate library loads after 16 idle minutes without the logged-out modal, using a silent get-profile renewal",
+      "preconditions": "A Pro presenter account signed in by email and password (cookie session, not Google Slides build) at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7750/ . Open the sandbox URL with ?unleashOverride=PRE-368-embedded-session-renewal:treatment (the override reaches the new arm on any environment where the flag is off). Have DevTools Network open with Preserve log on. The account has at least one certificate in the Certificate library.",
+      "guards": "src/shared/api/sessionRenewal.js: renewSessionOn401Interceptor renews once on a 401 from a self-verifying service path in a cookie session, and src/main.ts registers it before ahaInterceptor",
+      "risk_kind": "logic",
+      "flag": "PRE-368-embedded-session-renewal",
+      "beyond_unit": "The unit spec fakes the HTTP client; only a real expired ahaToken against the real certificate service and refresh cookie shows that get-profile renews it and the logout modal stays hidden.",
+      "steps": [
+        {
+          "action": "Sign in on the sandbox URL with the override, open Home, then go to the Certificate library from the left menu",
+          "data": null,
+          "expected": "The Certificate library lists the existing certificates"
+        },
+        {
+          "action": "Leave the tab idle without clicking or navigating for 16 minutes (ahaToken lasts 900 s)",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click Certificate library in the left menu again, so the page calls /api/certificate/ with the expired token",
+          "data": null,
+          "expected": "Network shows a 401 on the /api/certificate/ call, then a GET /api/users/get-profile/ returning 200, then the same /api/certificate/ call again returning 200"
+        },
+        {
+          "action": "Look at the page after the list loads",
+          "data": null,
+          "expected": "The certificate list is shown and no 'you have been logged out' modal appears"
+        },
+        {
+          "action": "Open one certificate and click Preview (a raw fetch POST to the certificate preview path)",
+          "data": null,
+          "expected": "The preview renders and Network shows no 401 left unresolved"
+        }
+      ],
+      "expected": "After 16 idle minutes the next Certificate library call is renewed through one get-profile request and resent once, the list loads and no logged-out modal is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs 16 idle minutes for the token to expire and devtools Network to see the renewal; the driver can do neither."
+  }
+}

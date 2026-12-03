@@ -1,0 +1,66 @@
+{
+  "name": "clicking-ask-ai-on",
+  "meta": {
+    "area": "session report",
+    "short_name": "clicking ask ai on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7736,
+    "sha": "d490d2978c18fecd712992719abcab380fc6c17d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7736-MC1",
+    "priority": "critical",
+    "feature": "Session report - AI Insights \"Ask AI\"",
+    "title": "Clicking Ask AI on a session report opens the docked master agent panel in the same tab with the report seed prompt",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One tab only; the master agent panel is open beside the report with the seed prompt sent together with the typed question, and an AI reply is shown\"",
+    "expected": "One tab only; the master agent panel is open beside the report with the seed prompt sent together with the typed question, and an AI reply is shown",
+    "history": [
+      {
+        "pr": 7736,
+        "sha": "d490d2978c18fecd712992719abcab380fc6c17d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the sibling aha-report PR live and a report with generated AI Insights; the report app runs on canary/prod only, not on the PR sandbox or staging",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Session report - AI Insights \"Ask AI\"",
+      "title": "Clicking Ask AI on a session report opens the docked master agent panel in the same tab with the report seed prompt",
+      "preconditions": "Canary, after both this PR and the sibling aha-report PR are deployed. A presenter account whose presentation has at least one finished session with responses, so the report's AI Insights generate. Open the report with ?unleashOverride=release-ai-chatbot:on,MSTR-96-master-agent-only:on,AHA-47691-master-agent-editor:on,release-PRO7-presenter-sandbox-tool-bridge:on (or target the account in Unleash for those four flags).",
+      "guards": "src/widgets/report-session/ui/ReportIframe.vue: masterAgentProps() passes openMasterAgentForReport only when canAskMasterAgent, and openMasterAgentForReport dispatches the report seed prompt to the master agent panel",
+      "risk_kind": "logic",
+      "flag": "AHA-47691-master-agent-editor",
+      "beyond_unit": "wiring across the zoid iframe: the aha-report child calling the parent prop and the real docked panel taking the seed in a live session; unit tests mock the child and the store",
+      "steps": [
+        {
+          "action": "On canary presenter, open Reports, then the session report of that presentation (/apps/report/<sessionId>) with the override",
+          "data": "the four master agent flags on",
+          "expected": "AI Insights load inside the report"
+        },
+        {
+          "action": "Click Ask AI in the AI Insights card",
+          "data": null,
+          "expected": "no new browser tab opens; the docked master agent panel opens on the right of the same tab"
+        },
+        {
+          "action": "Read the panel composer",
+          "data": null,
+          "expected": "it holds the report seed prompt text, not yet sent (no new user bubble)"
+        },
+        {
+          "action": "Type a question after the seed and press Send",
+          "data": "What was the top answer?",
+          "expected": "a user bubble with the seed plus the question appears, then an AI reply"
+        }
+      ],
+      "expected": "One tab only; the master agent panel is open beside the report with the seed prompt sent together with the typed question, and an AI reply is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the sibling aha-report PR live and a report with generated AI Insights; the report app runs on canary/prod only, not on the PR sandbox or staging"
+    }
+  }
+}

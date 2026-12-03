@@ -1,0 +1,73 @@
+{
+  "name": "plugin-slide-shows-its",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the PR sandbox; presentation with a marketplace plugin slide and a question image; editor opened with ?unleashOverride=SLPV-436-plugin-question-image-no-cache:on. Start every presentation title you create with 'JEVT-7744-MC1'. Steps: 1. Open the presentation in the editor. 2. Press F5 and wait for the editor to load. 3. Look at the plugin slide canvas. Then check that the question image is visible on the plugin slide after a hard reload, with no blank image area.",
+  "meta": {
+    "area": "question image",
+    "short_name": "plugin slide shows its",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7744,
+    "sha": "4585c117a95ff3661b99ad292cfe333538214810",
+    "case_id": "MC-1",
+    "mark": "JEVT-7744-MC1",
+    "priority": "critical",
+    "feature": "Question image on plugin slides",
+    "title": "Plugin slide shows its question image with the flag on",
+    "purpose": "Guards that a plugin slide keeps showing its question image after a reload.",
+    "expected": "The question image is visible on the plugin slide after a hard reload, with no blank image area",
+    "history": [
+      {
+        "pr": 7744,
+        "sha": "4585c117a95ff3661b99ad292cfe333538214810",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Question image on plugin slides",
+      "title": "Plugin slide shows its question image with the flag on",
+      "preconditions": "Presenter account on the PR sandbox; presentation with a marketplace plugin slide and a question image; editor opened with ?unleashOverride=SLPV-436-plugin-question-image-no-cache:on",
+      "guards": "src/shared/lib/image-cache/image.cache.utils.js: plugin slide types skip the cached blob URL when skipPluginCache is true",
+      "risk_kind": "logic",
+      "flag": "SLPV-436-plugin-question-image-no-cache",
+      "beyond_unit": "Cross-origin plugin iframe rendering of the CDN image after a real reload",
+      "steps": [
+        {
+          "action": "Open the presentation in the editor",
+          "data": null,
+          "expected": "The plugin slide canvas renders"
+        },
+        {
+          "action": "Press F5 and wait for the editor to load",
+          "data": null,
+          "expected": "The same plugin slide is selected"
+        },
+        {
+          "action": "Look at the plugin slide canvas",
+          "data": null,
+          "expected": "The question image is displayed"
+        }
+      ],
+      "expected": "The question image is visible on the plugin slide after a hard reload, with no blank image area",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a plugin slide with a question image drawn inside a cross-origin frame, which page text cannot judge."
+  }
+}

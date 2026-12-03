@@ -1,0 +1,73 @@
+{
+  "name": "with-an-existing-profile",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on staging (https://presenter.staging.ahaslide.com) that already has a public profile and no library author request: sign in, open /apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile, type a new page address and click 'Create my public profile', then close the tab. aha-publisher staging includes aha-publisher#159. Start every presentation title you create with 'JEVT-7727-MC2'. Steps: 1. Open browser devtools Network, filter 'roles/author', then open /apps/user-profile?request=author&unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile. 2. In 'Write for the library' click 'Ask to write for the library'. 3. Reload the page. Then check that no request is sent on load; one click files one request that persists as 'Waiting for review'.",
+  "meta": {
+    "area": "library author",
+    "short_name": "with an existing profile",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7727,
+    "sha": "1f3d4c54f0e1a021d03c132777edb3d32b2754a0",
+    "case_id": "MC-2",
+    "mark": "JEVT-7727-MC2",
+    "priority": "critical",
+    "feature": "Library author request on My Profile",
+    "title": "With an existing profile the hand-off link files nothing until the button is clicked",
+    "purpose": "Guards that the hand-off link files nothing until the person asks.",
+    "expected": "No request is sent on load; one click files one request that persists as 'Waiting for review'",
+    "history": [
+      {
+        "pr": 7727,
+        "sha": "1f3d4c54f0e1a021d03c132777edb3d32b2754a0",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Library author request on My Profile",
+      "title": "With an existing profile the hand-off link files nothing until the button is clicked",
+      "preconditions": "A Free presenter account on staging (https://presenter.staging.ahaslide.com) that already has a public profile and no library author request: sign in, open /apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile, type a new page address and click 'Create my public profile', then close the tab. aha-publisher staging includes aha-publisher#159.",
+      "guards": "src/features/presenter-public-profile/ui/LibraryAuthorRequest.vue: requestNow handler and ask(); PublicProfileSection.vue: isAvailable scroll",
+      "risk_kind": "state",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "real browser scroll after the lazy section loads, and the request persisted by the real backend",
+      "steps": [
+        {
+          "action": "Open browser devtools Network, filter 'roles/author', then open /apps/user-profile?request=author&unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile",
+          "data": null,
+          "expected": "The page scrolls to the 'Public profile' section; 'Ask to write for the library' button shows; no POST is listed"
+        },
+        {
+          "action": "In 'Write for the library' click 'Ask to write for the library'",
+          "data": null,
+          "expected": "One POST /me/profile/roles/author returns 2xx; a 'Waiting for review' badge shows and the button disappears"
+        },
+        {
+          "action": "Reload the page",
+          "data": null,
+          "expected": "The 'Waiting for review' badge still shows"
+        }
+      ],
+      "expected": "No request is sent on load; one click files one request that persists as 'Waiting for review'",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Filing the author request is one-off and irreversible per account, so the click cannot be repeated on the shared QA account."
+  }
+}

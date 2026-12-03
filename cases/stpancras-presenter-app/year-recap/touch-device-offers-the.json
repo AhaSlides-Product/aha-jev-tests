@@ -1,0 +1,66 @@
+{
+  "name": "touch-device-offers-the",
+  "meta": {
+    "area": "year recap",
+    "short_name": "touch device offers the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7708,
+    "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+    "case_id": "MC-3",
+    "mark": "JEVT-7708-MC3",
+    "priority": "critical",
+    "feature": "Year recap image download",
+    "title": "Touch device offers the share sheet with all 11 files and starts no zip",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The share sheet carries all 11 images and the zip is only started by its own link\"",
+    "expected": "The share sheet carries all 11 images and the zip is only started by its own link",
+    "history": [
+      {
+        "pr": 7708,
+        "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs a real iPhone or Android device; the share sheet cannot be driven from desktop automation",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Year recap image download",
+      "title": "Touch device offers the share sheet with all 11 files and starts no zip",
+      "preconditions": "A touch device with Web Share file support (real iPhone Safari or Android Chrome) signed in to a presenter account on https://presenter.staging.ahaslide.com after the PR is deployed there. Open https://presenter.staging.ahaslide.com/recap/preview/character-showstopper.",
+      "guards": "src/components-v2/year-recap/RecapSharePanel.vue: the download handler uses navigator.canShare and a coarse pointer to pick the share sheet over the zip",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real iOS and Android share sheet, which unit tests stub",
+      "steps": [
+        {
+          "action": "Tap through the story to the Summary",
+          "data": null,
+          "expected": "the button reads Save images with a Download as ZIP link beside it"
+        },
+        {
+          "action": "Tap Save images",
+          "data": null,
+          "expected": "progress reads Preparing images with a done/total count, then the share sheet opens listing the image files"
+        },
+        {
+          "action": "Save the files from the share sheet",
+          "data": null,
+          "expected": "10 slide PNGs and the certificate are saved, none blank, and no zip starts"
+        },
+        {
+          "action": "Tap Download as ZIP",
+          "data": null,
+          "expected": "ahaslides-year-recap-2026.zip downloads with the same 11 files"
+        }
+      ],
+      "expected": "The share sheet carries all 11 images and the zip is only started by its own link",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a real iPhone or Android device; the share sheet cannot be driven from desktop automation"
+    }
+  }
+}

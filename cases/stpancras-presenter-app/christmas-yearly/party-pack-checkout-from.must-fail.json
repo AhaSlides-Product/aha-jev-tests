@@ -1,0 +1,55 @@
+{
+  "name": "party-pack-checkout-from.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-yearly-layout.json&promoClock=2026-12-05&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7681-MC6. Wait for Home to load. Click 'See Pro Yearly' on the Christmas banner, wait for the prices, then click 'Get Christmas Party Pack' (or 'Get One-time Pro') on the second plan card, once. Do not enter or submit any payment. This account already has a subscription, so the click is complete and correct as soon as the next page says 'You already have a subscription'. Then check that the checkout page shows a card payment form for Pro Yearly.",
+  "steps": [
+    {
+      "expect": "The Home page has loaded, showing the Christmas banner 'Make this Christmas a party' with a 'See Pro Yearly' button"
+    },
+    {
+      "do": "Click 'See Pro Yearly'",
+      "expect": "The pricing plans are shown with prices, including a 'Get Christmas Party Pack' or 'Get One-time Pro' button on the second plan card"
+    },
+    {
+      "do": "Click 'Get Christmas Party Pack' (or 'Get One-time Pro') on the second plan card",
+      "expect": "The checkout page opens, saying 'You already have a subscription'"
+    },
+    {
+      "expect": "The checkout page shows a card payment form for Pro Yearly"
+    }
+  ],
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "party pack checkout from",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7681,
+    "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+    "case_id": "MC-6",
+    "mark": "JEVT-7681-MC6",
+    "priority": "normal",
+    "feature": "Christmas Yearly pop-up and checkout",
+    "title": "Party Pack checkout from the pop-up",
+    "purpose": "Guards that the one-off pass card in the Christmas pop-up checks out the pass and never the yearly subscription.",
+    "expected": "The URL path starts with /apps/upgrade/pass/ and ends with the one-time pass lookup key, not the Pro Yearly key, with no coupon or promo parameter",
+    "history": [
+      {
+        "pr": 7681,
+        "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+        "case_id": "MC-6"
+      }
+    ]
+  },
+  "assert": "return /^\\/apps\\/upgrade\\/pass\\/pro[-_]yearly/.test(location.pathname);"
+}

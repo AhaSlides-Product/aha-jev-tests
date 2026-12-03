@@ -1,0 +1,96 @@
+{
+  "name": "the-leaderboard-slide-switch.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3368-native-leaderboard-in-picker:on,AHA-48820-leaderboard-scope:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7697-MC2 rank' and press Enter. If the slide-type picker is not open, click 'New slide'. Add a 'Pick answer' quiz slide (if it is not in the list, click 'See all' first) with the question 'JEVT-7697-MC2 2+2?' and options '3' and '4'. A 'Leaderboard' slide is added automatically after it, so do not add another one. Select that Leaderboard slide in the left slide list. With it selected in the editor, look at its 'Rank by' setting in the right-hand settings panel (open the dropdown if it is one). Then check that 'Rank by' offers a 'This slide' option.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7697-MC2 rank' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7697-MC2 rank'"
+    },
+    {
+      "do": "Click 'New slide' if the slide-type picker is not open",
+      "expect": "The slide-type picker is open and lists slide types"
+    },
+    {
+      "do": "Click 'See all' if 'Pick answer' is not in the list",
+      "expect": "The slide-type picker lists 'Pick answer'"
+    },
+    {
+      "do": "Click 'Pick answer'",
+      "expect": "A 'Pick answer' quiz slide is added and open in the editor, and a 'Leaderboard' slide appears after it in the left slide list"
+    },
+    {
+      "do": "Type 'JEVT-7697-MC2 2+2?' in the question field",
+      "expect": "The question field shows 'JEVT-7697-MC2 2+2?'"
+    },
+    {
+      "do": "Type '3' in the first option field",
+      "expect": "The first option shows '3'"
+    },
+    {
+      "do": "Type '4' in the second option field",
+      "expect": "The second option shows '4'"
+    },
+    {
+      "do": "Click the 'Leaderboard' slide in the left slide list",
+      "expect": "The Leaderboard slide is selected in the editor and the right-hand settings panel shows its 'Rank by' setting"
+    },
+    {
+      "do": "Click the 'Rank by' dropdown if it is a dropdown",
+      "expect": "The 'Rank by' options are visible"
+    },
+    {
+      "expect": "'Rank by' offers a 'This slide' option"
+    }
+  ],
+  "meta": {
+    "area": "leaderboard rank",
+    "short_name": "the leaderboard slide switch",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7697,
+    "sha": "eaf1cd608dd97794b98f4e522514e599fd2140f6",
+    "case_id": "MC-2",
+    "mark": "JEVT-7697-MC2",
+    "priority": "critical",
+    "feature": "Leaderboard rank-by switch options",
+    "title": "The leaderboard slide switch offers only Whole quiz and Since last, while the L popup on a quiz slide keeps all three",
+    "purpose": "Guards that a leaderboard slide no longer offers 'This slide', which would rank nothing on a slide that is not a question.",
+    "expected": "the Leaderboard slide switch and popup list two options, the quiz slide popup lists three",
+    "history": [
+      {
+        "pr": 7697,
+        "sha": "eaf1cd608dd97794b98f4e522514e599fd2140f6",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "checkout-from-the-pop.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-yearly-layout.json&promoClock=2026-12-05&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7681-MC2. Wait for Home to load. Click 'See Pro Yearly' on the Christmas banner, wait for the prices, then click 'Get Pro Yearly' on the Pro Yearly card, once. Do not enter or submit any payment. This account already has a subscription, so the click is complete and correct as soon as the next page says 'You already have a subscription'. Then check that the checkout page shows a discount coupon applied to the price.",
+  "steps": [
+    {
+      "expect": "Home loads showing the Christmas banner 'Make this Christmas a party' with a 'See Pro Yearly' button"
+    },
+    {
+      "do": "Click 'See Pro Yearly'",
+      "expect": "The pricing page opens showing plan prices with a Pro Yearly card and a 'Get Pro Yearly' button"
+    },
+    {
+      "do": "Click 'Get Pro Yearly' on the Pro Yearly card",
+      "expect": "The checkout page opens saying 'You already have a subscription'"
+    },
+    {
+      "expect": "the checkout page shows a discount coupon applied to the price"
+    }
+  ],
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "checkout from the pop",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7681,
+    "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+    "case_id": "MC-2",
+    "mark": "JEVT-7681-MC2",
+    "priority": "normal",
+    "feature": "Christmas Yearly pop-up and checkout",
+    "title": "Checkout from the pop-up",
+    "purpose": "Guards that buying Pro Yearly from the Christmas pop-up goes to the full-price yearly checkout with no coupon.",
+    "expected": "The URL path starts with /apps/upgrade/pass/ and ends with the Pro Yearly lookup key, with no coupon or promo parameter",
+    "history": [
+      {
+        "pr": 7681,
+        "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+        "case_id": "MC-2"
+      }
+    ]
+  },
+  "assert": "return new URLSearchParams(location.search).has('promotion_code');"
+}

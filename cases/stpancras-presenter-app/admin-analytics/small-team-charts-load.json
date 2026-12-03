@@ -1,0 +1,69 @@
+{
+  "name": "small-team-charts-load",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DESY-466-ds-empty-state:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "This run creates no presentation (cleanup mark JEVT-7747-MC2). Start on the home page, which is already signed in. In the left sidebar open the team section and click 'Analytics' (the Admin analytics page). Wait until the analytics charts have finished loading. Then check that the analytics charts are shown and the message \"We couldn't load your analytics\" is not shown.",
+  "meta": {
+    "area": "admin analytics",
+    "short_name": "small team charts load",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7747,
+    "sha": "b4507c873dffdb4003801a3d481f1a20fd21c904",
+    "case_id": "MC-2",
+    "mark": "JEVT-7747-MC2",
+    "priority": "normal",
+    "feature": "Admin Analytics",
+    "title": "Opening Admin Analytics for a small team shows the charts and no load error",
+    "purpose": "Guards that Admin Analytics still loads its charts, with no false load error, now that the spinner waits for slow data.",
+    "expected": "The analytics charts render and stay visible; the \"We couldn't load your analytics\" message is never shown",
+    "history": [
+      {
+        "pr": 7747,
+        "sha": "b4507c873dffdb4003801a3d481f1a20fd21c904",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Admin Analytics",
+      "title": "Opening Admin Analytics for a small team shows the charts and no load error",
+      "preconditions": "A staging team owner (billing manager) account on a team plan with a few members and at least one past session. Open the presenter app on staging with ?unleashOverride=DESY-466-ds-empty-state:on added to the URL, then reload.",
+      "steps": [
+        {
+          "action": "Left sidebar: click the team section, then the Analytics tab",
+          "data": null,
+          "expected": "A spinner shows"
+        },
+        {
+          "action": "Wait for the page to finish loading",
+          "data": null,
+          "expected": "The analytics charts are shown"
+        },
+        {
+          "action": "Wait a further 15 seconds",
+          "data": null,
+          "expected": "The \"We couldn't load your analytics\" message does not appear"
+        }
+      ],
+      "expected": "The analytics charts render and stay visible; the \"We couldn't load your analytics\" message is never shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner account on a team plan with past sessions; the staging QA manual account has no team (the sidebar only offers 'Create your team')."
+  }
+}

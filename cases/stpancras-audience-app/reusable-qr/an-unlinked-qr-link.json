@@ -1,0 +1,83 @@
+{
+  "name": "an-unlinked-qr-link",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Create presentation Deck B with one Poll slide titled \"Deck B poll\" (options Cat, Dog). Open Deck B, choose Share > Get audience link > Reusable QR code, click Copy link and keep the /qr/<userId>/<token> link, then click Point the reusable QR code here and delete Deck B so nothing is linked. Start every presentation title you create with 'JEVT-1376-MC3'. Steps: 1. In a fresh private browser window open the copied link. 2. Open devtools Application > Cookies and read ahaFirstPage. 3. Press the browser reload button. Then check that the token is absent from the address bar and ahaFirstPage, and the reload shows the same unlinked message.",
+  "meta": {
+    "area": "reusable qr",
+    "short_name": "an unlinked qr link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1376,
+    "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+    "case_id": "MC-3",
+    "mark": "JEVT-1376-MC3",
+    "priority": "critical",
+    "feature": "Reusable QR token privacy",
+    "title": "An unlinked QR link hides its token in the address bar and still works after a reload",
+    "purpose": "Guards that the private token does not stay in the address bar or cookies on an unlinked QR link.",
+    "expected": "the token is absent from the address bar and ahaFirstPage, and the reload shows the same unlinked message",
+    "history": [
+      {
+        "pr": 1376,
+        "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Reusable QR token privacy",
+      "title": "An unlinked QR link hides its token in the address bar and still works after a reload",
+      "preconditions": "Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Create presentation Deck B with one Poll slide titled \"Deck B poll\" (options Cat, Dog). Open Deck B, choose Share > Get audience link > Reusable QR code, click Copy link and keep the /qr/<userId>/<token> link, then click Point the reusable QR code here and delete Deck B so nothing is linked.",
+      "guards": "public/index.html: the /qr path branch that parks the token in sessionStorage and rewrites the URL to redacted",
+      "risk_kind": "state",
+      "flag": "CURE-112-reusable-qr-code",
+      "beyond_unit": "the inline script in the real HTML, sessionStorage across a real reload and the real first-page cookie",
+      "steps": [
+        {
+          "action": "In a fresh private browser window open the copied link",
+          "data": null,
+          "expected": "the heading reads No presentation is linked to this QR code yet and the address ends /qr/<userId>/redacted"
+        },
+        {
+          "action": "Open devtools Application > Cookies and read ahaFirstPage",
+          "data": null,
+          "expected": "its value does not contain the token"
+        },
+        {
+          "action": "Press the browser reload button",
+          "data": null,
+          "expected": "the heading still reads No presentation is linked to this QR code yet"
+        }
+      ],
+      "expected": "the token is absent from the address bar and ahaFirstPage, and the reload shows the same unlinked message",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The reusable QR link is only available through Copy link (clipboard) or the downloaded QR image, which the driver cannot read to open it in the audience tab."
+  }
+}

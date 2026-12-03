@@ -1,0 +1,78 @@
+{
+  "name": "clicking-the-new-not.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1584-pass-to-yearly-offer:on,DABM-117-new-home-and-screening:treatment&homeSegment=individual.active&homeTags=emailDomainType:free_mail&promoClock=2026-12-15&promoPassEnded=5:pro&promoLastPaidDays=5&homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/pass-to-yearly-layout.json",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address previews the pass-to-Yearly offer. The case creates nothing; its mark is JEVT-7740-MC2. If a pop-up opens by itself as the page loads, use it; otherwise click 'Get 30% off Pro' on the pink promo banner to open the pop-up. In the pop-up footer click 'Not now'. Then check that the pop-up with the two Yearly plan cards is still on screen.",
+  "steps": [
+    {
+      "do": "Click 'Get 30% off Pro' on the pink promo banner",
+      "expect": "A pop-up opens with the 30% off Yearly Pro offer and a footer containing 'Not now'"
+    },
+    {
+      "do": "Click 'Not now' in the pop-up footer",
+      "expect": "The pop-up closes"
+    },
+    {
+      "expect": "The pop-up with the two Yearly plan cards is still on screen"
+    }
+  ],
+  "meta": {
+    "area": "pass to",
+    "short_name": "clicking the new not",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7740,
+    "sha": "14990d6ed45cc9de686f67917b49db64ea2ea4fa",
+    "case_id": "MC-2",
+    "mark": "JEVT-7740-MC2",
+    "priority": "normal",
+    "feature": "Pass to Yearly pop-up",
+    "title": "Clicking the new Not now button closes the pop-up and leaves the user on Home",
+    "purpose": "Guards that Not now closes the offer without taking the user anywhere.",
+    "expected": "no pop-up is on screen and the URL path is still the Home page",
+    "history": [
+      {
+        "pr": 7740,
+        "sha": "14990d6ed45cc9de686f67917b49db64ea2ea4fa",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Pass to Yearly pop-up",
+      "title": "Clicking the new Not now button closes the pop-up and leaves the user on Home",
+      "preconditions": "A Free presenter account on staging (presenter.dev.ahaslide.com) that is not in the promo holdout. Open the Home page with ?homeLayoutUrl=https://presenter.dev.ahaslide.com/home-promo-preview/pass-to-yearly-layout.json&promoClock=2026-12-15&promoPassEnded=5:pro&promoLastPaidDays=5&homeSegment=individual.active&unleashOverride=BOO-1584-pass-to-yearly-offer:on",
+      "flag": "BOO-1584-pass-to-yearly-offer",
+      "steps": [
+        {
+          "action": "On the Home page banner, click Get 30% off Pro",
+          "data": null,
+          "expected": "the pop-up opens with a Yearly Pro card first and a Yearly Essential card, each with a price per month and an enabled button"
+        },
+        {
+          "action": "In the pop-up footer, click Not now",
+          "data": null,
+          "expected": "the pop-up closes and the Home page is shown"
+        }
+      ],
+      "expected": "no pop-up is on screen and the URL path is still the Home page",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return !!document.querySelector('[data-testid=\"pass-to-yearly-dismiss\"]');"
+}
