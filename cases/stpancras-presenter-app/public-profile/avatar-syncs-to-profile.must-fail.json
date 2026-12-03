@@ -34,6 +34,6 @@
         "case_id": "MC-1"
       }
     ],
-    "skip_reason": "Needs an image file uploaded through Change avatar, which the driver cannot do, and a network check"
+    "skip_reason": "Not attempted in the 3 Dec 2026 round, because it changes shared QA account state (the account avatar and public profile) that no step or teardown restores."
   }
 }

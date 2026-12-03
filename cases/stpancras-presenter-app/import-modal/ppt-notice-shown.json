@@ -1,9 +1,9 @@
 {
   "name": "ppt-notice-shown",
-  "auth": "ahaslides-staging",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment",
   "load_ms": 6000,
-  "settle_ms": 800,
+  "settle_ms": 1200,
   "dismiss": [
     "Got it",
     {
@@ -11,11 +11,25 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Sandbox with ?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment and a .ppt file. Start every presentation title you create with 'JEVT-6921-MC1'. Steps: 1. Open the Import modal and upload the .ppt file. 2. Read the modal. Then check that an info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled.",
+  "goal": "The start URL forces the .ppt notice and editable import flags on. Mark: JEVT-6921-MC1; nothing is imported. On the home page click 'Import', then upload the file 'JEVT-6921-MC1.ppt' into the import dialog. Then check that the dialog shows the info alert 'Want editable slides? Save this file as .pptx first' with Save As steps.",
+  "steps": [
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens with a way to upload a file"
+    },
+    {
+      "do": "Choose the file upload area in the import dialog",
+      "upload": "fixtures/JEVT-6921-MC1.ppt",
+      "expect": "The dialog shows the chosen .ppt file and its import options"
+    },
+    {
+      "expect": "The dialog shows the info alert 'Want editable slides? Save this file as .pptx first' with the Save As steps"
+    }
+  ],
   "meta": {
     "area": "import modal",
     "short_name": "ppt notice shown",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6921,
@@ -50,7 +64,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "needs a file upload (the driver cannot upload files)"
-  }
+    }
+  },
+  "assert": "const walk=n=>{let s='';for(const c of n.childNodes){if(c.nodeType===3)s+=c.textContent;else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName)){if(c.shadowRoot)s+=' '+walk(c.shadowRoot);s+=' '+walk(c);}}for(const a of ['heading','title','description','message','label']){const v=n.getAttribute&&n.getAttribute(a);if(v)s+=' '+v;}return s;};const t=walk(document.body).replace(/\\s+/g,' ');return t.includes('Want editable slides?') && /Save As/i.test(t) && t.includes('JEVT-6921-MC1');"
 }

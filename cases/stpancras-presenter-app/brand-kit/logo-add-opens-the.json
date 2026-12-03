@@ -1,9 +1,9 @@
 {
   "name": "logo-add-opens-the",
   "auth": "ahaslides-staging-qa-manual",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "url": "https://presenter.dev.ahaslide.com/apps/brand-kit?unleashOverride=THEM-122-brand-kit-customise:on",
   "load_ms": 6000,
-  "settle_ms": 800,
+  "settle_ms": 1200,
   "dismiss": [
     "Got it",
     {
@@ -11,11 +11,37 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). Open the presenter app with ?unleashOverride=THEM-122-brand-kit-customise:on appended to the URL, sign in, then open Brand kit at /apps/brand-kit. Flag override: ?unleashOverride=THEM-122-brand-kit-customise:on. A PNG file under 1 MB is ready on the machine. Start every presentation title you create with 'JEVT-7213-MC3'. Steps: 1. [object Object]. 2. [object Object]. 3. [object Object]. 4. [object Object]. Then check that the Logo row shows the uploaded image instead of the Add button.",
+  "goal": "Start on the Brand kit page; the address forces THEM-122-brand-kit-customise on. Mark: JEVT-7213-MC3; the theme is never saved. Click the 'Themes' tab and 'Create theme', click 'Add' in the Logo row, upload 'logo.png' and confirm the crop. Then check that the Logo row of the 'Create Theme' dialog shows the uploaded image instead of the 'Add' button.",
+  "steps": [
+    {
+      "do": "Click the 'Themes' tab",
+      "expect": "The Themes tab is shown with a 'Create theme' button"
+    },
+    {
+      "do": "Click 'Create theme'",
+      "expect": "A dialog 'Create Theme' opens with a Logo row"
+    },
+    {
+      "do": "Click the 'Add' button in the Logo row of the 'Create Theme' dialog",
+      "expect": "An upload or logo library dialog opens"
+    },
+    {
+      "do": "Choose the file upload area for the logo image",
+      "upload": "fixtures/logo.png",
+      "expect": "A crop dialog or the chosen logo is shown"
+    },
+    {
+      "do": "If a crop dialog is open, click its 'Save' button",
+      "expect": "The crop dialog is closed and the 'Create Theme' dialog is shown"
+    },
+    {
+      "expect": "The Logo row of the 'Create Theme' dialog shows the uploaded image, a yellow square with a blue circle, instead of the 'Add' button"
+    }
+  ],
   "meta": {
     "area": "brand kit",
     "short_name": "logo add opens the",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7213,
@@ -72,7 +98,6 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "Needs a file upload, which the driver cannot do"
+    }
   }
 }

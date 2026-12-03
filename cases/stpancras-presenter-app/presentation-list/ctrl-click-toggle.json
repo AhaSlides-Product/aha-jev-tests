@@ -73,6 +73,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "the driver can only click, type and press Enter; it cannot hold Ctrl or Cmd during a click, nor press Escape"
+    "skip_reason": "The driver can press keys but cannot hold Ctrl or Cmd during a click."
   }
 }

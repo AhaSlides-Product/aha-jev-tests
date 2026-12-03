@@ -72,6 +72,28 @@
           "tab": {
             "type": "string"
           },
+          "key": {
+            "description": "Key or chord the driver presses with no model pick (for example Escape, Shift+Enter), or a list pressed in order.",
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            ]
+          },
+          "upload": {
+            "type": "string",
+            "pattern": "^fixtures/",
+            "description": "File under fixtures/, relative to the repo root; run passes the driver its absolute path. Needs a 'do' naming the file input or drop zone."
+          },
           "open": {
             "type": "string",
             "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",

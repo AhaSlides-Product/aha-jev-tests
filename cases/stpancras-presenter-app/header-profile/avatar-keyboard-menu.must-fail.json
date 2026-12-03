@@ -1,0 +1,140 @@
+{
+  "name": "avatar-keyboard-menu.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-811-profile-trigger-states:on",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces RPRT-811-profile-trigger-states on; the case creates nothing, mark JEVT-7463-MC1. Open the avatar menu at the top right with the mouse and close it with Escape. Open it again with Enter, close it with Escape, open it with Space, press Tab until focus leaves the menu, then click the avatar and click 'Log out'. Then check that the home page is still shown with the user signed in.",
+  "steps": [
+    {
+      "do": "Click the round avatar button at the top right",
+      "expect": "The profile menu is open with 'Log out'"
+    },
+    {
+      "key": "Escape",
+      "expect": "The profile menu is closed"
+    },
+    {
+      "key": "Enter",
+      "expect": "The profile menu is open with 'Log out'"
+    },
+    {
+      "key": "Escape",
+      "expect": "The profile menu is closed"
+    },
+    {
+      "key": "Space",
+      "expect": "The profile menu is open with 'Log out'"
+    },
+    {
+      "key": [
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab",
+        "Tab"
+      ],
+      "expect": "The profile menu is closed"
+    },
+    {
+      "do": "Click the round avatar button at the top right",
+      "expect": "The profile menu is open with 'Log out'"
+    },
+    {
+      "do": "Click 'Log out' in the profile menu",
+      "expect": "The sign-in page is shown"
+    },
+    {
+      "expect": "The home page is still shown with the user signed in"
+    }
+  ],
+  "meta": {
+    "area": "header profile",
+    "short_name": "avatar keyboard menu",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7463,
+    "sha": "7d4345b44eb6c6f8e81d5ec149724de21ded6867",
+    "case_id": "MC-1",
+    "mark": "JEVT-7463-MC1",
+    "priority": "critical",
+    "feature": "Header profile menu",
+    "title": "Tabbing to the avatar, pressing Enter opens the profile menu, Esc closes it and Tab out of the menu closes it",
+    "purpose": "Guards that the profile menu opens with Enter, closes with Esc or Tab and still lets a mouse click on Log out through.",
+    "expected": "Every step shows its stated result; the mouse click on Log out is not swallowed by the focus-out handler",
+    "history": [
+      {
+        "pr": 7463,
+        "sha": "7d4345b44eb6c6f8e81d5ec149724de21ded6867",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Header profile menu",
+      "title": "Tabbing to the avatar, pressing Enter opens the profile menu, Esc closes it and Tab out of the menu closes it",
+      "preconditions": "Any presenter account signed in on a desktop-width browser (at least 1024px wide). Open the sandbox home page with the flag on: https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7463/apps/home?unleashOverride=RPRT-811-profile-trigger-states:on",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: onProfileFocusOut closes the menu only when focus moves outside the dropdown, so a mouse click on a menu row must still go through",
+      "risk_kind": "logic",
+      "flag": "RPRT-811-profile-trigger-states",
+      "beyond_unit": "Real browser focus order and the focusout relatedTarget value, which the jsdom unit test does not reproduce",
+      "steps": [
+        {
+          "action": "On the presenter home page, press Tab until the avatar at the top right is focused",
+          "data": null,
+          "expected": "A 2px pink focus ring shows around the avatar"
+        },
+        {
+          "action": "Press Enter",
+          "data": null,
+          "expected": "The profile menu opens and the avatar shows a 2px darker pink edge with a light pink fill"
+        },
+        {
+          "action": "Press Esc",
+          "data": null,
+          "expected": "The menu closes and the avatar keeps the focus ring"
+        },
+        {
+          "action": "Press Space",
+          "data": null,
+          "expected": "The profile menu opens again"
+        },
+        {
+          "action": "Press Tab until focus leaves the menu",
+          "data": null,
+          "expected": "The menu closes and the open edge and fill are removed"
+        },
+        {
+          "action": "Click the avatar, then click Log out with the mouse",
+          "data": null,
+          "expected": "The session ends and the sign-in page shows"
+        }
+      ],
+      "expected": "Every step shows its stated result; the mouse click on Log out is not swallowed by the focus-out handler",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return /What do you want to create today/.test(document.body.innerText);"
+}

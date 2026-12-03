@@ -52,6 +52,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "needs a file upload (the driver cannot upload files) and a mocked import-job poll response"
+    "skip_reason": "File upload works now, but the case needs a mocked import-job error response, which the driver cannot inject."
   }
 }

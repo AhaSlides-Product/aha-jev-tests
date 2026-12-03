@@ -63,6 +63,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "needs a .pptx file upload, which the driver cannot do"
+    "skip_reason": "Upload and key steps work now. Not attempted in the 3 Dec 2026 round: needs an editable .pptx import with the theme banner to be authored and proven."
   }
 }

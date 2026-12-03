@@ -56,6 +56,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "needs a file chosen in the upload dialog (a non-MP4) and a plugin that calls openUploadVideoModal; the driver cannot pick files, and the upload endpoints may not exist on staging yet"
+    "skip_reason": "File upload works now, but the case needs a plugin that calls openUploadVideoModal."
   }
 }

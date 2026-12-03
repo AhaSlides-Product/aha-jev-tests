@@ -1,0 +1,125 @@
+{
+  "name": "keys-collapse-drawer.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:control",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-50008-end-of-session-drawer control. Create a Word Cloud presentation named 'JEVT-7422-MC2 handle', present it to the end, open the drawer with its side tab, collapse it with Enter, reopen it and press R. Then check that a dark panel with a QR code covers the right side of the slide.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7422-MC2 handle' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-7422-MC2 handle'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Word Cloud' slide type",
+      "expect": "The editor shows a Word Cloud slide"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is presenting"
+    },
+    {
+      "do": "Click the vertical 'Give feedback' tab once",
+      "expect": "A dark panel with a QR code is shown on the right of the slide"
+    },
+    {
+      "do": "Click the vertical 'Give feedback' tab once",
+      "expect": "No QR code panel is shown on the right; the vertical Give feedback tab is at the right edge"
+    },
+    {
+      "do": "Click the vertical 'Give feedback' tab once",
+      "expect": "A dark panel with a QR code is shown on the right of the slide"
+    },
+    {
+      "key": "Enter",
+      "expect": "No QR code panel is shown on the right; the vertical Give feedback tab is at the right edge"
+    },
+    {
+      "do": "Click the vertical 'Give feedback' tab once",
+      "expect": "A dark panel with a QR code is shown on the right of the slide"
+    },
+    {
+      "key": "r",
+      "expect": "No QR code panel is shown on the right; the vertical Give feedback tab is at the right edge"
+    },
+    {
+      "expect": "A dark panel with a QR code covers the right side of the slide"
+    }
+  ],
+  "meta": {
+    "area": "feedback handle",
+    "short_name": "keys collapse drawer",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7422,
+    "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7422-MC2",
+    "priority": "normal",
+    "feature": "End-of-session feedback drawer handle",
+    "title": "Pressing Enter, Space or R on the focused handle collapses the open drawer",
+    "purpose": "Guards against the drawer handle ignoring Enter and R when it has keyboard focus.",
+    "expected": "Enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused",
+    "history": [
+      {
+        "pr": 7422,
+        "sha": "e3246ebd9bd4cd75ad9f08676f81db4f91fc313a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "End-of-session feedback drawer handle",
+      "title": "Pressing Enter, Space or R on the focused handle collapses the open drawer",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Word Cloud slide titled \"Colours\" and Private feedback switched on in the presentation settings. Open the editor URL with ?unleashOverride=AHA-50008-end-of-session-drawer:control appended, then click Present.",
+      "guards": "src/pages/presentation-editor/ui/middle/FeedbackPanelCollapsedButton.vue: keydown.enter.space handler on the drawer handle",
+      "risk_kind": "state",
+      "flag": "AHA-50008-end-of-session-drawer",
+      "beyond_unit": "the real 0.5s slide of the handle against the drawer edge and the keyboard focus ring in a browser",
+      "steps": [
+        {
+          "action": "On the presenter view, with the end-of-session drawer open, press Tab until the dark side tab shows a white focus ring",
+          "data": null,
+          "expected": "a 2px white focus ring surrounds the tab"
+        },
+        {
+          "action": "Press Enter",
+          "data": "Enter",
+          "expected": "the drawer collapses and the tab stays visible"
+        },
+        {
+          "action": "Click the tab to reopen the drawer, then press the R key",
+          "data": "R",
+          "expected": "the drawer collapses and the tab stays visible"
+        }
+      ],
+      "expected": "Enter and R each collapse the open drawer, the tab keeps a visible focus ring while focused",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

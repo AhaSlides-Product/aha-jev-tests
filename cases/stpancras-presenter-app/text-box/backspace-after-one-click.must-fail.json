@@ -1,0 +1,120 @@
+{
+  "name": "backspace-after-one-click.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50030-type-to-edit-text-block:on",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-50030-type-to-edit-text-block on. Create a Content presentation named 'JEVT-7452-MC1 text', type 'Hello world' into its text box, press Escape, click the box once, press End and then Backspace twice. Then check that the text box has been removed from the slide.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7452-MC1 text' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-7452-MC1 text'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Content' slide type",
+      "expect": "The editor shows a Content slide"
+    },
+    {
+      "do": "Click the text box on the Content slide and type 'Hello world'",
+      "expect": "The text box reads 'Hello world'"
+    },
+    {
+      "key": "Escape",
+      "expect": "The text box still reads 'Hello world'"
+    },
+    {
+      "do": "Click the text box that reads 'Hello world' once",
+      "expect": "The slide still shows the text box reading 'Hello world'"
+    },
+    {
+      "key": "End",
+      "expect": "The text box reads 'Hello world'"
+    },
+    {
+      "key": [
+        "Backspace",
+        "Backspace"
+      ],
+      "expect": "The text box reads 'Hello wor'"
+    },
+    {
+      "expect": "The text box has been removed from the slide"
+    }
+  ],
+  "meta": {
+    "area": "text box",
+    "short_name": "backspace after one click",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7452,
+    "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7452-MC1",
+    "priority": "critical",
+    "feature": "Text box click-to-edit on Content slides",
+    "title": "Single click on a word then Backspace twice deletes two characters and keeps the text box",
+    "purpose": "Guards against a single click in a Content slide text box failing to enter edit mode, so Backspace deletes the box.",
+    "expected": "The text box still exists on the slide and reads Hello wor",
+    "history": [
+      {
+        "pr": 7452,
+        "sha": "ff035b34c95398e72a08b4d0507679f62cea7b7a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Text box click-to-edit on Content slides",
+      "title": "Single click on a word then Backspace twice deletes two characters and keeps the text box",
+      "preconditions": "Presenter account on staging. Open a presentation with a Content slide whose text box holds \"Hello world\". Open the editor URL with ?unleashOverride=AHA-50030-type-to-edit-text-block:on appended.",
+      "guards": "src/components-v2/presentation-editor/freestyle/MoveableBlockEditor.v3.vue: the runFlagged branch of onClick that starts text editing on a plain click",
+      "risk_kind": "main-path",
+      "flag": "AHA-50030-type-to-edit-text-block",
+      "beyond_unit": "real caret placement and Backspace handling in the browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter editor canvas, click an empty area outside every text box",
+          "data": null,
+          "expected": "no text box shows selection handles"
+        },
+        {
+          "action": "Click once on the word world inside the text box",
+          "data": "world",
+          "expected": "the text toolbar appears and a caret is visible inside the text"
+        },
+        {
+          "action": "Press Backspace twice",
+          "data": "Backspace x2",
+          "expected": "the box text reads Hello wor"
+        }
+      ],
+      "expected": "The text box still exists on the slide and reads Hello wor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

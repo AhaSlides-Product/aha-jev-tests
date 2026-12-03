@@ -1,0 +1,140 @@
+{
+  "name": "portrait-pin-keeps-size.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=CUST-4133-crop-keep-resolution:on",
+  "load_ms": 6000,
+  "settle_ms": 8000,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces CUST-4133-crop-keep-resolution on. Create a Pin on Image presentation named 'JEVT-7495-MC1 pin', upload 'portrait-1500x1700.png', choose 'Free' in the crop popup and click 'Save', leave the editor and open the presentation again. Then check that the Pin on Image slide has no picture and shows only the upload area.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7495-MC1 pin' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-7495-MC1 pin'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Pin on Image' slide type, opening the list of all types first if it is not shown",
+      "expect": "The editor shows a Pin on Image slide"
+    },
+    {
+      "do": "Click 'Upload image' in the Pin on Image content panel",
+      "expect": "A dialog to choose or upload an image is open"
+    },
+    {
+      "do": "Choose the 'Click to upload or drag files here' area in the image dialog",
+      "upload": "fixtures/portrait-1500x1700.png",
+      "expect": "A popup titled 'Edit' with a Save button is shown"
+    },
+    {
+      "do": "Click 'Free' in the crop popup",
+      "expect": "The popup titled 'Edit' with a Save button is shown"
+    },
+    {
+      "do": "Click 'Save' in the crop popup",
+      "expect": "The popup is closed and the picture shows on the slide"
+    },
+    {
+      "key": [
+        "Shift"
+      ],
+      "expect": "The picture shows on the slide"
+    },
+    {
+      "do": "Click the back arrow at the top left of the editor to leave it",
+      "expect": "The home page or the list of presentations is shown"
+    },
+    {
+      "do": "Open the presentation named 'JEVT-7495-MC1 pin'",
+      "expect": "The editor shows the Pin on Image slide with the picture"
+    },
+    {
+      "expect": "The Pin on Image slide has no picture and shows only the upload area"
+    }
+  ],
+  "meta": {
+    "area": "pin on",
+    "short_name": "portrait pin keeps size",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7495,
+    "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+    "case_id": "MC-1",
+    "mark": "JEVT-7495-MC1",
+    "priority": "critical",
+    "feature": "Pin on Image and other plugin images",
+    "title": "A portrait Pin on Image picture is saved and presented at its own resolution",
+    "purpose": "Guards that a portrait Pin on Image picture is saved and presented at its own pixel size.",
+    "expected": "The saved picture is 1500x1700 px both in the reloaded editor and on the presenting screen",
+    "history": [
+      {
+        "pr": 7495,
+        "sha": "ce801e957e7ef40cd4b4c2786c078c728a7f6bce",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Pin on Image and other plugin images",
+      "title": "A portrait Pin on Image picture is saved and presented at its own resolution",
+      "preconditions": "A presenter account on staging. A PNG file exactly 1500x1700 px on the computer. A new presentation with one Pin on Image slide, editor opened with ?unleashOverride=CUST-4133-crop-keep-resolution:on appended to the URL.",
+      "guards": "src/components/presentations/CropImage.v2.vue: output size taken from cropOutputSize when canUseCropKeepResolution and not a meta thumbnail",
+      "risk_kind": "main-path",
+      "flag": "CUST-4133-crop-keep-resolution",
+      "beyond_unit": "real cropperjs output, the upload, server WebP conversion, persistence and the presenting screen",
+      "steps": [
+        {
+          "action": "In the editor, in the Pin on Image slide content panel, click the image upload button and choose the file",
+          "data": "1500x1700 PNG",
+          "expected": "the crop popup opens"
+        },
+        {
+          "action": "In the crop popup click Free",
+          "data": null,
+          "expected": "the crop box covers the whole picture"
+        },
+        {
+          "action": "Click the crop popup Save button",
+          "data": null,
+          "expected": "the popup closes and the picture shows on the canvas"
+        },
+        {
+          "action": "Wait for the upload requests to finish in DevTools Network, reload the same URL, select the canvas picture in DevTools Elements and read naturalWidth and naturalHeight in Console",
+          "data": null,
+          "expected": "naturalWidth 1500 and naturalHeight 1700"
+        },
+        {
+          "action": "Click Present and read naturalWidth and naturalHeight of the picture on the presenting screen",
+          "data": null,
+          "expected": "naturalWidth 1500 and naturalHeight 1700"
+        }
+      ],
+      "expected": "The saved picture is 1500x1700 px both in the reloaded editor and on the presenting screen",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return [...document.querySelectorAll('img')].some(i=>i.naturalWidth===999&&i.naturalHeight===1700);"
+}

@@ -87,6 +87,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "needs two live browsers, the Esc key and a 30 second quiz timer in one run, which the driver cannot do reliably"
+    "skip_reason": "The Esc key works now. Not attempted in the 3 Dec 2026 round: needs a presenter, an audience tab and a 30 second quiz timer timed in one run."
   }
 }
