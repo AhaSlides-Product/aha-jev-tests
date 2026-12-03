@@ -80,7 +80,7 @@
     "mark": "JEVT-7495-MC2",
     "priority": "critical",
     "feature": "Image crop and save",
-    "title": "A very large portrait crop uploads and is capped at 1717x2146",
+    "title": "A very large portrait crop uploads and is capped at 1717x2147",
     "purpose": "Guards a very large portrait crop uploading and being capped at 1717x2146.",
     "expected": "The picture persists after reload at 1717x2146 px with no upload error",
     "history": [

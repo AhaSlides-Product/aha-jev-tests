@@ -65,6 +65,14 @@
       "expect": "The editor shows the Pin on Image slide with the picture"
     },
     {
+      "do": "Click the 'Present' button in the editor header",
+      "expect": "The presenting screen is shown with the Pin on Image slide"
+    },
+    {
+      "do": "Click the 'Start' button on the presenting screen",
+      "expect": "The quiz question has started and the picture shows"
+    },
+    {
       "expect": "The Pin on Image slide has no picture and shows only the upload area"
     }
   ],

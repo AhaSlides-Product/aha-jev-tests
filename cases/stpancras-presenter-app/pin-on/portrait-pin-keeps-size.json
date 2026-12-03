@@ -11,7 +11,7 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "The start URL forces CUST-4133-crop-keep-resolution on. Create a Pin on Image presentation named 'JEVT-7495-MC1 pin', upload 'portrait-1500x1700.png', choose 'Free' in the crop popup and click 'Save', leave the editor and open the presentation again. Then check that the picture is still on the slide at 1500x1700 pixels with no upload error.",
+  "goal": "The start URL forces CUST-4133-crop-keep-resolution on. Create a Pin on Image presentation named 'JEVT-7495-MC1 pin', upload 'portrait-1500x1700.png', choose 'Free' in the crop popup and click 'Save', leave the editor, open the presentation again and click 'Present', then 'Start'. Then check that the picture on the presenting screen is on the slide at 1500x1700 pixels with no upload error.",
   "steps": [
     {
       "do": "Click 'New presentation'",
@@ -65,7 +65,15 @@
       "expect": "The editor shows the Pin on Image slide with the picture"
     },
     {
-      "expect": "The editor shows the Pin on Image slide with the uploaded picture and no upload error"
+      "do": "Click the 'Present' button in the editor header",
+      "expect": "The presenting screen is shown with the Pin on Image slide"
+    },
+    {
+      "do": "Click the 'Start' button on the presenting screen",
+      "expect": "The quiz question has started and the picture shows"
+    },
+    {
+      "expect": "The presenting screen shows the Pin on Image slide with the uploaded picture and no upload error"
     }
   ],
   "meta": {
