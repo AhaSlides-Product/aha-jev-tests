@@ -1,0 +1,68 @@
+{
+  "name": "monthly-user-switch-button",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro Monthly account, same two overrides as case 1: ?unleashOverride=release-BOO-1627-yearly-only-paywall:on and release-BOO-1546-xmas-pick-answer:on. Start every presentation title you create with 'JEVT-7762-MC2'. Steps: 1. Click the New slide button in the editor to open the picker. 2. Click the row of a yearly-locked slide type. Then check that body says Pro Monthly doesn't include this slide, but switching to yearly billing does, with a monthly price; the button reads Switch to yearly.",
+  "meta": {
+    "area": "yearly paywall",
+    "short_name": "monthly user switch button",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7762,
+    "sha": "19d97061c93d5daf22ae16821498aeb6493875af",
+    "case_id": "MC-2",
+    "mark": "JEVT-7762-MC2",
+    "priority": "critical",
+    "feature": "Yearly-only paywall copy and price",
+    "title": "Monthly user sees Switch to yearly",
+    "purpose": "Guards that a Pro Monthly user on a yearly-locked row is told to switch to yearly billing, with a Switch to yearly button.",
+    "expected": "Body says Pro Monthly doesn't include this slide, but switching to yearly billing does, with a monthly price; the button reads Switch to yearly",
+    "history": [
+      {
+        "pr": 7762,
+        "sha": "19d97061c93d5daf22ae16821498aeb6493875af",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Yearly-only paywall copy and price",
+      "title": "Monthly user sees Switch to yearly",
+      "preconditions": "Pro Monthly account, same two overrides as case 1: ?unleashOverride=release-BOO-1627-yearly-only-paywall:on and release-BOO-1546-xmas-pick-answer:on",
+      "guards": "src/features/slide-type-upgrade-lock/model/yearlyOnlyCopy.js: Monthly plan on the offered plan gets the switch-to-yearly body and button",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1627-yearly-only-paywall",
+      "beyond_unit": "The real plan and live price resolved for a Monthly account",
+      "steps": [
+        {
+          "action": "Click the New slide button in the editor to open the picker",
+          "data": null,
+          "expected": "Slide type picker opens"
+        },
+        {
+          "action": "Click the row of a yearly-locked slide type",
+          "data": null,
+          "expected": "Paywall popover opens beside the row"
+        }
+      ],
+      "expected": "Body says Pro Monthly doesn't include this slide, but switching to yearly billing does, with a monthly price; the button reads Switch to yearly",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Pro Monthly subscription bought through Stripe checkout; the QA manual login is Pro yearly."
+  }
+}

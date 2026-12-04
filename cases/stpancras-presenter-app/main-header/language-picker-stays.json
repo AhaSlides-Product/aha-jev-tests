@@ -1,0 +1,84 @@
+{
+  "name": "language-picker-stays",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page, stay in this one tab and never reload the page. The case creates nothing and its mark is JEVT-7781-MC1. Wait for Home to load. Click 'My files' in the left sidebar and click the row 'Your 2026 on AhaSlides'. Wait for the recap to open, then click 'Home' in the left sidebar. Then check that the globe and language code picker sits inside the header row on the right, beside the avatar.",
+  "assert": "var el=document.querySelector('.mainheader .custom-language'); return !!el && getComputedStyle(el).position!=='absolute' && el.getBoundingClientRect().top<80;",
+  "meta": {
+    "area": "main header",
+    "short_name": "language picker stays",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7781,
+    "sha": "29b7bd9f6f9067c77883178e7e86a530de368021",
+    "case_id": "MC-1",
+    "mark": "JEVT-7781-MC1",
+    "priority": "critical",
+    "feature": "Main header language picker",
+    "title": "Header language picker stays in the header row after opening the Year-end Recap and coming back",
+    "purpose": "Guards that the header language picker stays in the header row beside the avatar after opening the Year-end Recap and coming back.",
+    "expected": "The globe + language code picker is inside the header row beside the avatar on Home, My presentations and Account settings, with no gap or second row under the avatar.",
+    "history": [
+      {
+        "pr": 7781,
+        "sha": "29b7bd9f6f9067c77883178e7e86a530de368021",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Main header language picker",
+      "title": "Header language picker stays in the header row after opening the Year-end Recap and coming back",
+      "preconditions": "Any presenter account on staging with the \"Your 2026 on AhaSlides\" recap row visible in My files. Open the sandbox build https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7781/ (or staging after the deploy), log in, stay in one browser tab and do not reload the page.",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: .mainheader .custom-language must outrank MultipleLanguage's position: absolute whatever order the recap chunk injects its CSS",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "A unit test cannot see which stylesheet wins after a lazy route chunk injects CSS; only a real browser session that visits the recap and returns shows the final layout.",
+      "steps": [
+        {
+          "action": "Open Home",
+          "data": null,
+          "expected": "The globe + language code picker sits in the header row, left of the avatar"
+        },
+        {
+          "action": "Open My files and click the \"Your 2026 on AhaSlides\" row",
+          "data": null,
+          "expected": "The Year-end Recap page opens"
+        },
+        {
+          "action": "Click the browser Back button or the Home entry in the sidebar",
+          "data": null,
+          "expected": "Home shows again, with no page reload"
+        },
+        {
+          "action": "Look at the header on the right side",
+          "data": null,
+          "expected": "The picker is still in the header row beside the avatar, not under it"
+        },
+        {
+          "action": "Open My presentations, then Account settings",
+          "data": null,
+          "expected": "The picker is in the same place on both pages"
+        }
+      ],
+      "expected": "The globe + language code picker is inside the header row beside the avatar on Home, My presentations and Account settings, with no gap or second row under the avatar.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The QA manual account has no 'Your 2026 on AhaSlides' row in My files and no Home recap banner (its recap is not ready), so the recap route cannot be entered in-app without a reload; needs an account with a built recap."
+  }
+}

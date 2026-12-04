@@ -1,0 +1,73 @@
+{
+  "name": "card-beside-banner",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_other&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-pro-layout.json&promoClock=2026-12-10&promoLastPaidDays=never&unleashOverride=AINA-38-1-promo-beside-super-promo:on,DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the address previews a Free user with a booked Christmas Pro super promo and turns the promo-beside-super-promo flag on. The case creates nothing; its mark is JEVT-7770-MC1. Wait for Home to load. If a pop-up opens by itself, close it with its X button. Do not scroll. Then check that Home shows the super promo banner at the top and one regular promo card (the 'Save your seat' card at the bottom of the left sidebar) at the same time.",
+  "meta": {
+    "area": "super promo",
+    "short_name": "card beside banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7770,
+    "sha": "7d30d4ffefebdfed4e063cdbda4b3afb1d53d69e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7770-MC1",
+    "priority": "critical",
+    "feature": "Home promo slots",
+    "title": "With the flag on, the Home page shows the promo card together with the super promo banner",
+    "purpose": "Guards that with the flag on a Free user sees the regular promo card together with the super promo banner instead of the banner alone.",
+    "expected": "The super promo banner and exactly one regular promo card are both on the same Home view",
+    "history": [
+      {
+        "pr": 7770,
+        "sha": "7d30d4ffefebdfed4e063cdbda4b3afb1d53d69e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home promo slots",
+      "title": "With the flag on, the Home page shows the promo card together with the super promo banner",
+      "preconditions": "A presenter account on staging with the new Home (DABM-117-new-home-and-screening is at 100% treatment there), after this PR is deployed to staging. Use a new private browser window, sign in at https://presenter.staging.ahaslide.com, then open https://presenter.staging.ahaslide.com/?homeSegment=individual.free_other&homeLayoutUrl=https://presenter.staging.ahaslide.com/home-promo-preview/christmas-pro-layout.json&promoClock=2026-12-10&promoLastPaidDays=never&unleashOverride=AINA-38-1-promo-beside-super-promo:on (this forces the flag through unleashOverride and previews a Free individual user with a booked super promo).",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: hidesRegularPromo returns only superPromoAutoState.isOpen when AINA-38-1-promo-beside-super-promo is on",
+      "risk_kind": "main-path",
+      "flag": "AINA-38-1-promo-beside-super-promo",
+      "beyond_unit": "both banners really rendering in a browser from a layout file, with the flag read in the session",
+      "steps": [
+        {
+          "action": "Open the preview URL from the precondition and wait for Home to load",
+          "data": null,
+          "expected": "the Christmas super promo pop-up opens by itself"
+        },
+        {
+          "action": "Click the close (X) button of the pop-up",
+          "data": null,
+          "expected": "the pop-up closes"
+        },
+        {
+          "action": "Look at the top of Home, then scroll down to the promo slot",
+          "data": null,
+          "expected": "the super promo banner titled 'Merry Christmas and Happy New Year' is above the greeting, and one promo card with a close (X) button is shown further down"
+        }
+      ],
+      "expected": "The super promo banner and exactly one regular promo card are both on the same Home view",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The regular promo card cannot be told apart on screen (it is the small card in the sidebar), so the screenshot audit rejects the check even though the DOM assert finds one home-promoted-card beside the banner (D-7)."
+  }
+}

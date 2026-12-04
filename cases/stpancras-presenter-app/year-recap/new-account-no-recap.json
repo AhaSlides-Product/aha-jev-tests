@@ -1,0 +1,68 @@
+{
+  "name": "new-account-no-recap",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, flag AHA-48191-release-recap-2026 on in Unleash (it is at 100%). Sign up a new account today (any date from 20 Nov 2026 qualifies) and finish onboarding. Browser DevTools Network tab open, filtered on year-recap. Start every presentation title you create with 'JEVT-7768-MC1'. Steps: 1. Home: hard reload the page and wait 15 seconds. 2. Address bar: open /recap/2026 as a fresh load. Then check that no Home banner, /recap/2026 shows 'Your recap is not ready yet', and no /api/year-recap/2026 request is sent.",
+  "meta": {
+    "area": "year recap",
+    "short_name": "new account no recap",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7768,
+    "sha": "fda25f507c5a17136df4575d5b6f9b2095869227",
+    "case_id": "MC-1",
+    "mark": "JEVT-7768-MC1",
+    "priority": "critical",
+    "feature": "Year Recap signup cutoff",
+    "title": "New account gets no 2026 recap on Home or on the recap page",
+    "purpose": "Guards that an account created on or after 20 Nov 2026 gets no recap banner on Home and the recap page says it is not ready, with no recap request.",
+    "expected": "No Home banner, /recap/2026 shows 'Your recap is not ready yet', and no /api/year-recap/2026 request is sent",
+    "history": [
+      {
+        "pr": 7768,
+        "sha": "fda25f507c5a17136df4575d5b6f9b2095869227",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Year Recap signup cutoff",
+      "title": "New account gets no 2026 recap on Home or on the recap page",
+      "preconditions": "Staging, flag AHA-48191-release-recap-2026 on in Unleash (it is at 100%). Sign up a new account today (any date from 20 Nov 2026 qualifies) and finish onboarding. Browser DevTools Network tab open, filtered on year-recap.",
+      "guards": "src/shared/lib/year-recap-audience/index.js: signedUpAt < cutoff, read from the real currentUser.createdAt",
+      "risk_kind": "permission",
+      "flag": "AHA-48191-release-recap-2026",
+      "beyond_unit": "Whether the real profile payload gives a readable createdAt on a cold load; unit tests mock the store",
+      "steps": [
+        {
+          "action": "Home: hard reload the page and wait 15 seconds",
+          "data": null,
+          "expected": "No recap banner and no request to /api/year-recap/2026"
+        },
+        {
+          "action": "Address bar: open /recap/2026 as a fresh load",
+          "data": null,
+          "expected": "Heading 'Your recap is not ready yet' is shown and no request to /api/year-recap/2026 is sent"
+        }
+      ],
+      "expected": "No Home banner, /recap/2026 shows 'Your recap is not ready yet', and no /api/year-recap/2026 request is sent",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account created on or after 20 Nov 2026; the driver cannot sign one up (email verification) and the QA manual account is older."
+  }
+}
