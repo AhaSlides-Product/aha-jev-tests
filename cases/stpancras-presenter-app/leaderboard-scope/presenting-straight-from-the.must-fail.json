@@ -59,11 +59,17 @@
     },
     {
       "do": "Press the '2' key",
-      "expect": "The Leaderboard slide is still shown"
+      "expect": "The Leaderboard slide is still shown",
+      "key": "2"
+    },
+    {
+      "expect": "'This round' is selected in the 'Rank by' switch",
+      "assert": "const c=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); const v=e=>e&&(e.value??e.getAttribute('value')); return !!c && v(c)==='since_last';"
     },
     {
       "do": "Press the '1' key",
-      "expect": "The Leaderboard slide is still shown"
+      "expect": "The Leaderboard slide is still shown",
+      "key": "1"
     },
     {
       "expect": "The 'Rank by' switch under the Leaderboard title shows no key chips and 'This round' is the selected choice"
@@ -92,5 +98,5 @@
       }
     ]
   },
-  "assert": "const s=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); return !!s && !s.hasAttribute('aria-keyshortcuts');"
+  "assert": "const c=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); const v=e=>e&&(e.value??e.getAttribute('value')); return !!c && !c.hasAttribute('aria-keyshortcuts') && v(c)==='since_last';"
 }

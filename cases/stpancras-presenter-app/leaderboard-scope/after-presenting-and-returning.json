@@ -55,7 +55,11 @@
     },
     {
       "do": "Press Esc until the editor is shown again",
-      "expect": "The editor is shown again"
+      "expect": "The editor is shown again",
+      "key": [
+        "Escape",
+        "Escape"
+      ]
     },
     {
       "do": "Click the 'Leaderboard' slide in the left slide list",
@@ -145,5 +149,5 @@
       "needs_human_reason": null
     }
   },
-  "assert": "const s=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); return !!s && !s.hasAttribute('aria-keyshortcuts');"
+  "assert": "const c=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); const p=document.querySelector('[data-testid=\"editor-side-right-leaderboard-scope-segmented\"]'); const v=e=>e&&(e.value??e.getAttribute('value')); return !!c && !!p && !c.hasAttribute('aria-keyshortcuts') && v(c)==='since_last' && v(p)==='since_last';"
 }

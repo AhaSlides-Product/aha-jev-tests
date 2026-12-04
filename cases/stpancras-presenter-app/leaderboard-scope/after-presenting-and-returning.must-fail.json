@@ -55,7 +55,11 @@
     },
     {
       "do": "Press Esc until the editor is shown again",
-      "expect": "The editor is shown again"
+      "expect": "The editor is shown again",
+      "key": [
+        "Escape",
+        "Escape"
+      ]
     },
     {
       "do": "Click the 'Leaderboard' slide in the left slide list",

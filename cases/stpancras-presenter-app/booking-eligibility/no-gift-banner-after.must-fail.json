@@ -11,7 +11,7 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7681-MC3. Wait for Home to load. The preview clock is 7 January 2027, after the offer ended. Then check that a Christmas banner with a 'See Pro Yearly' button is shown.",
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7681-MC3. Wait for Home to load. The preview clock is 7 January 2027, after the offer ended. Then check that a Christmas banner with a 'Claim it now' button is shown.",
   "steps": [
     {
       "expect": "Home has loaded and shows 'New presentation' and 'Your recent works'"
@@ -21,7 +21,7 @@
       "expect": "The 'Ask, share, get ideas' and 'Start your next class' sections are visible"
     },
     {
-      "expect": "a Christmas banner with a 'See Pro Yearly' button is shown"
+      "expect": "a Christmas banner with a 'Claim it now' button is shown"
     }
   ],
   "meta": {
@@ -47,5 +47,5 @@
       }
     ]
   },
-  "assert": "return !!document.querySelector('[data-testid=\"home-super-promo\"]') && /See Pro Yearly/.test(document.body.innerText);"
+  "assert": "return !!document.querySelector('[data-testid=\"home-super-promo\"]') && !!document.querySelector('[data-testid=\"home-super-promo-cta\"]');"
 }
