@@ -31,7 +31,7 @@
   "meta": {
     "area": "christmas yearly",
     "short_name": "party pack checkout from",
-    "status": "ready",
+    "status": "skipped",
     "kind": "must-fail",
     "repo": "stpancras-presenter-app",
     "pr": 7681,
@@ -49,7 +49,8 @@
         "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
         "case_id": "MC-6"
       }
-    ]
+    ],
+    "skip_reason": "superseded by stpancras-presenter-app#7749 (BOO-1610): the banner's See Pro Yearly pop-up is gone, Claim it now goes straight to checkout; covered by christmas-yearly/claim-it-now-checkout and party-pack-link-checkout"
   },
   "assert": "return /^\\/apps\\/upgrade\\/pass\\/pro[-_]yearly/.test(location.pathname);"
 }
