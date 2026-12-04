@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "My Profile - Public profile section",
     "title": "Flag on with no profile: Set up my public page opens the owner page set-up in a new tab",
-    "purpose": "Guards that the Public profile card on My Profile sends the presenter to the library owner page at /p/me/ in a new tab.",
+    "purpose": "Guards that the Public profile card on My Profile shows the presenter's library owner page address under /p/ with an Open my page control.",
     "expected": "The new tab URL ends in /p/me/ and the set-up starts there",
     "history": [
       {
