@@ -1,0 +1,77 @@
+{
+  "name": "self-paced-finish-still",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account that can edit a presentation with one Pick Answer slide. AHA-49363-live-certificates on in Unleash for the environment (staging serves it to everyone). Presentation settings, Certificate tab: \"Give participants a certificate\" switched on with \"Standard certificate\". \"Who takes the lead\" set to \"Audience (self-paced)\". Participant opens the join link in a private window and signs in if asked. Start every presentation title you create with 'JEVT-1403-MC1'. Steps: 1. Participant window: open the join link and join. 2. Participant window: pick an answer on the only slide and submit it (any option). Then check that the popup \"Your certificate is ready\" is visible with a \"Share link\" button and a \"Download PDF\" or \"Open certificate\" button.",
+  "meta": {
+    "area": "live certificates",
+    "short_name": "self paced finish still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1403,
+    "sha": "7aa37e1621e9b98aae9318f16d2ccc29ce4b8672",
+    "case_id": "MC-1",
+    "mark": "JEVT-1403-MC1",
+    "priority": "critical",
+    "feature": "Live certificates (audience)",
+    "title": "Self-paced finish still shows the certificate popup",
+    "purpose": "Guards that finishing a self-paced deck with a certificate still shows the 'Your certificate is ready' popup.",
+    "expected": "The popup \"Your certificate is ready\" is visible with a \"Share link\" button and a \"Download PDF\" or \"Open certificate\" button",
+    "history": [
+      {
+        "pr": 1403,
+        "sha": "7aa37e1621e9b98aae9318f16d2ccc29ce4b8672",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Live certificates (audience)",
+      "title": "Self-paced finish still shows the certificate popup",
+      "preconditions": "Presenter account that can edit a presentation with one Pick Answer slide. AHA-49363-live-certificates on in Unleash for the environment (staging serves it to everyone). Presentation settings, Certificate tab: \"Give participants a certificate\" switched on with \"Standard certificate\". \"Who takes the lead\" set to \"Audience (self-paced)\". Participant opens the join link in a private window and signs in if asked.",
+      "guards": "src/App.vue: CertificateHost lazy import mounted when isLiveCertificateOn",
+      "risk_kind": "main-path",
+      "flag": "AHA-49363-live-certificates",
+      "beyond_unit": "The real lazy chunk load and mount from App.vue in a browser, and certificate issue against the real backend",
+      "steps": [
+        {
+          "action": "Participant window: open the join link and join",
+          "data": null,
+          "expected": "The first slide shows"
+        },
+        {
+          "action": "Participant window: pick an answer on the only slide and submit it",
+          "data": "any option",
+          "expected": "The popup headed \"Your certificate is ready\" appears"
+        }
+      ],
+      "expected": "The popup \"Your certificate is ready\" is visible with a \"Share link\" button and a \"Download PDF\" or \"Open certificate\" button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A certificate deck forces participants to log in, so the audience tab lands on the log-in page; a signed-in participant account is needed and the driver has only the presenter login (also the self-paced radio has no accessible name)."
+  }
+}

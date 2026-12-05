@@ -1,0 +1,73 @@
+{
+  "name": "login-off-is-refused",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address turns the certificate redesign on. Create a new presentation titled 'JEVT-7774-MC1 certificate' with one Quiz slide. Open Settings, click the 'Certificate' tab and choose any certificate in the picker (this turns the 'Participant login' checkbox in the editor header on), then close Settings. Untick the 'Participant login' checkbox; a toast reading 'Login is required because this presentation gives certificates' appears. Reload the editor. Then check that the 'Participant login' checkbox is ticked after the reload.",
+  "meta": {
+    "area": "certificate login",
+    "short_name": "login off is refused",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7774,
+    "sha": "9061ad0da555a50e78384c2c6b03780e6a350783",
+    "case_id": "MC-1",
+    "mark": "JEVT-7774-MC1",
+    "priority": "critical",
+    "feature": "Participant login setting",
+    "title": "Turning login off is refused with the Login is required toast while certificates are issuing",
+    "purpose": "Guards that turning participant login off is refused while the presentation issues certificates, so a certificate is never sent without a login.",
+    "expected": "The toast reads \"Login is required because this presentation gives certificates. To change who can join, turn off certificates first.\" and the Participant login checkbox is still ticked after reload",
+    "history": [
+      {
+        "pr": 7774,
+        "sha": "9061ad0da555a50e78384c2c6b03780e6a350783",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant login setting",
+      "title": "Turning login off is refused with the Login is required toast while certificates are issuing",
+      "preconditions": "Pro presenter account on staging. Open the editor of a presentation with the URL param ?unleashOverride=AHA-49775-certificate-redesign:treatment. The deck has one Quiz slide. In Settings > Certificate the Certificate switch is on with a certificate chosen, and participant login is on.",
+      "guards": "src/entities/certificate-redesign/model/participantLogin.js: isLoginOffRefused throws certificateRequiresLoginError when login is turned off while a live certificate is issuing",
+      "risk_kind": "state",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "The refusal travelling from the vuex action through the header checkbox to a visible toast, and the checkbox staying ticked after reload, in a real session with the flag resolved",
+      "steps": [
+        {
+          "action": "In the editor header right panel, find the Participant login checkbox",
+          "data": null,
+          "expected": "The checkbox is ticked"
+        },
+        {
+          "action": "Untick the Participant login checkbox",
+          "data": null,
+          "expected": "A red toast appears"
+        },
+        {
+          "action": "Reload the editor with the same unleashOverride URL param and look at the Participant login checkbox",
+          "data": null,
+          "expected": "The checkbox is still ticked"
+        }
+      ],
+      "expected": "The toast reads \"Login is required because this presentation gives certificates. To change who can join, turn off certificates first.\" and the Participant login checkbox is still ticked after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The refusal needs the Participant access radios, which are disabled while certificates are on, and the old editor-header checkbox is gone; the refusal toast is short-lived and the driver cannot catch it."
+  }
+}

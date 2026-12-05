@@ -1,0 +1,114 @@
+{
+  "name": "picking-turns-login-on.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49775-certificate-redesign:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address turns the certificate redesign on. Create a new presentation titled 'JEVT-7774-MC2 certificate' with a Quiz 'Pick Answer' slide. Open Settings, click the 'Participant access' tab, then click the 'Certificate' tab, choose any certificate in the picker, then click the 'Participant access' tab again. Then check that the 'Participants are free to join' option is selected.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a slide type picker"
+    },
+    {
+      "do": "Click 'Pick Answer' in the Quiz section",
+      "expect": "A Quiz 'Pick Answer' slide is added to the presentation"
+    },
+    {
+      "do": "Click the presentation title",
+      "expect": "The title field becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7774-MC2 certificate' into the title field",
+      "expect": "The title shows 'JEVT-7774-MC2 certificate'"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The Settings panel opens"
+    },
+    {
+      "do": "Click the 'Participant access' tab",
+      "expect": "The Participant access options are shown"
+    },
+    {
+      "do": "Click the 'Certificate' tab",
+      "expect": "The Certificate settings with a certificate picker are shown"
+    },
+    {
+      "do": "Click the first certificate in the picker",
+      "expect": "The certificate is selected"
+    },
+    {
+      "do": "Click the 'Participant access' tab",
+      "expect": "The Participant access options are shown"
+    },
+    {
+      "expect": "The 'Participants are free to join' option is selected"
+    }
+  ],
+  "meta": {
+    "area": "certificate login",
+    "short_name": "picking turns login on",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7774,
+    "sha": "9061ad0da555a50e78384c2c6b03780e6a350783",
+    "case_id": "MC-2",
+    "mark": "JEVT-7774-MC2",
+    "priority": "critical",
+    "feature": "Certificate settings tab",
+    "title": "Picking a certificate in the Certificate tab turns participant login on",
+    "purpose": "Guards that picking a certificate in the redesigned Certificate tab turns participant login on, so the certificate can be issued.",
+    "expected": "The Participant login checkbox is ticked after picking a certificate",
+    "history": [
+      {
+        "pr": 7774,
+        "sha": "9061ad0da555a50e78384c2c6b03780e6a350783",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Certificate settings tab",
+      "title": "Picking a certificate in the Certificate tab turns participant login on",
+      "preconditions": "Pro presenter account on staging. Open the editor of a presentation with the URL param ?unleashOverride=AHA-49775-certificate-redesign:treatment. In the editor header right panel, Participant login is unticked and Settings > Certificate is switched off.",
+      "guards": "src/features/settings-modal/ui/SettingsCertificateRedesignTab.vue: requireParticipantLogin now runs after every successful certificate pick, not only when the tab was off",
+      "risk_kind": "state",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "The saved login setting showing in the editor header checkbox after the pick, through the real attribute API",
+      "steps": [
+        {
+          "action": "Open Settings and click the Certificate tab",
+          "data": null,
+          "expected": "The certificate picker is shown"
+        },
+        {
+          "action": "Choose any certificate in the picker",
+          "data": null,
+          "expected": "The choice is saved"
+        },
+        {
+          "action": "Close Settings and look at the Participant login checkbox in the editor header",
+          "data": null,
+          "expected": "The checkbox is ticked"
+        }
+      ],
+      "expected": "The Participant login checkbox is ticked after picking a certificate",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "var r=[...document.querySelectorAll('input[type=radio],[role=radio]')];return r.length>=3&&(r[0].getAttribute('aria-checked')==='true'||r[0].checked===true);"
+}

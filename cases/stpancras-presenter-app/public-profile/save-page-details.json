@@ -101,6 +101,11 @@
         "pr": 7509,
         "sha": "e05200b9772539bfa6514af629abdc8fdbfb9b07",
         "case_id": "MC-3"
+      },
+      {
+        "pr": 7758,
+        "sha": "7b16973447f2c214da75f9951eb7855cb7a4605b",
+        "case_id": "MC-2"
       }
     ],
     "source_case": {

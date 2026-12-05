@@ -1,0 +1,66 @@
+{
+  "name": "downloaded-images-of-a",
+  "meta": {
+    "area": "year recap",
+    "short_name": "downloaded images of a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7708,
+    "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+    "case_id": "MC-2",
+    "mark": "JEVT-7708-MC2",
+    "priority": "critical",
+    "feature": "Year recap image download",
+    "title": "Downloaded images of a real recap keep the user's own slide screenshots and certificate",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The standout PNG contains the real screenshots and the certificate matches the Summary preview\"",
+    "expected": "The standout PNG contains the real screenshots and the certificate matches the Summary preview",
+    "history": [
+      {
+        "pr": 7708,
+        "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs an account with real hosted-session recap data built on staging",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Year recap image download",
+      "title": "Downloaded images of a real recap keep the user's own slide screenshots and certificate",
+      "preconditions": "A presenter account on staging whose 2026 recap is eligible and has a standout slide with slide screenshots (hosted sessions with audience responses, recap built by general-api). AHA-48191-release-recap-2026 is targeted on at 100% in the Unleash development environment, so no override is needed. Open https://presenter.staging.ahaslide.com/recap/2026 in desktop Chrome.",
+      "guards": "src/features/recap-image-download/model/recap-image-zip.js: captureSlide imagePlaceholder replaces an image that cannot be fetched with a transparent pixel, without counting it missing",
+      "risk_kind": "data",
+      "flag": "AHA-48191-release-recap-2026",
+      "beyond_unit": "CORS fetch of real CDN screenshots during capture and the real summary-image endpoint",
+      "steps": [
+        {
+          "action": "Tap through the story on /recap/2026 and note the screenshots on the standout slide",
+          "data": null,
+          "expected": "the standout slide shows the account's slide screenshots"
+        },
+        {
+          "action": "On the Summary click Download images",
+          "data": null,
+          "expected": "ahaslides-year-recap-2026.zip downloads with no warning alert"
+        },
+        {
+          "action": "Unzip and open the standout slide PNG",
+          "data": null,
+          "expected": "every screenshot seen in the story is visible in the PNG, with no empty or transparent box"
+        },
+        {
+          "action": "Open the certificate file",
+          "data": null,
+          "expected": "it is the same card as the Summary preview, with the account's character and stats"
+        }
+      ],
+      "expected": "The standout PNG contains the real screenshots and the certificate matches the Summary preview",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an account with real hosted-session recap data built on staging"
+    }
+  }
+}

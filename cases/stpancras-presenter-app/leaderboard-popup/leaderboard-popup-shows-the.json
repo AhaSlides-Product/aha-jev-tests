@@ -1,0 +1,66 @@
+{
+  "name": "leaderboard-popup-shows-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=ESRO-472-escape-room-leaderboard-slide:on,AHA-48820-leaderboard-scope:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page. Create a new presentation titled 'JEVT-7715-MC2 escape' and add an 'Escape Room' slide to it; leave 'Play for points' off. Click 'Present', open the leaderboard popup from the presenting toolbar, check it has no scope switch, close it and exit presenting. Turn on 'Play for points' in the slide settings, click 'Present' again and open the leaderboard popup. Then check that the leaderboard popup has a scope switch with a 'This slide' option.",
+  "meta": {
+    "area": "leaderboard popup",
+    "short_name": "leaderboard popup shows the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7715,
+    "sha": "907ada120cdc20bbcbe5bbb96f47a4ca22367d0c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7715-MC2",
+    "priority": "normal",
+    "feature": "Leaderboard popup scope switch",
+    "title": "Leaderboard popup shows the scope switch on Escape Room only while Play for points is on",
+    "purpose": "Guards that the leaderboard popup offers a This slide scope on Escape Room only while Play for points is on.",
+    "expected": "The scope switch is absent with Play for points off and present with it on",
+    "history": [
+      {
+        "pr": 7715,
+        "sha": "907ada120cdc20bbcbe5bbb96f47a4ca22367d0c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Leaderboard popup scope switch",
+      "title": "Leaderboard popup shows the scope switch on Escape Room only while Play for points is on",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com). In the editor create a presentation with one Escape Room slide and leave Play for points off. Flags ESRO-472-escape-room-leaderboard-slide=on and AHA-48820-leaderboard-scope=on (both on at 100% on staging).",
+      "flag": "AHA-48820-leaderboard-scope",
+      "steps": [
+        {
+          "action": "Click Present on the Escape Room slide and open the leaderboard popup",
+          "data": null,
+          "expected": "the popup has no scope switch"
+        },
+        {
+          "action": "Exit presenting, turn on Play for points in the slide settings, present and open the popup",
+          "data": null,
+          "expected": "the popup has a scope switch with a This slide option"
+        }
+      ],
+      "expected": "The scope switch is absent with Play for points off and present with it on",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The Escape Room plugin editor never rendered in the driver (blank canvas, no Play for points switch in the Content panel), so the switch cannot be turned on."
+  },
+  "assert": "const s=document.querySelector('[data-testid=\"leaderboard-popup-scope-segmented\"]');return !!s;"
+}

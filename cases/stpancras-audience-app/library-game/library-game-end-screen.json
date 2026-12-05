@@ -1,0 +1,61 @@
+{
+  "name": "library-game-end-screen",
+  "meta": {
+    "area": "library game",
+    "short_name": "library game end screen",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1398,
+    "sha": "e049d70c8e633c0a17ccc9653389d159e8331919",
+    "case_id": "MC-1",
+    "mark": "JEVT-1398-MC1",
+    "priority": "critical",
+    "feature": "Library game end screen message",
+    "title": "Library game end screen receives the player name and total points in aha-game-finished",
+    "purpose": "Guards that the library game end screen can show the player's name and total points from the aha-game-finished message.",
+    "expected": "the single aha-game-finished message carries playerName Mai and score equal to the sum of the 3 points shown on the result screens",
+    "history": [
+      {
+        "pr": 1398,
+        "sha": "e049d70c8e633c0a17ccc9653389d159e8331919",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the library parent page and a person to read the message event in its console",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Library game end screen message",
+      "title": "Library game end screen receives the player name and total points in aha-game-finished",
+      "preconditions": "The library game page that frames the audience app with endScreen=1 (stpancras-ssr-app#285) on staging, pointed at this PR's sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1398/. A presentation made only of 3 Trivia plugin slides, joined with the player name Mai.",
+      "guards": "src/widgets/game-finish-signal/ui/GameFinishSignal.vue: sendFinished() adds playerName and the summed plugin score once the last result has landed",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real cross-origin postMessage received by the library parent page, with real plugin results from the store",
+      "steps": [
+        {
+          "action": "In the library game page, open the framed game and join with the player name",
+          "data": "Mai",
+          "expected": "the first Trivia slide shows inside the frame"
+        },
+        {
+          "action": "Answer each of the 3 Trivia slides and wait for its result to reveal",
+          "data": null,
+          "expected": "each result screen shows the points earned for that slide"
+        },
+        {
+          "action": "On the library page open browser devtools Console and watch message events as the last result reveals",
+          "data": null,
+          "expected": "exactly one message of type aha-game-finished arrives"
+        }
+      ],
+      "expected": "the single aha-game-finished message carries playerName Mai and score equal to the sum of the 3 points shown on the result screens",
+      "evidence": [
+        "console"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the library parent page and a person to read the message event in its console"
+    }
+  }
+}

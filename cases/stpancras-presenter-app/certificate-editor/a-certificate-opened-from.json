@@ -1,0 +1,73 @@
+{
+  "name": "a-certificate-opened-from",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, two Pro accounts in the same Team (A the owner, B the tester). As A, open https://presenter.staging.ahaslide.com/apps/addons/aha-manage/certificates, click New certificate, name it \"Shared cert\" and let it save. In A's My Files, open the row menu of \"Shared cert\", choose Add collaborators (under Share) and add B's email as an editor. Sign in as B and open https://presenter.staging.ahaslide.com/?unleashOverride=AHA-49775-certificate-redesign:treatment in a desktop-width window. Start every presentation title you create with 'JEVT-7719-MC1'. Steps: 1. In the presenter as B, open My Files and click Shared with me. 2. Click the Shared cert row (Shared cert). 3. Click the Shared with me crumb in the editor breadcrumb. Then check that the editor breadcrumb starts with Shared with me, and clicking it lands on /apps/addons/aha-workspace/shared.",
+  "meta": {
+    "area": "certificate editor",
+    "short_name": "a certificate opened from",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7719,
+    "sha": "d64bed1c31647548bb514ae55f7e6e77e1a18cde",
+    "case_id": "MC-1",
+    "mark": "JEVT-7719-MC1",
+    "priority": "critical",
+    "feature": "Certificate editor opened from Shared with me",
+    "title": "A certificate opened from Shared with me shows the Shared with me breadcrumb and returns there",
+    "purpose": "Guards the Shared with me breadcrumb and Back target of a shared certificate.",
+    "expected": "The editor breadcrumb starts with Shared with me, and clicking it lands on /apps/addons/aha-workspace/shared",
+    "history": [
+      {
+        "pr": 7719,
+        "sha": "d64bed1c31647548bb514ae55f7e6e77e1a18cde",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Certificate editor opened from Shared with me",
+      "title": "A certificate opened from Shared with me shows the Shared with me breadcrumb and returns there",
+      "preconditions": "Staging, two Pro accounts in the same Team (A the owner, B the tester). As A, open https://presenter.staging.ahaslide.com/apps/addons/aha-manage/certificates, click New certificate, name it \"Shared cert\" and let it save. In A's My Files, open the row menu of \"Shared cert\", choose Add collaborators (under Share) and add B's email as an editor. Sign in as B and open https://presenter.staging.ahaslide.com/?unleashOverride=AHA-49775-certificate-redesign:treatment in a desktop-width window.",
+      "guards": "src/components-v2/embed-app/EmbedAppContainer.vue: fromPath is re-added for aha-manage when canUseCertificateRedesign and its first segment is shared",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real Manage iframe reading fromPath and building its breadcrumb and way back from it, across two embedded apps",
+      "steps": [
+        {
+          "action": "In the presenter as B, open My Files and click Shared with me",
+          "data": null,
+          "expected": "the list shows the row Shared cert and the URL path is /apps/addons/aha-workspace/shared"
+        },
+        {
+          "action": "Click the Shared cert row",
+          "data": "Shared cert",
+          "expected": "the certificate editor opens under /apps/addons/aha-manage/certificates/ and its breadcrumb starts with Shared with me, with no My Files or Certificates crumb"
+        },
+        {
+          "action": "Click the Shared with me crumb in the editor breadcrumb",
+          "data": null,
+          "expected": "the URL path is /apps/addons/aha-workspace/shared and the list shows the row Shared cert"
+        }
+      ],
+      "expected": "The editor breadcrumb starts with Shared with me, and clicking it lands on /apps/addons/aha-workspace/shared",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two accounts in one Team and a certificate shared between them; the driver has one signed-in login."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "plan-badge-click-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A paid presenter account on staging whose plan key is essential-monthly-07122022 (one of the 7 legacy Edu/Essential keys) and which is in the 200-user BOO-1608 batch, so that GET /api/legacy-plan-bonus/me returns an offer with promotionCode AHALOVE20 and percentOff 20. The BOO-1608 general-api endpoint must be deployed on staging; ask the Boosters team to add the test account to the batch. The browser region is not EU. Today is before 16 December 2026 16:59 UTC. The Unleash flag BOO-1608-legacy-pro-offer must be ON for the account: it is enabled at 100% on staging (development environment) and off on production. Start every presentation title you create with 'JEVT-7667-MC1'. Steps: 1. Log in at presenter.staging.ahaslide.com with the batch account and open the Presentations home page. 2. In the top header, click the plan badge (data-testid main-header-plan-badge-button). 3. In the popover, read the alert (data-testid legacy-pro-offer). 4. In the popover, look at the billing cycle buttons. Then check that the popover opens with the 20% off Pro alert dated 16 December 2026 and the cycle from offer.upgradePlan preselected, and no navigation to the pricing page happens.",
+  "meta": {
+    "area": "header upgrade",
+    "short_name": "plan badge click shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7667,
+    "sha": "16749ad7c8afe5ef20a062b9e511c6e35301a539",
+    "case_id": "MC-1",
+    "mark": "JEVT-7667-MC1",
+    "priority": "critical",
+    "feature": "Header upgrade popover offer",
+    "title": "Plan badge click shows the 20% off Pro offer in the upgrade popover for a legacy batch user instead of opening the pricing page",
+    "purpose": "Guards that a legacy batch user sees the 20% off Pro offer from the plan badge instead of being sent to the pricing page.",
+    "expected": "The popover opens with the 20% off Pro alert dated 16 December 2026 and the cycle from offer.upgradePlan preselected, and no navigation to the pricing page happens",
+    "history": [
+      {
+        "pr": 7667,
+        "sha": "16749ad7c8afe5ef20a062b9e511c6e35301a539",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Header upgrade popover offer",
+      "title": "Plan badge click shows the 20% off Pro offer in the upgrade popover for a legacy batch user instead of opening the pricing page",
+      "preconditions": "A paid presenter account on staging whose plan key is essential-monthly-07122022 (one of the 7 legacy Edu/Essential keys) and which is in the 200-user BOO-1608 batch, so that GET /api/legacy-plan-bonus/me returns an offer with promotionCode AHALOVE20 and percentOff 20. The BOO-1608 general-api endpoint must be deployed on staging; ask the Boosters team to add the test account to the batch. The browser region is not EU. Today is before 16 December 2026 16:59 UTC. The Unleash flag BOO-1608-legacy-pro-offer must be ON for the account: it is enabled at 100% on staging (development environment) and off on production.",
+      "guards": "src/mixins/headerUpgradeAction.mixin.js: the hasLegacyProOffer() early return that opens the popover for a paid user instead of routing to pricing",
+      "risk_kind": "logic",
+      "flag": "BOO-1608-legacy-pro-offer",
+      "beyond_unit": "the real GET /api/legacy-plan-bonus/me response and the lazy-loaded popover rendering in a browser session",
+      "steps": [
+        {
+          "action": "Log in at presenter.staging.ahaslide.com with the batch account and open the Presentations home page",
+          "data": null,
+          "expected": "the page loads and the network list shows one GET /api/legacy-plan-bonus/me answering 200 with offer.promotionCode AHALOVE20"
+        },
+        {
+          "action": "In the top header, click the plan badge (data-testid main-header-plan-badge-button)",
+          "data": null,
+          "expected": "the Header upgrade popover (data-testid header-upgrade-modal) opens and the browser does not navigate to ahaslides.com/pricing"
+        },
+        {
+          "action": "In the popover, read the alert (data-testid legacy-pro-offer)",
+          "data": null,
+          "expected": "its heading reads 20% off Pro until 16 December 2026 and its body reads Your Pro bonus ends on 16 December 2026. Keep every Pro feature by upgrading now."
+        },
+        {
+          "action": "In the popover, look at the billing cycle buttons",
+          "data": null,
+          "expected": "the cycle matching offer.upgradePlan (Monthly for pro-monthly) is the selected one"
+        }
+      ],
+      "expected": "The popover opens with the 20% off Pro alert dated 16 December 2026 and the cycle from offer.upgradePlan preselected, and no navigation to the pricing page happens",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "Needs a paid account on a legacy Edu/Essential plan key that is in the BOO-1608 offer batch; the QA manual login is Pro yearly"
+  }
+}

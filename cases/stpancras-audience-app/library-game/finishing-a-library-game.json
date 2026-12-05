@@ -1,0 +1,82 @@
+{
+  "name": "finishing-a-library-game",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter-side: a published deck with one Quiz slide and the library embed on the dev library page https://dev.ahaslide.com. Audience app framed with endScreen=1 and ?unleashOverride=AUAP-62-library-game-new-attempt:treatment on the framed URL. Browser devtools Console open on the library page with window.addEventListener('message', e => console.log(e.origin, JSON.stringify(e.data))) pasted. Start every presentation title you create with 'JEVT-1389-MC1'. Steps: 1. On https://dev.ahaslide.com, open the library page that embeds the game and paste the listener into the devtools Console. 2. In the embedded game, answer the Quiz slide with the first option and click Submit (first option). 3. Read the library page Console. Then check that the library page receives exactly one aha-game-finished message with v 1 and a non-null audienceId.",
+  "meta": {
+    "area": "library game",
+    "short_name": "finishing a library game",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1389,
+    "sha": "7f75a67010796be401c2a5524ec84aa1e38bf6fb",
+    "case_id": "MC-1",
+    "mark": "JEVT-1389-MC1",
+    "priority": "critical",
+    "feature": "Library game finish signal",
+    "title": "Finishing a library game posts aha-game-finished v1 with audienceId to the framing library origin",
+    "purpose": "Guards that the library origin receives the finish message with the audience id needed to link the play to an account.",
+    "expected": "the library page receives exactly one aha-game-finished message with v 1 and a non-null audienceId",
+    "history": [
+      {
+        "pr": 1389,
+        "sha": "7f75a67010796be401c2a5524ec84aa1e38bf6fb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Library game finish signal",
+      "title": "Finishing a library game posts aha-game-finished v1 with audienceId to the framing library origin",
+      "preconditions": "Presenter-side: a published deck with one Quiz slide and the library embed on the dev library page https://dev.ahaslide.com. Audience app framed with endScreen=1 and ?unleashOverride=AUAP-62-library-game-new-attempt:treatment on the framed URL. Browser devtools Console open on the library page with window.addEventListener('message', e => console.log(e.origin, JSON.stringify(e.data))) pasted.",
+      "guards": "src/widgets/game-finish-signal/ui/GameFinishSignal.vue: postFinished() posts only once audienceId is known, to the libraryParentOrigin() target",
+      "risk_kind": "data",
+      "flag": "AUAP-62-library-game-new-attempt",
+      "beyond_unit": "the real cross-frame postMessage received by the library page with the flag resolved in a real session",
+      "steps": [
+        {
+          "action": "On https://dev.ahaslide.com, open the library page that embeds the game and paste the listener into the devtools Console",
+          "data": null,
+          "expected": "the Console shows no message line yet"
+        },
+        {
+          "action": "In the embedded game, answer the Quiz slide with the first option and click Submit",
+          "data": "first option",
+          "expected": "the game reaches its last slide"
+        },
+        {
+          "action": "Read the library page Console",
+          "data": null,
+          "expected": "one line whose JSON has type aha-game-finished, v 1, and non-null presentationId, presentationVersion and audienceId"
+        }
+      ],
+      "expected": "the library page receives exactly one aha-game-finished message with v 1 and a non-null audienceId",
+      "evidence": [
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the game inside an iframe on a host page; the driver opens staging presenter and audience pages only and cannot build or reload a frame, nor read the host page Console on dev.ahaslides.com."
+  }
+}

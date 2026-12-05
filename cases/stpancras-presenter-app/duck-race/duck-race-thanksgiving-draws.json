@@ -1,0 +1,93 @@
+{
+  "name": "duck-race-thanksgiving-draws",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on production (or an environment whose slide type picker offers duck-race-thanksgiving-gen4) with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a presentation with one duck-race-thanksgiving-gen4 slide (page id 2553370fd754269a3b7f363b8d63f451) at default content; two audience browsers on an account or session where PLST-59-penpal-bridge is on in Unleash and the matching audience-app change (audience-app #1387) is released; DevTools open on the presenter. Start every presentation title you create with 'JEVT-7728-MC1'. Steps: 1. Presenter editor: select the duck-race-thanksgiving-gen4 slide in the left slide list. 2. DevTools Elements panel: inspect the iframe of the slide canvas. 3. Presenter top bar: click 'Present'. 4. Audience browser 1: open the join link and enter a name (Minh). 5. Audience browser 2: open the join link and enter a name (Linh). 6. Presenter canvas: start the race with the slide's start button. 7. DevTools Console: read the errors. Then check that the nested race stage renders and runs with both players, with no cross-origin error.",
+  "meta": {
+    "area": "duck race",
+    "short_name": "duck race thanksgiving draws",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7728,
+    "sha": "25d03a5d6f2cf90e338f4da9ccfbe7afabefcb8d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7728-MC1",
+    "priority": "critical",
+    "feature": "duck-race-thanksgiving-gen4 slide under the penpal bridge flag",
+    "title": "Duck Race Thanksgiving draws and runs its race stage with the penpal flag on",
+    "purpose": "Guards that Duck Race Thanksgiving still draws and runs with the penpal bridge flag on.",
+    "expected": "The nested race stage renders and runs with both players, with no cross-origin error",
+    "history": [
+      {
+        "pr": 7728,
+        "sha": "25d03a5d6f2cf90e338f4da9ccfbe7afabefcb8d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "duck-race-thanksgiving-gen4 slide under the penpal bridge flag",
+      "title": "Duck Race Thanksgiving draws and runs its race stage with the penpal flag on",
+      "preconditions": "Presenter account on production (or an environment whose slide type picker offers duck-race-thanksgiving-gen4) with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a presentation with one duck-race-thanksgiving-gen4 slide (page id 2553370fd754269a3b7f363b8d63f451) at default content; two audience browsers on an account or session where PLST-59-penpal-bridge is on in Unleash and the matching audience-app change (audience-app #1387) is released; DevTools open on the presenter",
+      "guards": "src/shared/lib/slide-plugin-frame/pageFrameSandbox.js: isBridgeablePageFrame returns false for page id 2553370fd754269a3b7f363b8d63f451",
+      "risk_kind": "logic",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "Whether the real published page works in a real browser across its frames and both apps (the canvas calls into a nested /duck-race/stage.html frame); unit specs only check frame choice with two of the five ids",
+      "steps": [
+        {
+          "action": "Presenter editor: select the duck-race-thanksgiving-gen4 slide in the left slide list",
+          "data": null,
+          "expected": "The duck-race-thanksgiving-gen4 canvas renders, not a blank or error frame"
+        },
+        {
+          "action": "DevTools Elements panel: inspect the iframe of the slide canvas",
+          "data": null,
+          "expected": "Its sandbox attribute is 'allow-scripts allow-same-origin' and its name starts with __zoid__"
+        },
+        {
+          "action": "Presenter top bar: click 'Present'",
+          "data": null,
+          "expected": "The presenting screen shows the duck-race-thanksgiving-gen4 canvas"
+        },
+        {
+          "action": "Audience browser 1: open the join link and enter a name",
+          "data": "Minh",
+          "expected": "The slide's audience screen renders"
+        },
+        {
+          "action": "Audience browser 2: open the join link and enter a name",
+          "data": "Linh",
+          "expected": "The slide's audience screen renders"
+        },
+        {
+          "action": "Presenter canvas: start the race with the slide's start button",
+          "data": null,
+          "expected": "The race scene draws and the ducks start moving"
+        },
+        {
+          "action": "DevTools Console: read the errors",
+          "data": null,
+          "expected": "No 'Blocked a frame' or SecurityError message"
+        }
+      ],
+      "expected": "The nested race stage renders and runs with both players, with no cross-origin error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The slide type is a production Gen 4 page, and the race is drawn on a canvas in a nested frame that text cannot judge."
+  }
+}

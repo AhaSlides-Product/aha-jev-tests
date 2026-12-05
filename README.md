@@ -213,5 +213,6 @@ MC-2 stays in the repo as `skipped` with that reason, so it is not silently drop
 - **First run on a new box.** `fleet-jev-browser.sh` installs its node modules on first use; several
   parallel runs starting on a box that never ran it can race that install. Run one case with
   `--parallel 1` first on a fresh box.
-- **No file upload, no keyboard shortcuts.** The driver clicks, types, scrolls and reloads. A case that
-  uploads a file or presses a hotkey stays `skipped`.
+- **Key presses need `key`.** A step presses keys only when it carries `"key"` (a name such as `"2"`, or a
+  list pressed in order); without it "Press ..." is treated as a click. A case that uploads a file stays
+  `skipped`.

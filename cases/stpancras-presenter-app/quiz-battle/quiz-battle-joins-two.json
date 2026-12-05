@@ -1,0 +1,98 @@
+{
+  "name": "quiz-battle-joins-two",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on production (or an environment whose slide type picker offers quiz-battle) with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a presentation with one quiz-battle slide (page id 5a144d112e97a0ee22b03984bf0b8e10) at default content; two audience browsers on an account or session where PLST-59-penpal-bridge is on in Unleash and the matching audience-app change (audience-app #1387) is released; DevTools open on the presenter. Start every presentation title you create with 'JEVT-7728-MC2'. Steps: 1. Presenter editor: select the quiz-battle slide in the left slide list. 2. DevTools Elements panel: inspect the iframe of the slide canvas. 3. Presenter top bar: click 'Present'. 4. Audience browser 1: open the join link and enter a name (Minh). 5. Audience browser 2: open the join link and enter a name (Linh). 6. Each audience browser: tap the enter button in the game. 7. Presenter canvas: click the start button. 8. Each audience browser: tap one answer. Then check that the canvas lists Minh and Linh, and each phone shows a round result after answering.",
+  "meta": {
+    "area": "quiz battle",
+    "short_name": "quiz battle joins two",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7728,
+    "sha": "25d03a5d6f2cf90e338f4da9ccfbe7afabefcb8d",
+    "case_id": "MC-2",
+    "mark": "JEVT-7728-MC2",
+    "priority": "critical",
+    "feature": "quiz-battle slide under the penpal bridge flag",
+    "title": "Quiz Battle joins two players and returns a round result with the penpal flag on",
+    "purpose": "Guards that Quiz Battle still joins players and returns results with the penpal bridge flag on.",
+    "expected": "The canvas lists Minh and Linh, and each phone shows a round result after answering",
+    "history": [
+      {
+        "pr": 7728,
+        "sha": "25d03a5d6f2cf90e338f4da9ccfbe7afabefcb8d",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "quiz-battle slide under the penpal bridge flag",
+      "title": "Quiz Battle joins two players and returns a round result with the penpal flag on",
+      "preconditions": "Presenter account on production (or an environment whose slide type picker offers quiz-battle) with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a presentation with one quiz-battle slide (page id 5a144d112e97a0ee22b03984bf0b8e10) at default content; two audience browsers on an account or session where PLST-59-penpal-bridge is on in Unleash and the matching audience-app change (audience-app #1387) is released; DevTools open on the presenter",
+      "guards": "src/shared/lib/slide-plugin-frame/pageFrameSandbox.js: isBridgeablePageFrame returns false for page id 5a144d112e97a0ee22b03984bf0b8e10",
+      "risk_kind": "logic",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "Whether the real published page works in a real browser across its frames and both apps (location.origin messaging between the page and its inner frame); unit specs only check frame choice with two of the five ids",
+      "steps": [
+        {
+          "action": "Presenter editor: select the quiz-battle slide in the left slide list",
+          "data": null,
+          "expected": "The quiz-battle canvas renders, not a blank or error frame"
+        },
+        {
+          "action": "DevTools Elements panel: inspect the iframe of the slide canvas",
+          "data": null,
+          "expected": "Its sandbox attribute is 'allow-scripts allow-same-origin' and its name starts with __zoid__"
+        },
+        {
+          "action": "Presenter top bar: click 'Present'",
+          "data": null,
+          "expected": "The presenting screen shows the quiz-battle canvas"
+        },
+        {
+          "action": "Audience browser 1: open the join link and enter a name",
+          "data": "Minh",
+          "expected": "The slide's audience screen renders"
+        },
+        {
+          "action": "Audience browser 2: open the join link and enter a name",
+          "data": "Linh",
+          "expected": "The slide's audience screen renders"
+        },
+        {
+          "action": "Each audience browser: tap the enter button in the game",
+          "data": null,
+          "expected": "Both players show on the presenter canvas"
+        },
+        {
+          "action": "Presenter canvas: click the start button",
+          "data": null,
+          "expected": "The battle starts on both phones"
+        },
+        {
+          "action": "Each audience browser: tap one answer",
+          "data": null,
+          "expected": "A round result (win, loss or draw) appears on the phone"
+        }
+      ],
+      "expected": "The canvas lists Minh and Linh, and each phone shows a round result after answering",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The slide type is a production Gen 4 page and needs two players tapping inside a game canvas."
+  }
+}

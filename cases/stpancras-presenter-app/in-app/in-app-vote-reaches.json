@@ -1,0 +1,77 @@
+{
+  "name": "in-app-vote-reaches",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account signed in on staging with release-unified-slide-type-reviews on in Unleash (already 100% US prod); general-api PR 3861 deployed first. Use a slide type whose forum topic key differs from its type id, such as Pick Answer (topic pickAnswer::pickImage). Start every presentation title you create with 'JEVT-7703-MC1'. Steps: 1. Editor: add a Pick Answer slide. 2. Click the thumbs-up rating on the slide type. Then check that the vote appears in Pick Answer's community thread in #project-slide-developer-feedback, not in a separate fallback thread.",
+  "meta": {
+    "area": "in app",
+    "short_name": "in app vote reaches",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7703,
+    "sha": "d92edac452644dd775cbec4c293275cd229e300e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7703-MC1",
+    "priority": "critical",
+    "feature": "In-app slide type rating (thumbs vote)",
+    "title": "In-app vote reaches the community thread",
+    "purpose": "Guards that an in-app slide type vote lands in that type's community thread, not a fallback one.",
+    "expected": "The vote appears in Pick Answer's community thread in #project-slide-developer-feedback, not in a separate fallback thread.",
+    "history": [
+      {
+        "pr": 7703,
+        "sha": "d92edac452644dd775cbec4c293275cd229e300e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "In-app slide type rating (thumbs vote)",
+      "title": "In-app vote reaches the community thread",
+      "preconditions": "Presenter account signed in on staging with release-unified-slide-type-reviews on in Unleash (already 100% US prod); general-api PR 3861 deployed first. Use a slide type whose forum topic key differs from its type id, such as Pick Answer (topic pickAnswer::pickImage).",
+      "guards": "src/utils/sendSlideTypeFeedback.js: the unifiedReviews branch that adds forumSlideTypeId to the vote relay payload",
+      "risk_kind": "data",
+      "flag": "release-unified-slide-type-reviews",
+      "beyond_unit": "The unit test checks the payload object only; whether community-api resolves the topic key and the vote lands in the right Slack thread is visible only end to end.",
+      "steps": [
+        {
+          "action": "Editor: add a Pick Answer slide",
+          "data": null,
+          "expected": "The slide is added"
+        },
+        {
+          "action": "Click the thumbs-up rating on the slide type",
+          "data": null,
+          "expected": "The vote is accepted"
+        }
+      ],
+      "expected": "The vote appears in Pick Answer's community thread in #project-slide-developer-feedback, not in a separate fallback thread.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The result is a message in the #project-slide-developer-feedback Slack thread, outside the browser session"
+  }
+}

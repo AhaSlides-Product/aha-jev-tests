@@ -1,0 +1,79 @@
+{
+  "name": "a-survey-about-no",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc&homeSurveyContext=none&homeSurveyTitle=Help%20us%20improve%20AhaSlides&homeSurveySubtitle=2-minute%20survey",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address forces the Home survey block on in its no-presentation preview. The case creates nothing; its mark is JEVT-7729-MC1. Do not answer the survey and do not close it. Wait for the survey block to appear. Then check that the block has a header reading 'Help us improve AhaSlides' and '2-minute survey' with a question below it, and no presentation name, date or thumbnail.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "a survey about no",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7729,
+    "sha": "922af8e9eceded4f87a20b9bc63994e088021142",
+    "case_id": "MC-1",
+    "mark": "JEVT-7729-MC1",
+    "priority": "critical",
+    "feature": "Home survey block, no-presentation mode",
+    "title": "A survey about no presentation can be answered by a user who never hosted, and stays gone after reload",
+    "purpose": "Guards that a survey about no presentation shows its own title strip instead of the last hosted presentation.",
+    "expected": "The block shows the title Help us improve AhaSlides with no presentation thumbnail, accepts the answers, shows the survey's thank-you message, and is absent after a reload",
+    "history": [
+      {
+        "pr": 7729,
+        "sha": "922af8e9eceded4f87a20b9bc63994e088021142",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block, no-presentation mode",
+      "title": "A survey about no presentation can be answered by a user who never hosted, and stays gone after reload",
+      "preconditions": "A new presenter account on the PR sandbox (staging backend) that has never hosted a session and has answered the Home screening questions, in a new private window. Flag PRHO-35-home-survey-block: use the override in this URL, which also turns on the no-presentation preview (non-production builds only; after merge use the same query on presenter.staging.ahaslide.com/apps/home): https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7729/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc&homeSurveyContext=none&homeSurveyTitle=Help%20us%20improve%20AhaSlides&homeSurveySubtitle=2-minute%20survey",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: isShown and frameUrl when survey.general is set (no last session loaded, no session ids)",
+      "risk_kind": "main-path",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real aha-survey iframe becoming ready and saving a response that carries no presentation or session id",
+      "steps": [
+        {
+          "action": "Log in on the PR sandbox as the never-hosted account, then open the sandbox Home URL from the precondition",
+          "data": "https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7729/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc&homeSurveyContext=none&homeSurveyTitle=Help%20us%20improve%20AhaSlides&homeSurveySubtitle=2-minute%20survey",
+          "expected": "a Home survey block with a grey strip reading Help us improve AhaSlides and 2-minute survey, a question below it, and no presentation thumbnail"
+        },
+        {
+          "action": "Open browser devtools, Elements, and inspect the src of the iframe inside the block",
+          "data": null,
+          "expected": "the src path ends in /s/44pqmqc and has no ctx_presentation_id and no ctx_session_id parameter"
+        },
+        {
+          "action": "In the block, answer each question the survey shows and click its submit button",
+          "data": "first option for a choice question, the text 'regression check' for a text question",
+          "expected": "the survey shows its thank-you message inside the block and no error text"
+        },
+        {
+          "action": "Reload the same Home URL",
+          "data": null,
+          "expected": "Home loads with no survey block"
+        }
+      ],
+      "expected": "The block shows the title Help us improve AhaSlides with no presentation thumbnail, accepts the answers, shows the survey's thank-you message, and is absent after a reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "On staging the preview survey 44pqmqc never reports ready for the QA account, so the block never shows (the PR says an answered or closed survey stays hidden); the case needs a live unanswered survey."
+  },
+  "assert": "const b=document.querySelector('[data-testid=\"home-survey-block\"]');if(!b||b.classList.contains('home-survey-block--pending'))return false;const t=b.querySelector('[data-testid=\"home-survey-block-title\"]');const s=b.querySelector('[data-testid=\"home-survey-block-subtitle\"]');const f=b.querySelector('iframe');return !!t&&t.textContent.trim()==='Help us improve AhaSlides'&&!!s&&s.textContent.trim()==='2-minute survey'&&!b.querySelector('[data-testid=\"home-survey-block-context\"]')&&!!f&&!/ctx_(presentation|session)_id/.test(f.src);"
+}

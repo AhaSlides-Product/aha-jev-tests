@@ -32,6 +32,11 @@
         "pr": 7459,
         "sha": "6d038ce442e898903897e053512fbb90a0c65246",
         "case_id": "MC-2"
+      },
+      {
+        "pr": 7766,
+        "sha": "76fa479ccf2a6b36870dbc616047562c609cd071",
+        "case_id": "MC-1"
       }
     ],
     "source_case": {

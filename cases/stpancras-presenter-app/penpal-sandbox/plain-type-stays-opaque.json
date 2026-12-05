@@ -1,0 +1,68 @@
+{
+  "name": "plain-type-stays-opaque",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLST-59-penpal-bridge:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the staging presenter editor with the unleashOverride PLST-59-penpal-bridge:on on the address. Start every presentation title you create with 'JEVT-7751-MC3'. Create a presentation and add a 'True or False' slide, then inspect the canvas iframe. Then check that the canvas frame is sandboxed with 'allow-scripts' only, without 'allow-same-origin'.",
+  "meta": {
+    "area": "penpal sandbox",
+    "short_name": "plain type stays opaque",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7751,
+    "sha": "b6eb87f3b98c5721c6059d670a11301c4edcf1b4",
+    "case_id": "MC-3",
+    "mark": "JEVT-7751-MC3",
+    "priority": "critical",
+    "feature": "Other published-page slide types under the penpal bridge",
+    "title": "A slide type without setting.allowSameOrigin stays on the opaque sandbox",
+    "purpose": "Guards that a slide type whose manifest does not set allowSameOrigin stays on the opaque sandbox under the penpal bridge.",
+    "expected": "The canvas iframe sandbox is 'allow-scripts' without 'allow-same-origin'",
+    "history": [
+      {
+        "pr": 7751,
+        "sha": "b6eb87f3b98c5721c6059d670a11301c4edcf1b4",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Other published-page slide types under the penpal bridge",
+      "title": "A slide type without setting.allowSameOrigin stays on the opaque sandbox",
+      "preconditions": "AhaSlides staff presenter account on an environment with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a presentation with one published Gen 4 True or False slide, whose manifest does not set allowSameOrigin; DevTools open on the presenter",
+      "guards": "src/shared/lib/slide-plugin-frame/pageFrameSandbox.js: isBridgeablePageFrame stays true when no catalogue entry on that origin allows same origin",
+      "risk_kind": "permission",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "The origin match against the real catalogue: a wrong match would silently drop the sandbox while the slide still works",
+      "steps": [
+        {
+          "action": "Presenter editor: click the True or False slide in the left slide list",
+          "data": null,
+          "expected": "The canvas renders the two answer cards"
+        },
+        {
+          "action": "DevTools Elements panel: inspect the slide canvas iframe",
+          "data": null,
+          "expected": "Its sandbox attribute is 'allow-scripts' and does not contain 'allow-same-origin'"
+        }
+      ],
+      "expected": "The canvas iframe sandbox is 'allow-scripts' without 'allow-same-origin'",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The expectation is the sandbox attribute of the canvas iframe, which is not visible on screen, so the screenshot audit can never confirm it (passed the DOM assert, failed the audit in D-4)."
+  }
+}

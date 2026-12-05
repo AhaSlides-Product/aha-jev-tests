@@ -1,0 +1,84 @@
+{
+  "name": "a-stale-participant-access",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging whose plan can use certificates. Open every editor tab with ?unleashOverride=RPRT-622-participant-domain-allowlist:off,AHA-49363-live-certificates:on,AHA-49775-certificate-redesign:off appended to the editor URL (the allowlist flag must be off, otherwise the changed branch is not reached). Create a new presentation with certificates off and passcode access off. Start every presentation title you create with 'JEVT-7730-MC1'. Steps: 1. In editor tab A, open Settings, then Participant access, and select Participants must log in to join. 2. Open the same presentation in editor tab B with the same override and open Settings, then Participant access. 3. In tab A, open Settings, then Certificate, and switch on Give participants a certificate. 4. In tab B, without reloading, select Participants are free to join. 5. Reload tab B and open Settings. Then check that after the refused change, tab B shows login required, matching what the server stores.",
+  "meta": {
+    "area": "participant access",
+    "short_name": "a stale participant access",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7730,
+    "sha": "c010fa26e3e3c514aaa7c0856da8590db993c02c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7730-MC1",
+    "priority": "critical",
+    "feature": "Participant access settings",
+    "title": "A stale Participant access tab that picks free to join on a certificate deck goes back to login required",
+    "purpose": "Guards that a stale tab refused by the server goes back to showing login required.",
+    "expected": "After the refused change, tab B shows login required, matching what the server stores",
+    "history": [
+      {
+        "pr": 7730,
+        "sha": "c010fa26e3e3c514aaa7c0856da8590db993c02c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant access settings",
+      "title": "A stale Participant access tab that picks free to join on a certificate deck goes back to login required",
+      "preconditions": "A presenter account on staging whose plan can use certificates. Open every editor tab with ?unleashOverride=RPRT-622-participant-domain-allowlist:off,AHA-49363-live-certificates:on,AHA-49775-certificate-redesign:off appended to the editor URL (the allowlist flag must be off, otherwise the changed branch is not reached). Create a new presentation with certificates off and passcode access off.",
+      "guards": "src/vuex/modules/presentation/setting.module.js: the AHA-49363-live-certificates branch of updateParticipantVerificationSetting, which rolls the store back when the PATCH is refused",
+      "risk_kind": "state",
+      "flag": "AHA-49363-live-certificates",
+      "beyond_unit": "the real 409 from general-api and the radio group re-rendering in a second, stale browser tab",
+      "steps": [
+        {
+          "action": "In editor tab A, open Settings, then Participant access, and select Participants must log in to join",
+          "data": null,
+          "expected": "the radio Participants must log in to join is selected"
+        },
+        {
+          "action": "Open the same presentation in editor tab B with the same override and open Settings, then Participant access",
+          "data": null,
+          "expected": "Participants must log in to join is selected"
+        },
+        {
+          "action": "In tab A, open Settings, then Certificate, and switch on Give participants a certificate",
+          "data": null,
+          "expected": "the switch stays on and the login information box appears"
+        },
+        {
+          "action": "In tab B, without reloading, select Participants are free to join",
+          "data": null,
+          "expected": "a PATCH returns 409 certificate_requires_login, an error toast starts Login is required because this presentation gives certificates, and the selection returns to Participants must log in to join"
+        },
+        {
+          "action": "Reload tab B and open Settings",
+          "data": null,
+          "expected": "Participant access shows login as locked on by certificates"
+        }
+      ],
+      "expected": "After the refused change, tab B shows login required, matching what the server stores",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two signed-in editor tabs on one deck; the driver only signs in its main tab."
+  }
+}

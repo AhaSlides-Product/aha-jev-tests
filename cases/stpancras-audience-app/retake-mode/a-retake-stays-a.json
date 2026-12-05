@@ -1,0 +1,98 @@
+{
+  "name": "a-retake-stays-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a presentation with two Pick Answer quiz slides, turns on Retake under Settings > After the session > Review and retake, runs one live session that audience \"Alice\" joins, then ends it. Copy the Retake link from that session's report (Retakes view) and have a learner account to sign in with when the link asks. Browser devtools Network is open on the Retake tab. Start every presentation title you create with 'JEVT-1390-MC1'. Steps: 1. Open the copied Retake link in a new browser tab and sign in as the learner. 2. In Network, open the participant-tokens request. 3. Open the Feedback tab. 4. Press the browser Back button. 5. Reload the page. 6. Answer the first quiz slide. Then check that retake=1 stays in the address through Feedback, Back and reload, and the answer is not added to the live session's results.",
+  "meta": {
+    "area": "retake mode",
+    "short_name": "a retake stays a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1390,
+    "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+    "case_id": "MC-1",
+    "mark": "JEVT-1390-MC1",
+    "priority": "critical",
+    "feature": "Retake mode across navigation",
+    "title": "A Retake stays a Retake after Feedback, Back and a reload, with the ticket gone from the URL",
+    "purpose": "Guards that a Retake answer never drops into the live session after navigation or reload.",
+    "expected": "retake=1 stays in the address through Feedback, Back and reload, and the answer is not added to the live session's results",
+    "history": [
+      {
+        "pr": 1390,
+        "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake mode across navigation",
+      "title": "A Retake stays a Retake after Feedback, Back and a reload, with the ticket gone from the URL",
+      "preconditions": "Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a presentation with two Pick Answer quiz slides, turns on Retake under Settings > After the session > Review and retake, runs one live session that audience \"Alice\" joins, then ends it. Copy the Retake link from that session's report (Retakes view) and have a learner account to sign in with when the link asks. Browser devtools Network is open on the Retake tab.",
+      "guards": "src/router.js: keepRetake merges retake=1 into push/replace to the Retake presentation's codes; src/entities/session/lib/replayTicket.js: storeRetakeTicketFromUrl",
+      "risk_kind": "state",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "real sessionStorage, history and general-api token mint across navigation and reload",
+      "steps": [
+        {
+          "action": "Open the copied Retake link in a new browser tab and sign in as the learner",
+          "data": null,
+          "expected": "the address keeps retake=1 and no longer contains replayTicket"
+        },
+        {
+          "action": "In Network, open the participant-tokens request",
+          "data": null,
+          "expected": "the response status is 200 and the request body has mode \"retake\""
+        },
+        {
+          "action": "Open the Feedback tab",
+          "data": null,
+          "expected": "the address ends in /feedback?retake=1"
+        },
+        {
+          "action": "Press the browser Back button",
+          "data": null,
+          "expected": "the address keeps retake=1"
+        },
+        {
+          "action": "Reload the page",
+          "data": null,
+          "expected": "the quiz plays at the learner's own pace and the address keeps retake=1"
+        },
+        {
+          "action": "Answer the first quiz slide",
+          "data": null,
+          "expected": "the answer request is sent with the Retake participant token and the ended session's report still shows only Alice's live answers"
+        }
+      ],
+      "expected": "retake=1 stays in the address through Feedback, Back and reload, and the answer is not added to the live session's results",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link from a session report and a second learner sign-in, plus devtools Network."
+  }
+}

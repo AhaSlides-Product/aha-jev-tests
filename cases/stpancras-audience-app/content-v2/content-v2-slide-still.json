@@ -1,0 +1,57 @@
+{
+  "name": "content-v2-slide-still",
+  "meta": {
+    "area": "content v2",
+    "short_name": "content v2 slide still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1383,
+    "sha": "bc7d2c66d040b8659af07e9cc1d6d0bfcb7a7cb7",
+    "case_id": "MC-1",
+    "mark": "JEVT-1383-MC1",
+    "priority": "normal",
+    "feature": "Content v2 slide on the audience (in-page mount)",
+    "title": "Content v2 slide still mounts in-page after the first remote import fails once",
+    "purpose": "Guards that one failed content-v2 remote import is retried instead of falling back to the iframe.",
+    "expected": "An element with data-testid content-v2-mf-mount holds the card text and a request to remoteEntry.js?retry=1 returned 200",
+    "history": [
+      {
+        "pr": 1383,
+        "sha": "bc7d2c66d040b8659af07e9cc1d6d0bfcb7a7cb7",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs DevTools request blocking, which the browser gate cannot drive.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Content v2 slide on the audience (in-page mount)",
+      "title": "Content v2 slide still mounts in-page after the first remote import fails once",
+      "preconditions": "Audience app sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1383/ with flag PRE-343-content-v2-mf on (staging serves it at 100%). A presenter account on staging with a deck whose first slide is a Content v2 slide with a text card, presented with its access code.",
+      "steps": [
+        {
+          "action": "On the audience sandbox, open DevTools Network and block the request URL containing content-v2/mf/remoteEntry.js (right-click the request, Block request URL), then reload the join page",
+          "data": null,
+          "expected": "the first import of remoteEntry.js fails"
+        },
+        {
+          "action": "Join with the presentation access code",
+          "data": "name Alice",
+          "expected": "the join page loads and the Content v2 slide is requested"
+        },
+        {
+          "action": "In Network, find the request whose URL ends with remoteEntry.js?retry=1",
+          "data": null,
+          "expected": "the retry request is present and returns 200"
+        }
+      ],
+      "expected": "An element with data-testid content-v2-mf-mount holds the card text and a request to remoteEntry.js?retry=1 returned 200",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs DevTools request blocking, which the browser gate cannot drive"
+    }
+  }
+}

@@ -72,6 +72,7 @@
           "tab": {
             "type": "string"
           },
+          "key": {"anyOf":[{"type":"string","minLength":1},{"type":"array","minItems":1,"items":{"type":"string","minLength":1}}],"description":"Key, or keys in order, the driver presses; without it a 'Press ...' step is treated as a click."},
           "open": {
             "type": "string",
             "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",

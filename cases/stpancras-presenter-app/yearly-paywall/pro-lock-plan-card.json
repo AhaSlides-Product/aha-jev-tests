@@ -1,0 +1,78 @@
+{
+  "name": "pro-lock-plan-card",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A new Free presenter account on staging. Open a new presentation and append ?unleashOverride=release-BOO-1627-yearly-only-paywall:on to the editor URL. Start every presentation title you create with 'JEVT-7790-MC1'. Steps: 1. In the presenter editor, click New slide. 2. Type the slide name in the picker search box (Christmas Zombie Rush Quiz). 3. Click the Christmas Zombie Rush Quiz row. 4. Click Upgrade on the card. Then check that the upgrade dialog is open with Monthly on offer, the card is closed and the slide count is 1 or the same count the new presentation started with.",
+  "meta": {
+    "area": "yearly paywall",
+    "short_name": "pro lock plan card",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7790,
+    "sha": "79dad756a3dab4bf43d1a88fce8c78ab7eda812f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7790-MC1",
+    "priority": "critical",
+    "feature": "Locked slide type paywall (non-yearly)",
+    "title": "Picking Christmas Zombie Rush Quiz on a Free account shows the Pro plan card, and its Upgrade offers Monthly",
+    "purpose": "Guards that a Pro-locked, non-yearly slide type shows the Pro plan card on its picker row and its Upgrade still opens the modal with Monthly on offer.",
+    "expected": "The upgrade dialog is open with Monthly on offer, the card is closed and the slide count is 1 or the same count the new presentation started with",
+    "history": [
+      {
+        "pr": 7790,
+        "sha": "79dad756a3dab4bf43d1a88fce8c78ab7eda812f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Locked slide type paywall (non-yearly)",
+      "title": "Picking Christmas Zombie Rush Quiz on a Free account shows the Pro plan card, and its Upgrade offers Monthly",
+      "preconditions": "A new Free presenter account on staging. Open a new presentation and append ?unleashOverride=release-BOO-1627-yearly-only-paywall:on to the editor URL.",
+      "guards": "src/features/slide-type-upgrade-lock/ui/YearlyOnlyPaywallDS.vue: onPaywallUpgrade when yearly is false",
+      "risk_kind": "permission",
+      "flag": "release-BOO-1627-yearly-only-paywall",
+      "beyond_unit": "the real popover closing and the upgrade dialog mounting inside the picker",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "Type the slide name in the picker search box",
+          "data": "Christmas Zombie Rush Quiz",
+          "expected": "a row for Christmas Zombie Rush Quiz shows an Upgrade mark"
+        },
+        {
+          "action": "Click the Christmas Zombie Rush Quiz row",
+          "data": null,
+          "expected": "a paywall card opens beside the row, labelled Pro plan, with no yearly or switch-from-monthly wording, and no slide is added"
+        },
+        {
+          "action": "Click Upgrade on the card",
+          "data": null,
+          "expected": "the card closes and the upgrade dialog opens with a Monthly choice and a Yearly choice"
+        }
+      ],
+      "expected": "The upgrade dialog is open with Monthly on offer, the card is closed and the slide count is 1 or the same count the new presentation started with",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on staging; the QA manual login is Pro yearly and the agent Free cookie is revoked."
+  }
+}

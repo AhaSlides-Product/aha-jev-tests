@@ -1,0 +1,95 @@
+{
+  "name": "the-editor-canvas-switch.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3368-native-leaderboard-in-picker:on,AHA-48820-leaderboard-scope:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7733-MC5 rank' and press Enter. If the slide-type picker is not open, click 'New slide'. Add a 'Pick answer' quiz slide (if it is not in the list, click 'See all' first) with the question 'JEVT-7733-MC5 2+2?' and options '3' and '4'. A 'Leaderboard' slide is added automatically after it, so do not add another one. Select that Leaderboard slide in the left slide list. In the 'Rank by' switch on the slide canvas, click 'This round'. Reload the browser page, then select the Leaderboard slide again. Then check that after the reload both the 'Rank by' switch on the canvas and the 'Rank by' setting in the right-hand settings panel show 'Whole quiz'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7733-MC5 rank' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7733-MC5 rank'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "If 'Pick answer' is not in the list, click 'See all'",
+      "expect": "The 'Pick answer' slide type is visible in the picker"
+    },
+    {
+      "do": "Click 'Pick answer'",
+      "expect": "A 'Pick answer' slide is added and a 'Leaderboard' slide appears after it in the left slide list"
+    },
+    {
+      "do": "Type 'JEVT-7733-MC5 2+2?' into the question field",
+      "expect": "The question shows 'JEVT-7733-MC5 2+2?'"
+    },
+    {
+      "do": "Type '3' into the first option field",
+      "expect": "The first option shows '3'"
+    },
+    {
+      "do": "Type '4' into the second option field",
+      "expect": "The second option shows '4'"
+    },
+    {
+      "do": "Click the 'Leaderboard' slide in the left slide list",
+      "expect": "The Leaderboard slide is shown on the canvas with a 'Rank by' switch"
+    },
+    {
+      "do": "Click 'This round' in the 'Rank by' switch on the slide canvas",
+      "expect": "The 'Rank by' switch on the canvas shows 'This round' selected"
+    },
+    {
+      "do": "Reload the browser page",
+      "expect": "The editor reloads showing the presentation 'JEVT-7733-MC5 rank'"
+    },
+    {
+      "do": "Click the 'Leaderboard' slide in the left slide list",
+      "expect": "The Leaderboard slide is shown on the canvas with a 'Rank by' switch"
+    },
+    {
+      "expect": "After the reload both the 'Rank by' switch on the canvas and the 'Rank by' setting in the right-hand settings panel show 'Whole quiz'"
+    }
+  ],
+  "meta": {
+    "area": "rank by",
+    "short_name": "the editor canvas switch",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7733,
+    "sha": "4d7afdb5fa5e918c0e0cb3840928f7f7dae3a283",
+    "case_id": "MC-5",
+    "mark": "JEVT-7733-MC5",
+    "priority": "critical",
+    "feature": "Rank by switch on the editor canvas",
+    "title": "The editor canvas switch saves the leaderboard setting",
+    "purpose": "Guards that a Rank by choice made on the editor canvas is saved with the slide and survives a reload.",
+    "expected": "The choice made on the canvas is saved and both Rank by controls show This round after a reload.",
+    "history": [
+      {
+        "pr": 7733,
+        "sha": "4d7afdb5fa5e918c0e0cb3840928f7f7dae3a283",
+        "case_id": "MC-5"
+      }
+    ]
+  }
+}

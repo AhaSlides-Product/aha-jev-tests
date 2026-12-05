@@ -1,0 +1,56 @@
+{
+  "name": "professional-trainer-account",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "professional trainer account",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7694,
+    "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+    "case_id": "MC-2",
+    "mark": "JEVT-7694-MC2",
+    "priority": "normal",
+    "feature": "Workspace sidebar defaults",
+    "title": "Professional trainer account gets the trainer sidebar order",
+    "purpose": "Guards that professional trainers keep the trainer sidebar order after the segment regrouping.",
+    "expected": "Under My files, Courses is listed above Surveys (Quizzes, when listed, sits between them)",
+    "history": [
+      {
+        "pr": 7694,
+        "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Depends on general-api having stored the declared answer for a fresh account",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Workspace sidebar defaults",
+      "title": "Professional trainer account gets the trainer sidebar order",
+      "preconditions": "Staging after deploy. New free individual account with no saved sidebar customisation that answered My clients in the screening panel. Flag RPRT-756-sidebar-segment-defaults is off on staging: force it with ?unleashOverride=RPRT-756-sidebar-segment-defaults:on. Flag DABM-117-new-home-and-screening on",
+      "guards": "src/features/workspace-menu/model/catalogue.js: isTrainer reads professionalTrainer for sidebar defaults and order",
+      "risk_kind": "logic",
+      "flag": "RPRT-756-sidebar-segment-defaults",
+      "beyond_unit": "Real general-api response and deployed Home; unit specs mock both",
+      "steps": [
+        {
+          "action": "Log in and open Home with ?unleashOverride=RPRT-756-sidebar-segment-defaults:on",
+          "data": null,
+          "expected": "Home and the left sidebar load"
+        },
+        {
+          "action": "Read the rows under My files in the left sidebar",
+          "data": null,
+          "expected": "Courses and Surveys are both listed"
+        }
+      ],
+      "expected": "Under My files, Courses is listed above Surveys (Quizzes, when listed, sits between them)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Depends on general-api having stored the declared answer for a fresh account"
+    }
+  }
+}

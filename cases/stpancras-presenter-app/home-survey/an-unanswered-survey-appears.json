@@ -1,0 +1,73 @@
+{
+  "name": "an-unanswered-survey-appears",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on the PR sandbox (staging backend) that has hosted at least one session, has answered the Home screening questions, and has not yet answered survey 44pqmqc, in a new private window. Flag PRHO-35-home-survey-block: use the unleashOverride in this URL (non-production builds only): https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc. Start every presentation title you create with 'JEVT-7735-MC1'. Steps: 1. Log in on the PR sandbox as the account from the precondition, then open the sandbox Home URL from the precondition (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc). 2. Wait up to 10 seconds on Home without scrolling. 3. Answer each question the survey shows and click its submit button (first option for a choice question, the text 'regression check' for a text question). Then check that no card or skeleton shows while the block is waiting; the card then appears once at its final size with the last presentation and a question, and accepts the answers.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "an unanswered survey appears",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7735,
+    "sha": "ef96831d9e15934ba8ca1203a678acd6f2aa1d29",
+    "case_id": "MC-1",
+    "mark": "JEVT-7735-MC1",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "An unanswered survey appears on Home only once ready, at its final size with no skeleton",
+    "purpose": "Guards that the Home survey card appears only when ready, with no skeleton first.",
+    "expected": "No card or skeleton shows while the block is waiting; the card then appears once at its final size with the last presentation and a question, and accepts the answers",
+    "history": [
+      {
+        "pr": 7735,
+        "sha": "ef96831d9e15934ba8ca1203a678acd6f2aa1d29",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "An unanswered survey appears on Home only once ready, at its final size with no skeleton",
+      "preconditions": "A presenter account on the PR sandbox (staging backend) that has hosted at least one session, has answered the Home screening questions, and has not yet answered survey 44pqmqc, in a new private window. Flag PRHO-35-home-survey-block: use the unleashOverride in this URL (non-production builds only): https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: home-survey-block--pending class until the last session, thumbnail and aha-survey:ready have all arrived",
+      "risk_kind": "main-path",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real aha-survey iframe posting aha-survey:ready and the card fading in at full width without a layout jump",
+      "steps": [
+        {
+          "action": "Log in on the PR sandbox as the account from the precondition, then open the sandbox Home URL from the precondition",
+          "data": "https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc",
+          "expected": "Home loads; while it loads there is no survey card and no grey skeleton box, and the content below does not jump when the card appears"
+        },
+        {
+          "action": "Wait up to 10 seconds on Home without scrolling",
+          "data": null,
+          "expected": "the survey card fades in once, showing the last presentation name and date, a thumbnail and a question, with no grey placeholder shown beforehand"
+        },
+        {
+          "action": "Answer each question the survey shows and click its submit button",
+          "data": "first option for a choice question, the text 'regression check' for a text question",
+          "expected": "the survey shows its thank-you message inside the card and no error text"
+        }
+      ],
+      "expected": "No card or skeleton shows while the block is waiting; the card then appears once at its final size with the last presentation and a question, and accepts the answers",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The with-presentation block needs a last hosted session, which the QA manual login lacks, and answering consumes the survey for the account."
+  }
+}

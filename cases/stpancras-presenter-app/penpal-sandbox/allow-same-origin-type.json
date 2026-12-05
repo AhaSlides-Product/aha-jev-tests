@@ -1,0 +1,79 @@
+{
+  "name": "allow-same-origin-type",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLST-59-penpal-bridge:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: a presenter account with PLST-59-penpal-bridge on (append ?unleashOverride=PLST-59-penpal-bridge:on to the Home URL), a developer slide type published through Slide Lab whose manifest sets setting.allowSameOrigin to true and whose page shows window.location.origin, and a presentation with one slide of that type. Start every presentation title you create with 'JEVT-7751-MC1'. Select the slide in the editor, then inspect the canvas, settings and slide-list preview iframes. Then check that all three frames have sandbox 'allow-scripts allow-same-origin' and the page reports its https origin.",
+  "meta": {
+    "area": "penpal sandbox",
+    "short_name": "allow same origin type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7751,
+    "sha": "b6eb87f3b98c5721c6059d670a11301c4edcf1b4",
+    "case_id": "MC-1",
+    "mark": "JEVT-7751-MC1",
+    "priority": "critical",
+    "feature": "Slide type that declares setting.allowSameOrigin",
+    "title": "A manifest with setting.allowSameOrigin keeps a real page origin on canvas, settings and preview",
+    "purpose": "Guards that an approved slide type whose manifest declares setting.allowSameOrigin keeps a real page origin on canvas, settings and preview under the penpal bridge.",
+    "expected": "Canvas, settings and preview frames all have sandbox 'allow-scripts allow-same-origin' and the page reports its https origin",
+    "history": [
+      {
+        "pr": 7751,
+        "sha": "b6eb87f3b98c5721c6059d670a11301c4edcf1b4",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type that declares setting.allowSameOrigin",
+      "title": "A manifest with setting.allowSameOrigin keeps a real page origin on canvas, settings and preview",
+      "preconditions": "AhaSlides staff presenter account on an environment with this change released; open the presenter app with ?unleashOverride=PLST-59-penpal-bridge:on and reload; a developer slide type built for this test, published through Slide Lab so the catalogue lists its published copy, whose manifest sets setting.allowSameOrigin to true (boolean), with a page that shows window.location.origin on its canvas, settings and audience screens; a presentation with one slide of that type; DevTools open on the presenter",
+      "guards": "src/shared/lib/slide-plugin-frame/pageFrameSandbox.js: slideTypeAllowsSameOrigin matches setting.allowSameOrigin === true on the canvasUrl origin of an approved slide type",
+      "risk_kind": "main-path",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "That the manifest key survives publishing and the real catalogue, and the real frames get a page origin; unit specs use a hand-built store",
+      "steps": [
+        {
+          "action": "Presenter editor: click the slide of that type in the left slide list",
+          "data": null,
+          "expected": "The canvas shows the page's https origin, not the text 'null'"
+        },
+        {
+          "action": "DevTools Elements panel: inspect the slide canvas iframe",
+          "data": null,
+          "expected": "Its sandbox attribute is 'allow-scripts allow-same-origin'"
+        },
+        {
+          "action": "Presenter editor right panel: open the slide's settings frame and inspect its iframe",
+          "data": null,
+          "expected": "The settings page shows the https origin and the sandbox is 'allow-scripts allow-same-origin'"
+        },
+        {
+          "action": "DevTools Elements panel: inspect the iframe of the slide preview in the left slide list",
+          "data": null,
+          "expected": "Its sandbox attribute is 'allow-scripts allow-same-origin'"
+        }
+      ],
+      "expected": "Canvas, settings and preview frames all have sandbox 'allow-scripts allow-same-origin' and the page reports its https origin",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a developer slide type published through Slide Lab with a custom manifest; the QA manual login has none and no way to publish one."
+  },
+  "assert": "var d=document.createElement('pre');d.style.cssText='position:fixed;z-index:99999999;left:0;top:0;width:100%;background:#ff0;color:#000;font:11px monospace;white-space:pre-wrap';d.textContent=JSON.stringify([...document.querySelectorAll('iframe')].map(function(i){return [i.getAttribute('sandbox'),(i.src||'').slice(0,100),i.id,i.getAttribute('data-testid')]}));document.body.appendChild(d);return false;"
+}

@@ -1,0 +1,69 @@
+{
+  "name": "old-account-keeps-recap",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/recap/2026",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the 2026 recap page of the presenter app; the case creates nothing and its mark is JEVT-7768-MC3. Wait for the page to load without clicking anything. Then check that the page shows the recap story (a slide with story text and a progress bar) and does not say 'Your recap is not ready yet'.",
+  "assert": "var t=document.body.innerText; return t.length>0 && !/not ready yet/i.test(t) && location.pathname.indexOf('/recap/2026')===0;",
+  "meta": {
+    "area": "year recap",
+    "short_name": "old account keeps recap",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7768,
+    "sha": "fda25f507c5a17136df4575d5b6f9b2095869227",
+    "case_id": "MC-3",
+    "mark": "JEVT-7768-MC3",
+    "priority": "critical",
+    "feature": "Year Recap signup cutoff",
+    "title": "Account created before 20 Nov 2026 still gets the recap",
+    "purpose": "Guards that an account created before 20 Nov 2026 still opens its 2026 recap after the new-account cut-off was added.",
+    "expected": "/api/year-recap/2026 is requested and the page reflects its response",
+    "history": [
+      {
+        "pr": 7768,
+        "sha": "fda25f507c5a17136df4575d5b6f9b2095869227",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Year Recap signup cutoff",
+      "title": "Account created before 20 Nov 2026 still gets the recap",
+      "preconditions": "Staging, flag AHA-48191-release-recap-2026 on in Unleash (it is at 100%). Sign in with an account created before 20 Nov 2026. Browser DevTools Network tab open, filtered on year-recap.",
+      "guards": "src/shared/lib/year-recap-audience/index.js: isRecapShownTo returns true below the cutoff",
+      "risk_kind": "main-path",
+      "flag": "AHA-48191-release-recap-2026",
+      "beyond_unit": "The real createdAt format of an older account against the real recap API",
+      "steps": [
+        {
+          "action": "Address bar: open /recap/2026",
+          "data": null,
+          "expected": "A request to /api/year-recap/2026 is sent"
+        },
+        {
+          "action": "Recap page: wait for it to load",
+          "data": null,
+          "expected": "The page matches the response: the recap story when eligible, 'Your recap is not ready yet' when not"
+        }
+      ],
+      "expected": "/api/year-recap/2026 is requested and the page reflects its response",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The QA manual account has no built 2026 recap (/recap/2026 says 'Your recap is not ready yet', its Home has no recap banner), so the still-eligible path cannot be shown; needs an older account with a built recap."
+  }
+}

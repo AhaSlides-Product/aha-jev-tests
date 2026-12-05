@@ -1,0 +1,83 @@
+{
+  "name": "download-images-on-a",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Desktop Chrome, signed in to a presenter account on https://presenter.staging.ahaslide.com after the PR is deployed there. Open https://presenter.staging.ahaslide.com/recap/preview/character-showstopper (fixture data, no account data needed). Start every presentation title you create with 'JEVT-7708-MC1'. Steps: 1. On the preview page, click or tap through the story until the Summary with the share panel appears. 2. Click Download images. 3. Wait for the browser download to finish. 4. Unzip the file and list its contents (ahaslides-year-recap-2026.zip). 5. Open every file in an image viewer. Then check that the zip holds 10 non-blank 1920x1080 slide PNGs and the certificate.",
+  "meta": {
+    "area": "year recap",
+    "short_name": "download images on a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7708,
+    "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7708-MC1",
+    "priority": "critical",
+    "feature": "Year recap image download",
+    "title": "Download images on a Showstopper recap saves one zip with all 10 story slides and the certificate, none blank",
+    "purpose": "Guards that Download images saves every story slide and the certificate, none blank.",
+    "expected": "The zip holds 10 non-blank 1920x1080 slide PNGs and the certificate",
+    "history": [
+      {
+        "pr": 7708,
+        "sha": "c00d9a15c886ad16bd7fad92f56617a2231cd2a8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Year recap image download",
+      "title": "Download images on a Showstopper recap saves one zip with all 10 story slides and the certificate, none blank",
+      "preconditions": "Desktop Chrome, signed in to a presenter account on https://presenter.staging.ahaslide.com after the PR is deployed there. Open https://presenter.staging.ahaslide.com/recap/preview/character-showstopper (fixture data, no account data needed).",
+      "guards": "src/features/recap-image-download/model/recap-image-zip.js: buildRecapImageZip captures each story slide once waitForRender passes, then adds the certificate",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "real browser rendering and html-to-image capture of the animated kit slides, fonts and images",
+      "steps": [
+        {
+          "action": "On the preview page, click or tap through the story until the Summary with the share panel appears",
+          "data": null,
+          "expected": "the button below the share icons reads Download images"
+        },
+        {
+          "action": "Click Download images",
+          "data": null,
+          "expected": "the button shows loading and the hint reads Preparing your images..."
+        },
+        {
+          "action": "Wait for the browser download to finish",
+          "data": null,
+          "expected": "ahaslides-year-recap-2026.zip is downloaded and no warning or error alert is shown"
+        },
+        {
+          "action": "Unzip the file and list its contents",
+          "data": "ahaslides-year-recap-2026.zip",
+          "expected": "11 files: 10 PNGs numbered 01 (persona_intro) to 10 (finale), plus 11-certificate.webp"
+        },
+        {
+          "action": "Open every file in an image viewer",
+          "data": null,
+          "expected": "each PNG is 1920x1080, shows its slide's final text and graphics in the recap fonts, and none is blank or mid-animation; the top slides PNG shows 3 ranked rows"
+        }
+      ],
+      "expected": "The zip holds 10 non-blank 1920x1080 slide PNGs and the certificate",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The outcome is the contents of a downloaded zip, which the driver cannot open or inspect."
+  }
+}
