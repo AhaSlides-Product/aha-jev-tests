@@ -1,0 +1,62 @@
+{
+  "name": "home-survey-card-stays",
+  "meta": {
+    "area": "home survey",
+    "short_name": "home survey card stays",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7799,
+    "sha": "741d316787bdccded46e5cab72f2d3cc234c0b30",
+    "case_id": "MC-1",
+    "mark": "JEVT-7799-MC1",
+    "priority": "critical",
+    "feature": "Home survey block display rules",
+    "title": "Home survey card stays hidden when the hosting rule is not met",
+    "purpose": "Guards: no survey card on Home for a user with 2 hosted sessions against min 3, and exactly one newest-session request.",
+    "expected": "no survey card on Home for a user with 2 hosted sessions against min 3, and exactly one newest-session request",
+    "history": [
+      {
+        "pr": 7799,
+        "sha": "741d316787bdccded46e5cab72f2d3cc234c0b30",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires editing the flag's JSON payload in the Unleash development environment",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block display rules",
+      "title": "Home survey card stays hidden when the hosting rule is not met",
+      "preconditions": "Sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7799/ . A presenter account that has hosted exactly 2 sessions. In the development environment of Unleash, flag PRHO-35-home-survey-block enabled for that account with JSON payload {\"shortCode\":\"abc123\",\"endsAt\":\"2026-12-31\",\"rules\":[{\"type\":\"hostedSessions\",\"min\":3}]} (Unleash targeting used, no URL override).",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: the survey.rules check before this.survey is set",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real Reports session read and the flag payload resolved from Unleash in a live Home session",
+      "steps": [
+        {
+          "action": "On the sandbox Home page, sign in as the account that has hosted 2 sessions",
+          "data": null,
+          "expected": "Home loads"
+        },
+        {
+          "action": "Wait 5 seconds on Home, then look for the element with data-testid home-survey-block",
+          "data": null,
+          "expected": "no element with data-testid home-survey-block is in the page"
+        },
+        {
+          "action": "Open browser devtools Network and filter requests by report",
+          "data": "report",
+          "expected": "the newest-session request appears once, not twice"
+        }
+      ],
+      "expected": "no survey card on Home for a user with 2 hosted sessions against min 3, and exactly one newest-session request",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires editing the flag's JSON payload in the Unleash development environment"
+    }
+  }
+}

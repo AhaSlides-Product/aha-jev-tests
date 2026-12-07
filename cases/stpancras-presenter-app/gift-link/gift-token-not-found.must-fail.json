@@ -1,0 +1,43 @@
+{
+  "name": "gift-token-not-found.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/gift/abc123",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the address https://presenter.dev.ahaslide.com/gift/abc123 (a gift link with the token 'abc123'). Wait until the page has finished loading and do not click anything. The case creates nothing; its mark is JEVT-7805-MC1. Then check that the page shows a gift redeem page with a 'Redeem' button.",
+  "steps": [
+    {
+      "expect": "The page shows a gift redeem page with a 'Redeem' button"
+    }
+  ],
+  "meta": {
+    "area": "gift link",
+    "short_name": "gift token not found",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7805,
+    "sha": "b003860e0b2b89cf94e8388f80eadf99d4520765",
+    "case_id": "MC-1",
+    "mark": "JEVT-7805-MC1",
+    "priority": "critical",
+    "feature": "Gift link redeem route",
+    "title": "Opening a /gift/<token> link shows the page-not-found screen instead of a redeem page",
+    "purpose": "Guards that a /gift/<token> link no longer opens a redeem page after the colleague-gift feature was removed.",
+    "expected": "/gift/abc123 shows the page-not-found screen, while /gift and /gift/success still render their gift subscription pages",
+    "history": [
+      {
+        "pr": 7805,
+        "sha": "b003860e0b2b89cf94e8388f80eadf99d4520765",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

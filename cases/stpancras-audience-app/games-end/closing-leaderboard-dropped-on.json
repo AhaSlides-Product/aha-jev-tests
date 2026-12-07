@@ -1,0 +1,78 @@
+{
+  "name": "closing-leaderboard-dropped-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging deck with 2 questions then a leaderboard slide, self-paced. Flag GAWE-93-games-end-screen is on in development. Use the PR sandbox URL with &source=games and add &unleashOverride=GAWE-93-games-end-screen:treatment to the URL. Start every presentation title you create with 'JEVT-1419-MC1'. Steps: 1. Open the sandbox URL with &source=games. 2. Answer question 1. 3. Answer question 2. 4. Reopen the same URL without &source=games. Then check that the end screen replaces the closing leaderboard only with source=games; without it the deck is unchanged.",
+  "meta": {
+    "area": "games end",
+    "short_name": "closing leaderboard dropped on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1419,
+    "sha": "d54ded61a45abe85c4c1eead69a7cca55b82231b",
+    "case_id": "MC-1",
+    "mark": "JEVT-1419-MC1",
+    "priority": "critical",
+    "feature": "Games end screen",
+    "title": "Closing leaderboard dropped on a games embed",
+    "purpose": "Guards: the end screen replaces the closing leaderboard only with source=games; without it the deck is unchanged.",
+    "expected": "The end screen replaces the closing leaderboard only with source=games; without it the deck is unchanged",
+    "history": [
+      {
+        "pr": 1419,
+        "sha": "d54ded61a45abe85c4c1eead69a7cca55b82231b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Games end screen",
+      "title": "Closing leaderboard dropped on a games embed",
+      "preconditions": "Staging deck with 2 questions then a leaderboard slide, self-paced. Flag GAWE-93-games-end-screen is on in development. Use the PR sandbox URL with &source=games and add &unleashOverride=GAWE-93-games-end-screen:treatment to the URL",
+      "guards": "src/widgets/games-end-screen/model/gamesEndScreen.js: trailingLeaderboardIds drops only trailing leaderboard slides when the flag is on and source=games",
+      "risk_kind": "logic",
+      "flag": "GAWE-93-games-end-screen",
+      "beyond_unit": "The unit tests mock the slide store; only a real embed shows the counter, the Finish button, the 2.5 s end screen and the unchanged non-games deck",
+      "steps": [
+        {
+          "action": "Open the sandbox URL with &source=games",
+          "data": null,
+          "expected": "Counter reads 1/2"
+        },
+        {
+          "action": "Answer question 1",
+          "data": null,
+          "expected": "Counter reads 2/2 and the button reads Finish"
+        },
+        {
+          "action": "Answer question 2",
+          "data": null,
+          "expected": "End screen with leaderboard and Play again opens about 2.5 s later"
+        },
+        {
+          "action": "Reopen the same URL without &source=games",
+          "data": null,
+          "expected": "Counter reads 1/3 and the leaderboard is slide 3/3"
+        }
+      ],
+      "expected": "The end screen replaces the closing leaderboard only with source=games; without it the deck is unchanged",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a games embed (library game) host page; not reachable from the editor flow"
+  }
+}

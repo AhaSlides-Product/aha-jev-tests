@@ -1,0 +1,77 @@
+{
+  "name": "an-old-team-settings",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: On staging, account A is the owner of a paid Team plan, signs up with a company email domain (not a free-mail or education domain) and the plan has at least 1 free licence. Account B has a verified email on the same domain and belongs to no team. Create the pending request: sign in as B at presenter.staging.ahaslide.com, on the Home banner Join the rest of your team click Request to join, pick A's team if a list is shown and click Send request, then sign out. LAEX-16-team-join-domain-match is on (it is at 100% on staging). Copy B's request id from the response of the api/team-join requests call in devtools Network on presenter.staging.ahaslide.com/apps/team/members?unleashOverride=RPRT-905-team-join-requests-on-members:on. Sign in as A. Start every presentation title you create with 'JEVT-7810-MC1'. Steps: 1. In a new tab, open presenter.staging.ahaslide.com/apps/team/settings?tab=join-requests&requestId=<id>&unleashOverride=RPRT-905-team-join-requests-on-members:on (B's request id). 2. Look above the member table and at the Members tab in the team navigation. Then check that the browser ends on /apps/team/members with the Requests tab open showing B's request, with no host-side Join requests section or badge.",
+  "meta": {
+    "area": "team members",
+    "short_name": "an old team settings",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7810,
+    "sha": "1ec1a23bdb21daebde6de1f046c74398e36dec0f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7810-MC1",
+    "priority": "critical",
+    "feature": "Team Members join requests",
+    "title": "An old Team settings join-request link opens that request in the Requests tab on Members",
+    "purpose": "Guards: the browser ends on /apps/team/members with the Requests tab open showing B's request, with no host-side Join requests section or badge.",
+    "expected": "The browser ends on /apps/team/members with the Requests tab open showing B's request, with no host-side Join requests section or badge",
+    "history": [
+      {
+        "pr": 7810,
+        "sha": "1ec1a23bdb21daebde6de1f046c74398e36dec0f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team Members join requests",
+      "title": "An old Team settings join-request link opens that request in the Requests tab on Members",
+      "preconditions": "On staging, account A is the owner of a paid Team plan, signs up with a company email domain (not a free-mail or education domain) and the plan has at least 1 free licence. Account B has a verified email on the same domain and belongs to no team. Create the pending request: sign in as B at presenter.staging.ahaslide.com, on the Home banner Join the rest of your team click Request to join, pick A's team if a list is shown and click Send request, then sign out. LAEX-16-team-join-domain-match is on (it is at 100% on staging). Copy B's request id from the response of the api/team-join requests call in devtools Network on presenter.staging.ahaslide.com/apps/team/members?unleashOverride=RPRT-905-team-join-requests-on-members:on. Sign in as A.",
+      "guards": "src/components-v2/my-team/TeamManagementEmbedIframe.vue: focusRequestId passed to the embed only while the flag is on",
+      "risk_kind": "main-path",
+      "flag": "RPRT-905-team-join-requests-on-members",
+      "beyond_unit": "the real embedded team app honouring the new prop across the iframe boundary",
+      "steps": [
+        {
+          "action": "In a new tab, open presenter.staging.ahaslide.com/apps/team/settings?tab=join-requests&requestId=<id>&unleashOverride=RPRT-905-team-join-requests-on-members:on",
+          "data": "B's request id",
+          "expected": "the address changes to /apps/team/members with tab=requests and requestId, the embedded Requests tab is open and B's request is shown, highlighted"
+        },
+        {
+          "action": "Look above the member table and at the Members tab in the team navigation",
+          "data": "",
+          "expected": "no separate Join requests section above the table and no count badge on the Members tab"
+        }
+      ],
+      "expected": "The browser ends on /apps/team/members with the Requests tab open showing B's request, with no host-side Join requests section or badge",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a pending join request from a second account on a team"
+  }
+}

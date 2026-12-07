@@ -1,0 +1,98 @@
+{
+  "name": "late-join-live-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50318-audience-join-live-slide-sync:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-1426-MC1 join' into the name box and press Enter. Give its first slide the type 'Heading' with the text 'Slide A', then click 'New slide' and add a second 'Heading' slide with the text 'Slide B'. Click 'Present' and wait for the join code. In the presenter tab click the next arrow once so the presenter shows 'Slide B'. Only then, in the audience tab join the presentation (the join page sometimes asks for a name: then type 'Alice' and click the join button). Then check that the audience tab shows 'Slide B', the slide the presenter is showing, and no loading spinner.",
+  "meta": {
+    "area": "audience join",
+    "short_name": "late join live slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1426,
+    "sha": "f4a83bb4a412cd215e27c5cfc65f65e2ae68b408",
+    "case_id": "MC-1",
+    "mark": "JEVT-1426-MC1",
+    "priority": "critical",
+    "feature": "Audience join",
+    "title": "Audience joining a live session after the presenter moved on lands on the slide the presenter is showing, not on a spinner",
+    "purpose": "Guards a late audience joiner getting stuck on the loader when the live slide differs from the deck row.",
+    "expected": "The audience lands on Slide C with no spinner and then follows the presenter to Slide B",
+    "history": [
+      {
+        "pr": 1426,
+        "sha": "f4a83bb4a412cd215e27c5cfc65f65e2ae68b408",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience join",
+      "title": "Audience joining a live session after the presenter moved on lands on the slide the presenter is showing, not on a spinner",
+      "preconditions": "A Pro presenter account on the PR sandbox (https://audience.dev.ahaslide.com/sandbox/audience/pr-1426/ for the audience side, presenter editor on dev staging). A presentation with three slides: Heading \"Slide A\", Heading \"Slide B\", Heading \"Slide C\". Presentation started in presenting mode, so the access code is shown. The flag AHA-50318-audience-join-live-slide-sync is enabled at 100% in the Unleash development environment that the sandbox uses (Unleash targeting used, no URL override needed); confirm it reads enabled before starting.",
+      "guards": "src/store/modules/nextback/nextback.module.js: syncActiveSlideAction commits setActiveSlideId from the activeSlide key before handleConfirmNextSlide when followsLiveKey (the flag arm)",
+      "risk_kind": "state",
+      "flag": "AHA-50318-audience-join-live-slide-sync",
+      "beyond_unit": "the real /activeSlide key read through the KV service and the next-slide loader in a browser",
+      "steps": [
+        {
+          "action": "In the presenter editor, click Present to start presenting mode",
+          "data": null,
+          "expected": "Slide A is shown and an access code is displayed"
+        },
+        {
+          "action": "On the presenter screen, press Next twice",
+          "data": null,
+          "expected": "the presenter shows Slide C"
+        },
+        {
+          "action": "In a second browser, open the sandbox audience URL and enter the access code",
+          "data": "access code from the presenter screen",
+          "expected": "the join form or the slide appears"
+        },
+        {
+          "action": "If a name field appears, type a name and press Enter",
+          "data": "Alice",
+          "expected": "the audience screen leaves the loading spinner within 10 seconds"
+        },
+        {
+          "action": "Read the heading on the audience screen",
+          "data": null,
+          "expected": "the heading reads Slide C and no spinner is visible"
+        },
+        {
+          "action": "On the presenter screen, press Previous once",
+          "data": null,
+          "expected": "the audience heading changes to Slide B within 5 seconds"
+        }
+      ],
+      "expected": "The audience lands on Slide C with no spinner and then follows the presenter to Slide B",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "First run was no-verdict (a step errored at the live join); needs a two-tab flow rerun once the driver handles it"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  }
+}

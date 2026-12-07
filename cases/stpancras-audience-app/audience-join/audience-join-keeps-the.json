@@ -1,0 +1,92 @@
+{
+  "name": "audience-join-keeps-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Multiple choice poll slide 'Pick one' with options A and B, then press Present. Flag AHA-49277-live-participant-token is on in Unleash (staging 100%). Audience: Chrome desktop with DevTools open at audience.staging.ahaslide.com, joining with the presentation's access code. The mint is made to fail on the network with DevTools > Network > Request blocking (a failed network call retries on the same backoff as a 5xx). Start every presentation title you create with 'JEVT-1413-MC1'. Steps: 1. In the audience tab open DevTools > Network > Request blocking and add the pattern (*participant-tokens*). 2. Open audience.staging.ahaslide.com/<access code> in the tab. 3. Wait about 5 seconds and read the loading screen text. 4. Check the Network filter for 'audiences/validate'. 5. Untick the blocking pattern and wait up to 15 seconds. Then check that while the mint cannot be reached the join stays on the loading screen with 'Trying to reconnect...', no /audiences/validate request is made, and the slide shows after the mint recovers.",
+  "meta": {
+    "area": "audience join",
+    "short_name": "audience join keeps the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1413,
+    "sha": "76e7b8c9ebd5e89a857b5da6eb3997f7f61fd34e",
+    "case_id": "MC-1",
+    "mark": "JEVT-1413-MC1",
+    "priority": "critical",
+    "feature": "Audience join waits for the participant token",
+    "title": "Audience join keeps the loading screen and shows 'Trying to reconnect...' while the token mint cannot be reached, then lands on the slide once the mint recovers",
+    "purpose": "Guards: while the mint cannot be reached the join stays on the loading screen with 'Trying to reconnect...', no /audiences/validate request is made, and the slide shows after the mint recovers.",
+    "expected": "While the mint cannot be reached the join stays on the loading screen with 'Trying to reconnect...', no /audiences/validate request is made, and the slide shows after the mint recovers.",
+    "history": [
+      {
+        "pr": 1413,
+        "sha": "76e7b8c9ebd5e89a857b5da6eb3997f7f61fd34e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience join waits for the participant token",
+      "title": "Audience join keeps the loading screen and shows 'Trying to reconnect...' while the token mint cannot be reached, then lands on the slide once the mint recovers",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Multiple choice poll slide 'Pick one' with options A and B, then press Present. Flag AHA-49277-live-participant-token is on in Unleash (staging 100%). Audience: Chrome desktop with DevTools open at audience.staging.ahaslide.com, joining with the presentation's access code. The mint is made to fail on the network with DevTools > Network > Request blocking (a failed network call retries on the same backoff as a 5xx).",
+      "guards": "src/views/Presentation.vue: setAudienceInfo no longer falls back to /api/audiences/validate when the mint fails",
+      "risk_kind": "state",
+      "flag": "AHA-49277-live-participant-token",
+      "beyond_unit": "The real loading screen, the splash gate lifting so the text is visible, and a real general-api recovery after repeated 5xx cannot be seen in jest.",
+      "steps": [
+        {
+          "action": "In the audience tab open DevTools > Network > Request blocking and add the pattern",
+          "data": "*participant-tokens*",
+          "expected": "The pattern is listed and enabled"
+        },
+        {
+          "action": "Open audience.staging.ahaslide.com/<access code> in the tab",
+          "data": null,
+          "expected": "The loading screen stays up and no slide shows"
+        },
+        {
+          "action": "Wait about 5 seconds and read the loading screen text",
+          "data": null,
+          "expected": "The text 'Trying to reconnect...' shows, and the Network list shows further POST participant-tokens requests at growing gaps (about 1, 2, 4 s)"
+        },
+        {
+          "action": "Check the Network filter for 'audiences/validate'",
+          "data": null,
+          "expected": "No request to /api/audiences/validate was made"
+        },
+        {
+          "action": "Untick the blocking pattern and wait up to 15 seconds",
+          "data": null,
+          "expected": "The next participant-tokens request answers 200 and the poll slide 'Pick one' with options A and B shows"
+        }
+      ],
+      "expected": "While the mint cannot be reached the join stays on the loading screen with 'Trying to reconnect...', no /audiences/validate request is made, and the slide shows after the mint recovers.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the token-mint endpoint made unreachable then recovered; the Jev browser cannot block a request"
+  }
+}

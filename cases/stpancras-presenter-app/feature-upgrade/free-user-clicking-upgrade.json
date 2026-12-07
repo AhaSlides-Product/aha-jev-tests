@@ -1,0 +1,79 @@
+{
+  "name": "free-user-clicking-upgrade",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account (no team) on staging or the PR sandbox, with a presentation containing one slide. No feature flag is involved; the yearly default is unconditional. Start every presentation title you create with 'JEVT-7795-MC1'. Steps: 1. In the presenter editor, open the font dropdown in the Design panel. 2. Click Upload font. 3. Open the browser Network tab, then click Upgrade in the popover. 4. Read the plan line and the checkout request in the Network tab. Then check that stripe Checkout shows AhaSlides Pro billed yearly and the checkout request names pro-yearly.",
+  "meta": {
+    "area": "feature upgrade",
+    "short_name": "free user clicking upgrade",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7795,
+    "sha": "b7f1afd8c1e134ae76a605c437b6ee8dd635e74b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7795-MC1",
+    "priority": "critical",
+    "feature": "Feature upgrade popover",
+    "title": "Free user clicking Upgrade on the Custom fonts popover reaches a yearly Pro checkout",
+    "purpose": "Guards: stripe Checkout shows AhaSlides Pro billed yearly and the checkout request names pro-yearly.",
+    "expected": "Stripe Checkout shows AhaSlides Pro billed yearly and the checkout request names pro-yearly",
+    "history": [
+      {
+        "pr": 7795,
+        "sha": "b7f1afd8c1e134ae76a605c437b6ee8dd635e74b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Feature upgrade popover",
+      "title": "Free user clicking Upgrade on the Custom fonts popover reaches a yearly Pro checkout",
+      "preconditions": "A Free presenter account (no team) on staging or the PR sandbox, with a presentation containing one slide. No feature flag is involved; the yearly default is unconditional.",
+      "guards": "src/components-v2/my-plan/UpgradePopover.vue: handleUpgradeClick rewrites the plan key from -monthly to -yearly when currentUser.plan is free",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real Stripe Checkout page and the checkout request produced by the click in a browser",
+      "steps": [
+        {
+          "action": "In the presenter editor, open the font dropdown in the Design panel",
+          "data": null,
+          "expected": "the font list opens"
+        },
+        {
+          "action": "Click Upload font",
+          "data": null,
+          "expected": "the Pro upgrade popover shows with an Upgrade button"
+        },
+        {
+          "action": "Open the browser Network tab, then click Upgrade in the popover",
+          "data": null,
+          "expected": "the browser lands on checkout.stripe.com showing AhaSlides Pro"
+        },
+        {
+          "action": "Read the plan line and the checkout request in the Network tab",
+          "data": null,
+          "expected": "the plan line shows billing yearly and the request names pro-yearly, not pro-monthly"
+        }
+      ],
+      "expected": "Stripe Checkout shows AhaSlides Pro billed yearly and the checkout request names pro-yearly",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account and a Stripe checkout; the driver login is Pro yearly and never pays"
+  }
+}

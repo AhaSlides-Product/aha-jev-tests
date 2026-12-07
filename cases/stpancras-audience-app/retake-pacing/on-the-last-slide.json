@@ -1,0 +1,97 @@
+{
+  "name": "on-the-last-slide",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A self-paced deck with Retake on (a replay copy) whose last slide is a poll (not a quiz), opened by a learner as a Retake (retake=1 with a replay ticket) in a desktop browser. The flag AHA-50311-retake-end-strip is on in Unleash for the learner (the audience app has no URL override, so the flag state comes from Unleash). Start every presentation title you create with 'JEVT-1428-MC1'. Steps: 1. Open the Retake link and move to the slide before the last with the pacing bar's Next button. 2. Click on an empty part of the slide, then press Right arrow. 3. Click Next in the bar to reach the last slide (the poll). 4. Before answering, click on an empty part of the slide and press Right arrow, then Enter. 5. Answer the poll, click on an empty part of the slide and press Right arrow. 6. Open the Retake link again, go to the last slide, answer the poll, click on an empty part of the slide and press Enter. Then check that on the last slide Right arrow and Enter open the result only after the last answer is in, and never before the last slide.",
+  "meta": {
+    "area": "retake pacing",
+    "short_name": "on the last slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1428,
+    "sha": "56e471d80adbe3ae28e1cddd74b8a7d8c8a8dc16",
+    "case_id": "MC-1",
+    "mark": "JEVT-1428-MC1",
+    "priority": "critical",
+    "feature": "Retake pacing bar: Finish from the keyboard",
+    "title": "On the last slide of a Retake, Right arrow and Enter open the result once the last answer is in",
+    "purpose": "Guards: on the last slide Right arrow and Enter open the result only after the last answer is in, and never before the last slide.",
+    "expected": "On the last slide Right arrow and Enter open the result only after the last answer is in, and never before the last slide",
+    "history": [
+      {
+        "pr": 1428,
+        "sha": "56e471d80adbe3ae28e1cddd74b8a7d8c8a8dc16",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake pacing bar: Finish from the keyboard",
+      "title": "On the last slide of a Retake, Right arrow and Enter open the result once the last answer is in",
+      "preconditions": "A self-paced deck with Retake on (a replay copy) whose last slide is a poll (not a quiz), opened by a learner as a Retake (retake=1 with a replay ticket) in a desktop browser. The flag AHA-50311-retake-end-strip is on in Unleash for the learner (the audience app has no URL override, so the flag state comes from Unleash).",
+      "guards": "src/components/replay/RetakePacingNavigation.vue: finishOnKey must call goNext on ArrowRight or Enter only while isFinishInNav is true, and goNext must do nothing while Finish is disabled",
+      "risk_kind": "main-path",
+      "flag": "AHA-50311-retake-end-strip",
+      "beyond_unit": "a real document keydown in the browser with real focus, and the real result readiness from the server, which the unit test stubs",
+      "steps": [
+        {
+          "action": "Open the Retake link and move to the slide before the last with the pacing bar's Next button",
+          "data": null,
+          "expected": "the bar shows an icon-only Next"
+        },
+        {
+          "action": "Click on an empty part of the slide, then press Right arrow",
+          "data": null,
+          "expected": "the same slide stays shown and the Retake result does not open"
+        },
+        {
+          "action": "Click Next in the bar to reach the last slide (the poll)",
+          "data": null,
+          "expected": "the bar shows a disabled Finish button"
+        },
+        {
+          "action": "Before answering, click on an empty part of the slide and press Right arrow, then Enter",
+          "data": null,
+          "expected": "the result does not open and Finish stays disabled"
+        },
+        {
+          "action": "Answer the poll, click on an empty part of the slide and press Right arrow",
+          "data": null,
+          "expected": "the Retake result opens, the same as clicking Finish"
+        },
+        {
+          "action": "Open the Retake link again, go to the last slide, answer the poll, click on an empty part of the slide and press Enter",
+          "data": null,
+          "expected": "the Retake result opens"
+        }
+      ],
+      "expected": "On the last slide Right arrow and Enter open the result only after the last answer is in, and never before the last slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link with a replay ticket from a published self-paced deck; the sibling retake-finish cases are skipped for the same reason"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "finishing-the-last-slide",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging whose owner has AHA-49775-certificate-redesign on in Unleash targeting (this audience app has no unleashOverride param) and the live-certificates feature on. In the editor create a presentation with one Multiple choice slide titled \"Pick one\" (options A, B), enable the Certificate in the presentation settings, and publish it as Self-paced. Open the self-paced audience link in a signed-in learner browser at audience.staging.ahaslide.com. Start every presentation title you create with 'JEVT-1406-MC1'. Steps: 1. On audience.staging.ahaslide.com open the self-paced link in the signed-in learner browser and open devtools Network, filter issue. 2. On the slide Pick one tap option A and click Submit (A). 3. Click Next to reach the last slide and finish it. 4. Look at the certificate modal that opens. Then check that the certificate modal opens with the learner name and a verify link after the issue POST returns 200 with status issued; no general-api live-certificates request is sent.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "finishing the last slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1406,
+    "sha": "881d169f393a0cfd77cef78e8faa9e457d5fec2a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1406-MC1",
+    "priority": "critical",
+    "feature": "Self-paced certificate issue",
+    "title": "Finishing the last slide of a self-paced deck shows the certificate modal with the learner name when the redesign flag is on",
+    "purpose": "Guards: the certificate modal opens with the learner name and a verify link after the issue POST returns 200 with status issued; no general-api live-certificates request is sent.",
+    "expected": "The certificate modal opens with the learner name and a verify link after the issue POST returns 200 with status issued; no general-api live-certificates request is sent",
+    "history": [
+      {
+        "pr": 1406,
+        "sha": "881d169f393a0cfd77cef78e8faa9e457d5fec2a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced certificate issue",
+      "title": "Finishing the last slide of a self-paced deck shows the certificate modal with the learner name when the redesign flag is on",
+      "preconditions": "A presenter account on staging whose owner has AHA-49775-certificate-redesign on in Unleash targeting (this audience app has no unleashOverride param) and the live-certificates feature on. In the editor create a presentation with one Multiple choice slide titled \"Pick one\" (options A, B), enable the Certificate in the presentation settings, and publish it as Self-paced. Open the self-paced audience link in a signed-in learner browser at audience.staging.ahaslide.com.",
+      "guards": "src/widgets/certificate/ui/CertificateHost.vue: issueSelfPacedCertificate branch to issueNativeSelfPacedCertificate when isCertificateRedesignEnabled",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real browser request to aha-certificate on the learner's own sign-in and the modal rendering",
+      "steps": [
+        {
+          "action": "On audience.staging.ahaslide.com open the self-paced link in the signed-in learner browser and open devtools Network, filter issue",
+          "data": null,
+          "expected": "the first slide Pick one shows and the filtered list is empty"
+        },
+        {
+          "action": "On the slide Pick one tap option A and click Submit",
+          "data": "A",
+          "expected": "the answer is accepted and the Next button shows"
+        },
+        {
+          "action": "Click Next to reach the last slide and finish it",
+          "data": null,
+          "expected": "a POST to /api/certificate/v1/live/presentations/<id>/audience/me/issue returns 200 with status issued, and no request goes to the general-api live-certificates route"
+        },
+        {
+          "action": "Look at the certificate modal that opens",
+          "data": null,
+          "expected": "the modal shows the signed-in learner's name and a verify link"
+        }
+      ],
+      "expected": "The certificate modal opens with the learner name and a verify link after the issue POST returns 200 with status issued; no general-api live-certificates request is sent",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a self-paced published deck with the certificate flag on in Unleash targeting (no URL override) and a network check; sibling certificate cases are skipped for the same reason"
+  }
+}
