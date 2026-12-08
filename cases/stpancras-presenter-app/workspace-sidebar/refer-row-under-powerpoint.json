@@ -15,7 +15,7 @@
   "meta": {
     "area": "workspace sidebar",
     "short_name": "refer row under powerpoint",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7824,
@@ -67,6 +67,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "The case ticks the Refer and earn row itself in Edit sidebar, so it passes with the product change reverted; it needs a fresh account whose sidebar default is untouched"
   }
 }

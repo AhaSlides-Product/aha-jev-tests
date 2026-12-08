@@ -42,7 +42,7 @@
     "priority": "critical",
     "feature": "Public profile card",
     "title": "Copy link icon button on the Public profile card copies the page address and shows the Link copied toast",
-    "purpose": "Guards the copy icon button on the Public profile address line copying the page address and showing a Link copied toast.",
+    "purpose": "Guards the copy icon button on the Public profile address line showing a Link copied toast; the copied address itself is not checked.",
     "expected": "The clipboard holds exactly the address shown in the Page address field and a toast reads Link copied.",
     "history": [
       {

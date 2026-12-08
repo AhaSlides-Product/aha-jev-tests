@@ -63,6 +63,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "The saved steps never click the library link, so the case passes without proving the new tab opens; rerun with a click step before marking ready"
+    "skip_reason": "The shared QA account already has a public profile, so the My Profile card never shows the AhaSlides Library link and there is nothing to click; needs an account with no public profile"
   }
 }
