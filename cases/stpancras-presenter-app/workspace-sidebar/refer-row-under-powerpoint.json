@@ -1,0 +1,72 @@
+{
+  "name": "refer-row-under-powerpoint",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1649-referral-in-sidebar:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'BOO-1649-referral-in-sidebar' on) in a window wider than 1280px. The case creates nothing; its mark is JEVT-7824-MC1. If the sidebar has no 'Refer and earn' row, click 'More' and in that list click 'Edit sidebar' (scroll the sidebar down if needed), tick 'Refer and earn', and save the panel. Then read the Resources group of the left sidebar, then click 'More' in the sidebar. Then check that 'Refer and earn' is a direct sidebar row below 'PowerPoint' and does not appear inside the More list.",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "refer row under powerpoint",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7824,
+    "sha": "38c45d6a9604ec26678196a48797ec95791aa982",
+    "case_id": "MC-1",
+    "mark": "JEVT-7824-MC1",
+    "priority": "normal",
+    "feature": "Refer and earn entry",
+    "title": "With the flag on, Refer and earn shows as its own row under PowerPoint instead of inside More",
+    "purpose": "Guards Refer and earn showing as its own sidebar row under PowerPoint, not hidden inside More, when the flag is on.",
+    "expected": "Refer and earn is a direct sidebar row below PowerPoint and is absent from More",
+    "history": [
+      {
+        "pr": 7824,
+        "sha": "38c45d6a9604ec26678196a48797ec95791aa982",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Refer and earn entry",
+      "title": "With the flag on, Refer and earn shows as its own row under PowerPoint instead of inside More",
+      "preconditions": "A presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7824/ that sees the header gift icon (header-referral-btn) and has never edited the sidebar. Open the sandbox URL with ?unleashOverride=BOO-1649-referral-in-sidebar:on appended, on a window wider than 1280px.",
+      "guards": null,
+      "risk_kind": "main-path",
+      "flag": "BOO-1649-referral-in-sidebar",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "Open the workspace sidebar and read the Resources group",
+          "data": null,
+          "expected": "PowerPoint is followed directly by a row labelled Refer and earn, above More"
+        },
+        {
+          "action": "Click More in the sidebar",
+          "data": null,
+          "expected": "the More popover does not list Refer and earn"
+        },
+        {
+          "action": "Click the Refer and earn row",
+          "data": null,
+          "expected": "the browser URL path becomes /apps/referral"
+        }
+      ],
+      "expected": "Refer and earn is a direct sidebar row below PowerPoint and is absent from More",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

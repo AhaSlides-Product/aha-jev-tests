@@ -1,0 +1,61 @@
+{
+  "name": "a-community-comment-with",
+  "meta": {
+    "area": "slide picker",
+    "short_name": "a community comment with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7847,
+    "sha": "e213f46456f781922b23351df5da9d201b5f75f2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7847-MC1",
+    "priority": "critical",
+    "feature": "Slide picker - Ratings and comments list",
+    "title": "A community comment with 2 images shows 2 thumbnails in the slide picker comment list and a click opens the full image in a new tab",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the comment shows its caption-free text and 2 thumbnails, and clicking a thumbnail opens the full image in a new tab\"",
+    "expected": "the comment shows its caption-free text and 2 thumbnails, and clicking a thumbnail opens the full image in a new tab",
+    "history": [
+      {
+        "pr": 7847,
+        "sha": "e213f46456f781922b23351df5da9d201b5f75f2",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a community post with images from community-api GRUC-403, which the test accounts do not own",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide picker - Ratings and comments list",
+      "title": "A community comment with 2 images shows 2 thumbnails in the slide picker comment list and a click opens the full image in a new tab",
+      "preconditions": "A presenter account on staging. A slide type with a community.ahaslides.com post that has 2 attached images and caption text (needs community-api GRUC-403 on staging). Open the editor with ?unleashOverride=GRUC-402-slide-picker-comment-images:on appended to the URL.",
+      "guards": "src/features/slide-type-rating-comments/ui/SlideTypeRatingsSection.vue: the image thumbnail row rendered per comment under the flag",
+      "risk_kind": "main-path",
+      "flag": "GRUC-402-slide-picker-comment-images",
+      "beyond_unit": "real rendering of aha-image thumbnails and the new-tab open, with images served by the real community-api",
+      "steps": [
+        {
+          "action": "In the presenter editor, open the slide picker and open the detail of the slide type that has the commented post",
+          "data": null,
+          "expected": "the Ratings and comments list opens"
+        },
+        {
+          "action": "Find the comment that has 2 attached images",
+          "data": null,
+          "expected": "2 image thumbnails render under its text and its text contains no lightbox caption such as 1280×720 106 KB"
+        },
+        {
+          "action": "Click the first thumbnail",
+          "data": null,
+          "expected": "the full image opens in a new browser tab"
+        }
+      ],
+      "expected": "the comment shows its caption-free text and 2 thumbnails, and clicking a thumbnail opens the full image in a new tab",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a community post with images from community-api GRUC-403, which the test accounts do not own"
+    }
+  }
+}

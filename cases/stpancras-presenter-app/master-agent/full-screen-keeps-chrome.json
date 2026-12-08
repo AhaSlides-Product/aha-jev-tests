@@ -1,0 +1,83 @@
+{
+  "name": "full-screen-keeps-chrome",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=MSTR-assistant-full-screen:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'MSTR-assistant-full-screen' on). The case creates a presentation titled 'JEVT-7833-MC1 full screen'; open it in the editor by clicking 'New presentation' and, if asked, choosing a blank start, then add two slides so the slide list shows three. Click the assistant button in the editor to open the docked panel, then click the full-screen button in the assistant panel header. Then check that the assistant panel fills the main work area while the slide-list sidebar and the editor header are still visible.",
+  "meta": {
+    "area": "master agent",
+    "short_name": "full screen keeps chrome",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7833,
+    "sha": "4b7c088be96a484236af6ca0b0d7d04c38da0002",
+    "case_id": "MC-1",
+    "mark": "JEVT-7833-MC1",
+    "priority": "critical",
+    "feature": "Master Agent docked panel",
+    "title": "Full screen in the editor covers the work area and keeps the slide-list sidebar and header",
+    "purpose": "Guards the assistant full-screen panel covering only the work area while the slide-list sidebar and editor header stay usable.",
+    "expected": "While full screen the slide list and the editor header stay visible and clickable and the panel fills the area to the window's bottom-right corner; after leaving, the panel is docked at the right again",
+    "history": [
+      {
+        "pr": 7833,
+        "sha": "4b7c088be96a484236af6ca0b0d7d04c38da0002",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Master Agent docked panel",
+      "title": "Full screen in the editor covers the work area and keeps the slide-list sidebar and header",
+      "preconditions": "A presenter account on staging (or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7833/) with a presentation of 3 slides. Open the editor URL with ?unleashOverride=MSTR-assistant-full-screen appended. Browser window 1440 x 900.",
+      "guards": "src/features/ask-assistant/lib/fullscreenArea.js: panel edges measured from the page's left sidebar and header while full screen",
+      "risk_kind": "main-path",
+      "flag": "MSTR-assistant-full-screen",
+      "beyond_unit": "real browser layout of the panel, sidebar and header in the editor with the real chat app iframe",
+      "steps": [
+        {
+          "action": "On the presenter editor, click the assistant button to open the docked panel",
+          "data": null,
+          "expected": "the assistant panel docks at the right of the editor"
+        },
+        {
+          "action": "Click the full-screen button in the assistant panel header",
+          "data": null,
+          "expected": "the panel starts at the right edge of the slide-list sidebar and runs to the bottom-right corner of the window; the slide list and the editor header stay visible"
+        },
+        {
+          "action": "Click the second slide in the slide-list sidebar",
+          "data": null,
+          "expected": "the second slide is selected in the sidebar while the panel stays full screen"
+        },
+        {
+          "action": "Resize the browser window to 1200 px wide",
+          "data": "1200 px",
+          "expected": "the panel's left edge still sits at the sidebar's right edge with no gap or overlap"
+        },
+        {
+          "action": "Click the full-screen button in the assistant panel header again",
+          "data": null,
+          "expected": "the panel returns to its docked width at the right and the editor canvas is visible beside it"
+        }
+      ],
+      "expected": "While full screen the slide list and the editor header stay visible and clickable and the panel fills the area to the window's bottom-right corner; after leaving, the panel is docked at the right again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first run: the editor opened with the Content panel, the assistant panel was never opened (assistant button not found); needs the real assistant launcher label"
+  }
+}

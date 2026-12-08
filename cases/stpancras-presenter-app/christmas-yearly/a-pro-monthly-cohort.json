@@ -1,0 +1,74 @@
+{
+  "name": "a-pro-monthly-cohort",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: On presenter.staging.ahaslide.com sign up a new account and buy Pro Monthly from My Plan with Stripe test card 4242 4242 4242 4242, any future date, any CVC. In Chrome DevTools > Sources > Overrides, override the response of GET /api/pricing/my-plan/ so that subscription.current_period_start is 1796274000000 (3 Dec 2026) and subscription.status stays active. Open Home with ?unleashOverride=release-BOO-1656-christmas-yearly-banner:on appended. About 1 account in 5 is in the home holdout and never sees the banner: if it does not appear, use a second new account. Start every presentation title you create with 'JEVT-7841-MC1'. Steps: 1. On Home, look at the banner above the page content. 2. In DevTools Network, open the yearly-upgrade-preview request. 3. Click Claim my gift. Then check that the Stripe portal shows Pro yearly with 40% off, and its first-year total divided by 12 matches the per-month price on the banner.",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "a pro monthly cohort",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7841,
+    "sha": "9da9765dc6eecf2fa346f91dba996a7da7a9f52b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7841-MC1",
+    "priority": "critical",
+    "feature": "Christmas yearly banner",
+    "title": "A Pro monthly cohort user sees the Christmas banner and Claim my gift opens the Pro Yearly upgrade with 40% off",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Stripe portal shows Pro yearly with 40% off, and its first-year total divided by 12 matches the per-month price on the banner\"",
+    "expected": "The Stripe portal shows Pro yearly with 40% off, and its first-year total divided by 12 matches the per-month price on the banner",
+    "history": [
+      {
+        "pr": 7841,
+        "sha": "9da9765dc6eecf2fa346f91dba996a7da7a9f52b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Christmas yearly banner",
+      "title": "A Pro monthly cohort user sees the Christmas banner and Claim my gift opens the Pro Yearly upgrade with 40% off",
+      "preconditions": "On presenter.staging.ahaslide.com sign up a new account and buy Pro Monthly from My Plan with Stripe test card 4242 4242 4242 4242, any future date, any CVC. In Chrome DevTools > Sources > Overrides, override the response of GET /api/pricing/my-plan/ so that subscription.current_period_start is 1796274000000 (3 Dec 2026) and subscription.status stays active. Open Home with ?unleashOverride=release-BOO-1656-christmas-yearly-banner:on appended. About 1 account in 5 is in the home holdout and never sees the banner: if it does not appear, use a second new account.",
+      "guards": "src/features/christmas-yearly-banner/ui/ChristmasYearlyBanner.vue: quote from /yearly-upgrade-preview and claim() sending plan pro-yearly with the promotion code",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1656-christmas-yearly-banner",
+      "beyond_unit": "the real preview endpoint, the real Stripe customer portal and flag resolution in a session",
+      "steps": [
+        {
+          "action": "On Home, look at the banner above the page content",
+          "data": null,
+          "expected": "it reads Your Christmas gift: Pro all year, plus the Party Pack free, with a struck-through monthly price, a per-month price, a Save amount and Ends 25 Dec"
+        },
+        {
+          "action": "In DevTools Network, open the yearly-upgrade-preview request",
+          "data": null,
+          "expected": "it returns 200 for plan pro-yearly with a promotionCode and an amountToUpgrade"
+        },
+        {
+          "action": "Click Claim my gift",
+          "data": null,
+          "expected": "the browser lands on billing.stripe.com showing a change to Pro yearly with a 40% discount"
+        }
+      ],
+      "expected": "The Stripe portal shows Pro yearly with 40% off, and its first-year total divided by 12 matches the per-month price on the banner",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a new account bought on Pro Monthly and a DevTools response override of the plan"
+  }
+}

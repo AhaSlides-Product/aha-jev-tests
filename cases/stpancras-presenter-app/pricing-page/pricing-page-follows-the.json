@@ -1,0 +1,66 @@
+{
+  "name": "pricing-page-follows-the",
+  "meta": {
+    "area": "pricing page",
+    "short_name": "pricing page follows the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7846,
+    "sha": "e0a355d58bdceba67f80b37049f333e623050f47",
+    "case_id": "MC-1",
+    "mark": "JEVT-7846-MC1",
+    "priority": "normal",
+    "feature": "Pricing page current-plan state",
+    "title": "Pricing page follows the signed-in user after an account switch",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After switching to B the pricing page shows Essential as Current plan, and after sign-out the aha_plan_key cookie is removed\"",
+    "expected": "After switching to B the pricing page shows Essential as Current plan, and after sign-out the aha_plan_key cookie is removed",
+    "history": [
+      {
+        "pr": 7846,
+        "sha": "e0a355d58bdceba67f80b37049f333e623050f47",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs two real accounts that the automation cannot sign in to",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Pricing page current-plan state",
+      "title": "Pricing page follows the signed-in user after an account switch",
+      "preconditions": "Two staging accounts on different plans: A = Pro yearly, B = Essential yearly team owner. Flag `release-BOO-1658-plan-key-cookie-sync` turned on in Unleash for both. Use the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7846/",
+      "guards": "src/App.vue: flag-gated planKeyForCookie watcher re-syncs the aha_plan_key cookie on sign-in as another user and on sign-out",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Needs two real accounts and the real root-domain cookie read by the separate pricing app",
+      "steps": [
+        {
+          "action": "Sign in as account A (Pro yearly) in presenter",
+          "data": null,
+          "expected": "Presenter shows the Pro plan"
+        },
+        {
+          "action": "Open the pricing page",
+          "data": null,
+          "expected": "Current plan is Pro"
+        },
+        {
+          "action": "Sign out, then sign in as account B (Essential yearly team owner)",
+          "data": null,
+          "expected": "Presenter shows the Essential plan"
+        },
+        {
+          "action": "Open the pricing page",
+          "data": null,
+          "expected": "Current plan is Essential, not Pro"
+        }
+      ],
+      "expected": "After switching to B the pricing page shows Essential as Current plan, and after sign-out the aha_plan_key cookie is removed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs two real accounts that the automation cannot sign in to"
+    }
+  }
+}

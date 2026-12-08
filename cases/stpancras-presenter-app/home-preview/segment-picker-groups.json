@@ -1,0 +1,78 @@
+{
+  "name": "segment-picker-groups",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?userSegmentGroup=education.free_new",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page opened with ?userSegmentGroup=education.free_new; if the Home preview widget with a 'Segment group' picker is not visible, scroll to find it. The case creates nothing; its mark is JEVT-7763-MC1. Read the closed picker, then open it and type 'Org' in its search box, then clear the search and pick the 'Paying' row under the 'Individual' header. Then check that the open picker lists the headers Individual, Organisation and Education, that the picker is labelled 'Segment group' with no key in brackets after the names, and that after the pick the page address no longer contains userSegmentGroup.",
+  "meta": {
+    "area": "home preview",
+    "short_name": "segment picker groups",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7763,
+    "sha": "13d9587c94de4fb801f0aa8a345235c4aa004fe6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7763-MC1",
+    "priority": "normal",
+    "feature": "Home preview widget segment picker",
+    "title": "Open the Home preview with aha-pricing's link and pick a group",
+    "purpose": "Guards the Home preview segment picker: grouped options labelled Segment group, and a pick dropping the userSegmentGroup link param.",
+    "expected": "Picker shows Individual, Organisation and Education headers with Paying, New and Free rows, labelled Segment group, with no (key) suffix, and a pick drops userSegmentGroup from the URL",
+    "history": [
+      {
+        "pr": 7763,
+        "sha": "13d9587c94de4fb801f0aa8a345235c4aa004fe6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home preview widget segment picker",
+      "title": "Open the Home preview with aha-pricing's link and pick a group",
+      "preconditions": "Staging, logged-in presenter on the new Home launchpad (DABM-117-new-home-and-screening on in Unleash, 100% on staging)",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homePreviewParams.js: userSegmentGroup is read as a preview param and removed on pick",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "The real aha-select dropdown rendering: option group headers, search filtering and the closed-picker label, which jsdom cannot show",
+      "steps": [
+        {
+          "action": "Open Home with ?userSegmentGroup=education.free_new",
+          "data": "education.free_new",
+          "expected": "The Home preview widget opens with Education New preselected"
+        },
+        {
+          "action": "Read the closed segment picker",
+          "data": null,
+          "expected": "It shows the full name Education New"
+        },
+        {
+          "action": "Open the picker and type Org in its search box",
+          "data": "Org",
+          "expected": "Only the Organisation group remains, with Paying, New and Free rows"
+        },
+        {
+          "action": "Pick Individual > Paying",
+          "data": null,
+          "expected": "The closed picker reads Individual Paying and the URL has no userSegmentGroup param"
+        }
+      ],
+      "expected": "Picker shows Individual, Organisation and Education headers with Paying, New and Free rows, labelled Segment group, with no (key) suffix, and a pick drops userSegmentGroup from the URL",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first run: the Home preview widget did not show for the QA manual account on Home, so the picker was never reached (the search typed into the global file search); needs the preview widget enabled or a goal that opens it"
+  }
+}

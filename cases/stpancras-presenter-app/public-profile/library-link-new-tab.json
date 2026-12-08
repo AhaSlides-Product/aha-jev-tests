@@ -1,0 +1,76 @@
+{
+  "name": "library-link-new-tab",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true,NAWO-133-profile-owner-page:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' card; wait until it has loaded. The case creates nothing; its mark is JEVT-7821-MC1. If the card shows a link named 'AhaSlides Library', click it. Then check that the library page opened in a new browser tab and the My Profile page is still open in the first tab. If the card shows no 'AhaSlides Library' link because a public profile already exists, report that as not testable.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' card is in view and fully loaded, showing 'Live', 'Your page is published.' and an 'Open' button"
+    },
+    {
+      "expect": "The card shows no 'AhaSlides Library' link because a public profile already exists, so the case is not testable"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "library link new tab",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7821,
+    "sha": "d99017d29908f56b29c94f5367bb813d5ce1c30d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7821-MC1",
+    "priority": "normal",
+    "feature": "Public profile",
+    "title": "Clicking AhaSlides Library on the empty Public profile card opens the library in a new tab",
+    "purpose": "Guards the AhaSlides Library link on the empty Public profile card opening the library in a new tab while My Profile stays open.",
+    "expected": "The library page loads in a new tab and My Profile stays open in the first tab",
+    "history": [
+      {
+        "pr": 7821,
+        "sha": "d99017d29908f56b29c94f5367bb813d5ce1c30d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Public profile",
+      "title": "Clicking AhaSlides Library on the empty Public profile card opens the library in a new tab",
+      "preconditions": "A newly signed-up presenter account on https://presenter.dev.ahaslide.com with no public profile. NAWO-76-presenter-profile and NAWO-133-profile-owner-page on in Unleash for staging.",
+      "guards": "src/features/presenter-public-profile/ui/ProfileOwnerPageLink.vue: no-profile branch with the inline library link",
+      "risk_kind": "main-path",
+      "flag": "NAWO-133-profile-owner-page",
+      "beyond_unit": "the link rendering inline in a real browser and the landing site serving /library/",
+      "steps": [
+        {
+          "action": "Open https://presenter.dev.ahaslide.com/apps/user-profile and scroll to the Public profile card",
+          "data": null,
+          "expected": "the card reads Create a public page about you in the AhaSlides Library. on one flowing line, with a Create public profile page button"
+        },
+        {
+          "action": "In the Public profile card, click AhaSlides Library",
+          "data": null,
+          "expected": "a new tab opens https://dev.ahaslide.com/library/"
+        }
+      ],
+      "expected": "The library page loads in a new tab and My Profile stays open in the first tab",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
