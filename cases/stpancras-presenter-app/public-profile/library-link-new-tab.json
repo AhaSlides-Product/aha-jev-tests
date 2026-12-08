@@ -12,19 +12,10 @@
     }
   ],
   "goal": "Start on the My Profile page and scroll to the 'Public profile' card; wait until it has loaded. The case creates nothing; its mark is JEVT-7821-MC1. If the card shows a link named 'AhaSlides Library', click it. Then check that the library page opened in a new browser tab and the My Profile page is still open in the first tab. If the card shows no 'AhaSlides Library' link because a public profile already exists, report that as not testable.",
-  "steps": [
-    {
-      "do": "Scroll to 'Public profile'",
-      "expect": "The 'Public profile' card is in view and fully loaded, showing 'Live', 'Your page is published.' and an 'Open' button"
-    },
-    {
-      "expect": "The card shows no 'AhaSlides Library' link because a public profile already exists, so the case is not testable"
-    }
-  ],
   "meta": {
     "area": "public profile",
     "short_name": "library link new tab",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7821,
@@ -71,6 +62,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "The saved steps never click the library link, so the case passes without proving the new tab opens; rerun with a click step before marking ready"
   }
 }
