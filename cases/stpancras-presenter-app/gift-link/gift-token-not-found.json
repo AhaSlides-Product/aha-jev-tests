@@ -12,15 +12,10 @@
     }
   ],
   "goal": "Start on the address https://presenter.dev.ahaslide.com/gift/abc123 (a gift link with the token 'abc123'). Wait until the page has finished loading and do not click anything. The case creates nothing; its mark is JEVT-7805-MC1. Then check that the page shows the page-not-found screen and no gift redeem page.",
-  "steps": [
-    {
-      "expect": "The page shows the page-not-found screen and no gift redeem page."
-    }
-  ],
   "meta": {
     "area": "gift link",
     "short_name": "gift token not found",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7805,
@@ -72,6 +67,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "An unknown token such as abc123 may already have shown the 404 before the change, so the case passes with the change reverted; it needs a token the old route accepted"
   }
 }
