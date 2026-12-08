@@ -1,0 +1,39 @@
+{
+  "name": "with-the-flag-service.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging (presenter.dev.ahaslide.com) whose email is in the Unleash AhaSliders segment, so slide-catalogue-general-api is on for it. Sign in and open My presentations once so flags are saved in localStorage. The PR has no flag, so no override is needed. Start every presentation title you create with 'JEVT-7761-MC2'. Steps: 1. On the signed-in presenter tab, open devtools Network request blocking and add the flag service pattern (*features.ahaslides.com/api/frontend*). 2. In the same tab, reload My presentations (https://presenter.dev.ahaslide.com/apps/presentations). 3. Click the new presentation button. Then check that the editor does not open and the new slide picker stays empty while api/frontend is blocked.",
+  "meta": {
+    "area": "unleash flag",
+    "short_name": "with the flag service",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7761,
+    "sha": "9ef11eccf99c22b155116a933ff1a8bcabff948a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7761-MC2",
+    "priority": "critical",
+    "feature": "Unleash flag loading at boot",
+    "title": "With the flag service blocked, a returning browser still opens the app and the new slide picker on saved flags",
+    "purpose": "Guards that a returning browser with saved flags still opens the app and the new slide picker when the flag service is unreachable.",
+    "expected": "The editor opens with a populated new slide picker while api/frontend is blocked",
+    "history": [
+      {
+        "pr": 7761,
+        "sha": "9ef11eccf99c22b155116a933ff1a8bcabff948a",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs the flag service blocked in devtools Network request blocking and a browser with flags already saved; the driver cannot block requests."
+  }
+}

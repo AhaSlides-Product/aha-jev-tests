@@ -1,0 +1,78 @@
+{
+  "name": "escape-room-with-2",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with a deck: an Escape Room slide (Scored-tagged plugin) and a plain quiz slide, then a Leaderboard slide. Flag ESRO-472-escape-room-leaderboard-slide on in Unleash (this app has no unleashOverride). Start every presentation title you create with 'JEVT-1382-MC2'. Steps: 1. Editor > Escape Room slide settings: turn Play for points on. 2. Present the deck, join as an audience member, answer the quiz and finish the Escape Room. 3. Move to the Leaderboard slide. Then check that the audience member's leaderboard points equal the quiz points plus the Escape Room points.",
+  "meta": {
+    "area": "leaderboard slide",
+    "short_name": "escape room with 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1382,
+    "sha": "2310adc95efcdad7bfd87231b36d3ed0a461252c",
+    "case_id": "MC-2",
+    "mark": "JEVT-1382-MC2",
+    "priority": "normal",
+    "feature": "Leaderboard slide source rule (opt-in plugin slides)",
+    "title": "Escape Room with Play for points on is counted",
+    "purpose": "Guards that an Escape Room with Play for points on still counts on the leaderboard.",
+    "expected": "The audience member's leaderboard points equal the quiz points plus the Escape Room points",
+    "history": [
+      {
+        "pr": 1382,
+        "sha": "2310adc95efcdad7bfd87231b36d3ed0a461252c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Leaderboard slide source rule (opt-in plugin slides)",
+      "title": "Escape Room with Play for points on is counted",
+      "preconditions": "Presenter account with a deck: an Escape Room slide (Scored-tagged plugin) and a plain quiz slide, then a Leaderboard slide. Flag ESRO-472-escape-room-leaderboard-slide on in Unleash (this app has no unleashOverride)",
+      "steps": [
+        {
+          "action": "Editor > Escape Room slide settings: turn Play for points on",
+          "data": null,
+          "expected": "Play for points switch shows on"
+        },
+        {
+          "action": "Present the deck, join as an audience member, answer the quiz and finish the Escape Room",
+          "data": null,
+          "expected": "Both slides complete"
+        },
+        {
+          "action": "Move to the Leaderboard slide",
+          "data": null,
+          "expected": "Leaderboard shows the audience member"
+        }
+      ],
+      "expected": "The audience member's leaderboard points equal the quiz points plus the Escape Room points",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a played Escape Room inside its plugin frame, which the driver cannot complete."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "turning-play-for-points",
+  "meta": {
+    "area": "leaderboard slide",
+    "short_name": "turning play for points",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7715,
+    "sha": "907ada120cdc20bbcbe5bbb96f47a4ca22367d0c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7715-MC1",
+    "priority": "critical",
+    "feature": "Leaderboard slide sources",
+    "title": "Turning Play for points off removes Escape Room points from the Leaderboard slide",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Leaderboard slide lists Alice with the Pick Answer points alone\"",
+    "expected": "The Leaderboard slide lists Alice with the Pick Answer points alone",
+    "history": [
+      {
+        "pr": 7715,
+        "sha": "907ada120cdc20bbcbe5bbb96f47a4ca22367d0c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires playing the Escape Room game inside its plugin frame, whose controls are not named in this PR",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leaderboard slide sources",
+      "title": "Turning Play for points off removes Escape Room points from the Leaderboard slide",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com). In the editor create a presentation with a Pick Answer quiz slide '2+2?' (options 3, 4; 4 correct), then an Escape Room slide, then a Leaderboard slide. In the Escape Room slide settings turn Play for points on. One audience browser joins with the access code as Alice. Flag ESRO-472-escape-room-leaderboard-slide=on (on at 100% on staging).",
+      "guards": "src/features/leaderboard-scoring-opt-in/model/leaderboardScoringOptIn.js: leaderboardSourcePredicate returns scoringOnSlideIds for an opt-in type",
+      "risk_kind": "logic",
+      "flag": "ESRO-472-escape-room-leaderboard-slide",
+      "beyond_unit": "real plugin manifest, saved switch and backend sum across presenter and audience",
+      "steps": [
+        {
+          "action": "On the presenter, click Present and on the Pick Answer slide start the quiz; Alice taps option 4 and submits",
+          "data": "4",
+          "expected": "Alice's phone shows the points earned for Pick Answer"
+        },
+        {
+          "action": "Move to the Escape Room slide and have Alice solve it",
+          "data": null,
+          "expected": "Alice's phone shows Escape Room points"
+        },
+        {
+          "action": "Exit presenting, open the Escape Room slide settings and turn off Play for points",
+          "data": null,
+          "expected": "the Play for points switch shows off"
+        },
+        {
+          "action": "Present again and go to the Leaderboard slide",
+          "data": null,
+          "expected": "Alice's total equals the Pick Answer points alone"
+        }
+      ],
+      "expected": "The Leaderboard slide lists Alice with the Pick Answer points alone",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires playing the Escape Room game inside its plugin frame, whose controls are not named in this PR"
+    }
+  }
+}

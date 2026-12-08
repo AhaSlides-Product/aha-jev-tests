@@ -214,4 +214,5 @@ MC-2 stays in the repo as `skipped` with that reason, so it is not silently drop
   parallel runs starting on a box that never ran it can race that install. Run one case with
   `--parallel 1` first on a fresh box.
 - **No offline mode, request blocking, clipboard or per-character typing.** A case that needs one stays
-  `skipped`. File uploads and key presses work through hand-written `steps` (CONVENTIONS.md).
+  `skipped`. A step presses keys only when it carries `"key"` (a name such as `"2"`, or a list pressed in
+  order); without it "Press ..." is treated as a click. File uploads use `"upload"` (CONVENTIONS.md).

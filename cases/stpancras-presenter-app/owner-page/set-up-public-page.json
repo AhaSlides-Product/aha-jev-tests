@@ -1,0 +1,77 @@
+{
+  "name": "set-up-public-page",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:treatment,NAWO-133-profile-owner-page:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page; the address turns the owner page flags on. Scroll to the 'Public profile' section and wait for it to load. Do not click anything in it and do not create any presentation (mark JEVT-7784-MC2). Then check that the Public profile card shows a page address under dev.ahaslide.com/p/ and an 'Open my page' button.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The Public profile section is visible and loaded, showing the Live status and page address"
+    },
+    {
+      "expect": "the Public profile card shows a page address under dev.ahaslide.com/p/ and an 'Open my page' button"
+    }
+  ],
+  "meta": {
+    "area": "owner page",
+    "short_name": "set up public page",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7784,
+    "sha": "757879c46d53942c6d00940ae3054ffb51fdd106",
+    "case_id": "MC-2",
+    "mark": "JEVT-7784-MC2",
+    "priority": "critical",
+    "feature": "My Profile - Public profile section",
+    "title": "Flag on with no profile: Set up my public page opens the owner page set-up in a new tab",
+    "purpose": "Guards that the Public profile card on My Profile shows the presenter's library owner page address under /p/ with an Open my page control.",
+    "expected": "The new tab URL ends in /p/me/ and the set-up starts there",
+    "history": [
+      {
+        "pr": 7784,
+        "sha": "757879c46d53942c6d00940ae3054ffb51fdd106",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "My Profile - Public profile section",
+      "title": "Flag on with no profile: Set up my public page opens the owner page set-up in a new tab",
+      "preconditions": "A non-EU presenter account on staging with no public profile. Open https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:treatment&unleashOverride=NAWO-133-profile-owner-page:treatment",
+      "guards": "src/pages/user-profile/ui/MyProfile.202512.vue: the NAWO-133-profile-owner-page FlagGate that mounts ProfileOwnerPageLink",
+      "risk_kind": "main-path",
+      "flag": "NAWO-133-profile-owner-page",
+      "beyond_unit": "the real profile fetch and the landing-site route",
+      "steps": [
+        {
+          "action": "On the My Profile page, scroll to the Public profile section",
+          "data": null,
+          "expected": "the card shows a primary button labelled Set up my public page"
+        },
+        {
+          "action": "Click Set up my public page",
+          "data": null,
+          "expected": "a new tab opens with a URL ending in /p/me/"
+        }
+      ],
+      "expected": "The new tab URL ends in /p/me/ and the set-up starts there",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "var t=document.body.innerText;return t.indexOf('dev.ahaslide.com/p/')>-1 && t.indexOf('Open my page')>-1;"
+}

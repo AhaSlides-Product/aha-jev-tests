@@ -1,0 +1,153 @@
+{
+  "name": "turning-on-the-reusable",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=CURE-112-reusable-qr-code:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the My Profile page. Open 'Advanced settings', and under 'Presenting' switch on 'Reusable QR code' (if it is already on, leave it on). Go to the home page by clicking 'Home' or the AhaSlides logo (do not reload), click 'New presentation' and rename it by clicking its name in the editor header, typing 'JEVT-7679-MC1 qr' and pressing Enter; give its first slide the type 'Word Cloud'. Click the audience link in the instruction bar above the slide to open the 'Get audience link' modal, click 'Reusable QR code', and if the button 'Point the reusable QR code here' is shown, click it. Wait for the dialog to update. Then check that the 'Reusable QR code' dialog says it opens now 'This presentation' and offers 'Copy link'.",
+  "steps": [
+    {
+      "do": "Click 'Advanced settings'",
+      "expect": "The Advanced settings section is shown with a 'Presenting' group"
+    },
+    {
+      "do": "Switch on 'Reusable QR code' under 'Presenting' (leave it on if it is already on)",
+      "expect": "The 'Reusable QR code' toggle is on"
+    },
+    {
+      "do": "Click 'Home'",
+      "expect": "The home page is shown with a 'New presentation' button"
+    },
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a new presentation"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7679-MC1 qr' and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7679-MC1 qr'"
+    },
+    {
+      "do": "Click 'Word Cloud' as the type of the first slide",
+      "expect": "The first slide is a Word Cloud slide"
+    },
+    {
+      "do": "Click the audience link in the instruction bar above the slide",
+      "expect": "The 'Get audience link' modal is open"
+    },
+    {
+      "do": "Click 'Reusable QR code'",
+      "expect": "The 'Reusable QR code' dialog is shown"
+    },
+    {
+      "do": "Click 'Point the reusable QR code here' if it is shown",
+      "expect": "The 'Reusable QR code' dialog updates"
+    },
+    {
+      "expect": "The 'Reusable QR code' dialog says it opens now 'This presentation' and offers 'Copy link'"
+    }
+  ],
+  "meta": {
+    "area": "reusable qr",
+    "short_name": "turning on the reusable",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7679,
+    "sha": "1c9b8699fc72beca41ad714019d6d285a0d6abe7",
+    "case_id": "MC-1",
+    "mark": "JEVT-7679-MC1",
+    "priority": "critical",
+    "feature": "Reusable QR code (Get audience link modal)",
+    "title": "Turning on the Reusable QR code setting adds the row, and the same link then reports which presentation it opens across two decks",
+    "purpose": "Guards that a presenter who turns the setting on can point their one printed QR code at the presentation they are in.",
+    "expected": "No row appears with the setting off; with it on, Lesson 1 shows This presentation after pointing, Lesson 2 shows Another of your presentations, and both dialogs give the same /qr/<user id>/<token> link",
+    "history": [
+      {
+        "pr": 7679,
+        "sha": "1c9b8699fc72beca41ad714019d6d285a0d6abe7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reusable QR code (Get audience link modal)",
+      "title": "Turning on the Reusable QR code setting adds the row, and the same link then reports which presentation it opens across two decks",
+      "preconditions": "A Pro presenter account on staging at app.staging.ahaslide.com, not in a team that sets a Reusable QR code policy, with two presentations \"Lesson 1\" and \"Lesson 2\" in My Files that it owns, and with My Profile > Advanced settings > Presenting > Reusable QR code switched off. The account has never pointed a reusable QR code at a presentation. The CURE-112-reusable-qr-code flag is on in Unleash on staging (otherwise append ?unleashOverride=CURE-112-reusable-qr-code:on to each URL). The general-api reusable QR endpoints must be live on staging. Scanning the link is out of scope until the audience-app /qr route ships.",
+      "guards": "src/business-logic/user-preferences/settings/reusableQrCode/ext/SideCenterInviteAudience.js: the row is added only when the preference value is true",
+      "risk_kind": "main-path",
+      "flag": "CURE-112-reusable-qr-code",
+      "beyond_unit": "the real Advanced settings switch driving the render hook in the live Share modal, and the server-minted token and target round-tripping through general-api",
+      "steps": [
+        {
+          "action": "Open the editor of \"Lesson 1\" and click the audience link in the instruction bar",
+          "data": null,
+          "expected": "the Get audience link modal opens and has no Reusable QR code row"
+        },
+        {
+          "action": "Open My Profile > Advanced settings and switch on Reusable QR code under Presenting",
+          "data": null,
+          "expected": "the Reusable QR code switch under Presenting shows on"
+        },
+        {
+          "action": "In the editor of \"Lesson 1\", click the audience link in the instruction bar to open the Get audience link modal",
+          "data": null,
+          "expected": "the modal titled Get audience link opens and shows a Reusable QR code row"
+        },
+        {
+          "action": "Click Reusable QR code",
+          "data": null,
+          "expected": "the dialog opens and its Opens now line reads: No presentation is linked to this QR code yet"
+        },
+        {
+          "action": "Open browser devtools Network, filter users, and note the requests sent since the dialog opened",
+          "data": null,
+          "expected": "exactly one POST to /api/users/reusable-qr-token is sent and returns the token"
+        },
+        {
+          "action": "Click Point the reusable QR code here",
+          "data": null,
+          "expected": "the Opens now line reads: This presentation"
+        },
+        {
+          "action": "Click Copy link",
+          "data": null,
+          "expected": "the clipboard holds a link containing /qr/ followed by your user id and a 43-character token"
+        },
+        {
+          "action": "Open the editor of \"Lesson 2\", open Get audience link, click Reusable QR code",
+          "data": null,
+          "expected": "the Opens now line reads: Another of your presentations, and the link shown is identical to the one copied from Lesson 1"
+        }
+      ],
+      "expected": "No row appears with the setting off; with it on, Lesson 1 shows This presentation after pointing, Lesson 2 shows Another of your presentations, and both dialogs give the same /qr/<user id>/<token> link",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const t=document.querySelector('[data-testid=\"reusable-qr-code-target\"]'); return !!t && t.innerText.trim()==='This presentation';"
+}

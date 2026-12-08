@@ -1,0 +1,75 @@
+{
+  "name": "log-in-returns-live",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1310-MC2 deck' then Enter. Give the first slide the type 'Poll' with the question 'JEVT-1310-MC2 colour' and the options 'Red' and 'Blue'. Open 'Settings' and open its 'Collect audience info' tab. Turn on 'Ask participants for info before they join' (if it is already on, leave it on); if no field is listed, add a 'Name' field. Then open the 'Advanced' tab, turn on 'Manage Account tab on audience's device' (if it is already on, leave it on) and, on the same 'Advanced' tab just below it, turn off 'Log in button on join form'. Close the settings. Click 'Present' and wait for the join code. In the audience tab, stay on the join form without filling it in. Back in the presenter tab, leave presenting (press the exit or close control of the presentation, back to the editor), open 'Settings' and its 'Advanced' tab, and turn on 'Log in button on join form'. Return to the audience tab and do not reload it. Then check that the audience join form, not reloaded, now shows a 'Log in' button above its info field.",
+  "assert": "return !!document.querySelector('[data-testid=audience-admission-form-fields-list]')&&!!document.querySelector('[data-testid=audience-login-button]');",
+  "meta": {
+    "area": "join form",
+    "short_name": "log in returns live",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1310,
+    "sha": "3158cd0da8f3f358407d23abdb69a35a2d02ac33",
+    "case_id": "MC-2",
+    "mark": "JEVT-1310-MC2",
+    "priority": "normal",
+    "feature": "Live join form settings update",
+    "title": "Turning Log in back on while an audience waits on the join form shows it without a reload",
+    "purpose": "Guards the live update: an audience already waiting on the join form must see Log in come back without reloading.",
+    "expected": "Log in and the or divider appear on the open join form without a reload",
+    "history": [
+      {
+        "pr": 1310,
+        "sha": "3158cd0da8f3f358407d23abdb69a35a2d02ac33",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Live join form settings update",
+      "title": "Turning Log in back on while an audience waits on the join form shows it without a reload",
+      "preconditions": "Staging with this PR and presenter-app#7417 deployed. A Pro presenter targeted by CURE-102-join-form-login-option in Unleash targeting, a presented deck with a Poll slide, info collection on, Log in button on join form off.",
+      "flag": "CURE-102-join-form-login-option",
+      "steps": [
+        {
+          "action": "In a signed-out browser join at audience.staging.ahaslides.com with the access code and stay on the join form",
+          "data": "access code",
+          "expected": "no Log in button"
+        },
+        {
+          "action": "In the presenter editor open Settings > Collect audience info and turn Log in button on join form on",
+          "data": null,
+          "expected": "the open audience form shows Log in and the or divider without a reload"
+        }
+      ],
+      "expected": "Log in and the or divider appear on the open join form without a reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs Unleash targeting, and the sibling PRs disagree on whether the update is live"
+    },
+    "skip_reason": "Needs the presenter to change the setting while the same deck stays presented, from a second signed-in presenter tab; the driver can only leave presenting, which ends the session. The presenter app (PR 7417) also sends no live socket update for this setting."
+  }
+}

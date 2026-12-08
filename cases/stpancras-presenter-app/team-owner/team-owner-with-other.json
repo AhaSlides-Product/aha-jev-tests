@@ -1,0 +1,84 @@
+{
+  "name": "team-owner-with-other",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging with general-api#3846 deployed and the flag LAEX-410-team-ownership-handover on in Unleash. Sign in as the owner of a team that has at least 2 other active members (an admin named Alice and a member named Bob) and also a Billing-role member named Carol. Start every presentation title you create with 'JEVT-7688-MC1'. Steps: 1. My profile > Delete this account, click the Delete this account button. 2. Type Bo in the search box of the modal (Bo). 3. Clear the search box. 4. Select Bob and click Continue. 5. Choose a reason, type the account email and click Confirm (account email). Then check that account is deleted; the team, its seats and Stripe subscription remain and Bob is the team owner.",
+  "meta": {
+    "area": "team owner",
+    "short_name": "team owner with other",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7688,
+    "sha": "81df4f0cba4a7a47609b35736a8a84e063411158",
+    "case_id": "MC-1",
+    "mark": "JEVT-7688-MC1",
+    "priority": "critical",
+    "feature": "Team owner handover on deletion",
+    "title": "Team owner with other members must pick a new owner and the delete request carries that owner",
+    "purpose": "Guards that a team owner cannot delete their account without handing the team to another member.",
+    "expected": "Account is deleted; the team, its seats and Stripe subscription remain and Bob is the team owner",
+    "history": [
+      {
+        "pr": 7688,
+        "sha": "81df4f0cba4a7a47609b35736a8a84e063411158",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team owner handover on deletion",
+      "title": "Team owner with other members must pick a new owner and the delete request carries that owner",
+      "preconditions": "Staging with general-api#3846 deployed and the flag LAEX-410-team-ownership-handover on in Unleash. Sign in as the owner of a team that has at least 2 other active members (an admin named Alice and a member named Bob) and also a Billing-role member named Carol.",
+      "guards": "src/components-v2/my-profile/components-202512/AccountDeletion.vue: ownerHandover true and user is team owner opens the owner picker before the deletion modal, and the request gains newOwnerUserId",
+      "risk_kind": "logic",
+      "flag": "LAEX-410-team-ownership-handover",
+      "beyond_unit": "real team members endpoint pages, the real DELETE request and the team surviving server side",
+      "steps": [
+        {
+          "action": "My profile > Delete this account, click the Delete this account button",
+          "data": null,
+          "expected": "The Choose a new team owner modal opens"
+        },
+        {
+          "action": "Type Bo in the search box of the modal",
+          "data": "Bo",
+          "expected": "Only Bob is listed"
+        },
+        {
+          "action": "Clear the search box",
+          "data": null,
+          "expected": "Alice (admin) is listed above Bob; Carol (Billing role) and any co-owner are not listed"
+        },
+        {
+          "action": "Select Bob and click Continue",
+          "data": null,
+          "expected": "The existing deletion modal opens"
+        },
+        {
+          "action": "Choose a reason, type the account email and click Confirm",
+          "data": "account email",
+          "expected": "The DELETE request body contains newOwnerUserId equal to Bob's user id"
+        }
+      ],
+      "expected": "Account is deleted; the team, its seats and Stripe subscription remain and Bob is the team owner",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner account with other members and deletes that account for good"
+  }
+}

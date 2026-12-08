@@ -1,0 +1,141 @@
+{
+  "name": "presenting-straight-from-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=SLPL-3368-native-leaderboard-in-picker:on,AHA-48820-leaderboard-scope:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7782-MC2 rank' and press Enter. If the slide-type picker is not open, click 'New slide'. Add a 'Pick answer' quiz slide (if it is not in the list, click 'See all' first) with the question 'JEVT-7782-MC2 2+2?' and options '3' and '4'. A 'Leaderboard' slide is added automatically after it, so do not add another one. Select that Leaderboard slide in the left slide list and click 'Present'; the presentation opens on the Leaderboard slide. Press the 2 key, then press the 1 key. Then check that the 'Rank by' switch under the Leaderboard title shows the key chips 1 and 2 and that 'Whole quiz' is the selected choice.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7782-MC2 rank' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7782-MC2 rank'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "If 'Pick answer' is not in the list, click 'See all'",
+      "expect": "The 'Pick answer' slide type is visible in the picker"
+    },
+    {
+      "do": "Click 'Pick answer'",
+      "expect": "A 'Pick answer' quiz slide is added and a 'Leaderboard' slide appears after it in the left slide list"
+    },
+    {
+      "do": "Type 'JEVT-7782-MC2 2+2?' into the question field",
+      "expect": "The question shows 'JEVT-7782-MC2 2+2?'"
+    },
+    {
+      "do": "Type '3' into the first option field",
+      "expect": "The first option shows '3'"
+    },
+    {
+      "do": "Type '4' into the second option field",
+      "expect": "The second option shows '4'"
+    },
+    {
+      "do": "Click the 'Leaderboard' slide in the left slide list",
+      "expect": "The Leaderboard slide is selected in the editor"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation opens on the Leaderboard slide"
+    },
+    {
+      "do": "Press the '2' key",
+      "expect": "The Leaderboard slide is still shown",
+      "key": "2"
+    },
+    {
+      "expect": "'This round' is selected in the 'Rank by' switch",
+      "assert": "const c=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); const v=e=>e&&(e.value??e.getAttribute('value')); return !!c && v(c)==='since_last';"
+    },
+    {
+      "do": "Press the '1' key",
+      "expect": "The Leaderboard slide is still shown",
+      "key": "1"
+    },
+    {
+      "expect": "The 'Rank by' switch under the Leaderboard title shows the key chips 1 and 2 and 'Whole quiz' is the selected choice"
+    }
+  ],
+  "meta": {
+    "area": "leaderboard scope",
+    "short_name": "presenting straight from the",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7782,
+    "sha": "039ed5eb40bf0100744fefa8ee8fdb1bb92586b0",
+    "case_id": "MC-2",
+    "mark": "JEVT-7782-MC2",
+    "priority": "critical",
+    "feature": "Leaderboard scope switch",
+    "title": "Presenting straight from the editor shows the 1 and 2 key chips and pressing 2 then 1 changes the leaderboard tab",
+    "purpose": "Guards that the 1 and 2 key chips show on the presenting screen and the digit keys change the Rank by choice.",
+    "expected": "The presenting switch shows chips 1 and 2 and follows both key presses and clicks",
+    "history": [
+      {
+        "pr": 7782,
+        "sha": "039ed5eb40bf0100744fefa8ee8fdb1bb92586b0",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Leaderboard scope switch",
+      "title": "Presenting straight from the editor shows the 1 and 2 key chips and pressing 2 then 1 changes the leaderboard tab",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide. Open the editor with ?unleashOverride=AHA-48820-leaderboard-scope:on appended to the URL.",
+      "guards": "src/components/presentations/contents/LeaderboardContent.vue: has-hotkey follows isLeaderboardScopeSwitchOnStage through LeaderboardScopeSwitchPortal",
+      "risk_kind": "main-path",
+      "flag": "AHA-48820-leaderboard-scope",
+      "beyond_unit": "real keyboard handling on the presenting screen after the editor slide is torn down",
+      "steps": [
+        {
+          "action": "In the presenter editor, select the Leaderboard slide, then click Present in the editor header and start from this slide",
+          "data": null,
+          "expected": "the Rank by switch shows key chips 1 on Whole quiz and 2 on This round"
+        },
+        {
+          "action": "Press the 2 key",
+          "data": "2",
+          "expected": "This round is selected on the Rank by switch"
+        },
+        {
+          "action": "Press the 1 key",
+          "data": "1",
+          "expected": "Whole quiz is selected on the Rank by switch"
+        },
+        {
+          "action": "Click This round on the switch",
+          "data": "This round",
+          "expected": "This round is selected on the switch"
+        }
+      ],
+      "expected": "The presenting switch shows chips 1 and 2 and follows both key presses and clicks",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const c=document.querySelector('[data-testid=\"presenting-leaderboard-scope-segmented\"]'); const v=e=>e&&(e.value??e.getAttribute('value')); return !!c && c.getAttribute('aria-keyshortcuts')==='1 2' && v(c)==='whole_quiz';"
+}

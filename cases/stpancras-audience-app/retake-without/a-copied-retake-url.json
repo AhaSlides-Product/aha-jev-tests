@@ -1,0 +1,82 @@
+{
+  "name": "a-copied-retake-url",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging with a self-paced deck shared as a Retake; a Retake entry opened from the course or assignment page so the URL carries replayTicket and retake=1. Start every presentation title you create with 'JEVT-1404-MC1'. Steps: 1. Copy the Retake URL from the address bar and delete the replayTicket parameter so only retake=1 remains. 2. Open that URL in a fresh private window with devtools Network open. 3. Read the page body and the Network list. Then check that heading \"This retake link can't be opened here\" and \"Open the retake again from your course or assignment\" show; no slide renders; no participant-tokens, audiences or self-paced-attempts request is sent.",
+  "meta": {
+    "area": "retake without",
+    "short_name": "a copied retake url",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1404,
+    "sha": "5859684f7396ef24bd279873f03c3275050676c6",
+    "case_id": "MC-1",
+    "mark": "JEVT-1404-MC1",
+    "priority": "critical",
+    "feature": "Retake without a ticket",
+    "title": "A copied Retake URL without a ticket shows the refusal message and starts no attempt",
+    "purpose": "Guards that a Retake URL copied without its replayTicket shows the refusal message and starts no attempt.",
+    "expected": "Heading \"This retake link can't be opened here\" and \"Open the retake again from your course or assignment\" show; no slide renders; no participant-tokens, audiences or self-paced-attempts request is sent.",
+    "history": [
+      {
+        "pr": 1404,
+        "sha": "5859684f7396ef24bd279873f03c3275050676c6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake without a ticket",
+      "title": "A copied Retake URL without a ticket shows the refusal message and starts no attempt",
+      "preconditions": "A presenter account on staging with a self-paced deck shared as a Retake; a Retake entry opened from the course or assignment page so the URL carries replayTicket and retake=1.",
+      "guards": "src/views/Presentation.vue: retakeMode && !retakeMode.ticket returns before the join and socket",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real audience-data, token and attempt requests staying uncalled in a fresh browser",
+      "steps": [
+        {
+          "action": "Copy the Retake URL from the address bar and delete the replayTicket parameter so only retake=1 remains",
+          "data": null,
+          "expected": "URL still has retake=1 and no replayTicket"
+        },
+        {
+          "action": "Open that URL in a fresh private window with devtools Network open",
+          "data": null,
+          "expected": "The page loads without playing a slide"
+        },
+        {
+          "action": "Read the page body and the Network list",
+          "data": null,
+          "expected": "Heading \"This retake link can't be opened here\" shows; audience-data is called; participant-tokens, audiences and self-paced-attempts are not called"
+        }
+      ],
+      "expected": "Heading \"This retake link can't be opened here\" and \"Open the retake again from your course or assignment\" show; no slide renders; no participant-tokens, audiences or self-paced-attempts request is sent.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake entry opened from a course or assignment page to mint a replayTicket, and devtools Network to prove no request is sent; the driver cannot reach a course page or read the network list."
+  }
+}

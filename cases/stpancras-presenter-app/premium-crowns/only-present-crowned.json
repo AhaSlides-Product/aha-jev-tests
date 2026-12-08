@@ -1,0 +1,78 @@
+{
+  "name": "only-present-crowned",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A newly signed-up Free presenter account, non-EU and outside the shared promo holdout, on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7791/. Create a presentation with one Pick Answer slide (question \"2+2?\", options 3 and 4, 4 correct) and no paid feature switched on. Open its editor URL with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment2 appended. Start every presentation title you create with 'JEVT-7791-MC2'. Steps: 1. In the editor, select the Pick Answer slide and look at the right panel. 2. Click the Time limit toggle. 3. Open the Design tab of the right panel and look at Background image and the font picker. 4. Open the audio panel of the slide and look at the Slide audio and Presentation audio headings. Then check that only the Present button shows a crown; Time limit, Background image, fonts and audio show none.",
+  "meta": {
+    "area": "premium crowns",
+    "short_name": "only present crowned",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7791,
+    "sha": "6a253976e0a96de9e70016f8d65e7e2c03f91d7e",
+    "case_id": "MC-2",
+    "mark": "JEVT-7791-MC2",
+    "priority": "critical",
+    "feature": "Premium crowns (treatment2)",
+    "title": "In treatment2 paid features are usable with no crown and only the Present button gets one",
+    "purpose": "Guards that in the treatment2 arm paid features show no crown and only the Present button carries one.",
+    "expected": "Only the Present button shows a crown; Time limit, Background image, fonts and audio show none",
+    "history": [
+      {
+        "pr": 7791,
+        "sha": "6a253976e0a96de9e70016f8d65e7e2c03f91d7e",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Premium crowns (treatment2)",
+      "title": "In treatment2 paid features are usable with no crown and only the Present button gets one",
+      "preconditions": "A newly signed-up Free presenter account, non-EU and outside the shared promo holdout, on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7791/. Create a presentation with one Pick Answer slide (question \"2+2?\", options 3 and 4, 4 correct) and no paid feature switched on. Open its editor URL with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment2 appended.",
+      "guards": "src/features/present-check/model/presentCheck.store.js: isShownAsPremium returns false for treatment2 while isArmActive stays true",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "every real editor control reading the one getter, with the variant resolved in a browser session",
+      "steps": [
+        {
+          "action": "In the editor, select the Pick Answer slide and look at the right panel",
+          "data": null,
+          "expected": "no crown beside Time limit and no crown on the Present button"
+        },
+        {
+          "action": "Click the Time limit toggle",
+          "data": null,
+          "expected": "the toggle turns on, no upgrade popover opens and a crown appears on the Present button"
+        },
+        {
+          "action": "Open the Design tab of the right panel and look at Background image and the font picker",
+          "data": null,
+          "expected": "neither control shows a crown"
+        },
+        {
+          "action": "Open the audio panel of the slide and look at the Slide audio and Presentation audio headings",
+          "data": null,
+          "expected": "neither heading shows a crown"
+        }
+      ],
+      "expected": "Only the Present button shows a crown; Time limit, Background image, fonts and audio show none",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on staging; the QA manual login is Pro yearly and the agent Free cookie is revoked. It also needs a newly signed-up non-EU account outside the promo holdout, in the treatment2 arm."
+  }
+}

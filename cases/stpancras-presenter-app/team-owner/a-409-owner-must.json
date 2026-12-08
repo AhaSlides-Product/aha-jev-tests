@@ -1,0 +1,68 @@
+{
+  "name": "a-409-owner-must",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging with general-api#3846 deployed and the flag LAEX-410-team-ownership-handover on in Unleash. Sign in as the owner of a team that has at least 2 other active members (an admin named Alice and a member named Bob). The API answers the delete request with 409 and body {\"error\":\"owner_must_hand_over\"} (for example a team that gained a member after the modal loaded). Start every presentation title you create with 'JEVT-7688-MC2'. Steps: 1. My profile > Delete this account, complete the deletion modal and click Confirm (account email). 2. Read the toast. Then check that the toast shows the hand-over message and the account still exists.",
+  "meta": {
+    "area": "team owner",
+    "short_name": "a 409 owner must",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7688,
+    "sha": "81df4f0cba4a7a47609b35736a8a84e063411158",
+    "case_id": "MC-2",
+    "mark": "JEVT-7688-MC2",
+    "priority": "normal",
+    "feature": "Team owner handover on deletion",
+    "title": "A 409 owner_must_hand_over response shows the hand-over message instead of the generic failure toast",
+    "purpose": "Guards that a refused deletion tells the owner to pick a new owner instead of showing a generic failure.",
+    "expected": "The toast shows the hand-over message and the account still exists",
+    "history": [
+      {
+        "pr": 7688,
+        "sha": "81df4f0cba4a7a47609b35736a8a84e063411158",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Team owner handover on deletion",
+      "title": "A 409 owner_must_hand_over response shows the hand-over message instead of the generic failure toast",
+      "preconditions": "Staging with general-api#3846 deployed and the flag LAEX-410-team-ownership-handover on in Unleash. Sign in as the owner of a team that has at least 2 other active members (an admin named Alice and a member named Bob). The API answers the delete request with 409 and body {\"error\":\"owner_must_hand_over\"} (for example a team that gained a member after the modal loaded)",
+      "guards": "src/components-v2/my-profile/components-202512/AccountDeletion.vue: 409 owner_must_hand_over branch of the delete error handler",
+      "risk_kind": "logic",
+      "flag": "LAEX-410-team-ownership-handover",
+      "beyond_unit": "the real API error body reaching the toast",
+      "steps": [
+        {
+          "action": "My profile > Delete this account, complete the deletion modal and click Confirm",
+          "data": "account email",
+          "expected": "The API responds 409"
+        },
+        {
+          "action": "Read the toast",
+          "data": null,
+          "expected": "It reads: Choose a new team owner before you delete your account."
+        }
+      ],
+      "expected": "The toast shows the hand-over message and the account still exists",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team that gains a member between opening the deletion modal and confirming, on a disposable owner account"
+  }
+}

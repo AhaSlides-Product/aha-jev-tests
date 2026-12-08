@@ -1,0 +1,61 @@
+{
+  "name": "a-slow-first-load",
+  "meta": {
+    "area": "admin analytics",
+    "short_name": "a slow first load",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7747,
+    "sha": "b4507c873dffdb4003801a3d481f1a20fd21c904",
+    "case_id": "MC-1",
+    "mark": "JEVT-7747-MC1",
+    "priority": "critical",
+    "feature": "Admin Analytics",
+    "title": "A slow first load of Admin Analytics keeps the spinner past 10 seconds and then shows the charts with no load error",
+    "purpose": "Guards that a slow first load keeps the spinner instead of showing a false load error.",
+    "expected": "The spinner stays visible after 10 s, the \"We couldn't load your analytics\" message never appears, and the analytics charts render once computed",
+    "history": [
+      {
+        "pr": 7747,
+        "sha": "b4507c873dffdb4003801a3d481f1a20fd21c904",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a team whose uncached analytics take longer than 10 s to compute; most staging test teams are small and load fast.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Admin Analytics",
+      "title": "A slow first load of Admin Analytics keeps the spinner past 10 seconds and then shows the charts with no load error",
+      "preconditions": "A staging team owner (billing manager) account on a team plan whose team is large enough that the analytics charts take more than 10 s to compute on first open (data not opened in the last hour, so not cached). Open the presenter app on staging with ?unleashOverride=DESY-466-ds-empty-state:on added to the URL, then reload.",
+      "guards": "src/pages/admin-analytics/ui/AdminAnalyticsIframe.vue: on the aha-iframe-loading message the 10 s timeout is cleared and replaced by a 180 s timeout, so the load error does not show while the charts compute",
+      "risk_kind": "logic",
+      "flag": "DESY-466-ds-empty-state",
+      "beyond_unit": "The unit test fakes the aha-iframe-loading message; only the real analytics charts page can show it really sends that message before its slow data fetch, and with the iframe id the host expects",
+      "steps": [
+        {
+          "action": "Left sidebar: click the team section, then the Analytics tab",
+          "data": "URL /apps/admin-analytics?unleashOverride=DESY-466-ds-empty-state:on",
+          "expected": "A spinner shows"
+        },
+        {
+          "action": "Wait 15 seconds without touching the page",
+          "data": null,
+          "expected": "The spinner is still showing and the message \"We couldn't load your analytics. Refresh the page to try again.\" is not shown"
+        },
+        {
+          "action": "Keep waiting until the charts render",
+          "data": "up to 3 minutes",
+          "expected": "The analytics charts are shown in place of the spinner"
+        }
+      ],
+      "expected": "The spinner stays visible after 10 s, the \"We couldn't load your analytics\" message never appears, and the analytics charts render once computed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a team whose uncached analytics take longer than 10 s to compute; most staging test teams are small and load fast"
+    }
+  }
+}

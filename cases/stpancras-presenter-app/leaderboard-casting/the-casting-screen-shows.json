@@ -1,0 +1,92 @@
+{
+  "name": "the-casting-screen-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging (the account must also have canUseNewLeaderboard on). A presentation with Quiz slide 1 \"2+2?\" (options 3 and 4, 4 correct), Quiz slide 2 \"Capital of France?\" (options Paris and Rome, Paris correct) and a Leaderboard slide at the end. Open the presenter URL with ?unleashOverride=AHA-48820-leaderboard-scope appended. Two audience browsers join at audience.staging.ahaslide.com with the access code as Alice and Bob. A second browser window opens the casting screen from the presenter share menu. Start every presentation title you create with 'JEVT-7697-MC3'. Steps: 1. On the presenter, click Present and start Quiz slide 1. 2. Alice taps option 4 and Submit; Bob taps option 4 and Submit (option 4). 3. On the presenter, press Next to reach Quiz slide 2, start it, then Alice taps Paris and Submit and Bob taps Rome and Submit (Paris / Rome). 4. On the presenter, press Next to reach the Leaderboard slide and click Since last in the switch (Since last). 5. Look at the casting screen window. Then check that the casting screen has no switch and shows the pill naming the selected scope.",
+  "meta": {
+    "area": "leaderboard casting",
+    "short_name": "the casting screen shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7697,
+    "sha": "eaf1cd608dd97794b98f4e522514e599fd2140f6",
+    "case_id": "MC-3",
+    "mark": "JEVT-7697-MC3",
+    "priority": "normal",
+    "feature": "Leaderboard casting screen",
+    "title": "The casting screen shows no switch but keeps the scope pill above the list",
+    "purpose": "Guards that the casting screen, which has no switch, still tells the room what is ranked.",
+    "expected": "the casting screen has no switch and shows the pill naming the selected scope",
+    "history": [
+      {
+        "pr": 7697,
+        "sha": "eaf1cd608dd97794b98f4e522514e599fd2140f6",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Leaderboard casting screen",
+      "title": "The casting screen shows no switch but keeps the scope pill above the list",
+      "preconditions": "A Pro presenter account on staging (the account must also have canUseNewLeaderboard on). A presentation with Quiz slide 1 \"2+2?\" (options 3 and 4, 4 correct), Quiz slide 2 \"Capital of France?\" (options Paris and Rome, Paris correct) and a Leaderboard slide at the end. Open the presenter URL with ?unleashOverride=AHA-48820-leaderboard-scope appended. Two audience browsers join at audience.staging.ahaslide.com with the access code as Alice and Bob. A second browser window opens the casting screen from the presenter share menu.",
+      "guards": "src/components/presentations/contents/LeaderboardContent.vue: the pill is hidden only where the presenter switch shows",
+      "risk_kind": "state",
+      "flag": "AHA-48820-leaderboard-scope",
+      "beyond_unit": "the real second screen rendering the leaderboard slide",
+      "steps": [
+        {
+          "action": "On the presenter, click Present and start Quiz slide 1",
+          "data": null,
+          "expected": "Alice and Bob see options 3 and 4"
+        },
+        {
+          "action": "Alice taps option 4 and Submit; Bob taps option 4 and Submit",
+          "data": "option 4",
+          "expected": "both phones show earned points"
+        },
+        {
+          "action": "On the presenter, press Next to reach Quiz slide 2, start it, then Alice taps Paris and Submit and Bob taps Rome and Submit",
+          "data": "Paris / Rome",
+          "expected": "Alice's phone shows earned points, Bob's shows 0"
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide and click Since last in the switch",
+          "data": "Since last",
+          "expected": "the presenter list re-ranks for Since last"
+        },
+        {
+          "action": "Look at the casting screen window",
+          "data": null,
+          "expected": "the casting screen shows no switch and shows the Since last leaderboard pill above the list"
+        }
+      ],
+      "expected": "the casting screen has no switch and shows the pill naming the selected scope",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the casting screen opened from the share menu in a second window with two participants answering; the driver cannot open that window"
+  }
+}

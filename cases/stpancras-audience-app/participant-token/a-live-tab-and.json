@@ -1,0 +1,93 @@
+{
+  "name": "a-live-tab-and",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a self-paced presentation with two Pick Answer quiz slides and turns on Retake under Settings > After the session > Review and retake. Get its Retake link from the session report (Retakes view) and have a learner account to sign in with when the link asks. Start every presentation title you create with 'JEVT-1390-MC2'. Steps: 1. In tab 1, open the audience app with the presentation's access code and join as \"Alice\" with Network open. 2. In tab 2, open the Retake link with Network open and sign in as the learner. 3. In devtools Application > Local storage, filter aha-live-token. 4. In tab 2, answer the first quiz question. 5. Reload tab 1 and answer the first quiz question. Then check that tab 1 and tab 2 each send their own token and neither answer appears in the other tab.",
+  "meta": {
+    "area": "participant token",
+    "short_name": "a live tab and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1390,
+    "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+    "case_id": "MC-2",
+    "mark": "JEVT-1390-MC2",
+    "priority": "critical",
+    "feature": "Participant token per tab",
+    "title": "A live tab and a Retake tab of one self-paced presentation each keep their own participant token",
+    "purpose": "Guards that a live tab and a Retake tab never share a participant token.",
+    "expected": "Tab 1 and tab 2 each send their own token and neither answer appears in the other tab",
+    "history": [
+      {
+        "pr": 1390,
+        "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Participant token per tab",
+      "title": "A live tab and a Retake tab of one self-paced presentation each keep their own participant token",
+      "preconditions": "Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a self-paced presentation with two Pick Answer quiz slides and turns on Retake under Settings > After the session > Review and retake. Get its Retake link from the session report (Retakes view) and have a learner account to sign in with when the link asks.",
+      "guards": "src/api/live-participant-token.js: storageKey adds the -retake suffix when isRetake and requestToken sends mode retake",
+      "risk_kind": "data",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "two real tabs sharing localStorage against the real token endpoint",
+      "steps": [
+        {
+          "action": "In tab 1, open the audience app with the presentation's access code and join as \"Alice\" with Network open",
+          "data": null,
+          "expected": "the participant-tokens request body has no mode field"
+        },
+        {
+          "action": "In tab 2, open the Retake link with Network open and sign in as the learner",
+          "data": null,
+          "expected": "the participant-tokens request body has mode \"retake\""
+        },
+        {
+          "action": "In devtools Application > Local storage, filter aha-live-token",
+          "data": null,
+          "expected": "two entries exist for the presentation, one of them ending in -retake"
+        },
+        {
+          "action": "In tab 2, answer the first quiz question",
+          "data": null,
+          "expected": "the answer request succeeds with the token of the -retake entry"
+        },
+        {
+          "action": "Reload tab 1 and answer the first quiz question",
+          "data": null,
+          "expected": "tab 1 still shows the question as unanswered before the tap, and its answer request carries the token of the entry without -retake"
+        }
+      ],
+      "expected": "Tab 1 and tab 2 each send their own token and neither answer appears in the other tab",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link from a session report and a second learner sign-in, plus devtools Network and local storage."
+  }
+}

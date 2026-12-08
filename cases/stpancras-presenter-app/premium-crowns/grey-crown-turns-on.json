@@ -1,0 +1,73 @@
+{
+  "name": "grey-crown-turns-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A newly signed-up Free presenter account, non-EU and outside the shared promo holdout, on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7791/. Create a presentation with one Pick Answer slide (question \"2+2?\", options 3 and 4, 4 correct) and no paid feature switched on. Open its editor URL with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment appended. Start every presentation title you create with 'JEVT-7791-MC1'. Steps: 1. In the editor, select the Pick Answer slide and look at the Time limit row in the right panel. 2. Click the crown beside Time limit. 3. Reload the editor page with the same URL and select the Pick Answer slide. Then check that time limit stays on after reload and the Present button shows a crown.",
+  "meta": {
+    "area": "premium crowns",
+    "short_name": "grey crown turns on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7791,
+    "sha": "6a253976e0a96de9e70016f8d65e7e2c03f91d7e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7791-MC1",
+    "priority": "critical",
+    "feature": "Premium crowns (treatment)",
+    "title": "Clicking the grey Time limit crown turns the time limit on, saves it and puts a crown on Present",
+    "purpose": "Guards that clicking the grey Time limit crown for a Free user in the treatment arm turns the time limit on and puts a crown on Present.",
+    "expected": "Time limit stays on after reload and the Present button shows a crown",
+    "history": [
+      {
+        "pr": 7791,
+        "sha": "6a253976e0a96de9e70016f8d65e7e2c03f91d7e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Premium crowns (treatment)",
+      "title": "Clicking the grey Time limit crown turns the time limit on, saves it and puts a crown on Present",
+      "preconditions": "A newly signed-up Free presenter account, non-EU and outside the shared promo holdout, on the sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7791/. Create a presentation with one Pick Answer slide (question \"2+2?\", options 3 and 4, 4 correct) and no paid feature switched on. Open its editor URL with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment appended.",
+      "guards": "src/components/presentations/types/TimeLimitConfig.vue: enableTimeLimitFromCrown() on the premium crown click",
+      "risk_kind": "data",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "crown rendered and clicked in the real editor, and the time limit persisted across a reload",
+      "steps": [
+        {
+          "action": "In the editor, select the Pick Answer slide and look at the Time limit row in the right panel",
+          "data": null,
+          "expected": "a grey crown sits beside Time limit, the toggle is off and the Present button has no crown"
+        },
+        {
+          "action": "Click the crown beside Time limit",
+          "data": null,
+          "expected": "the Time limit toggle turns on, no upgrade popover opens and a crown appears on the Present button"
+        },
+        {
+          "action": "Reload the editor page with the same URL and select the Pick Answer slide",
+          "data": null,
+          "expected": "the Time limit toggle is still on and the Present button still has a crown"
+        }
+      ],
+      "expected": "Time limit stays on after reload and the Present button shows a crown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on staging; the QA manual login is Pro yearly and the agent Free cookie is revoked. It also needs a newly signed-up non-EU account outside the promo holdout."
+  }
+}

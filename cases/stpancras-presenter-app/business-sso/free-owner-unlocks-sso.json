@@ -1,0 +1,68 @@
+{
+  "name": "free-owner-unlocks-sso",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the owner of a free team with no paid personal plan, with LAEX-184-paying-team-sso on in Unleash for that account. Start every presentation title you create with 'JEVT-7764-MC1'. In Team settings, Single sign-on section, click 'Unlock SSO settings', then click the upgrade button in the Business modal. Then check that checkout loads with AhaSlides Pro, quantity 2, and no Unknown lookupKey error.",
+  "meta": {
+    "area": "business sso",
+    "short_name": "free owner unlocks sso",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7764,
+    "sha": "6a6bfdbe47e9a25f3fb62eca2a929ee8779a17e2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7764-MC1",
+    "priority": "critical",
+    "feature": "Business SSO upgrade (Team settings → SSO)",
+    "title": "Owner of a free team upgrades to Business from locked SSO",
+    "purpose": "Guards that a free team owner who unlocks SSO reaches a working Business checkout instead of an Unknown lookupKey error.",
+    "expected": "Checkout loads with AhaSlides Pro, quantity 2, and no Unknown lookupKey error",
+    "history": [
+      {
+        "pr": 7764,
+        "sha": "6a6bfdbe47e9a25f3fb62eca2a929ee8779a17e2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Business SSO upgrade (Team settings → SSO)",
+      "title": "Owner of a free team upgrades to Business from locked SSO",
+      "preconditions": "Owner account of a free team with no paid personal plan, on staging or the PR sandbox; LAEX-184-paying-team-sso on in Unleash for that account",
+      "guards": "src/components-v2/my-team/TeamSettings.vue: teamProLookupKey sends the lineup's Pro yearly key to checkout",
+      "risk_kind": "main-path",
+      "flag": "LAEX-184-paying-team-sso",
+      "beyond_unit": "Unit tests mock PricingApi; only a real Stripe checkout shows the price key exists on staging, which is what failed before",
+      "steps": [
+        {
+          "action": "Team settings → Single sign-on section → click Unlock SSO settings",
+          "data": null,
+          "expected": "The Business upgrade modal opens"
+        },
+        {
+          "action": "In the Business modal, click the upgrade button",
+          "data": null,
+          "expected": "Stripe checkout opens in a new tab showing AhaSlides Pro, quantity 2"
+        }
+      ],
+      "expected": "Checkout loads with AhaSlides Pro, quantity 2, and no Unknown lookupKey error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the owner of a free team with no paid personal plan; the QA manual login is a Pro yearly account, so the SSO unlock path is not reachable for it."
+  }
+}

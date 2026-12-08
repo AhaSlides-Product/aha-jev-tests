@@ -37,6 +37,11 @@
         "pr": 7305,
         "sha": "64020250a747f26090059bb9385d9ae60e462877",
         "case_id": "MC-1"
+      },
+      {
+        "pr": 7720,
+        "sha": "2e02c934063209298e5938b4c92a0ce69a091a17",
+        "case_id": "MC-1"
       }
     ],
     "skip_reason": "Not proven on staging: no verdict; needs the Content v2 plugin build that stores thumbnails deployed on staging"

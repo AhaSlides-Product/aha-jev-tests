@@ -1,0 +1,51 @@
+{
+  "name": "claim-it-now-checkout.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-yearly-layout.json&promoClock=2026-12-05&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7749-MC1. Wait for Home to load. Click 'Claim it now' on the Christmas banner headed 'Only this festive season', once. Do not enter or submit any payment. This account already has a subscription, so the click is complete and correct as soon as the next page says 'You already have a subscription'. Then check that the checkout page shows a discount coupon applied to the price.",
+  "steps": [
+    {
+      "expect": "Home loads with the Christmas banner headed 'Only this festive season' and a 'Claim it now' button"
+    },
+    {
+      "do": "Click 'Claim it now'",
+      "expect": "The checkout page opens saying 'You already have a subscription'"
+    },
+    {
+      "expect": "The checkout page shows a discount coupon applied to the price"
+    }
+  ],
+  "assert": "return new URLSearchParams(location.search).has('promotion_code');",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "claim it now checkout",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7749,
+    "sha": "256331c6ed73d36cc7cb2c297673e5b679770292",
+    "case_id": "MC-1",
+    "mark": "JEVT-7749-MC1",
+    "priority": "critical",
+    "feature": "Christmas Yearly Home banner",
+    "title": "Clicking Claim it now on the Christmas Home banner goes straight to the Pro Yearly checkout with no pop-up",
+    "purpose": "Guards that Claim it now on the Christmas banner goes straight to the full-price Pro Yearly checkout, with no pop-up in between.",
+    "expected": "Claim it now opens no pop-up, passes through /apps/upgrade/pass/<pro yearly lookup key> with no promo parameter and lands on Stripe Checkout for Pro Yearly",
+    "history": [
+      {
+        "pr": 7749,
+        "sha": "256331c6ed73d36cc7cb2c297673e5b679770292",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

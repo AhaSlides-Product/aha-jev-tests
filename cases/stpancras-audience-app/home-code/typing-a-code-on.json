@@ -1,0 +1,93 @@
+{
+  "name": "typing-a-code-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a self-paced presentation with two Pick Answer quiz slides and turns on Retake under Settings > After the session > Review and retake. Get its Retake link from the session report (Retakes view) and have a learner account to sign in with when the link asks. Note the presentation's access code. Start every presentation title you create with 'JEVT-1390-MC3'. Steps: 1. Open the Retake link in a tab, sign in and wait for the first question. 2. In the same tab, change the address to the audience app root, press Enter and open devtools Network. 3. Type the presentation's access code and submit (the access code). 4. In Network, open the participant-tokens request. 5. In devtools Application > Session storage, filter aha-retake-ticket. Then check that the tab joins with no retake=1, no mode and no stored Retake ticket.",
+  "meta": {
+    "area": "home code",
+    "short_name": "typing a code on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1390,
+    "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+    "case_id": "MC-3",
+    "mark": "JEVT-1390-MC3",
+    "priority": "critical",
+    "feature": "Home code entry",
+    "title": "Typing a code on Home from a Retake tab joins that presentation as a normal join, not a Retake",
+    "purpose": "Guards that a code typed on Home from a Retake tab joins as a normal join.",
+    "expected": "The tab joins with no retake=1, no mode and no stored Retake ticket",
+    "history": [
+      {
+        "pr": 1390,
+        "sha": "338f8c9adb9a933de12bf2f5d2ac45c830760b2c",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Home code entry",
+      "title": "Typing a code on Home from a Retake tab joins that presentation as a normal join, not a Retake",
+      "preconditions": "Staging, flags `AHA-49118-replay` and `AHA-49277-live-participant-token` on in Unleash. A presenter account creates a self-paced presentation with two Pick Answer quiz slides and turns on Retake under Settings > After the session > Review and retake. Get its Retake link from the session report (Retakes view) and have a learner account to sign in with when the link asks. Note the presentation's access code.",
+      "guards": "src/views/Home.vue: validateAcessCode sets retakeMode to null; src/entities/session/lib/replayTicket.js: decideRetake removes the stored ticket on a top-level load without retake=1",
+      "risk_kind": "state",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "real Home screen to presentation navigation with a ticket already stored in the browser",
+      "steps": [
+        {
+          "action": "Open the Retake link in a tab, sign in and wait for the first question",
+          "data": null,
+          "expected": "the address keeps retake=1"
+        },
+        {
+          "action": "In the same tab, change the address to the audience app root, press Enter and open devtools Network",
+          "data": null,
+          "expected": "the Home screen with the code field opens"
+        },
+        {
+          "action": "Type the presentation's access code and submit",
+          "data": "the access code",
+          "expected": "the presentation opens with no retake=1 in the address"
+        },
+        {
+          "action": "In Network, open the participant-tokens request",
+          "data": null,
+          "expected": "the request body has no mode and no replayTicket field"
+        },
+        {
+          "action": "In devtools Application > Session storage, filter aha-retake-ticket",
+          "data": null,
+          "expected": "no entry exists for this presentation"
+        }
+      ],
+      "expected": "The tab joins with no retake=1, no mode and no stored Retake ticket",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link from a session report and a second learner sign-in, plus devtools Network and session storage."
+  }
+}

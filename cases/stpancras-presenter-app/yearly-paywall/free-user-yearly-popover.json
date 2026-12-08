@@ -1,0 +1,68 @@
+{
+  "name": "free-user-yearly-popover",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account. Open the editor with ?unleashOverride=release-BOO-1627-yearly-only-paywall:on and also release-BOO-1546-xmas-pick-answer:on (second override added to the same URL). Start every presentation title you create with 'JEVT-7762-MC1'. Steps: 1. Click the New slide button in the editor to open the picker. 2. Click the row of a slide type showing the crown mark. Then check that popover shows the slide type name as title, one body sentence with a monthly price, the line Unlock with the Pro Yearly plan. and an Upgrade button; no full-screen upgrade modal opens.",
+  "meta": {
+    "area": "yearly paywall",
+    "short_name": "free user yearly popover",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7762,
+    "sha": "19d97061c93d5daf22ae16821498aeb6493875af",
+    "case_id": "MC-1",
+    "mark": "JEVT-7762-MC1",
+    "priority": "critical",
+    "feature": "New-slide picker, locked yearly rows",
+    "title": "Free user opens the yearly paywall from a locked row",
+    "purpose": "Guards that a Free user clicking a yearly-locked row in the new-slide picker gets the paywall popover beside the row, not the full-screen upgrade modal.",
+    "expected": "Popover shows the slide type name as title, one body sentence with a monthly price, the line Unlock with the Pro Yearly plan. and an Upgrade button; no full-screen upgrade modal opens",
+    "history": [
+      {
+        "pr": 7762,
+        "sha": "19d97061c93d5daf22ae16821498aeb6493875af",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "New-slide picker, locked yearly rows",
+      "title": "Free user opens the yearly paywall from a locked row",
+      "preconditions": "Free account. Open the editor with ?unleashOverride=release-BOO-1627-yearly-only-paywall:on and also release-BOO-1546-xmas-pick-answer:on (second override added to the same URL)",
+      "guards": "src/pages/presentation-editor/ui/new-slide/SlideTypePickerV2.vue: blockUpgradeLocked opens the anchored paywall only for a focused, rendered row",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1627-yearly-only-paywall",
+      "beyond_unit": "Popover placement beside the row and the real click/focus path in the shadow-DOM paywall",
+      "steps": [
+        {
+          "action": "Click the New slide button in the editor to open the picker",
+          "data": null,
+          "expected": "Slide type picker opens"
+        },
+        {
+          "action": "Click the row of a slide type showing the crown mark",
+          "data": null,
+          "expected": "Paywall popover opens beside that row with the slide type name as title"
+        }
+      ],
+      "expected": "Popover shows the slide type name as title, one body sentence with a monthly price, the line Unlock with the Pro Yearly plan. and an Upgrade button; no full-screen upgrade modal opens",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan login on staging; the QA manual login is Pro yearly and the agent Free cookie is revoked."
+  }
+}

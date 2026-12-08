@@ -1,0 +1,73 @@
+{
+  "name": "a-blocked-first-remoteentry",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on the staging presenter app. A presentation with one Content v2 slide followed by a Heading slide. Open the presenter URL with ?unleashOverride=PRE-343-content-v2-mf:enabled. Chrome DevTools open on the Network tab. Start every presentation title you create with 'JEVT-7772-MC1'. Steps: 1. Network tab: right-click the request for remoteEntry.js (without ?retry=1) and choose Block request URL. 2. Press Present on the Content v2 slide. 3. Network tab: filter on remoteEntry.js. Then check that the Content v2 blocks render in-page (an element with data-testid content-v2-mf-mount), no plugin iframe appears, and remoteEntry.js?retry=1 returns 200.",
+  "meta": {
+    "area": "content v2",
+    "short_name": "a blocked first remoteentry",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7772,
+    "sha": "01839e9f26fcaeb188e382fbcfd9bb1c22f89968",
+    "case_id": "MC-1",
+    "mark": "JEVT-7772-MC1",
+    "priority": "normal",
+    "feature": "Content v2 slide display",
+    "title": "A blocked first remoteEntry.js request still mounts the Content v2 slide in-page",
+    "purpose": "Guards that Content v2 still mounts in the page when the first remoteEntry.js request is blocked, by retrying it once.",
+    "expected": "The Content v2 blocks render in-page (an element with data-testid content-v2-mf-mount), no plugin iframe appears, and remoteEntry.js?retry=1 returns 200.",
+    "history": [
+      {
+        "pr": 7772,
+        "sha": "01839e9f26fcaeb188e382fbcfd9bb1c22f89968",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Content v2 slide display",
+      "title": "A blocked first remoteEntry.js request still mounts the Content v2 slide in-page",
+      "preconditions": "Pro presenter account on the staging presenter app. A presentation with one Content v2 slide followed by a Heading slide. Open the presenter URL with ?unleashOverride=PRE-343-content-v2-mf:enabled. Chrome DevTools open on the Network tab.",
+      "guards": "src/features/plugin-mf/model/remote-entry.js: the single retry of loadAppFactory under remoteEntry.js?retry=1",
+      "risk_kind": "logic",
+      "flag": "PRE-343-content-v2-mf",
+      "beyond_unit": "Unit tests mock the remote modules; only a real browser shows the retry URL being fetched and the slide mounting in-page instead of the iframe.",
+      "steps": [
+        {
+          "action": "Network tab: right-click the request for remoteEntry.js (without ?retry=1) and choose Block request URL",
+          "data": null,
+          "expected": "The request is blocked"
+        },
+        {
+          "action": "Press Present on the Content v2 slide",
+          "data": null,
+          "expected": "The slide loads"
+        },
+        {
+          "action": "Network tab: filter on remoteEntry.js",
+          "data": null,
+          "expected": "One blocked request and one request for remoteEntry.js?retry=1 that returns 200"
+        }
+      ],
+      "expected": "The Content v2 blocks render in-page (an element with data-testid content-v2-mf-mount), no plugin iframe appears, and remoteEntry.js?retry=1 returns 200.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs devtools Network 'Block request URL' on remoteEntry.js and a Content v2 slide; the driver cannot block requests or read the Network tab."
+  }
+}

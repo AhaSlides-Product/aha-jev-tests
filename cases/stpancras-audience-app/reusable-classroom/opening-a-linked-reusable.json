@@ -1,0 +1,78 @@
+{
+  "name": "opening-a-linked-reusable",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Open Deck A, choose Share > Get audience link > Reusable QR code and click Copy link; keep the copied /qr/<userId>/<token> link. Start every presentation title you create with 'JEVT-1376-MC1'. Steps: 1. In the presenter app open Deck A, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here. 2. In a private browser window open the copied link with ?lang=fr appended (?lang=fr). Then check that the participant is on /<Deck A access code>?lang=fr and sees Deck A.",
+  "meta": {
+    "area": "reusable classroom",
+    "short_name": "opening a linked reusable",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1376,
+    "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+    "case_id": "MC-1",
+    "mark": "JEVT-1376-MC1",
+    "priority": "critical",
+    "feature": "Reusable classroom QR join",
+    "title": "Opening a linked reusable QR link joins the linked presentation and keeps the query string",
+    "purpose": "Guards that a printed classroom QR opens the linked presentation and keeps the query string.",
+    "expected": "the participant is on /<Deck A access code>?lang=fr and sees Deck A",
+    "history": [
+      {
+        "pr": 1376,
+        "sha": "d3f28423ef94b449697671f72900727a7d6db9b0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reusable classroom QR join",
+      "title": "Opening a linked reusable QR link joins the linked presentation and keeps the query string",
+      "preconditions": "Staging. A presenter account on a plan with custom access codes (Pro), added to the Unleash flag CURE-112-reusable-qr-code on staging (the backend reads the flag server side, so a URL override alone is not enough). general-api #3851 and audience-app #1376 deployed; the presenter app with presenter-app#7679 (its sandbox until merged), opened with ?unleashOverride=CURE-112-reusable-qr-code:on. In the presenter app create presentation Deck A with one Poll slide titled \"Deck A poll\" (options Red, Blue). Open Deck A, choose Share > Get audience link > Reusable QR code and click Copy link; keep the copied /qr/<userId>/<token> link.",
+      "guards": "src/pages/reusable-qr/ui/ReusableQrPage.vue: router.replace to the join route when the outcome is JOIN",
+      "risk_kind": "main-path",
+      "flag": "CURE-112-reusable-qr-code",
+      "beyond_unit": "real backend lookup and the real redirect into a joined session",
+      "steps": [
+        {
+          "action": "In the presenter app open Deck A, choose Share > Get audience link > Reusable QR code, then click Point the reusable QR code here",
+          "data": null,
+          "expected": "the dialog reads This presentation"
+        },
+        {
+          "action": "In a private browser window open the copied link with ?lang=fr appended",
+          "data": "?lang=fr",
+          "expected": "the address becomes /<Deck A access code>?lang=fr and the audience page for Deck A loads"
+        }
+      ],
+      "expected": "the participant is on /<Deck A access code>?lang=fr and sees Deck A",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The reusable QR link is only available through Copy link (clipboard) or the downloaded QR image, which the driver cannot read to open it in the audience tab."
+  }
+}

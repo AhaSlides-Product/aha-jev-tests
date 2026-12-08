@@ -1,0 +1,77 @@
+{
+  "name": "a-signed-in-user",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/pages/login?switch_account=1&unleashOverride=AHA-48087-present-embed:on,RPRT-854-present-embed-switch-account:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start page is the login page opened with switch_account=1 by a presenter who is already signed in. Wait for the page to settle without typing or signing in. The case creates nothing; its mark is JEVT-7634-MC2. Then check that the login form with its email and password fields is still shown and the browser was not sent on to the signed-in home page.",
+  "steps": [
+    {
+      "expect": "The login page has settled, still showing 'Log in', 'Email', 'Password' and the 'Log in' button"
+    },
+    {
+      "expect": "the login form with its email and password fields is still shown and the browser was not sent on to the signed-in home page"
+    }
+  ],
+  "meta": {
+    "area": "present from",
+    "short_name": "a signed in user",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7634,
+    "sha": "73b3ef9f33f4012e3f62c3a41c2386e5c517ab90",
+    "case_id": "MC-2",
+    "mark": "JEVT-7634-MC2",
+    "priority": "normal",
+    "feature": "Present from embed (Canva)",
+    "title": "A signed-in user is held on the login, sign-up and SSO pages only with switch_account=1",
+    "purpose": "Guards that a signed-in viewer sent to the login page to switch account can sign in as someone else instead of being bounced straight back.",
+    "expected": "Only the switch_account=1 address holds a signed-in user on the auth pages",
+    "history": [
+      {
+        "pr": 7634,
+        "sha": "73b3ef9f33f4012e3f62c3a41c2386e5c517ab90",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Present from embed (Canva)",
+      "title": "A signed-in user is held on the login, sign-up and SSO pages only with switch_account=1",
+      "preconditions": "A presenter account on staging, signed in. Flag RPRT-854-present-embed-switch-account on. If a flag is off, add ?unleashOverride=RPRT-854-present-embed-switch-account:on and ?unleashOverride=AHA-48087-present-embed:on to the page URL.",
+      "flag": "RPRT-854-present-embed-switch-account",
+      "steps": [
+        {
+          "action": "Open the login page with the switch query",
+          "data": "https://presenter.dev.ahaslide.com/pages/login?switch_account=1",
+          "expected": "the login form is shown and there is no redirect"
+        },
+        {
+          "action": "Follow the sign-up link, then go back and follow the SSO link",
+          "data": null,
+          "expected": "each page is shown and its address keeps switch_account=1"
+        },
+        {
+          "action": "Open the login page without the query",
+          "data": "https://presenter.dev.ahaslide.com/pages/login",
+          "expected": "the browser leaves /pages/login and the login email field is not shown"
+        }
+      ],
+      "expected": "Only the switch_account=1 address holds a signed-in user on the auth pages",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false
+    }
+  },
+  "assert": "return location.pathname.includes('/login') && !!document.querySelector('input[type=\"password\"]');"
+}

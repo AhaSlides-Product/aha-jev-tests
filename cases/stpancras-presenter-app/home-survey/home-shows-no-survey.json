@@ -1,0 +1,74 @@
+{
+  "name": "home-shows-no-survey",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc&homeSurveyContext=none&homeSurveyTitle=Help%20us%20improve%20AhaSlides&homeSurveySubtitle=2-minute%20survey&homeSurveyBase=https://audience.dev.ahaslide.com/",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page; the address forces the Home survey block on and points it at a page that never reports the survey as ready. The case creates nothing; its mark is JEVT-7735-MC2. Do not click anything. Then check that the Home page is loaded and shows no survey card, no 'Help us improve AhaSlides' header and no grey skeleton box.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "home shows no survey",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7735,
+    "sha": "ef96831d9e15934ba8ca1203a678acd6f2aa1d29",
+    "case_id": "MC-2",
+    "mark": "JEVT-7735-MC2",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "Home shows no survey block at all when the survey was already answered",
+    "purpose": "Guards that a survey that never becomes ready leaves no card, skeleton or header on Home.",
+    "expected": "An already-answered survey leaves no card, skeleton or gap on Home, in both the with-presentation and no-presentation layouts",
+    "history": [
+      {
+        "pr": 7735,
+        "sha": "ef96831d9e15934ba8ca1203a678acd6f2aa1d29",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "Home shows no survey block at all when the survey was already answered",
+      "preconditions": "A presenter account on the PR sandbox (staging backend) that has hosted at least one session, has answered the Home screening questions, and has ALREADY answered survey 44pqmqc once (answer it through the first case before this one), in the same browser profile. Flag PRHO-35-home-survey-block: use the unleashOverride in this URL (non-production builds only): https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc",
+      "guards": "src/features/home-survey-block/ui/HomeSurveyBlock.vue: READY_TIMEOUT_MS closes the pending block, so an answered survey never shows a card or skeleton",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real respondent posting no ready message for an already-answered survey, and the page showing nothing during the 10 second wait",
+      "steps": [
+        {
+          "action": "Open the sandbox Home URL from the precondition in the same browser profile as the first case",
+          "data": "https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc",
+          "expected": "Home loads with no survey card and no grey skeleton box"
+        },
+        {
+          "action": "Keep watching the area between the shelves for 15 seconds, without scrolling",
+          "data": null,
+          "expected": "nothing appears in that area at any point, and the shelves do not move"
+        },
+        {
+          "action": "Open the sandbox no-presentation Home URL in the same profile",
+          "data": "https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7735/apps/home?unleashOverride=PRHO-35-home-survey-block:on&homeSurvey=44pqmqc&homeSurveyContext=none&homeSurveyTitle=Help%20us%20improve%20AhaSlides&homeSurveySubtitle=2-minute%20survey",
+          "expected": "Home shows no survey block and no grey skeleton box, with no empty gap between the shelves"
+        }
+      ],
+      "expected": "An already-answered survey leaves no card, skeleton or gap on Home, in both the with-presentation and no-presentation layouts",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "No positive control: with the QA account the survey block never shows even without a broken survey address, so a pass would prove nothing; needs a live unanswered survey."
+  },
+  "assert": "const b=document.querySelector('[data-testid=\"home-survey-block\"]');const home=/\\/apps\\/home/.test(location.pathname)&&/New presentation|My presentations|Home/.test(document.body.innerText);return home&&(!b||(b.classList.contains('home-survey-block--pending')&&b.getBoundingClientRect().height===0));"
+}

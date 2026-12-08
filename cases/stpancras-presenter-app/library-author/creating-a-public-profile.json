@@ -1,0 +1,83 @@
+{
+  "name": "creating-a-public-profile",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A new Free presenter account on staging (https://presenter.staging.ahaslide.com, sign up with an email never used before) that has no public profile. Open every URL below with ?unleashOverride=NAWO-76-presenter-profile:true so the Public profile section shows. aha-publisher staging includes aha-publisher#159. Start every presentation title you create with 'JEVT-7727-MC1'. Steps: 1. On the signed-in presenter app, open /apps/user-profile?request=author&unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile. 2. Open browser devtools Network and filter 'roles/author'. 3. In the 'Page address' field type a unique address (qa-author-TIMESTAMP). 4. Click 'Create my public profile'. 5. Reload the page. Then check that exactly one author request is filed and the section still shows 'Waiting for review' after reload.",
+  "meta": {
+    "area": "library author",
+    "short_name": "creating a public profile",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7727,
+    "sha": "1f3d4c54f0e1a021d03c132777edb3d32b2754a0",
+    "case_id": "MC-1",
+    "mark": "JEVT-7727-MC1",
+    "priority": "critical",
+    "feature": "Library author request on My Profile",
+    "title": "Creating a public profile from the editor hand-off files the author request and it stays pending after reload",
+    "purpose": "Guards that the editor hand-off files exactly one library author request after a profile is created.",
+    "expected": "Exactly one author request is filed and the section still shows 'Waiting for review' after reload",
+    "history": [
+      {
+        "pr": 7727,
+        "sha": "1f3d4c54f0e1a021d03c132777edb3d32b2754a0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Library author request on My Profile",
+      "title": "Creating a public profile from the editor hand-off files the author request and it stays pending after reload",
+      "preconditions": "A new Free presenter account on staging (https://presenter.staging.ahaslide.com, sign up with an email never used before) that has no public profile. Open every URL below with ?unleashOverride=NAWO-76-presenter-profile:true so the Public profile section shows. aha-publisher staging includes aha-publisher#159.",
+      "guards": "src/features/presenter-public-profile/ui/PublicProfileSection.vue: create() sets authorRequestAfterCreate when the URL has request=author",
+      "risk_kind": "main-path",
+      "flag": "NAWO-76-presenter-profile",
+      "beyond_unit": "real POST /me/profile/roles/author against aha-publisher and its persisted state after reload; unit tests mock the API",
+      "steps": [
+        {
+          "action": "On the signed-in presenter app, open /apps/user-profile?request=author&unleashOverride=NAWO-76-presenter-profile:true#profile-public-profile",
+          "data": null,
+          "expected": "The page scrolls to the 'Public profile' section, which shows 'Create my public profile'"
+        },
+        {
+          "action": "Open browser devtools Network and filter 'roles/author'",
+          "data": null,
+          "expected": "No POST to /me/profile/roles/author is listed"
+        },
+        {
+          "action": "In the 'Page address' field type a unique address",
+          "data": "qa-author-TIMESTAMP",
+          "expected": null
+        },
+        {
+          "action": "Click 'Create my public profile'",
+          "data": null,
+          "expected": "One POST /me/profile/roles/author returns 2xx; under 'Write for the library' a 'Waiting for review' badge and 'Your request to write for the library is with the AhaSlides team.' show; the URL no longer contains request=author"
+        },
+        {
+          "action": "Reload the page",
+          "data": null,
+          "expected": "The 'Waiting for review' badge still shows, there is no 'Ask to write for the library' button, and no second POST is sent"
+        }
+      ],
+      "expected": "Exactly one author request is filed and the section still shows 'Waiting for review' after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a brand-new account with no public profile each run; the QA manual account already has one."
+  }
+}

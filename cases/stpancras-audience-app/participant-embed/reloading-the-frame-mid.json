@@ -1,0 +1,77 @@
+{
+  "name": "reloading-the-frame-mid",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. AUAP-62-library-game-new-attempt on in Unleash (development environment), and the presentation owner has the live participant token flag on. A published library game with a Multiple choice question and its access code. Anonymous browser, not signed in to AhaSlides, page opened inside an iframe. Start every presentation title you create with 'JEVT-1381-MC2'. Steps: 1. Embed the newAttempt=1 URL, join and answer the first question (Bob, option 1). 2. Reload the iframe. Then check that the round continues with the first answer kept and no new attempt is started.",
+  "meta": {
+    "area": "participant embed",
+    "short_name": "reloading the frame mid",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1381,
+    "sha": "e2e2751775e6132ceb7a1fad66353afa6ca8d8e5",
+    "case_id": "MC-2",
+    "mark": "JEVT-1381-MC2",
+    "priority": "critical",
+    "feature": "Participant embed mode",
+    "title": "Reloading the frame mid-round resumes the attempt instead of starting another",
+    "purpose": "Guards that a mid-round frame reload resumes the same attempt rather than losing the answers.",
+    "expected": "The round continues with the first answer kept and no new attempt is started",
+    "history": [
+      {
+        "pr": 1381,
+        "sha": "e2e2751775e6132ceb7a1fad66353afa6ca8d8e5",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Participant embed mode",
+      "title": "Reloading the frame mid-round resumes the attempt instead of starting another",
+      "preconditions": "Staging. AUAP-62-library-game-new-attempt on in Unleash (development environment), and the presentation owner has the live participant token flag on. A published library game with a Multiple choice question and its access code. Anonymous browser, not signed in to AhaSlides, page opened inside an iframe.",
+      "guards": "src/store/modules/participantEmbed.module.js markNewAttemptResumed and the isResumedAttempt getter",
+      "risk_kind": "logic",
+      "flag": "AUAP-62-library-game-new-attempt",
+      "beyond_unit": "Depends on the rewritten URL param surviving a real iframe reload",
+      "steps": [
+        {
+          "action": "Embed the newAttempt=1 URL, join and answer the first question",
+          "data": "Bob, option 1",
+          "expected": "The answer is accepted"
+        },
+        {
+          "action": "Reload the iframe",
+          "data": null,
+          "expected": "The URL carries newAttempt=resume and the second question is shown"
+        }
+      ],
+      "expected": "The round continues with the first answer kept and no new attempt is started",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the game inside an iframe on a host page; the driver opens staging presenter and audience pages only and cannot build or reload a frame."
+  }
+}

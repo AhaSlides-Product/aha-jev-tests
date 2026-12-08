@@ -1,0 +1,74 @@
+{
+  "name": "ticked-comment-carries-name",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=GRUC-356-presenter-name-on-community:on,PRE-294-slide-type-rating-comments:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the staging presenter editor with the unleashOverride on the address, a presentation with one Pick Answer slide selected, the Content tab open, an account with a first and last name that has not unticked the box before. Start every presentation title you create with 'JEVT-7773-MC2'. Click the thumbs up, keep the name checkbox ticked, type a comment and submit it, then open the Community post from the toast link. Then check that the public post shows the account's name at the top.",
+  "meta": {
+    "area": "slide ratings",
+    "short_name": "ticked comment carries name",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7773,
+    "sha": "684197cf86bb17e55a4f081302ba7dc4d888d8b8",
+    "case_id": "MC-2",
+    "mark": "JEVT-7773-MC2",
+    "priority": "critical",
+    "feature": "Slide type feedback - show my name",
+    "title": "Ticked comment carries the presenter's name",
+    "purpose": "Guards that a slide type rating comment posted with the name box ticked shows the presenter's name on the public Community post.",
+    "expected": "The public post shows the account's name at the top.",
+    "history": [
+      {
+        "pr": 7773,
+        "sha": "684197cf86bb17e55a4f081302ba7dc4d888d8b8",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "feature": "Slide type feedback - show my name",
+      "priority": "critical",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": "",
+      "flag": "GRUC-356-presenter-name-on-community",
+      "beyond_unit": "Unit tests mock the API and store; only a live run proves the request general-api receives and what the Community post shows.",
+      "id": "MC-2",
+      "title": "Ticked comment carries the presenter's name",
+      "preconditions": "Open the staging presenter editor with `?unleashOverride=GRUC-356-presenter-name-on-community:on,PRE-294-slide-type-rating-comments:off` and reload once. Fresh browser profile, signed in to AhaSlides, never signed in to the AhaSlides Community. A presentation with one Pick Answer slide selected, Content tab open on the right panel. stpancras-general-api#3934 must be live on staging; account has a first and last name; the account has not unticked the box before.",
+      "steps": [
+        {
+          "action": "Click the thumbs up and check the checkbox",
+          "data": "",
+          "expected": "'Show my name publicly' is ticked"
+        },
+        {
+          "action": "Type the comment and submit",
+          "data": "QA GRUC-356 ticked",
+          "expected": "The request body has showName true and publish true"
+        },
+        {
+          "action": "Open the Community post from the toast link",
+          "data": "",
+          "expected": "The account's name is at the top of the post, above 'QA GRUC-356 ticked'"
+        }
+      ],
+      "expected": "The public post shows the account's name at the top.",
+      "guards": "src/utils/sendSlideTypeFeedback.js: showName added to the payload when the checkbox is mounted",
+      "risk_kind": "main-path"
+    },
+    "skip_reason": "The result is a post on the AhaSlides Community, which needs a fresh Community sign-in the driver cannot complete (same limit as type-ratings/header-popover-rates)."
+  }
+}

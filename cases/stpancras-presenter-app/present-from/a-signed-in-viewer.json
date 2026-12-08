@@ -1,0 +1,63 @@
+{
+  "name": "a-signed-in-viewer",
+  "meta": {
+    "area": "present from",
+    "short_name": "a signed in viewer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7634,
+    "sha": "73b3ef9f33f4012e3f62c3a41c2386e5c517ab90",
+    "case_id": "MC-1",
+    "mark": "JEVT-7634-MC1",
+    "priority": "normal",
+    "feature": "Present from embed (Canva)",
+    "title": "A signed-in viewer of a Canva-embedded deck switches account and can start presenting",
+    "purpose": "Guards that a signed-in viewer of a Canva-embedded deck can switch to an account that may present it.",
+    "expected": "The viewer can change account from the embed and then sees Start presenting",
+    "history": [
+      {
+        "pr": 7634,
+        "sha": "73b3ef9f33f4012e3f62c3a41c2386e5c517ab90",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a real Canva embed, whose frame keeps its own sign-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Present from embed (Canva)",
+      "title": "A signed-in viewer of a Canva-embedded deck switches account and can start presenting",
+      "preconditions": "Two presenter accounts on staging with email and password: account B owns a presentation \"Embed viewer check\" with one slide; account A has no role on it (not shared, not in the same team). Flags AHA-48087-present-embed and RPRT-854-present-embed-switch-account on (both are on in staging). Embed the share link https://presenter.dev.ahaslide.com/share/<share-slug>/present in a Canva design and sign in as account A inside the embed frame. If a flag is off, add ?unleashOverride=RPRT-854-present-embed-switch-account:on and ?unleashOverride=AHA-48087-present-embed:on to the page URL.",
+      "flag": "RPRT-854-present-embed-switch-account",
+      "steps": [
+        {
+          "action": "View the embedded deck frame in Canva",
+          "data": null,
+          "expected": "a card shows Signed in as <account A email>, This account can't present this presentation, and a Switch account button"
+        },
+        {
+          "action": "Click Switch account",
+          "data": null,
+          "expected": "a login pop-up opens and shows the login form, although account A is signed in"
+        },
+        {
+          "action": "Sign in as account B in the pop-up",
+          "data": "account B",
+          "expected": "the pop-up closes itself"
+        },
+        {
+          "action": "Look at the embed frame",
+          "data": null,
+          "expected": "the button bar shows Start presenting"
+        }
+      ],
+      "expected": "The viewer can change account from the embed and then sees Start presenting",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a real Canva embed, whose frame keeps its own sign-in"
+    }
+  }
+}

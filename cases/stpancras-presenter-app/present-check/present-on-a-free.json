@@ -1,0 +1,78 @@
+{
+  "name": "present-on-a-free",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free presenter account on staging that is not in the home holdout (if the popup never opens, use another Free account). experiment-BOO-1602-present-check-popup is on in Unleash on staging (100%); it can be forced with ?unleashOverride=experiment-BOO-1602-present-check-popup:on on the presenter URL. In the editor create a new presentation with exactly one Open Ended slide, then on that slide turn on Time limit and Lock submissions and keep the default font. general-api#3884 must be deployed on staging, otherwise the server may leave the Lock submissions row off a timed slide. Start every presentation title you create with 'JEVT-7725-MC1'. Steps: 1. In the presenter editor of that presentation, click the Present button in the header. 2. Read the 'Paid features' list in the dialog. 3. In the dialog footer, click the View all plans link. 4. Return to the editor tab and click Upgrade in the dialog footer. Then check that both rows list Slide 1; View all plans opens /pricing/ in a new tab; Upgrade opens Pro Monthly checkout.",
+  "meta": {
+    "area": "present check",
+    "short_name": "present on a free",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7725,
+    "sha": "89a7aca272e81dcb390a584cd200bb4a58fffeb1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7725-MC1",
+    "priority": "critical",
+    "feature": "Present check popup",
+    "title": "Present on a Free deck with a locked timed slide lists both rows, and the footer link and Upgrade button each open their page",
+    "purpose": "Guards that the present check popup lists every locked setting and its two footer actions work.",
+    "expected": "Both rows list Slide 1; View all plans opens /pricing/ in a new tab; Upgrade opens Pro Monthly checkout",
+    "history": [
+      {
+        "pr": 7725,
+        "sha": "89a7aca272e81dcb390a584cd200bb4a58fffeb1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present check popup",
+      "title": "Present on a Free deck with a locked timed slide lists both rows, and the footer link and Upgrade button each open their page",
+      "preconditions": "A Free presenter account on staging that is not in the home holdout (if the popup never opens, use another Free account). experiment-BOO-1602-present-check-popup is on in Unleash on staging (100%); it can be forced with ?unleashOverride=experiment-BOO-1602-present-check-popup:on on the presenter URL. In the editor create a new presentation with exactly one Open Ended slide, then on that slide turn on Time limit and Lock submissions and keep the default font. general-api#3884 must be deployed on staging, otherwise the server may leave the Lock submissions row off a timed slide.",
+      "guards": "src/features/present-check/ui/PresentCheckModal.vue: footer .present-check__actions holding the View all plans link and the Upgrade button",
+      "risk_kind": "main-path",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "real browser rendering of the aha-modal footer slot and the real server present-check answer",
+      "steps": [
+        {
+          "action": "In the presenter editor of that presentation, click the Present button in the header",
+          "data": null,
+          "expected": "the dialog 'Upgrade to present this presentation' opens and presenting does not start"
+        },
+        {
+          "action": "Read the 'Paid features' list in the dialog",
+          "data": null,
+          "expected": "it has a 'Time limit' row and a 'Lock submissions' row, each showing 'Slide 1'"
+        },
+        {
+          "action": "In the dialog footer, click the View all plans link",
+          "data": null,
+          "expected": "a new browser tab opens on a URL ending /pricing/ and the dialog stays open in the editor tab"
+        },
+        {
+          "action": "Return to the editor tab and click Upgrade in the dialog footer",
+          "data": null,
+          "expected": "the dialog closes and checkout for the Pro Monthly plan opens"
+        }
+      ],
+      "expected": "Both rows list Slide 1; View all plans opens /pricing/ in a new tab; Upgrade opens Pro Monthly checkout",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The popup only arms for a Free-plan account outside the holdout; the driver has no Free login."
+  }
+}

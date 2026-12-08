@@ -1,0 +1,61 @@
+{
+  "name": "ex-paying-account-lands",
+  "meta": {
+    "area": "home segment",
+    "short_name": "ex paying account lands",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7694,
+    "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+    "case_id": "MC-3",
+    "mark": "JEVT-7694-MC3",
+    "priority": "normal",
+    "feature": "Home segment groups",
+    "title": "Ex-paying account lands in the Free group",
+    "purpose": "Guards that an account that paid and lapsed gets the Free Home, not the paid one.",
+    "expected": "The ex-payer sees the same Home layout and bookings as a never-paid Free account on the same track, not the paid ones",
+    "history": [
+      {
+        "pr": 7694,
+        "sha": "81f8296294a9ac6e0f2752f1c35a9d744e3c0cdd",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs an account that has paid and lapsed",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Home segment groups",
+      "title": "Ex-paying account lands in the Free group",
+      "preconditions": "Staging after deploy, a Free-plan account whose stored segment stage is free_ex_paying, flag DABM-117-new-home-and-screening on (?unleashOverride=DABM-117-new-home-and-screening:treatment), no preview parameters",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeSegments.js: free_ex_paying maps to free_other",
+      "risk_kind": "logic",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "Real general-api response and deployed Home; unit specs mock both",
+      "steps": [
+        {
+          "action": "Log in and open Home",
+          "data": null,
+          "expected": "Home loads"
+        },
+        {
+          "action": "In browser DevTools, Network, read the GET /api/user-track response field segment.value",
+          "data": null,
+          "expected": "Ends with .free_ex_paying"
+        },
+        {
+          "action": "Compare the Home sections and offers with a never-paid Free account on the same track",
+          "data": null,
+          "expected": "Same Free layout and bookings"
+        }
+      ],
+      "expected": "The ex-payer sees the same Home layout and bookings as a never-paid Free account on the same track, not the paid ones",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs an account that has paid and lapsed"
+    }
+  }
+}

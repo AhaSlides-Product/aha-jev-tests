@@ -1,0 +1,68 @@
+{
+  "name": "free-user-with-too",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free account, presentation with more distinct question types than the Free limit but no locked slide. Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools. Start every presentation title you create with 'JEVT-7753-MC2'. Steps: 1. Editor header: click Present. 2. Check the page. Then check that the question-type limit toast shows and the presentation does not start.",
+  "meta": {
+    "area": "present button",
+    "short_name": "free user with too",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7753,
+    "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+    "case_id": "MC-2",
+    "mark": "JEVT-7753-MC2",
+    "priority": "normal",
+    "feature": "Present button distinct-type toast",
+    "title": "Free user with too many question types sees the toast when the server answers control",
+    "purpose": "Guards that the question-type limit still applies when the server says control.",
+    "expected": "The question-type limit toast shows and the presentation does not start.",
+    "history": [
+      {
+        "pr": 7753,
+        "sha": "7bb503abd697acfce7e1c18bcf2a0bd5d6f934b7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Present button distinct-type toast",
+      "title": "Free user with too many question types sees the toast when the server answers control",
+      "preconditions": "Free account, presentation with more distinct question types than the Free limit but no locked slide. Open the editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment so the editor is in the treatment arm, and make the present-check request answer enabled:false (server control), e.g. by a request override in DevTools.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: showsDistinctTypeLimitToast fallback when buttonsGroup has no wall",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "Needs the real present-check answer and the real question-type count; unit tests stub both.",
+      "steps": [
+        {
+          "action": "Editor header: click Present",
+          "data": null,
+          "expected": "The distinct question-type limit toast appears"
+        },
+        {
+          "action": "Check the page",
+          "data": null,
+          "expected": "No presenting session started"
+        }
+      ],
+      "expected": "The question-type limit toast shows and the presentation does not start.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the present-check request to answer enabled:false (server control); the experiment is at 100% treatment on staging and the driver cannot override a response. Also needs a Free account."
+  }
+}

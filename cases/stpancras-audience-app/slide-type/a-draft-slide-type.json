@@ -1,0 +1,78 @@
+{
+  "name": "a-draft-slide-type",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A staff presenter account on staging that owns a DRAFT developer slide type in Slide Lab (submitted for review or not, but not yet approved) whose manifest has setting.allowSameOrigin true, added to a presentation owned by that same account with one slide of that type, and the presentation's access code noted. Unleash flag PLST-59-penpal-bridge on in Unleash; audience-app has no URL override. Open the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1395/ for the audience side. Start every presentation title you create with 'JEVT-1395-MC2'. Steps: 1. On the staging presenter editor, open the presentation and click Present. 2. In a second browser, open the PR sandbox audience URL for that access code and enter a name (Bob). 3. In the audience browser devtools Elements panel, inspect the slide iframe. Then check that the draft slide renders for Bob in an __ahapenpal__ frame; the manifest's allowSameOrigin key is ignored until Slide Lab approves the slide type.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "a draft slide type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1395,
+    "sha": "f33bdc8360e784e9e504ea5f28e217577fd51bf1",
+    "case_id": "MC-2",
+    "mark": "JEVT-1395-MC2",
+    "priority": "normal",
+    "feature": "Slide-type frame selection on audience",
+    "title": "A draft slide type with setting.allowSameOrigin true still loads in a penpal frame, even for its owner's presentation",
+    "purpose": "Guards that a draft slide type cannot gain a same-origin frame, even for its owner's presentation.",
+    "expected": "The draft slide renders for Bob in an __ahapenpal__ frame; the manifest's allowSameOrigin key is ignored until Slide Lab approves the slide type",
+    "history": [
+      {
+        "pr": 1395,
+        "sha": "f33bdc8360e784e9e504ea5f28e217577fd51bf1",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide-type frame selection on audience",
+      "title": "A draft slide type with setting.allowSameOrigin true still loads in a penpal frame, even for its owner's presentation",
+      "preconditions": "A staff presenter account on staging that owns a DRAFT developer slide type in Slide Lab (submitted for review or not, but not yet approved) whose manifest has setting.allowSameOrigin true, added to a presentation owned by that same account with one slide of that type, and the presentation's access code noted. Unleash flag PLST-59-penpal-bridge on in Unleash; audience-app has no URL override. Open the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1395/ for the audience side.",
+      "steps": [
+        {
+          "action": "On the staging presenter editor, open the presentation and click Present",
+          "data": null,
+          "expected": "the slide is on screen with the access code"
+        },
+        {
+          "action": "In a second browser, open the PR sandbox audience URL for that access code and enter a name",
+          "data": "Bob",
+          "expected": "the slide is drawn, not a blank area"
+        },
+        {
+          "action": "In the audience browser devtools Elements panel, inspect the slide iframe",
+          "data": null,
+          "expected": "its name starts with __ahapenpal__, not __zoid__"
+        }
+      ],
+      "expected": "The draft slide renders for Bob in an __ahapenpal__ frame; the manifest's allowSameOrigin key is ignored until Slide Lab approves the slide type",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a draft Slide Lab slide type owned by the account and an inspection of the slide iframe's name in devtools; the QA account has no Slide Lab slide type and the driver cannot inspect frame attributes."
+  }
+}

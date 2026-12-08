@@ -1,0 +1,67 @@
+{
+  "name": "upgrade-from-the-offer",
+  "meta": {
+    "area": "header upgrade",
+    "short_name": "upgrade from the offer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7667,
+    "sha": "16749ad7c8afe5ef20a062b9e511c6e35301a539",
+    "case_id": "MC-2",
+    "mark": "JEVT-7667-MC2",
+    "priority": "critical",
+    "feature": "Header upgrade popover offer",
+    "title": "Upgrade from the offer popover updates the existing subscription with the 20% discount and creates no second subscription",
+    "purpose": "Guards that upgrading from the legacy offer discounts the existing subscription and never creates a second one.",
+    "expected": "The account moves to Pro with the 20% discount applied on its existing subscription and the Stripe customer holds exactly one active subscription",
+    "history": [
+      {
+        "pr": 7667,
+        "sha": "16749ad7c8afe5ef20a062b9e511c6e35301a539",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "The Stripe confirmation page and the customer's subscription list are outside the browser session the gate drives",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Header upgrade popover offer",
+      "title": "Upgrade from the offer popover updates the existing subscription with the 20% discount and creates no second subscription",
+      "preconditions": "A paid presenter account on staging whose plan key is essential-monthly-07122022 (one of the 7 legacy Edu/Essential keys) and which is in the 200-user BOO-1608 batch, so that GET /api/legacy-plan-bonus/me returns an offer with promotionCode AHALOVE20 and percentOff 20. The BOO-1608 general-api endpoint must be deployed on staging; ask the Boosters team to add the test account to the batch. The browser region is not EU. Today is before 16 December 2026 16:59 UTC. The Unleash flag BOO-1608-legacy-pro-offer must be ON for the account: it is enabled at 100% on staging (development environment) and off on production. Stripe is in test mode, and the account already has an active subscription.",
+      "guards": "src/components-v2/my-plan/HeaderUpgradeModal.vue: handlePurchase passes the server offer's promotionCode to handleUpgradeButtonClick",
+      "risk_kind": "data",
+      "flag": "BOO-1608-legacy-pro-offer",
+      "beyond_unit": "the real AHALOVE20 promotion code and the Stripe subscription update with the discount applied",
+      "steps": [
+        {
+          "action": "Log in at presenter.staging.ahaslide.com with the batch account and click the plan badge in the top header",
+          "data": null,
+          "expected": "the Header upgrade popover opens with the 20% off Pro alert"
+        },
+        {
+          "action": "Open browser devtools Network and keep it open, then click the Upgrade button (data-testid header-upgrade-purchase-button)",
+          "data": null,
+          "expected": "a POST to /v4/create-portal-upgrade-flow is sent carrying the code AHALOVE20, with no promo-code mint request before it"
+        },
+        {
+          "action": "On the Stripe confirmation page that opens, read the order summary",
+          "data": null,
+          "expected": "the Pro price shows a 20% discount line and the page offers to update the current subscription"
+        },
+        {
+          "action": "Confirm the update on the Stripe page, return to presenter.staging.ahaslide.com/apps/user-plan and reload",
+          "data": null,
+          "expected": "the plan reads Pro and the Stripe test-mode customer shows exactly one active subscription"
+        }
+      ],
+      "expected": "The account moves to Pro with the 20% discount applied on its existing subscription and the Stripe customer holds exactly one active subscription",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "The Stripe confirmation page and the customer's subscription list are outside the browser session the gate drives"
+    }
+  }
+}

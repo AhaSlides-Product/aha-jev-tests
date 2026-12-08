@@ -1,0 +1,52 @@
+{
+  "name": "gift-banner-and-yearly.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-yearly-layout.json&promoClock=2026-12-05&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7681-MC1. Wait for Home to load. Click 'See Pro Yearly' on the Christmas banner and wait for the plans pop-up and its prices to load. Then check that the pop-up shows an Essential Yearly plan card.",
+  "steps": [
+    {
+      "expect": "Home loads with the Christmas banner 'Make this Christmas a party' showing 'See Pro Yearly'"
+    },
+    {
+      "do": "Click 'See Pro Yearly'",
+      "expect": "The plans pop-up opens and its plan prices are loaded"
+    },
+    {
+      "expect": "The pop-up shows an Essential Yearly plan card"
+    }
+  ],
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "gift banner and yearly",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7681,
+    "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+    "case_id": "MC-1",
+    "mark": "JEVT-7681-MC1",
+    "priority": "normal",
+    "feature": "Christmas Yearly pop-up and checkout",
+    "title": "Gift banner and Yearly pop-up for a Free user",
+    "purpose": "Guards that the Christmas banner opens a pop-up selling Pro Yearly first beside the one-off pass, with no Essential card.",
+    "expected": "The pop-up shows a showcase headed Both include these 6 Christmas slide types, with one large preview at a time and the six slide names taking turns, beside two cards (below it on a narrow pop-up): Pro Yearly first with a Best for Christmas tag and a per-month price with the yearly total, then Christmas Party Pack (One-time Pro if no Party Pack price is served) with a one-off price and no per-month suffix; no struck prices and no Essential Yearly card",
+    "history": [
+      {
+        "pr": 7681,
+        "sha": "03b163c58f035ee6ed70224c532fb72ce7b6f125",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "superseded by stpancras-presenter-app#7749 (BOO-1610): the banner's See Pro Yearly pop-up is gone, Claim it now goes straight to checkout; covered by christmas-yearly/claim-it-now-checkout and party-pack-link-checkout"
+  },
+  "assert": "return [...document.querySelectorAll('[data-testid^=\"christmas-yearly-plan-\"]')].some(e=>/Essential/i.test(e.innerText));"
+}

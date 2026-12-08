@@ -1,0 +1,83 @@
+{
+  "name": "finishing-the-last-slide",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging with the Unleash flag AHA-49775-certificate-redesign on in Unleash for the presenter and the audience user (the audience app has no URL override). A presentation named \"Q4 Review\" with one Poll slide, live certificate on with certificate title \"Q4 Certificate\", presenting live. A signed-in audience participant named Alice joins at audience.staging.ahaslide.com with the access code. Start every presentation title you create with 'JEVT-1402-MC2'. Steps: 1. On the audience browser sign in as Alice and join the presentation with the access code (access code of Q4 Review). 2. On the presenter, finish the last slide by clicking the end-of-presentation button. 3. Wait for the certificate to be issued on Alice's screen. Then check that alice's screen shows a certificate card titled Q4 Certificate with a verify link.",
+  "meta": {
+    "area": "live certificate",
+    "short_name": "finishing the last slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1402,
+    "sha": "8612702abb20e1838125dd0c9b50e12e5e9bcc6c",
+    "case_id": "MC-2",
+    "mark": "JEVT-1402-MC2",
+    "priority": "critical",
+    "feature": "Live certificate realtime events",
+    "title": "Finishing the last slide shows the certificate card on the audience screen from the certificate:certificates-sent event when the flag is on",
+    "purpose": "Guards that a signed-in participant gets the live certificate card with its title when the presenter finishes the last slide.",
+    "expected": "Alice's screen shows a certificate card titled Q4 Certificate with a verify link",
+    "history": [
+      {
+        "pr": 1402,
+        "sha": "8612702abb20e1838125dd0c9b50e12e5e9bcc6c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Live certificate realtime events",
+      "title": "Finishing the last slide shows the certificate card on the audience screen from the certificate:certificates-sent event when the flag is on",
+      "preconditions": "A presenter account on staging with the Unleash flag AHA-49775-certificate-redesign on in Unleash for the presenter and the audience user (the audience app has no URL override). A presentation named \"Q4 Review\" with one Poll slide, live certificate on with certificate title \"Q4 Certificate\", presenting live. A signed-in audience participant named Alice joins at audience.staging.ahaslide.com with the access code.",
+      "guards": "src/websocket/subscribers/certificate.websocket.subscriber.js: onNamespacedCertificatesSent acts only when isCertificateRedesignEnabled",
+      "risk_kind": "main-path",
+      "flag": "AHA-49775-certificate-redesign",
+      "beyond_unit": "the real aha-certificate socket message reaching the audience app",
+      "steps": [
+        {
+          "action": "On the audience browser sign in as Alice and join the presentation with the access code",
+          "data": "access code of Q4 Review",
+          "expected": "the Poll slide shows on Alice's screen"
+        },
+        {
+          "action": "On the presenter, finish the last slide by clicking the end-of-presentation button",
+          "data": null,
+          "expected": "Alice's screen shows a certificate pending state"
+        },
+        {
+          "action": "Wait for the certificate to be issued on Alice's screen",
+          "data": null,
+          "expected": "a certificate card titled Q4 Certificate with a verify link appears and the pending state disappears"
+        }
+      ],
+      "expected": "Alice's screen shows a certificate card titled Q4 Certificate with a verify link",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second, signed-in audience participant account to receive the certificate; the audience tab is a signed-out visitor and the QA account has only the presenter login."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "party-pack-link-checkout",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=individual.free_new&homeLayoutUrl=https%3A%2F%2Fpresenter.dev.ahaslide.com%2Fhome-promo-preview%2Fchristmas-yearly-layout.json&promoClock=2026-12-05&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address previews the Christmas Yearly booking on the new Home. The case creates nothing; its mark is JEVT-7749-MC2. Wait for Home to load. Click the text link under the price on the Christmas banner that starts 'Or get just the Christmas Party Pack', once. Do not enter or submit any payment. This account already has a subscription, so the click is complete and correct as soon as the next page says 'You already have a subscription'. Then check that the checkout page opened, saying 'You already have a subscription' with a 'Go to My Plan' button.",
+  "steps": [
+    {
+      "expect": "Home loads with the Christmas banner showing the link that starts 'Or get just the Christmas Party Pack'"
+    },
+    {
+      "do": "Click the link that starts 'Or get just the Christmas Party Pack'",
+      "expect": "The checkout page opens saying 'You already have a subscription'"
+    },
+    {
+      "expect": "The checkout page opened, saying 'You already have a subscription' with a 'Go to My Plan' button"
+    }
+  ],
+  "assert": "return /^\\/apps\\/upgrade\\/pass\\/[^/]+/.test(location.pathname) && !/year/i.test(location.pathname) && !['coupon','promo','promotion_code'].some(function(n){return new URLSearchParams(location.search).has(n)});",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "party pack link checkout",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7749,
+    "sha": "256331c6ed73d36cc7cb2c297673e5b679770292",
+    "case_id": "MC-2",
+    "mark": "JEVT-7749-MC2",
+    "priority": "critical",
+    "feature": "Christmas Yearly Home banner",
+    "title": "Clicking the Christmas Party Pack link under the banner price opens the Party Pack checkout, not Pro Yearly",
+    "purpose": "Guards that the Party Pack text link under the Christmas banner price checks out the one-off pack, never the yearly subscription.",
+    "expected": "the link lands on /apps/upgrade/pass/<Party Pack lookup key> and checks out the Party Pack at the price shown",
+    "history": [
+      {
+        "pr": 7749,
+        "sha": "256331c6ed73d36cc7cb2c297673e5b679770292",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Christmas Yearly Home banner",
+      "title": "Clicking the Christmas Party Pack link under the banner price opens the Party Pack checkout, not Pro Yearly",
+      "preconditions": "A Free presenter account on staging that has never paid and is not on a team. Open the PR sandbox build of stpancras-presenter-app (the sandbox link in the PR) and load Home with this query string appended: ?homeLayoutUrl=<sandbox origin>/home-promo-preview/christmas-yearly-layout.json&promoClock=2026-12-05&promoLastPaidDays=never&unleashOverride=DABM-117-new-home-and-screening:treatment (hard reload after setting it). The Christmas banner headed Only this festive season shows on Home. Browser window 1280px wide.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeSuperPromo.vue: onPassLinkClick passing the pass plan to goToChristmasYearlyCheckout",
+      "risk_kind": "main-path",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the real served Party Pack pass price and router navigation to its checkout in a browser",
+      "steps": [
+        {
+          "action": "On Home, read the link under the price on the Christmas banner",
+          "data": null,
+          "expected": "it reads Or get just the Christmas Party Pack for <price>"
+        },
+        {
+          "action": "Open browser devtools Network, tick Preserve log, then click that link",
+          "data": null,
+          "expected": "the browser goes to /apps/upgrade/pass/<Christmas Party Pack (one-time-large) lookup key>"
+        },
+        {
+          "action": "Wait on the checkout loading screen",
+          "data": null,
+          "expected": "a checkout for the one-time Christmas Party Pack at the same price as the link"
+        }
+      ],
+      "expected": "the link lands on /apps/upgrade/pass/<Party Pack lookup key> and checks out the Party Pack at the price shown",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

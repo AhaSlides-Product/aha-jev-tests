@@ -1,0 +1,74 @@
+{
+  "name": "unticked-comment-anonymous",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=GRUC-356-presenter-name-on-community:on,PRE-294-slide-type-rating-comments:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the staging presenter editor with the unleashOverride on the address, a presentation with one Pick Answer slide selected, and the Content tab open. Start every presentation title you create with 'JEVT-7773-MC1'. Click the thumbs up under the slide type rating, untick the name checkbox, type a comment and submit it, then open the Community post from the toast link. Then check that the comment is public under AhaSlides presenter and the account's name appears nowhere in it.",
+  "meta": {
+    "area": "slide ratings",
+    "short_name": "unticked comment anonymous",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7773,
+    "sha": "684197cf86bb17e55a4f081302ba7dc4d888d8b8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7773-MC1",
+    "priority": "critical",
+    "feature": "Slide type feedback - show my name",
+    "title": "Unticked comment is posted publicly without the presenter's name",
+    "purpose": "Guards that a slide type rating comment posted with the name box unticked is public without the presenter's name.",
+    "expected": "The comment is public under AhaSlides presenter and the account's name appears nowhere in it.",
+    "history": [
+      {
+        "pr": 7773,
+        "sha": "684197cf86bb17e55a4f081302ba7dc4d888d8b8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "feature": "Slide type feedback - show my name",
+      "priority": "critical",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": "",
+      "flag": "GRUC-356-presenter-name-on-community",
+      "beyond_unit": "Unit tests mock the API and store; only a live run proves the request general-api receives and what the Community post shows.",
+      "id": "MC-1",
+      "title": "Unticked comment is posted publicly without the presenter's name",
+      "preconditions": "Open the staging presenter editor with `?unleashOverride=GRUC-356-presenter-name-on-community:on,PRE-294-slide-type-rating-comments:off` and reload once. Fresh browser profile, signed in to AhaSlides, never signed in to the AhaSlides Community. A presentation with one Pick Answer slide selected, Content tab open on the right panel.",
+      "steps": [
+        {
+          "action": "Click the thumbs up under 'Rate this slide type' / 'Is this slide type useful?'",
+          "data": "",
+          "expected": "The comment field opens; a checkbox 'Show my name publicly' is shown and ticked"
+        },
+        {
+          "action": "Untick the checkbox, type the comment and submit",
+          "data": "QA GRUC-356 unticked",
+          "expected": "The slide type feedback request body has showName false and publish true"
+        },
+        {
+          "action": "Open the Community post from the toast link",
+          "data": "",
+          "expected": "The post contains 'QA GRUC-356 unticked', is authored by AhaSlides presenter and does not contain the account's name"
+        }
+      ],
+      "expected": "The comment is public under AhaSlides presenter and the account's name appears nowhere in it.",
+      "guards": "src/utils/sendSlideTypeFeedback.js: showName === false routes to relayPublicly",
+      "risk_kind": "data"
+    },
+    "skip_reason": "The result is a post on the AhaSlides Community, which needs a fresh Community sign-in the driver cannot complete (same limit as type-ratings/header-popover-rates)."
+  }
+}
