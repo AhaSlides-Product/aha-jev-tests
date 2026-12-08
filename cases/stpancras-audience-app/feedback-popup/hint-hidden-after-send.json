@@ -73,7 +73,7 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "First staging run failed at the Escape step that should stop presenting; the goal needs reworking against the live page before the case can be trusted."
+    "skip_reason": "Tried on staging on 3 Dec with an Escape key step: every action step passed but the final code check for the body-less popup was not met (its screenshot showed the presenter tab, not the audience tab) and the must-fail run stalled at the audience join, so there is no passing pair"
   },
   "assert": "const all=(root,sel)=>{const out=[...root.querySelectorAll(sel)];root.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)out.push(...all(e.shadowRoot,sel));});return out;};return all(document,'.end-actions-popup__drawer--bodyless').length>0&&all(document,'[data-testid=audience-end-actions-hint]').length===0;"
 }

@@ -1,0 +1,70 @@
+{
+  "name": "ppt-notice-shown.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces the .ppt notice and editable import flags on. Mark: JEVT-6921-MC1; nothing is imported. On the home page click 'Import', then upload the file 'JEVT-6921-MC1.ppt' into the import dialog. Then check that the dialog shows the chosen .ppt file with no alert about saving it as .pptx.",
+  "steps": [
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens with a way to upload a file"
+    },
+    {
+      "do": "Choose the file upload area in the import dialog",
+      "upload": "fixtures/JEVT-6921-MC1.ppt",
+      "expect": "The dialog shows the chosen .ppt file and its import options"
+    },
+    {
+      "expect": "The dialog shows the chosen .ppt file with no alert about saving it as .pptx"
+    }
+  ],
+  "meta": {
+    "area": "import modal",
+    "short_name": "ppt notice shown",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 6921,
+    "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+    "case_id": "MC-1",
+    "mark": "JEVT-6921-MC1",
+    "priority": "normal",
+    "feature": "Import modal, .ppt notice",
+    "title": ".ppt upload shows the notice with both flags on",
+    "purpose": "Guards against users uploading a legacy .ppt without being told to save it as .pptx for editable slides.",
+    "expected": "An info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled",
+    "history": [
+      {
+        "pr": 6921,
+        "sha": "ca8ebcba9906459e390c2bf16293b7ee51eae2d9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Import modal, .ppt notice",
+      "title": ".ppt upload shows the notice with both flags on",
+      "preconditions": "Sandbox with ?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment and a .ppt file",
+      "steps": [
+        "Open the Import modal and upload the .ppt file",
+        "Read the modal"
+      ],
+      "expected": "An info alert tells the user to save the file as .pptx for editable slides, with the Save As steps; Import slides stays selected and enabled",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const walk=n=>{let s='';for(const c of n.childNodes){if(c.nodeType===3)s+=c.textContent;else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName)){if(c.shadowRoot)s+=' '+walk(c.shadowRoot);s+=' '+walk(c);}}for(const a of ['heading','title','description','message','label']){const v=n.getAttribute&&n.getAttribute(a);if(v)s+=' '+v;}return s;};const t=walk(document.body).replace(/\\s+/g,' ');return t.includes('JEVT-6921-MC1') && !t.includes('Want editable slides?');"
+}

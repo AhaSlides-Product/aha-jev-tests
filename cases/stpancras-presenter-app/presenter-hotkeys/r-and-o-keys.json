@@ -52,6 +52,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "The driver cannot press keyboard shortcuts"
+    "skip_reason": "Keys can be pressed now, but the behaviour is superseded: presenter PR #7185 removed the O shortcut and renamed the R cheatsheet row to 'Feedback and play again', and on staging with both flags forced on the cheatsheet still showed 'Give feedback R'."
   }
 }

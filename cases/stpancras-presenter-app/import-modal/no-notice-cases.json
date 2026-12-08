@@ -1,9 +1,9 @@
 {
   "name": "no-notice-cases",
-  "auth": "ahaslides-staging",
-  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-8-legacy-ppt-import-notice:off,AHA-47757-pptx-editable-import:treatment",
   "load_ms": 6000,
-  "settle_ms": 800,
+  "settle_ms": 1200,
   "dismiss": [
     "Got it",
     {
@@ -11,11 +11,39 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: Same sandbox. Start every presentation title you create with 'JEVT-6921-MC2'. Steps: 1. Remove the PLCO-8 override and upload the .ppt file. 2. Add the override back and upload a .pptx file. Then check that no notice appears in either case and the modal renders as before.",
+  "goal": "Mark: JEVT-6921-MC2; nothing is imported. With the .ppt notice flag forced off, click 'Import' on the home page and upload 'JEVT-6921-MC2.ppt'. Then open the home page again with the notice flag on, click 'Import' and upload 'JEVT-6921-MC2.pptx'. Then check that neither file shows the alert 'Want editable slides?' and the import options are offered as usual.",
+  "steps": [
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens with a way to upload a file"
+    },
+    {
+      "do": "Choose the file upload area in the import dialog",
+      "upload": "fixtures/JEVT-6921-MC2.ppt",
+      "expect": "The dialog shows JEVT-6921-MC2.ppt and 'Import slides', with no 'Want editable slides?' alert"
+    },
+    {
+      "expect": "The dialog shows JEVT-6921-MC2.ppt with no 'Want editable slides?' alert",
+      "assert": "const walk=n=>{let s='';for(const c of n.childNodes){if(c.nodeType===3)s+=c.textContent;else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName)){if(c.shadowRoot)s+=' '+walk(c.shadowRoot);s+=' '+walk(c);}}for(const a of ['heading','title','description','message','label']){const v=n.getAttribute&&n.getAttribute(a);if(v)s+=' '+v;}return s;};const t=walk(document.body).replace(/\\s+/g,' ');return t.includes('JEVT-6921-MC2.ppt') && !t.includes('Want editable slides?');"
+    },
+    {
+      "do": "Click 'Import'",
+      "expect": "An import dialog opens with a way to upload a file",
+      "open": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-8-legacy-ppt-import-notice:treatment,AHA-47757-pptx-editable-import:treatment"
+    },
+    {
+      "do": "Choose the file upload area in the import dialog",
+      "upload": "fixtures/JEVT-6921-MC2.pptx",
+      "expect": "The dialog shows JEVT-6921-MC2.pptx and its import options"
+    },
+    {
+      "expect": "The dialog shows JEVT-6921-MC2.pptx with the import options and no 'Want editable slides?' alert"
+    }
+  ],
   "meta": {
     "area": "import modal",
     "short_name": "no notice cases",
-    "status": "skipped",
+    "status": "ready",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 6921,
@@ -50,7 +78,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    },
-    "skip_reason": "needs a file upload (the driver cannot upload files)"
-  }
+    }
+  },
+  "assert": "const walk=n=>{let s='';for(const c of n.childNodes){if(c.nodeType===3)s+=c.textContent;else if(c.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(c.tagName)){if(c.shadowRoot)s+=' '+walk(c.shadowRoot);s+=' '+walk(c);}}for(const a of ['heading','title','description','message','label']){const v=n.getAttribute&&n.getAttribute(a);if(v)s+=' '+v;}return s;};const t=walk(document.body).replace(/\\s+/g,' ');return t.includes('JEVT-6921-MC2.pptx') && t.includes('What do you want to do with your file?') && !t.includes('Want editable slides?');"
 }

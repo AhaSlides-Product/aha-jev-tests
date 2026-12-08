@@ -93,6 +93,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "the QA account has no uploaded Brand kit font (GET /api/custom-fonts returns none) and the driver cannot upload a font file"
+    "skip_reason": "The QA account has no uploaded Brand kit font. Not attempted in the 3 Dec 2026 round, because it changes shared QA account state (uploading a Brand kit font) that no step or teardown restores."
   }
 }

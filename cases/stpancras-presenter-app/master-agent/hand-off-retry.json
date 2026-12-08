@@ -52,6 +52,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "needs a file upload (the driver cannot upload files)"
+    "skip_reason": "Upload and key steps work now. Not attempted in the 3 Dec 2026 round: needs a .docx import with AI and a Master Agent run to be authored and proven."
   }
 }
