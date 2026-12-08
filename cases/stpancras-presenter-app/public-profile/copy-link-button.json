@@ -41,7 +41,7 @@
     "mark": "JEVT-7834-MC1",
     "priority": "critical",
     "feature": "Public profile card",
-    "title": "Clicking the copy icon next to the public profile page address shows a Link copied toast",
+    "title": "Copy link icon button on the Public profile card copies the page address and shows the Link copied toast",
     "purpose": "Guards the copy icon button on the Public profile address line showing a Link copied toast; the copied address itself is not checked.",
     "expected": "A toast reading Link copied appears; the copied address itself is not checked",
     "history": [
