@@ -57,6 +57,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "Needs a Pro account, presenting mode key presses and a timing check for a blank stage between slides"
+    "skip_reason": "Keys work now, but the case needs a timing check for a blank stage between slides, which the driver cannot make."
   }
 }

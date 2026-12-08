@@ -124,6 +124,17 @@ still executes every step, Opus still gives second opinions and audits once at t
   last `expect`; both files have steps or neither.
 - **Re-plan** after changing the goal or when the product flow moved: delete `steps` from both files.
 
+## Uploads and key presses
+
+The planner writes only clicks, typing, scrolls and reloads, so a case that uploads a file or presses a key
+carries hand-written `steps` (keep `goal` as the readable intent; do not delete these steps to re-plan):
+
+- `{"key": "Escape", "expect": "..."}` presses a key or chord (`Shift+Enter`), or a list in order, on
+  whatever has focus.
+- `{"upload": "fixtures/logo.png", "do": "Choose the file input ...", "expect": "..."}` sets a committed file.
+  The path is relative to the repo root and under `fixtures/` (lint); `run` makes it absolute for the driver.
+  Keep fixtures small and made for the test.
+
 ## Modes
 
 - **audit** (default): cheapest reliable verdict; one planner audit at the end.

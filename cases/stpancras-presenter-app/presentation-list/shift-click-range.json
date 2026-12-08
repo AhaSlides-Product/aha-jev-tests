@@ -68,6 +68,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "the driver can only click, type and press Enter; it cannot hold Shift during a click"
+    "skip_reason": "The driver can press keys but cannot hold Shift during a click."
   }
 }

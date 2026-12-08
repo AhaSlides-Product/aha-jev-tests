@@ -34,6 +34,6 @@
         "case_id": "MC-1"
       }
     ],
-    "skip_reason": "Needs a local .pptx chosen through a file picker, which the driver cannot drive; the PR only wraps the existing block in runFlagged, so nothing else is visible on the page."
+    "skip_reason": "The upload now works, but the closed right panel only exists while the import runs: the editor restores the Content tab once the import finishes, and Jev cannot time a check mid-import. Slide 1 being selected happens with the flag off too."
   }
 }

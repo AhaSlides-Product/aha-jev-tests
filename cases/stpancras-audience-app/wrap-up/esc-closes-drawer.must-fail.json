@@ -1,0 +1,128 @@
+{
+  "name": "esc-closes-drawer.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-50067-before-you-go-drawer:treatment"
+    }
+  },
+  "goal": "Create a Poll presentation named 'JEVT-1277-MC1 esc', present it, join as an audience member with the AHA-50067-before-you-go-drawer treatment. On the audience tab click the 'Before you go' bar, press Escape. Then check that the drawer is still open with the star rating shown.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-1277-MC1 esc' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-1277-MC1 esc'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "The editor shows a Poll slide"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is presenting and shows the join code"
+    },
+    {
+      "do": "Type 'Alice' in the 'Enter your name' field and click 'Join now'",
+      "expect": "The 'Join now' button is gone and the 'Before you go' bar is at the bottom",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}?unleashOverride=AHA-50067-before-you-go-drawer:treatment"
+    },
+    {
+      "do": "Click the 'Before you go' bar at the bottom",
+      "expect": "The end-of-session drawer is open with a star rating",
+      "tab": "audience"
+    },
+    {
+      "key": "Escape",
+      "expect": "The drawer is closed and the 'Before you go' bar is shown",
+      "tab": "audience"
+    },
+    {
+      "expect": "The drawer is still open with the star rating shown",
+      "tab": "audience"
+    }
+  ],
+  "meta": {
+    "area": "wrap up",
+    "short_name": "esc closes drawer",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1277,
+    "sha": "649faa34a8fabc47c66f274e6c53a139bdc38129",
+    "case_id": "MC-1",
+    "mark": "JEVT-1277-MC1",
+    "priority": "critical",
+    "feature": "End-of-session Wrap up bar and drawer",
+    "title": "Pressing Esc on the open drawer collapses it and returns focus to the Wrap up bar",
+    "purpose": "Guards keyboard access to the Wrap up drawer: Esc must collapse it and hand keyboard focus back to the Wrap up bar.",
+    "expected": "the drawer is collapsed, the Wrap up bar has aria-expanded false and holds keyboard focus",
+    "history": [
+      {
+        "pr": 1277,
+        "sha": "649faa34a8fabc47c66f274e6c53a139bdc38129",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "End-of-session Wrap up bar and drawer",
+      "title": "Pressing Esc on the open drawer collapses it and returns focus to the Wrap up bar",
+      "preconditions": "Presenter account on staging with a presentation that has one Poll slide. Start presenting, join at audience.staging.ahaslide.com with the access code in Chrome, and move the presenter to the end of the presentation. Append ?unleashOverride=AHA-50067-before-you-go-drawer:treatment to the audience URL.",
+      "guards": "src/components/end-actions/EndActionsDrawer.vue: Esc handling and focus return to the bar when the expanded drawer closes",
+      "risk_kind": "state",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "beyond_unit": "real keyboard focus and scrim rendering in a browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the audience screen click the Wrap up bar at the bottom",
+          "data": null,
+          "expected": "the sheet expands showing a 5-star rating and a dimmed scrim behind it"
+        },
+        {
+          "action": "Press Esc",
+          "data": null,
+          "expected": "the sheet collapses to the bar and the scrim is no longer visible"
+        },
+        {
+          "action": "Press Tab once",
+          "data": null,
+          "expected": "the focus ring sits on the Wrap up bar"
+        }
+      ],
+      "expected": "the drawer is collapsed, the Wrap up bar has aria-expanded false and holds keyboard focus",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const e=document.activeElement;return !!e&&/before you go|wrap up/i.test(e.innerText||e.getAttribute('aria-label')||'')&&e.getAttribute('aria-expanded')==='true';"
+}

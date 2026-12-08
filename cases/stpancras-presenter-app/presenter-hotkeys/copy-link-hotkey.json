@@ -55,6 +55,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "The driver cannot press keyboard shortcuts or read the clipboard"
+    "skip_reason": "The driver can press keys now but cannot read the clipboard."
   }
 }

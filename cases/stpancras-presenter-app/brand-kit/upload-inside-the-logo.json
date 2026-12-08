@@ -73,6 +73,6 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "Needs a PNG uploaded through the brand kit logo picker"
+    "skip_reason": "Not attempted in the 3 Dec 2026 round, because it changes shared QA account state (logos in the account Brand kit) that no step or teardown restores."
   }
 }

@@ -3,6 +3,7 @@ import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import { caseOutcome, casesOnlyOutcome, readTrace, runScenario } from "../lib/run.mjs";
 
 test("a case counts as passed only when its must-fail copy fails", () => {
@@ -67,6 +68,9 @@ test("a case with saved steps reaches the driver without its goal and in audit m
   const saved = await runOf("saved", { name: "saved", goal, steps });
   assert.equal(saved.seen.goal, undefined);
   assert.deepEqual(saved.seen.steps, steps);
+  const upload = { do: "choose the file input", upload: "fixtures/logo.png", expect: "the logo shows" };
+  const uploading = await runOf("upload", { name: "upload", goal, steps: [upload, ...steps] });
+  assert.equal(uploading.seen.steps[0].upload, fileURLToPath(new URL("../fixtures/logo.png", import.meta.url)));
   assert.deepEqual(saved.argv.slice(-2), ["--mode", "audit"]);
   assert.deepEqual((await runOf("tested", { name: "tested", goal, steps }, "test")).argv.slice(-2), ["--mode", "test"]);
   const planned = await runOf("planned", { name: "planned", goal });

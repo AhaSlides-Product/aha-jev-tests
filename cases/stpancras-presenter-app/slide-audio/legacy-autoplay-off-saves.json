@@ -65,6 +65,6 @@
             "needs_human": false,
             "needs_human_reason": null
         },
-        "skip_reason": "Needs a pre-revamp slide (audioAutoPlay null), which only a hand-made API request creates, plus an uploaded audio file."
+        "skip_reason": "File upload works now, but the case needs a pre-revamp slide (audioAutoPlay null) that only a hand-made API request creates."
     }
 }
