@@ -1,0 +1,39 @@
+{
+  "name": "a-library-escape-game.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Desktop browser, signed out, on staging. Flags AHA-47835-immersive-fullscreen and LASP-77-library-game-embed are on in Unleash (development environment). No data to create: use the library page https://dev.ahaslide.com/library/games/escape-the-sealed-temple-an-ancient-history-challenge/. Start every presentation title you create with 'JEVT-1444-MC2'. Steps: 1. Open https://dev.ahaslide.com/library/games/escape-the-sealed-temple-an-ancient-history-challenge/ in a new tab. 2. Click the play control on the game frame and enter a name if asked. 3. Solve the first clue. Then check that TODO: write an expectation that contradicts \"The escape game stays full frame across clues and the library page's own button is the only full screen control\".",
+  "meta": {
+    "area": "immersive layout",
+    "short_name": "a library escape game",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1444,
+    "sha": "cc9ceef46c5b3b765b43a77b25bd16a1ae9d72f0",
+    "case_id": "MC-2",
+    "mark": "JEVT-1444-MC2",
+    "priority": "critical",
+    "feature": "Immersive layout in host embeds",
+    "title": "A library escape game fills the game frame from the start with no Full screen button",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The escape game stays full frame across clues and the library page's own button is the only full screen control\"",
+    "expected": "The escape game stays full frame across clues and the library page's own button is the only full screen control",
+    "history": [
+      {
+        "pr": 1444,
+        "sha": "cc9ceef46c5b3b765b43a77b25bd16a1ae9d72f0",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs the games library embed on the audience side; no stable start state on the shared account"
+  }
+}

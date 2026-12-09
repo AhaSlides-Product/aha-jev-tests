@@ -1,0 +1,83 @@
+{
+  "name": "reloading-after-the-limit",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\". Start every presentation title you create with 'JEVT-1440-MC2'. Steps: 1. On the audience page wait for the 2+2? question to appear. 2. Close the tab, wait 40 seconds, then open the same join link again. 3. Reload the page once more. Then check that alice sees the time-up result with 0 points and cannot answer 2+2?",
+  "meta": {
+    "area": "self paced",
+    "short_name": "reloading after the limit",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1440,
+    "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+    "case_id": "MC-2",
+    "mark": "JEVT-1440-MC2",
+    "priority": "critical",
+    "feature": "Self-paced quiz timer",
+    "title": "Reloading after the limit has passed goes straight to the time-up result",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice sees the time-up result with 0 points and cannot answer 2+2?\"",
+    "expected": "Alice sees the time-up result with 0 points and cannot answer 2+2?",
+    "history": [
+      {
+        "pr": 1440,
+        "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Self-paced quiz timer",
+      "title": "Reloading after the limit has passed goes straight to the time-up result",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\".",
+      "guards": "src/widgets/quiz/lib/SelfPacedQuiz.js: remainingMs of 0 switches to the result and emits quizTimeout",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the mounted quiz component receiving the time-up straight after a real reload, and the time-up answer reaching the backend",
+      "steps": [
+        {
+          "action": "On the audience page wait for the 2+2? question to appear",
+          "data": null,
+          "expected": "the options 3 and 4 are clickable"
+        },
+        {
+          "action": "Close the tab, wait 40 seconds, then open the same join link again",
+          "data": null,
+          "expected": "the result screen appears within about 2 seconds and no answer option can be tapped"
+        },
+        {
+          "action": "Reload the page once more",
+          "data": null,
+          "expected": "the result screen stays and the score for 2+2? is 0 points"
+        }
+      ],
+      "expected": "Alice sees the time-up result with 0 points and cannot answer 2+2?",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second browser for the participant and a timed wait"
+  }
+}

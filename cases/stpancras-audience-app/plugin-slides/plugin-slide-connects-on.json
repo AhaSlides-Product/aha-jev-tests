@@ -1,0 +1,57 @@
+{
+  "name": "plugin-slide-connects-on",
+  "meta": {
+    "area": "plugin slides",
+    "short_name": "plugin slide connects on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1450,
+    "sha": "4b33d9ea45cce90a6580443c37351a47300636c5",
+    "case_id": "MC-1",
+    "mark": "JEVT-1450-MC1",
+    "priority": "normal",
+    "feature": "Plugin slides on the audience phone (penpal bridge)",
+    "title": "Plugin slide connects on an audience phone running Safari 17.3 (no native Promise.withResolvers)",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The audience phone shows the two answer cards and no error; Sentry gets no Promise.withResolvers is not a function event\"",
+    "expected": "The audience phone shows the two answer cards and no error; Sentry gets no Promise.withResolvers is not a function event",
+    "history": [
+      {
+        "pr": 1450,
+        "sha": "4b33d9ea45cce90a6580443c37351a47300636c5",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real Safari 17.3 browser, which the automation suite does not run",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Plugin slides on the audience phone (penpal bridge)",
+      "title": "Plugin slide connects on an audience phone running Safari 17.3 (no native Promise.withResolvers)",
+      "preconditions": "A presenter account on staging with a presentation holding one True or False plugin slide; the Unleash flag PLST-59-penpal-bridge on in Unleash for the audience user (the audience app has no URL override); a Safari 17.3 browser (or a browser with Promise.withResolvers deleted) on audience.staging.ahaslide.com",
+      "steps": [
+        {
+          "action": "On the presenter, start the presentation and note the access code",
+          "data": null,
+          "expected": "The presenter shows the access code"
+        },
+        {
+          "action": "On the Safari 17.3 browser, open audience.staging.ahaslide.com and enter the access code and the name Alice",
+          "data": "Alice",
+          "expected": "The audience phone joins and waits for the first slide"
+        },
+        {
+          "action": "On the presenter, press Next to reach the True or False slide",
+          "data": null,
+          "expected": "The audience phone shows the two answer cards"
+        }
+      ],
+      "expected": "The audience phone shows the two answer cards and no error; Sentry gets no Promise.withResolvers is not a function event",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real Safari 17.3 browser, which the automation suite does not run"
+    }
+  }
+}

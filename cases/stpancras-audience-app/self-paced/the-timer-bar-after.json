@@ -1,0 +1,77 @@
+{
+  "name": "the-timer-bar-after",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\". Start every presentation title you create with 'JEVT-1440-MC3'. Steps: 1. On the audience page wait for the 2+2? question to appear. 2. Wait 20 seconds, then reload the page. Then check that the timer bar reaches its end at the same moment as the result screen, about 10 seconds after the reload.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "the timer bar after",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1440,
+    "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+    "case_id": "MC-3",
+    "mark": "JEVT-1440-MC3",
+    "priority": "critical",
+    "feature": "Self-paced quiz timer",
+    "title": "The timer bar after a reload shows only the time left",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The timer bar reaches its end at the same moment as the result screen, about 10 seconds after the reload\"",
+    "expected": "The timer bar reaches its end at the same moment as the result screen, about 10 seconds after the reload",
+    "history": [
+      {
+        "pr": 1440,
+        "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Self-paced quiz timer",
+      "title": "The timer bar after a reload shows only the time left",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\".",
+      "guards": "src/components/ProgressBarQuizV2.vue: a self-paced bar runs for countdownTimeToAnswer on mount, not the full limit",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the on-screen timer bar in a real browser",
+      "steps": [
+        {
+          "action": "On the audience page wait for the 2+2? question to appear",
+          "data": null,
+          "expected": "the timer bar starts moving"
+        },
+        {
+          "action": "Wait 20 seconds, then reload the page",
+          "data": null,
+          "expected": "the timer bar shows about two thirds of the time already used and finishes about 10 seconds later, when the result screen appears"
+        }
+      ],
+      "expected": "The timer bar reaches its end at the same moment as the result screen, about 10 seconds after the reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second browser for the participant and a visual timer check"
+  }
+}

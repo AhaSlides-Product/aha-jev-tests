@@ -1,0 +1,92 @@
+{
+  "name": "instructor-copy-shows-reset",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging that belongs to a multi-session instructor setup: open the editor URL of the master presentation with ?unleashOverride=multiple-sessions:treatment&unleashOverride=share-docs-with-multi-sessions:treatment appended, share the master presentation with the instructor account, then sign in as that instructor and open their own copy of it (owned by the master-presentation system user) from My presentations, again with both overrides appended. Add one Poll slide \"Favourite colour\" (options Red, Blue) to the master and get one audience response on the copy by joining at audience.staging.ahaslide.com with the copy's access code and voting Red. Start every presentation title you create with 'JEVT-7874-MC1'. Steps: 1. In the instructor's copy editor, look at the reset button under the canvas. 2. Hover the \"Reset presentation\" button under the canvas. 3. Click \"Reset presentation\". 4. Click the confirm button \"Reset presentation\". 5. Go to My presentations, open the kebab menu of the instructor's copy. Then check that on the instructor's own copy the editor button, tooltip, list kebab item and confirmation modal all use \"Reset presentation\", and confirming clears the responses.",
+  "meta": {
+    "area": "reset presentation",
+    "short_name": "instructor copy shows reset",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7874,
+    "sha": "56d6f53e948b5e71a9c7a6b0b6095b88990b8c02",
+    "case_id": "MC-1",
+    "mark": "JEVT-7874-MC1",
+    "priority": "critical",
+    "feature": "Reset presentation on an instructor copy",
+    "title": "Instructor copy shows Reset presentation with the new tooltip on the editor button, list menu and confirmation modal",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"On the instructor's own copy the editor button, tooltip, list kebab item and confirmation modal all use \"Reset presentation\", and confirming clears the responses.\"",
+    "expected": "On the instructor's own copy the editor button, tooltip, list kebab item and confirmation modal all use \"Reset presentation\", and confirming clears the responses.",
+    "history": [
+      {
+        "pr": 7874,
+        "sha": "56d6f53e948b5e71a9c7a6b0b6095b88990b8c02",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reset presentation on an instructor copy",
+      "title": "Instructor copy shows Reset presentation with the new tooltip on the editor button, list menu and confirmation modal",
+      "preconditions": "A presenter account on staging that belongs to a multi-session instructor setup: open the editor URL of the master presentation with ?unleashOverride=multiple-sessions:treatment&unleashOverride=share-docs-with-multi-sessions:treatment appended, share the master presentation with the instructor account, then sign in as that instructor and open their own copy of it (owned by the master-presentation system user) from My presentations, again with both overrides appended. Add one Poll slide \"Favourite colour\" (options Red, Blue) to the master and get one audience response on the copy by joining at audience.staging.ahaslide.com with the copy's access code and voting Red.",
+      "guards": "src/features/instructor-copy-reset/ui/instructorCopyReset.mixin.js: isInstructorCopyReset switches label, tooltip and modal text only when isPresenterBeingSharedByEditor is true",
+      "risk_kind": "permission",
+      "flag": "multiple-sessions",
+      "beyond_unit": "the real multi-session store state, the DS and legacy editor layouts and the rendered tooltip in a browser",
+      "steps": [
+        {
+          "action": "In the instructor's copy editor, look at the reset button under the canvas",
+          "data": null,
+          "expected": "The button reads \"Reset presentation\""
+        },
+        {
+          "action": "Hover the \"Reset presentation\" button under the canvas",
+          "data": null,
+          "expected": "The tooltip reads \"Saves this session’s results in Report and copies the latest settings from the master presentation.\""
+        },
+        {
+          "action": "Click \"Reset presentation\"",
+          "data": null,
+          "expected": "The confirmation modal title reads \"Reset presentation\" and its confirm button reads \"Reset presentation\""
+        },
+        {
+          "action": "Click the confirm button \"Reset presentation\"",
+          "data": null,
+          "expected": "The modal closes and the Poll slide shows 0 responses"
+        },
+        {
+          "action": "Go to My presentations, open the kebab menu of the instructor's copy",
+          "data": null,
+          "expected": "The reset item reads \"Reset presentation\", not \"Reset results\""
+        }
+      ],
+      "expected": "On the instructor's own copy the editor button, tooltip, list kebab item and confirmation modal all use \"Reset presentation\", and confirming clears the responses.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a multi-session instructor setup with a second account"
+  }
+}

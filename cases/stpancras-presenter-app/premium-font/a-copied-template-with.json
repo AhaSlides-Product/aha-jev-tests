@@ -1,0 +1,56 @@
+{
+  "name": "a-copied-template-with",
+  "meta": {
+    "area": "premium font",
+    "short_name": "a copied template with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7861,
+    "sha": "4877fae82347f532d0b5f8ae9b75aac0ae416b96",
+    "case_id": "MC-1",
+    "mark": "JEVT-7861-MC1",
+    "priority": "critical",
+    "feature": "Premium font reason",
+    "title": "A copied template with its author's theme font presents without a block",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Presenting mode starts and no popup titled 'Upgrade to present this presentation' appears\"",
+    "expected": "Presenting mode starts and no popup titled 'Upgrade to present this presentation' appears",
+    "history": [
+      {
+        "pr": 7861,
+        "sha": "4877fae82347f532d0b5f8ae9b75aac0ae416b96",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a person to find a template with a non-official theme font; the suite has no fixture for it",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Premium font reason",
+      "title": "A copied template with its author's theme font presents without a block",
+      "preconditions": "Newly signed-up Free account (US). general-api#4026 deployed. A template whose theme is not an official AhaSlides theme and uses a font other than the default or Nunito. Add ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment to the editor URL.",
+      "guards": "src/features/present-check/model/presentCheck.js: _isThemeFontExempt exempts a theme that is not the presenter's or deck owner's",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "Real theme lists loaded in a session for a copied template, and the server check on Present agreeing with the client",
+      "steps": [
+        {
+          "action": "Template library: copy that template",
+          "data": null,
+          "expected": "The deck opens in the editor"
+        },
+        {
+          "action": "Editor header: click Present",
+          "data": null,
+          "expected": "Presenting mode starts"
+        }
+      ],
+      "expected": "Presenting mode starts and no popup titled 'Upgrade to present this presentation' appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a person to find a template with a non-official theme font; the suite has no fixture for it"
+    }
+  }
+}

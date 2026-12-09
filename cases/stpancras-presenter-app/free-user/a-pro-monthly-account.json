@@ -1,0 +1,74 @@
+{
+  "name": "a-pro-monthly-account",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro-monthly presenter account on staging (presenter.staging.ahaslide.com) or any paid non-Free account that still sees an upgrade prompt, signed in and on the presentations list. Open any presentation in the editor. Start every presentation title you create with 'JEVT-7850-MC3'. Steps: 1. In the presenter editor, find any upgrade prompt that is shown to this paid account (host-limit line or the header Upgrade button). 2. Open browser devtools Network and filter on 'checkout'. 3. Click the upgrade prompt. Then check that A paying account's checkout request keeps the plan key the prompt named; only Free accounts are moved to yearly.",
+  "meta": {
+    "area": "free user",
+    "short_name": "a pro monthly account",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7850,
+    "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+    "case_id": "MC-3",
+    "mark": "JEVT-7850-MC3",
+    "priority": "normal",
+    "feature": "Free-user upgrade prompts",
+    "title": "A Pro-monthly account clicking the same host-limit upgrade is not moved to a yearly plan",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A paying account's checkout request keeps the plan key the prompt named; only Free accounts are moved to yearly\"",
+    "expected": "A paying account's checkout request keeps the plan key the prompt named; only Free accounts are moved to yearly",
+    "history": [
+      {
+        "pr": 7850,
+        "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Free-user upgrade prompts",
+      "title": "A Pro-monthly account clicking the same host-limit upgrade is not moved to a yearly plan",
+      "preconditions": "A Pro-monthly presenter account on staging (presenter.staging.ahaslide.com) or any paid non-Free account that still sees an upgrade prompt, signed in and on the presentations list. Open any presentation in the editor.",
+      "guards": "src/utils/plan.utils.js: freeUserYearlyPlan returns the key unchanged when currentPlan is not 'free'",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real checkout session for a paying account",
+      "steps": [
+        {
+          "action": "In the presenter editor, find any upgrade prompt that is shown to this paid account (host-limit line or the header Upgrade button)",
+          "data": null,
+          "expected": "the prompt is visible"
+        },
+        {
+          "action": "Open browser devtools Network and filter on 'checkout'",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click the upgrade prompt",
+          "data": null,
+          "expected": "any checkout-session request carries a plan key that is not rewritten from '-monthly' to '-yearly' by this PR (the key equals the plan the prompt names)"
+        }
+      ],
+      "expected": "A paying account's checkout request keeps the plan key the prompt named; only Free accounts are moved to yearly",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Pro Monthly account; the shared account is Pro Yearly"
+  }
+}

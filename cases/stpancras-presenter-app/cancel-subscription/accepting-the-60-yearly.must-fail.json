@@ -1,0 +1,39 @@
+{
+  "name": "accepting-the-60-yearly.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account with an active monthly Pro subscription on a local-currency (non-USD) Stripe price, signed in on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7849/ . The backend flag release-BOO-1661-yearly-offer-price-family is on in Unleash (it has no URL override). Start every presentation title you create with 'JEVT-7849-MC1'. Steps: 1. Open My Plan and click Cancel subscription. 2. Choose the 60% yearly offer and accept it. 3. In the browser network tab open that request payload. 4. Read the yearly price on the Stripe page. Then check that TODO: write an expectation that contradicts \"Stripe offers the yearly price in the subscriber's own local currency\".",
+  "meta": {
+    "area": "cancel subscription",
+    "short_name": "accepting the 60 yearly",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7849,
+    "sha": "cc3c5b9b9fed31a3bb9a6fffa5ac702ff69eac6e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7849-MC1",
+    "priority": "normal",
+    "feature": "Cancel subscription yearly retention offer",
+    "title": "Accepting the 60% yearly offer in the cancel flow opens Stripe on the yearly price in the subscriber's own currency",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Stripe offers the yearly price in the subscriber's own local currency\"",
+    "expected": "Stripe offers the yearly price in the subscriber's own local currency",
+    "history": [
+      {
+        "pr": 7849,
+        "sha": "cc3c5b9b9fed31a3bb9a6fffa5ac702ff69eac6e",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an active monthly Pro subscription on a local-currency Stripe price"
+  }
+}

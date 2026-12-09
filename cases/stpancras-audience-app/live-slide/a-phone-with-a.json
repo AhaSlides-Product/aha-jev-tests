@@ -1,0 +1,56 @@
+{
+  "name": "a-phone-with-a",
+  "meta": {
+    "area": "live slide",
+    "short_name": "a phone with a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1440,
+    "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+    "case_id": "MC-6",
+    "mark": "JEVT-1440-MC6",
+    "priority": "critical",
+    "feature": "Live slide timer",
+    "title": "A phone with a wrong clock shows the same live poll time as the presenter",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The phone and the presenter reach zero together, within 2 seconds\"",
+    "expected": "The phone and the presenter reach zero together, within 2 seconds",
+    "history": [
+      {
+        "pr": 1440,
+        "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+        "case_id": "MC-6"
+      }
+    ],
+    "skip_reason": "the phone's system clock has to be changed by hand",
+    "source_case": {
+      "id": "MC-6",
+      "priority": "critical",
+      "feature": "Live slide timer",
+      "title": "A phone with a wrong clock shows the same live poll time as the presenter",
+      "preconditions": "A presenter account on staging with one Poll slide titled \"Lunch?\" (options Pho and Banh mi) and a 60 second time limit. Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. Set the participant phone's clock 2 minutes ahead before joining.",
+      "guards": "src/components/ProgressBarTimer.vue: updateBar waits for the offset measured by syncTime.utils",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "a real device clock that differs from the server during a live session",
+      "steps": [
+        {
+          "action": "Present the poll, then join from the phone",
+          "data": null,
+          "expected": "the phone shows a running timer"
+        },
+        {
+          "action": "Compare the phone's seconds left with the presenter screen",
+          "data": null,
+          "expected": "the two differ by 2 seconds at most"
+        }
+      ],
+      "expected": "The phone and the presenter reach zero together, within 2 seconds",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the phone's system clock has to be changed by hand"
+    }
+  }
+}

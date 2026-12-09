@@ -1,0 +1,73 @@
+{
+  "name": "present-lock-appears-right",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Brand new Free account (sign up with a throwaway email so it stays inside the experiment segment). Open the presentation editor on staging with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment on the URL (flag experiment-BOO-1602-present-check-popup, variant treatment). A deck with one text slide. Start every presentation title you create with 'JEVT-7871-MC1'. Steps: 1. Editor, right panel > Design > Background > Giphy tab, pick any GIF (any GIF). 2. Without reloading, click the Present button in the editor header. 3. Close the popup, reload the editor, click the Present button again. Then check that the popup in step 2 lists the custom background reason on the first click, exactly as it does after the reload in step 3.",
+  "meta": {
+    "area": "present check",
+    "short_name": "present lock appears right",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7871,
+    "sha": "ea507397bb5ce3890d4c193b99ab11483c9fd9b9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7871-MC1",
+    "priority": "critical",
+    "feature": "Present check - custom slide background",
+    "title": "Present lock appears right after picking a Giphy background, without a reload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The popup in step 2 lists the custom background reason on the first click, exactly as it does after the reload in step 3\"",
+    "expected": "The popup in step 2 lists the custom background reason on the first click, exactly as it does after the reload in step 3",
+    "history": [
+      {
+        "pr": 7871,
+        "sha": "ea507397bb5ce3890d4c193b99ab11483c9fd9b9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present check - custom slide background",
+      "title": "Present lock appears right after picking a Giphy background, without a reload",
+      "preconditions": "Brand new Free account (sign up with a throwaway email so it stays inside the experiment segment). Open the presentation editor on staging with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment on the URL (flag experiment-BOO-1602-present-check-popup, variant treatment). A deck with one text slide",
+      "guards": "src/features/present-check/model/presentCheck.js: _isCustomImage counts a blob: preview URL as a custom image in _isOwnSlideBackground and _isCustomDeckBackground",
+      "risk_kind": "state",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "The unit cases feed a hand-written blob: URL; only the real editor shows whether the picked Giphy background reaches the store as a blob: URL at the moment Present is clicked, before the stored copy swaps in",
+      "steps": [
+        {
+          "action": "Editor, right panel > Design > Background > Giphy tab, pick any GIF",
+          "data": "any GIF",
+          "expected": "The GIF shows as the slide background"
+        },
+        {
+          "action": "Without reloading, click the Present button in the editor header",
+          "data": null,
+          "expected": "The present-check popup opens and lists Custom background"
+        },
+        {
+          "action": "Close the popup, reload the editor, click the Present button again",
+          "data": null,
+          "expected": "The same popup and the same Custom background reason appear"
+        }
+      ],
+      "expected": "The popup in step 2 lists the custom background reason on the first click, exactly as it does after the reload in step 3",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a brand new Free account inside the experiment segment"
+  }
+}

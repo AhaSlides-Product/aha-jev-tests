@@ -1,0 +1,48 @@
+{
+  "name": "a-presentation-that-is.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging that is not an instructor. In the editor create a presentation with one Poll slide \"Favourite colour\" (options Red, Blue) and open it with ?unleashOverride=multiple-sessions:treatment&unleashOverride=share-docs-with-multi-sessions:treatment appended to the editor URL. Join at audience.staging.ahaslide.com with the access code and vote Red. Start every presentation title you create with 'JEVT-7874-MC2'. Steps: 1. In the editor, look at the reset button under the canvas. 2. Hover the \"Reset results\" button. 3. Click \"Reset results\". 4. Go to My presentations, open the kebab menu of this presentation. Then check that TODO: write an expectation that contradicts \"A normal presentation keeps \"Reset results\" on the editor button, tooltip, confirmation modal and list kebab item.\".",
+  "meta": {
+    "area": "reset results",
+    "short_name": "a presentation that is",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7874,
+    "sha": "56d6f53e948b5e71a9c7a6b0b6095b88990b8c02",
+    "case_id": "MC-2",
+    "mark": "JEVT-7874-MC2",
+    "priority": "critical",
+    "feature": "Reset results on a normal presentation",
+    "title": "A presentation that is not an instructor copy still shows Reset results on the editor button, tooltip, list menu and modal",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A normal presentation keeps \"Reset results\" on the editor button, tooltip, confirmation modal and list kebab item.\"",
+    "expected": "A normal presentation keeps \"Reset results\" on the editor button, tooltip, confirmation modal and list kebab item.",
+    "history": [
+      {
+        "pr": 7874,
+        "sha": "56d6f53e948b5e71a9c7a6b0b6095b88990b8c02",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs an audience join from a second browser"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "a-pro-monthly-2",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: On presenter.staging.ahaslide.com sign up a new account and buy Pro Monthly from My Plan with Stripe test card 4242 4242 4242 4242, any future date, any CVC. In Chrome DevTools > Sources > Overrides, override the response of GET /api/pricing/my-plan/ so that subscription.current_period_start is 1796274000000 (3 Dec 2026) and subscription.status stays active. Open Home with ?unleashOverride=release-BOO-1656-christmas-yearly-banner:on appended. About 1 account in 5 is in the home holdout and never sees the banner: if it does not appear, use a second new account. Start every presentation title you create with 'JEVT-7854-MC1'. Steps: 1. On presenter.staging.ahaslide.com Home, look at the banner above the page content. 2. In DevTools Console, look for errors raised while the banner loaded. 3. Click the close button on the Christmas banner. Then check that the Christmas banner renders on Home with its price and Claim my gift button, no console error, and it is gone after closing.",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "a pro monthly 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7854,
+    "sha": "371dafc3dcca37e38fa53566d5e3515c5dac931e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7854-MC1",
+    "priority": "critical",
+    "feature": "Christmas yearly banner",
+    "title": "A Pro monthly cohort user on Home still sees the Christmas banner through the new flag gate, and closing it removes it",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Christmas banner renders on Home with its price and Claim my gift button, no console error, and it is gone after closing\"",
+    "expected": "The Christmas banner renders on Home with its price and Claim my gift button, no console error, and it is gone after closing",
+    "history": [
+      {
+        "pr": 7854,
+        "sha": "371dafc3dcca37e38fa53566d5e3515c5dac931e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Christmas yearly banner",
+      "title": "A Pro monthly cohort user on Home still sees the Christmas banner through the new flag gate, and closing it removes it",
+      "preconditions": "On presenter.staging.ahaslide.com sign up a new account and buy Pro Monthly from My Plan with Stripe test card 4242 4242 4242 4242, any future date, any CVC. In Chrome DevTools > Sources > Overrides, override the response of GET /api/pricing/my-plan/ so that subscription.current_period_start is 1796274000000 (3 Dec 2026) and subscription.status stays active. Open Home with ?unleashOverride=release-BOO-1656-christmas-yearly-banner:on appended. About 1 account in 5 is in the home holdout and never sees the banner: if it does not appear, use a second new account.",
+      "guards": "src/components-v2/common/global-notification/MonthlyToYearlyPromoContainer.vue: FlagGate renders its default slot (ChristmasYearlyBanner) when release-BOO-1656-christmas-yearly-banner is on",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1656-christmas-yearly-banner",
+      "beyond_unit": "the real featureToggles store getter the gate reads, the lazy-loaded banner chunk and the page layout around the new wrapper",
+      "steps": [
+        {
+          "action": "On presenter.staging.ahaslide.com Home, look at the banner above the page content",
+          "data": null,
+          "expected": "the Christmas banner shows, with its heading, a per-month price, a Claim my gift button and Ends 25 Dec"
+        },
+        {
+          "action": "In DevTools Console, look for errors raised while the banner loaded",
+          "data": null,
+          "expected": "no error mentions ChristmasYearlyBanner or FlagGate"
+        },
+        {
+          "action": "Click the close button on the Christmas banner",
+          "data": null,
+          "expected": "the banner disappears and the content below moves up with no empty gap"
+        }
+      ],
+      "expected": "The Christmas banner renders on Home with its price and Claim my gift button, no console error, and it is gone after closing",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a new paid account and a DevTools response override"
+  }
+}
