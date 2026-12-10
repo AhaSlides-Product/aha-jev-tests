@@ -1,0 +1,97 @@
+{
+  "name": "card-never-blocks-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-850-import-editable-intro-video:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces RPRT-850-import-editable-intro-video on. On Home, move keyboard focus to the Import button with Tab, press Escape, then click Import. Then check that the intro card closes on Escape and the import dialog opens. Nothing is created (mark 'JEVT-7619-MC2').",
+  "meta": {
+    "area": "home welcome",
+    "short_name": "card never blocks the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7619,
+    "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+    "case_id": "MC-2",
+    "mark": "JEVT-7619-MC2",
+    "priority": "critical",
+    "feature": "Home welcome Import",
+    "title": "Card never blocks the click",
+    "purpose": "Guards that the editable import intro card can be dismissed and never stops people from opening the import dialog.",
+    "expected": "Esc, pointer down and pointer leave all close the card; the modal still opens",
+    "history": [
+      {
+        "pr": 7619,
+        "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home welcome Import",
+      "title": "Card never blocks the click",
+      "preconditions": "Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro or first saw it in the current browser session. Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on)",
+      "guards": "ImportEditableIntroAnchor.vue: close on pointerdown, pointerleave and Esc",
+      "risk_kind": "logic",
+      "flag": "RPRT-850-import-editable-intro-video",
+      "beyond_unit": "real click-through to the import modal",
+      "steps": [
+        {
+          "action": "Hover Import until the card is open, then press Esc",
+          "data": null,
+          "expected": "Card closes"
+        },
+        {
+          "action": "Hover again and click Import",
+          "data": null,
+          "expected": "Card closes and the import modal opens"
+        }
+      ],
+      "expected": "Esc, pointer down and pointer leave all close the card; the modal still opens",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "no repeatable way to open the card: a mouse hover uses it up on the shared QA login, and keyboard focus opens no card (likely product bug in stpancras-presenter-app#7619)"
+  },
+  "steps": [
+    {
+      "do": "Click the 'Create a new presentation with AI' text box",
+      "expect": "The text box under the Import button is active"
+    },
+    {
+      "key": "Shift+Tab",
+      "expect": "The 'Import' button has keyboard focus"
+    },
+    {
+      "expect": "A card titled 'New: Import as editable slides' is open next to the Import button",
+      "assert": "return !!document.querySelector('[data-testid=\"import-editable-intro-card\"]');"
+    },
+    {
+      "key": "Escape",
+      "expect": "The intro card is closed"
+    },
+    {
+      "expect": "No intro card is shown on the Home page",
+      "assert": "return !document.querySelector('[data-testid=\"import-editable-intro-card\"]');"
+    },
+    {
+      "do": "Click 'Import'",
+      "expect": "The import dialog is open"
+    },
+    {
+      "expect": "The import dialog is open and no intro card covers it"
+    }
+  ]
+}

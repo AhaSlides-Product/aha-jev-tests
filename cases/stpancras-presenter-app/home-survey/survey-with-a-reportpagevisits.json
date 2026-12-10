@@ -1,0 +1,73 @@
+{
+  "name": "survey-with-a-reportpagevisits",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter on the PR sandbox or staging; signed in with PRHO-35-home-survey-block ON (add ?unleashOverride=PRHO-35-home-survey-block:treatment to the URL); Home survey payload with rules [{\"type\":\"reportPageVisits\",\"min\":1}]; localStorage key home-survey-block:report-visits:<userId> cleared; open the page with ?unleashOverride=PRHO-35-home-survey-block:treatment. Start every presentation title you create with 'JEVT-7878-MC1'. Steps: 1. Open Home. 2. Click Reports in the side-nav. 3. Click Home in the side-nav. Then check that survey block is hidden at step 1 and shown at step 3; localStorage key holds 1; opening a shared-report link does not raise it.",
+  "meta": {
+    "area": "home survey",
+    "short_name": "survey with a reportpagevisits",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7878,
+    "sha": "98f9d452b4a3abc140150056902a106daefbde31",
+    "case_id": "MC-1",
+    "mark": "JEVT-7878-MC1",
+    "priority": "normal",
+    "feature": "Home survey block display rules",
+    "title": "Survey with a reportPageVisits rule shows only after a Report visit",
+    "purpose": "Guards that a survey configured with page-visit reporting still shows and reports the pages visited.",
+    "expected": "Survey block is hidden at step 1 and shown at step 3; localStorage key holds 1; opening a shared-report link does not raise it",
+    "history": [
+      {
+        "pr": 7878,
+        "sha": "98f9d452b4a3abc140150056902a106daefbde31",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home survey block display rules",
+      "title": "Survey with a reportPageVisits rule shows only after a Report visit",
+      "preconditions": "Presenter on the PR sandbox or staging; signed in with PRHO-35-home-survey-block ON (add ?unleashOverride=PRHO-35-home-survey-block:treatment to the URL); Home survey payload with rules [{\"type\":\"reportPageVisits\",\"min\":1}]; localStorage key home-survey-block:report-visits:<userId> cleared; open the page with ?unleashOverride=PRHO-35-home-survey-block:treatment",
+      "guards": "src/features/home-survey-block/model/reportVisitRecorder.js: counts a visit only on /apps/report paths when signed in and flag on",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "unit specs mock the router and storage; only a browser shows the real navigation, flag gate and Home re-mount together",
+      "steps": [
+        {
+          "action": "Open Home",
+          "data": null,
+          "expected": "Survey block is not shown"
+        },
+        {
+          "action": "Click Reports in the side-nav",
+          "data": null,
+          "expected": "Report page loads"
+        },
+        {
+          "action": "Click Home in the side-nav",
+          "data": null,
+          "expected": "Survey block is shown; localStorage key holds 1"
+        }
+      ],
+      "expected": "Survey block is hidden at step 1 and shown at step 3; localStorage key holds 1; opening a shared-report link does not raise it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the PRHO-35-home-survey-block flag payload in Unleash development edited: the only variant payload has no reportPageVisits rules and expired on 9 Dec 2026"
+  }
+}

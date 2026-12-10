@@ -1,0 +1,78 @@
+{
+  "name": "free-user-in-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A newly registered Free presenter account (not a Reditus referee), non-EU, on the PR sandbox (after merge: presenter.staging.ahaslide.com). Log in, then open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7894/apps/user-plan?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-essential-decoy,release-BOO-1673-my-plan-upgrade-popup:off (this puts experiment-BOO-1548-header-christmas-package in the christmas-essential-decoy arm). Start every presentation title you create with 'JEVT-7894-MC1'. Steps: 1. On My plan (/apps/user-plan), click the current plan's \"Upgrade\" button. 2. In the pop-up, click the close (X) button. 3. On My plan, click the \"Upgrade\" button again. 4. In the pop-up, click \"Get Pro Yearly\". Then check that my plan opens the Christmas plan pop-up without a new tab, and Get Pro Yearly reaches Stripe checkout for AhaSlides Pro billed yearly.",
+  "meta": {
+    "area": "my plan",
+    "short_name": "free user in the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7894,
+    "sha": "e214c24923a8a9d875265aa3aeb86c892c106f20",
+    "case_id": "MC-1",
+    "mark": "JEVT-7894-MC1",
+    "priority": "critical",
+    "feature": "My plan upgrade",
+    "title": "Free user in the Christmas decoy arm clicks Upgrade on My plan and reaches yearly Pro checkout even with the old release flag off",
+    "purpose": "Guards that a Free user in the experiment can upgrade from My plan, where a break loses the sale.",
+    "expected": "My plan opens the Christmas plan pop-up without a new tab, and Get Pro Yearly reaches Stripe checkout for AhaSlides Pro billed yearly",
+    "history": [
+      {
+        "pr": 7894,
+        "sha": "e214c24923a8a9d875265aa3aeb86c892c106f20",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My plan upgrade",
+      "title": "Free user in the Christmas decoy arm clicks Upgrade on My plan and reaches yearly Pro checkout even with the old release flag off",
+      "preconditions": "A newly registered Free presenter account (not a Reditus referee), non-EU, on the PR sandbox (after merge: presenter.staging.ahaslide.com). Log in, then open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7894/apps/user-plan?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-essential-decoy,release-BOO-1673-my-plan-upgrade-popup:off (this puts experiment-BOO-1548-header-christmas-package in the christmas-essential-decoy arm).",
+      "guards": "src/vuex/modules/featureToggles.module.js: canUseMyPlanUpgradePopup reads experiment-BOO-1548-header-christmas-package",
+      "risk_kind": "main-path",
+      "flag": "experiment-BOO-1548-header-christmas-package",
+      "beyond_unit": "The unit test sets canUseMyPlanUpgradePopup by hand, so it never resolves the real flag, mounts the pop-up or reaches Stripe checkout",
+      "steps": [
+        {
+          "action": "On My plan (/apps/user-plan), click the current plan's \"Upgrade\" button",
+          "data": null,
+          "expected": "A \"Pick your Christmas plan\" pop-up opens over My plan; no new browser tab opens"
+        },
+        {
+          "action": "In the pop-up, click the close (X) button",
+          "data": null,
+          "expected": "The pop-up closes and My plan stays usable"
+        },
+        {
+          "action": "On My plan, click the \"Upgrade\" button again",
+          "data": null,
+          "expected": "The \"Pick your Christmas plan\" pop-up opens again"
+        },
+        {
+          "action": "In the pop-up, click \"Get Pro Yearly\"",
+          "data": null,
+          "expected": "Stripe checkout opens for AhaSlides Pro, billed yearly"
+        }
+      ],
+      "expected": "My plan opens the Christmas plan pop-up without a new tab, and Get Pro Yearly reaches Stripe checkout for AhaSlides Pro billed yearly",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a newly registered Free account on staging; the shared QA login is Pro yearly and the Free cookie login is revoked"
+  }
+}

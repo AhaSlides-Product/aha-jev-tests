@@ -1,0 +1,61 @@
+{
+  "name": "adding-a-slide-type",
+  "meta": {
+    "area": "google slides",
+    "short_name": "adding a slide type",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7888,
+    "sha": "a0ad9b4d5399508d52bb3d1f06ea625c128f67b2",
+    "case_id": "MC-1",
+    "mark": "JEVT-7888-MC1",
+    "priority": "critical",
+    "feature": "Google Slides add-on slide badge",
+    "title": "Adding a slide type without an image badge from the add-on puts its name in a pill on the Google slide",
+    "purpose": "Guards that a slide type with no image badge gets a text label in the Google Slides add-on, so presenters can tell which type they added.",
+    "expected": "The new Google slide carries a pill reading QR Code and the AhaSlides banner, and the sidebar lists the matching AhaSlides slide with no error",
+    "history": [
+      {
+        "pr": 7888,
+        "sha": "a0ad9b4d5399508d52bb3d1f06ea625c128f67b2",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires a signed-in Google account running the add-on inside Google Slides",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Google Slides add-on slide badge",
+      "title": "Adding a slide type without an image badge from the add-on puts its name in a pill on the Google slide",
+      "preconditions": "A Google account with the staging AhaSlides add-on installed, signed in to a staging AhaSlides account. Flag PRE-382-google-slides-text-badge on through its Unleash targeting (development, 100%).",
+      "guards": "apps-script/Code.js: the item.badgeLabel && !BADGE_DATA[item.ahaIcon] branch that calls insertTextBadge",
+      "risk_kind": "main-path",
+      "flag": "PRE-382-google-slides-text-badge",
+      "beyond_unit": "the real SlidesApp shape and text calls in a live Google Slides deck, which the unit test stubs",
+      "steps": [
+        {
+          "action": "In Google Slides, open a blank deck, then open the AhaSlides add-on sidebar",
+          "data": null,
+          "expected": "the sidebar shows the presentation editor"
+        },
+        {
+          "action": "In the add-on sidebar, click New slide",
+          "data": null,
+          "expected": "the slide type list opens"
+        },
+        {
+          "action": "In the slide type list, click QR Code",
+          "data": "QR Code",
+          "expected": "a new Google slide is added with a white pill reading QR Code near the top and no Pick Answer image, and the sidebar slide list shows the new QR Code slide"
+        }
+      ],
+      "expected": "The new Google slide carries a pill reading QR Code and the AhaSlides banner, and the sidebar lists the matching AhaSlides slide with no error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires a signed-in Google account running the add-on inside Google Slides"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "owner-turns-the-member",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team owner account on staging, general-api PR 4044 deployed to staging. Open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-301-member-buy:on in a browser signed in as the team owner. Start every presentation title you create with 'JEVT-7887-MC1'. Steps: 1. On Team settings, find the Licence purchases card. 2. Click the Members can buy their own licence switch. 3. Reload the page with the same unleashOverride URL. Then check that after reload the switch is off, and a PATCH to /api/account-settings carried isMemberBuyEnabled false.",
+  "meta": {
+    "area": "team settings",
+    "short_name": "owner turns the member",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7887,
+    "sha": "b735c429d3e4427ef6a79612a2146b378b89eac6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7887-MC1",
+    "priority": "critical",
+    "feature": "Team settings - Licence purchases card",
+    "title": "Owner turns the member-buy switch off and it stays off after reloading Team settings",
+    "purpose": "Guards against a team owner being unable to switch the member setting that controls what their team may do.",
+    "expected": "After reload the switch is off, and a PATCH to /api/account-settings carried isMemberBuyEnabled false",
+    "history": [
+      {
+        "pr": 7887,
+        "sha": "b735c429d3e4427ef6a79612a2146b378b89eac6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team settings - Licence purchases card",
+      "title": "Owner turns the member-buy switch off and it stays off after reloading Team settings",
+      "preconditions": "Team owner account on staging, general-api PR 4044 deployed to staging. Open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-301-member-buy:on in a browser signed in as the team owner.",
+      "guards": "src/features/member-buy-setting/ui/TeamMemberBuySection.vue: handleChange PATCHes isMemberBuyEnabled and keeps the switch off on success",
+      "risk_kind": "data",
+      "flag": "LAEX-301-member-buy",
+      "beyond_unit": "the real PATCH and GET round trip against the account-settings API, persisted across a page reload",
+      "steps": [
+        {
+          "action": "On Team settings, find the Licence purchases card",
+          "data": null,
+          "expected": "the card is visible and the Members can buy their own licence switch is on"
+        },
+        {
+          "action": "Click the Members can buy their own licence switch",
+          "data": null,
+          "expected": "the switch turns off and the toast Saved appears"
+        },
+        {
+          "action": "Reload the page with the same unleashOverride URL",
+          "data": null,
+          "expected": "the switch is off"
+        }
+      ],
+      "expected": "After reload the switch is off, and a PATCH to /api/account-settings carried isMemberBuyEnabled false",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the owner account of a team; the QA manual account belongs to no team."
+  }
+}

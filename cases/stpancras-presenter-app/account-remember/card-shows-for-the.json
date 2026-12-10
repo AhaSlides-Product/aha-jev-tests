@@ -1,0 +1,78 @@
+{
+  "name": "card-shows-for-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro (account setting hasSeenEditableImportIntro not set). Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on). Start every presentation title you create with 'JEVT-7619-MC5'. Steps: 1. Open Home and hover Import until the video card opens. 2. Reload Home, hover Import, then do the same in a new tab. 3. Delete the ahaEditableImportIntroSession cookie, reload Home and hover Import. 4. On a second fresh account, run an editable PowerPoint import, reload Home and hover Import. Then check that the card keeps opening in every tab of the first session; no card opens once the session cookie is gone or after an editable import.",
+  "meta": {
+    "area": "account remember",
+    "short_name": "card shows for the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7619,
+    "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+    "case_id": "MC-5",
+    "mark": "JEVT-7619-MC5",
+    "priority": "critical",
+    "feature": "Account remember settings",
+    "title": "Card shows for the whole first session, then stops",
+    "purpose": "Guards that the intro card is not shown again to someone who has already seen it.",
+    "expected": "The card keeps opening in every tab of the first session; no card opens once the session cookie is gone or after an editable import",
+    "history": [
+      {
+        "pr": 7619,
+        "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+        "case_id": "MC-5"
+      }
+    ],
+    "source_case": {
+      "id": "MC-5",
+      "priority": "critical",
+      "feature": "Account remember settings",
+      "title": "Card shows for the whole first session, then stops",
+      "preconditions": "Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro (account setting hasSeenEditableImportIntro not set). Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on)",
+      "guards": "src/features/import-editable-intro/model/introEligibility.js: hasSeenEditableImportIntro plus the ahaEditableImportIntroSession cookie, and hasTriedEditableImport",
+      "risk_kind": "logic",
+      "flag": "RPRT-850-import-editable-intro-video",
+      "beyond_unit": "session cookie across real tabs and a real browser restart; the setting persisting on the account",
+      "steps": [
+        {
+          "action": "Open Home and hover Import until the video card opens",
+          "data": null,
+          "expected": "The video card opens"
+        },
+        {
+          "action": "Reload Home, hover Import, then do the same in a new tab",
+          "data": null,
+          "expected": "The video card opens both times"
+        },
+        {
+          "action": "Delete the ahaEditableImportIntroSession cookie, reload Home and hover Import",
+          "data": null,
+          "expected": "No card opens"
+        },
+        {
+          "action": "On a second fresh account, run an editable PowerPoint import, reload Home and hover Import",
+          "data": null,
+          "expected": "No card opens"
+        }
+      ],
+      "expected": "The card keeps opening in every tab of the first session; no card opens once the session cookie is gone or after an editable import",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs two sessions and a never-seen account each run: the seen state is saved on the account and the shared QA login cannot reset it"
+  }
+}

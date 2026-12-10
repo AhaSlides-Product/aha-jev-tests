@@ -1,0 +1,103 @@
+{
+  "name": "with-the-flag-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-381-slide-type-developer-profile-link:on",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRE-381-slide-type-developer-profile-link on. Create a presentation named 'JEVT-7881-MC1 developer link', add a Word Cloud slide and open its details with 'View details'. Then check that the developer name there is a link to the developer's public profile that opens in a new tab.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7881-MC1 developer link' into the presentation name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7881-MC1 developer link'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Word Cloud' slide type",
+      "expect": "The editor shows a Word Cloud slide with its settings panel on the right"
+    },
+    {
+      "do": "Click the 'View details' button next to the slide type name in the right panel",
+      "expect": "A details view of Word Cloud is open with Rating, Developer and Category"
+    },
+    {
+      "expect": "In the Word Cloud details view the developer name under 'Developer' is a link"
+    }
+  ],
+  "assert": "const all=r=>[...r.querySelectorAll('*')].flatMap(e=>[e,...(e.shadowRoot?all(e.shadowRoot):[])]); const l=all(document).find(e=>e.getAttribute&&e.getAttribute('data-testid')==='slide-type-developer-profile-link'&&e.getBoundingClientRect().width>0); return !!l && /developer profile, opens in a new tab/.test(l.getAttribute('aria-label')||'') && /\\/p\\/[^/]+/.test(l.getAttribute('href')||'') && l.getAttribute('target')==='_blank';",
+  "meta": {
+    "area": "slide type",
+    "short_name": "with the flag on",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7881,
+    "sha": "143f32f2167d7a04344917e120b260a82e6e0517",
+    "case_id": "MC-1",
+    "mark": "JEVT-7881-MC1",
+    "priority": "critical",
+    "feature": "Slide type picker preview card",
+    "title": "With the flag on, a slide type's developer name opens their public profile in a new tab",
+    "purpose": "Guards that people can reach a slide type developer's public profile from the slide type details, in a new tab so the deck stays open.",
+    "expected": "The name is a link with accessible name '<name>, developer profile, opens in a new tab' and the new tab shows the developer's public profile",
+    "history": [
+      {
+        "pr": 7881,
+        "sha": "143f32f2167d7a04344917e120b260a82e6e0517",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type picker preview card",
+      "title": "With the flag on, a slide type's developer name opens their public profile in a new tab",
+      "preconditions": "A presenter account on staging; the aha-publisher developers endpoint is live and lists a developer whose keys include a slide type shown in the picker. Open the editor with ?unleashOverride=PRE-381-slide-type-developer-profile-link:on appended to the URL.",
+      "guards": "src/components-v2/presentation-editor/slide-type-details/SlideTypeHeroPreviewCard.vue: the v-if on canUseSlideTypeDeveloperProfileLink that renders SlideTypeDeveloperName",
+      "risk_kind": "logic",
+      "flag": "PRE-381-slide-type-developer-profile-link",
+      "beyond_unit": "the real publisher endpoint response and the new tab opening in a browser",
+      "steps": [
+        {
+          "action": "In the presenter editor click New slide",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "Hover a slide type that has a developer name",
+          "data": null,
+          "expected": "the preview card shows the developer name as a link"
+        },
+        {
+          "action": "Click the developer name",
+          "data": null,
+          "expected": "a new tab opens on the developer's /p/<handle>/ public profile page"
+        }
+      ],
+      "expected": "The name is a link with accessible name '<name>, developer profile, opens in a new tab' and the new tab shows the developer's public profile",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the aha-publisher developers endpoint is not live yet, so the link cannot render until that sibling PR ships"
+    }
+  }
+}

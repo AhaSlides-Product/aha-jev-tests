@@ -1,0 +1,39 @@
+{
+  "name": "team-admin-does-not.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Team admin account (not the owner) on staging. Open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-301-member-buy:on in a browser signed in as that admin. Start every presentation title you create with 'JEVT-7887-MC2'. Steps: 1. On Team settings, look through the page menu on the left. 2. Scroll through the whole Team settings page. Then check that TODO: write an expectation that contradicts \"No element with test id team-settings-member-buy-section exists on the page\".",
+  "meta": {
+    "area": "team settings",
+    "short_name": "team admin does not",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7887,
+    "sha": "b735c429d3e4427ef6a79612a2146b378b89eac6",
+    "case_id": "MC-2",
+    "mark": "JEVT-7887-MC2",
+    "priority": "critical",
+    "feature": "Team settings - Licence purchases card",
+    "title": "Team admin does not see the Licence purchases card or menu link",
+    "purpose": "Guards against a team admin who is not the owner being able to change an owner-only setting.",
+    "expected": "No element with test id team-settings-member-buy-section exists on the page",
+    "history": [
+      {
+        "pr": 7887,
+        "sha": "b735c429d3e4427ef6a79612a2146b378b89eac6",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a team admin account; the QA manual account belongs to no team."
+  }
+}

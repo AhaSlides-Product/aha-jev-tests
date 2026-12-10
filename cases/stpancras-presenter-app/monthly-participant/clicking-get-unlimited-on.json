@@ -1,0 +1,57 @@
+{
+  "name": "clicking-get-unlimited-on",
+  "meta": {
+    "area": "monthly participant",
+    "short_name": "clicking get unlimited on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7886,
+    "sha": "aa9756d204222d12a149cd0f282aba58753b459e",
+    "case_id": "MC-1",
+    "mark": "JEVT-7886-MC1",
+    "priority": "normal",
+    "feature": "Monthly participant banner upgrade popup",
+    "title": "Clicking Get unlimited on the Monthly participant banner opens the default upgrade modal",
+    "purpose": "Guards that the monthly participant limit banner leads to the upgrade offer, where a break loses the sale.",
+    "expected": "the element with testid header-upgrade-modal is visible and no segment upgrade popup is rendered",
+    "history": [
+      {
+        "pr": 7886,
+        "sha": "aa9756d204222d12a149cd0f282aba58753b459e",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the banner only renders once monthly participant usage is near the limit, which needs seeded account data",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Monthly participant banner upgrade popup",
+      "title": "Clicking Get unlimited on the Monthly participant banner opens the default upgrade modal",
+      "preconditions": "A Free presenter account on staging whose monthly participant usage meter is showing (usage seeded near the limit by a tester with data access). Logged in at presenter.staging.ahaslide.com. No upgradePopupIdea query parameter.",
+      "guards": "src/components-v2/my-plan/MonthlyParticipantBanner.vue: hasUpgradePopupIdea false falls back to HeaderUpgradeModal",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real banner rendered with live usage data and the lazy-loaded modal in a browser",
+      "steps": [
+        {
+          "action": "On the presenter Home page, find the banner that shows the usage count and the Get unlimited link",
+          "data": null,
+          "expected": "the banner with testid monthly-participant-banner is visible"
+        },
+        {
+          "action": "Click Get unlimited",
+          "data": null,
+          "expected": "an upgrade modal opens"
+        }
+      ],
+      "expected": "the element with testid header-upgrade-modal is visible and no segment upgrade popup is rendered",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the banner only renders once monthly participant usage is near the limit, which needs seeded account data"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}
