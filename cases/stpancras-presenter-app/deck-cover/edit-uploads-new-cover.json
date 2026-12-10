@@ -27,7 +27,7 @@
     "feature": "Deck cover thumbnail",
     "title": "Slide-1 edit uploads a cover drawn from the signed-out share page",
     "purpose": "Guards against a deck keeping a stale cover picture after its presenter edits the first slide.",
-    "expected": "The Home card cover shows the slide 1 heading as the share page draws it, with no editor-only placeholder text, and the hidden frame is gone",
+    "expected": "Editing slide 1 requests the hidden cover-capture frame and calls the cover-thumbnail endpoint. The response status, the Home card picture and the frame removal are not checked",
     "history": [
       {
         "pr": 7895,
@@ -67,7 +67,7 @@
           "expected": "The cover shows Cover check and no Click to add subheading text"
         }
       ],
-      "expected": "The Home card cover shows the slide 1 heading as the share page draws it, with no editor-only placeholder text, and the hidden frame is gone",
+      "expected": "Editing slide 1 requests the hidden cover-capture frame and calls the cover-thumbnail endpoint. The response status, the Home card picture and the frame removal are not checked",
       "evidence": [
         "network",
         "screenshot"

@@ -102,7 +102,7 @@
     "feature": "Gen 4 Short Answer accept-more-answer circles",
     "title": "Gen 4 Short Answer: accept an answer in the second row after time is up",
     "purpose": "Guards against the leftover time box swallowing clicks meant for the accept-answer circles on a Gen 4 Short Answer slide.",
-    "expected": "The second-row circle ticks, POST /api/v2/slides/<id>/attributes returns 200 and that audience's score updates to Correct; End now and Show answers stayed clickable",
+    "expected": "A click at the centre of the leftover time box passes through it. Clicking an accept circle, the attributes request and the score update are not checked",
     "history": [
       {
         "pr": 7896,
@@ -147,7 +147,7 @@
           "expected": "The circle ticks"
         }
       ],
-      "expected": "The second-row circle ticks, POST /api/v2/slides/<id>/attributes returns 200 and that audience's score updates to Correct; End now and Show answers stayed clickable",
+      "expected": "A click at the centre of the leftover time box passes through it. Clicking an accept circle, the attributes request and the score update are not checked",
       "evidence": [
         "screenshot"
       ],

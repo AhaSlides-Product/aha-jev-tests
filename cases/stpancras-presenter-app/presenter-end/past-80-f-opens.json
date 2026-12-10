@@ -43,7 +43,7 @@
     },
     {
       "expect": "The feedback drawer is open and the browser is not full screen",
-      "assert": "const t=document.querySelector('[data-testid=\"editor-middle-feedback-panel-collapsed-button\"]'); return !!t && t.classList.contains('is-open') && !document.fullscreenElement;"
+      "assert": "const r=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean); const t=document.querySelector('[data-testid=\"editor-middle-feedback-panel-collapsed-button\"]'); return !!r && r.$store.getters.isFullScreenMode===false && !!t && t.classList.contains('is-open');"
     },
     {
       "key": "f",
@@ -53,7 +53,7 @@
       "expect": "The feedback drawer is closed, its tab is at the right edge and the browser is not full screen"
     }
   ],
-  "assert": "const t=document.querySelector('[data-testid=\"editor-middle-feedback-panel-collapsed-button\"]'); return !!t && !t.classList.contains('is-open') && !document.fullscreenElement;",
+  "assert": "const r=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean); const t=document.querySelector('[data-testid=\"editor-middle-feedback-panel-collapsed-button\"]'); return !!r && r.$store.getters.isFullScreenMode===false && !!t && !t.classList.contains('is-open');",
   "meta": {
     "area": "presenter end",
     "short_name": "past 80 f opens",

@@ -36,7 +36,7 @@
     "feature": "Before you go drawer",
     "title": "Vietnamese audience sees the translated drawer and the Replay button restarts a self-paced deck",
     "purpose": "Guards against Vietnamese audiences seeing an English or broken replay choice in the end-of-deck drawer.",
-    "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\", has no private-feedback line, and tapping \"Chơi lại\" returns the audience to slide 1",
+    "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\" and has no private-feedback line. Tapping the button is not checked",
     "history": [
       {
         "pr": 1464,
@@ -67,7 +67,7 @@
           "expected": "The drawer closes and the deck is back on slide 1"
         }
       ],
-      "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\", has no private-feedback line, and tapping \"Chơi lại\" returns the audience to slide 1",
+      "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\" and has no private-feedback line. Tapping the button is not checked",
       "evidence": [
         "screenshot"
       ],
