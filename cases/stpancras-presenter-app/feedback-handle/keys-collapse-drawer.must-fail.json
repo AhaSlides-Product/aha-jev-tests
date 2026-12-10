@@ -68,7 +68,7 @@
   "meta": {
     "area": "feedback handle",
     "short_name": "keys collapse drawer",
-    "status": "ready",
+    "status": "skipped",
     "kind": "must-fail",
     "repo": "stpancras-presenter-app",
     "pr": 7422,
@@ -120,6 +120,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Superseded by stpancras-presenter-app#7907: with AHA-50067-before-you-go-polish on in staging dev the drawer shortcut is F, so the R step no longer collapses the drawer."
   }
 }
