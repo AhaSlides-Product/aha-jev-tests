@@ -1,0 +1,90 @@
+{
+  "name": "browser-language-kept",
+  "url": "https://presenter.dev.ahaslide.com/pages/register?unleashOverride=RPRT-941-signup-browser-language:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it"
+  ],
+  "goal": "Start logged out on the AhaSlides sign-up page with flag RPRT-941-signup-browser-language forced to 'treatment', stay in this one tab. The first step makes the browser report French (navigator.language 'fr-FR') and reopens the sign-up page inside the app, so the page should switch itself to French. Keep French. Sign up with a new 'qa.ahaslides+jevt7875mc1-<time>@gmail.com' email, the password 'JevtLang#2026pw' and the full name 'JEVT-7875-MC1 Tester'. Open the app home page, skipping any onboarding question with its later or skip button. Create a new presentation, close the slide-type picker, open the presentation settings and their language tab. Then check that the app menus are in French and the presentation's language setting shows French (Français).",
+  "steps": [
+    {
+      "expect": "The sign-up page shows its email, password and full name fields",
+      "assert": "if (location.hostname !== 'presenter.dev.ahaslide.com') return false; if (!window.__jevtLang) { window.__jevtLang = 1; Object.defineProperty(Navigator.prototype, 'language', {get: function () { return 'fr-FR'; }, configurable: true}); Object.defineProperty(Navigator.prototype, 'languages', {get: function () { return ['fr-FR', 'fr']; }, configurable: true}); var host = [].find.call(document.querySelectorAll('body *'), function (e) { return e.__vue__ && e.__vue__.$router; }); if (!host) { window.__jevtLang = 0; return false; } var r = host.__vue__.$router; r.push('/pages/login', function () { setTimeout(function () { r.push('/pages/register', function () { window.__jevtLang = 2; }, function () { window.__jevtLang = 3; }); }, 1500); }, function () { window.__jevtLang = 3; }); } return window.__jevtLang === 2 && navigator.language === 'fr-FR' && location.pathname === '/pages/register';"
+    },
+    {
+      "expect": "The sign-up page has switched itself to French: its heading and buttons are in French and the language picker shows FR"
+    },
+    {
+      "expect": "The sign-up form shows its email, password and full name fields, ready to fill in",
+      "assert": "if (location.hostname !== 'presenter.dev.ahaslide.com') return false; var i = document.querySelector('input#register-email-input, [data-testid=register-email-input] input, input[type=email]'); if (!i) return false; if (i.value.indexOf('qa.ahaslides+jevt7875mc1-') === 0) return true; var set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'qa.ahaslides+jevt7875mc1-' + Date.now() + '@gmail.com'); i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new Event('change', {bubbles: true})); return false;"
+    },
+    {
+      "do": "Type 'JevtLang#2026pw' into the password field",
+      "expect": "The password field is filled"
+    },
+    {
+      "do": "Type 'JEVT-7875-MC1 Tester' into the full name field",
+      "expect": "The full name field holds 'JEVT-7875-MC1 Tester'"
+    },
+    {
+      "expect": "The sign-up form is filled in with an email, a password and a full name, ready to send",
+      "assert": "if (location.hostname !== 'presenter.dev.ahaslide.com') return false; if (!window.__jevtSubmit) { var b = document.querySelector('[data-testid=register-submit-button]'); if (b && b.tagName !== 'BUTTON') b = b.querySelector('button') || b; if (!b || b.disabled) return false; window.__jevtSubmit = 1; b.click(); return false; } return location.pathname.indexOf('/pages/register') < 0 && !document.querySelector('#register-email-input');"
+    },
+    {
+      "expect": "The sign-up form is gone: a loading screen, an onboarding question or the app shows instead",
+      "assert": "return location.pathname.indexOf('/pages/register') < 0 && !document.querySelector('#register-email-input');"
+    },
+    {
+      "open": "https://presenter.dev.ahaslide.com/apps/home",
+      "do": "If an onboarding question shows, click its 'later' or 'skip' button",
+      "expect": "The app home page or the next onboarding question shows"
+    },
+    {
+      "do": "If an onboarding question shows, click its 'later' or 'skip' button",
+      "expect": "The app home page shows, with a button to create a new presentation"
+    },
+    {
+      "do": "Click the button that creates a new presentation",
+      "expect": "The editor opens a new presentation with a slide-type picker over it"
+    },
+    {
+      "do": "Close the slide-type picker with the close button (X) at its top right",
+      "expect": "The editor shows the empty slide and the menu on its right-hand side"
+    },
+    {
+      "do": "Click the settings button (gear icon) at the bottom of the editor's right-hand menu",
+      "expect": "A settings window opens over the editor (its content may still be loading)"
+    },
+    {
+      "do": "Click the presentation language tab in the settings window",
+      "expect": "The presentation's language setting shows"
+    },
+    {
+      "expect": "The app menus are in French and the presentation's language setting shows French (Français)"
+    }
+  ],
+  "meta": {
+    "area": "sign up",
+    "short_name": "browser language kept",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7875,
+    "sha": "63b61463a1aa9149f7ef89e6f81c8b4e827665fd",
+    "case_id": "MC-1",
+    "mark": "JEVT-7875-MC1",
+    "priority": "critical",
+    "feature": "Sign-up language carried into the app",
+    "title": "A browser in French gets a French sign-up page, and keeping it makes French the app language and the new presentation's language",
+    "purpose": "Guards that a non-English browser language picked up on the sign-up page is saved, so the app opens in it and new presentations get it instead of English.",
+    "expected": "After sign-up the app UI is French and a new presentation's language setting is French (Français).",
+    "history": [
+      {
+        "pr": 7875,
+        "sha": "63b61463a1aa9149f7ef89e6f81c8b4e827665fd",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}
