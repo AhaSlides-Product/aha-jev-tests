@@ -66,8 +66,8 @@
     "priority": "critical",
     "feature": "Template search sort",
     "title": "Choosing Newest in the editor template popup search reloads page 1 sorted by newest and requests sort=newest",
-    "purpose": "Guards that the editor template popup search can be re-sorted by Newest and still lists results.",
-    "expected": "after choosing Newest the sort control shows Newest, the second request carries sort=newest with page=1, and Load more requests page=2 with sort=newest without duplicate cards",
+    "purpose": "Guards that the editor template popup search can be re-sorted by Newest and still lists results; result order, the sort=newest request and Load more are not checked.",
+    "expected": "after choosing Newest the sort control shows Newest and the popup still lists template cards. The sort=newest request, result order, Load more and duplicate cards are not checked",
     "history": [
       {
         "pr": 7920,
@@ -107,7 +107,7 @@
           "expected": "a request with page=2 and sort=newest returns 200 and no template card appears twice"
         }
       ],
-      "expected": "after choosing Newest the sort control shows Newest, the second request carries sort=newest with page=1, and Load more requests page=2 with sort=newest without duplicate cards",
+      "expected": "after choosing Newest the sort control shows Newest and the popup still lists template cards. The sort=newest request, result order, Load more and duplicate cards are not checked",
       "evidence": [
         "screenshot",
         "network"

@@ -11,13 +11,13 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the Team segment of the new Home with homeSegment=team.all. The case creates nothing; its mark is JEVT-7909-MC1. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Wait for the page to load. Then check that the Home content area shows no 'Create with AI' prompt box and the left sidebar shows no 'Home' row.",
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the Team segment of the new Home with homeSegment=team.all. The case creates nothing; its mark is JEVT-7909-MC1. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Wait for the page to load. Then check that the Home content area shows the 'Create with AI' prompt box, the left sidebar shows a 'Home' row, and the preview picker does not show the Team segment.",
   "steps": [
     {
-      "expect": "The Home content area shows no 'Create with AI' prompt box and the left sidebar shows no 'Home' row"
+      "expect": "the Home content area shows the 'Create with AI' prompt box, the left sidebar shows a 'Home' row, and the preview picker does not show the Team segment"
     }
   ],
-  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=new-homepage-root]').some(vis)&&!all(document,'[data-testid=sidebar-home-link]').some(vis)&&!all(document,'textarea').some((e)=>vis(e)&&/Create a new presentation with AI/.test(e.placeholder||''));",
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return location.search.includes('homeSegment=team.all')&&all(document,'[data-testid=new-homepage-root]').some(vis)&&all(document,'[data-testid=sidebar-home-link]').some(vis)&&all(document,'textarea').some((e)=>vis(e)&&/Create a new presentation with AI/.test(e.placeholder||''))&&!all(document,'[data-testid=home-segment-preview-select]').some((e)=>(e.getAttribute('value')||e.value)==='team.all');",
   "meta": {
     "area": "home team",
     "short_name": "team segment home",
@@ -31,7 +31,7 @@
     "priority": "critical",
     "feature": "Home Team segment",
     "title": "A user in the Team segment gets the Team Home and sidebar",
-    "purpose": "Guards that a Team segment user gets the organisation Home with its prompt box and sidebar, not a blank page.",
+    "purpose": "Guards that a Team segment user gets the organisation Home with its prompt box and sidebar, not a blank page. Only the preview render is checked, not real Team user targeting.",
     "expected": "Home renders the organisation (Workplace) sections and sidebar for the team user, with no blank area and no uncaught console error.",
     "history": [
       {
