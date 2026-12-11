@@ -1,0 +1,73 @@
+{
+  "name": "days-left-badge",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with salesTrial on its user record (staging back office trial link), flag LAEX-489-sales-trial-link on in Unleash (unleashOverride), desktop width of 1024px or more. Start every presentation title you create with 'JEVT-7883-MC1'. Steps: 1. Open the Home page signed in. 2. Read the header next to the plan badge. 3. Resize the window below 1024px. Then check that badge shows the days remaining for the trial; hidden below 1024px.",
+  "meta": {
+    "area": "main header",
+    "short_name": "days left badge",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7883,
+    "sha": "5390fca11222eb729143c589e9b105b194fca21b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7883-MC1",
+    "priority": "critical",
+    "feature": "Main header",
+    "title": "Days-left badge shows in the header for a trial user",
+    "purpose": "Guards that a sales-trial user sees the days-left badge next to the plan badge in the header on wide screens only.",
+    "expected": "Badge shows the days remaining for the trial; hidden below 1024px",
+    "history": [
+      {
+        "pr": 7883,
+        "sha": "5390fca11222eb729143c589e9b105b194fca21b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Main header",
+      "title": "Days-left badge shows in the header for a trial user",
+      "preconditions": "Presenter account with salesTrial on its user record (staging back office trial link), flag LAEX-489-sales-trial-link on in Unleash (unleashOverride), desktop width of 1024px or more",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: v-if canUseSalesTrialLink && currentUser.salesTrial",
+      "risk_kind": "state",
+      "flag": "LAEX-489-sales-trial-link",
+      "beyond_unit": "Real header layout, the lg breakpoint and the user record coming from the API",
+      "steps": [
+        {
+          "action": "Open the Home page signed in",
+          "data": null,
+          "expected": "Header loads"
+        },
+        {
+          "action": "Read the header next to the plan badge",
+          "data": null,
+          "expected": "Days-left badge is visible with the remaining days"
+        },
+        {
+          "action": "Resize the window below 1024px",
+          "data": null,
+          "expected": "Badge is hidden"
+        }
+      ],
+      "expected": "Badge shows the days remaining for the trial; hidden below 1024px",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account with salesTrial set by a staging back-office trial link; the QA manual account has no trial, so the badge never renders."
+  }
+}

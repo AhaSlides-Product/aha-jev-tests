@@ -1,0 +1,68 @@
+{
+  "name": "control-arm-booking",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free presenter account on staging that is in the DABM-117 control arm and not in the 20% holdout, with a live pass-to-yearly booking. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control appended to the URL. Start every presentation title you create with 'JEVT-7924-MC1'. Steps: 1. Open the presenter Home page on staging with ?unleashOverride=DABM-117-new-home-and-screening:control appended. 2. Wait up to 10 seconds on Home. Then check that the element with data-testid pass-to-yearly-modal-super_promo_auto is visible on the old Home.",
+  "meta": {
+    "area": "super promo",
+    "short_name": "control arm booking",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7924,
+    "sha": "a9a8afa326e5c6f74857d3f3cd4bd363e2b0d055",
+    "case_id": "MC-1",
+    "mark": "JEVT-7924-MC1",
+    "priority": "critical",
+    "feature": "Super promo pop-up (SuperPromoAutoShow)",
+    "title": "Control-arm user with a live pass-to-yearly booking sees the pop-up on Home",
+    "purpose": "Guards that an old-Home control-arm user with a live pass-to-yearly booking gets the super promo pop-up on Home.",
+    "expected": "The element with data-testid pass-to-yearly-modal-super_promo_auto is visible on the old Home",
+    "history": [
+      {
+        "pr": 7924,
+        "sha": "a9a8afa326e5c6f74857d3f3cd4bd363e2b0d055",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Super promo pop-up (SuperPromoAutoShow)",
+      "title": "Control-arm user with a live pass-to-yearly booking sees the pop-up on Home",
+      "preconditions": "Free presenter account on staging that is in the DABM-117 control arm and not in the 20% holdout, with a live pass-to-yearly booking. Open Home with ?unleashOverride=DABM-117-new-home-and-screening:control appended to the URL.",
+      "guards": "src/vuex/modules/featureToggles.module.js: canUseSuperPromoOffer is true for the control arm of DABM-117-new-home-and-screening",
+      "risk_kind": "permission",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "the flag resolved in a real session and the pop-up rendering on the old Home",
+      "steps": [
+        {
+          "action": "Open the presenter Home page on staging with ?unleashOverride=DABM-117-new-home-and-screening:control appended",
+          "data": null,
+          "expected": "the old Home loads and the new Home top banner is not mounted"
+        },
+        {
+          "action": "Wait up to 10 seconds on Home",
+          "data": null,
+          "expected": "the pass-to-yearly pop-up opens with data-testid pass-to-yearly-modal-super_promo_auto visible"
+        }
+      ],
+      "expected": "The element with data-testid pass-to-yearly-modal-super_promo_auto is visible on the old Home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account with a live pass-to-yearly booking outside the holdout; the QA manual account is Pro yearly and the run cannot book a promo."
+  }
+}

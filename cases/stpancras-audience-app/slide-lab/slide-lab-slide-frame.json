@@ -1,0 +1,56 @@
+{
+  "name": "slide-lab-slide-frame",
+  "meta": {
+    "area": "slide lab",
+    "short_name": "slide lab slide frame",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1235,
+    "sha": "0a26f8c6b9702258ec1c6622a8f3c2b38b0982bd",
+    "case_id": "MC-2",
+    "mark": "JEVT-1235-MC2",
+    "priority": "normal",
+    "feature": "Slide Lab plugin frame",
+    "title": "Slide Lab slide frame is announced with the question text",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Frame name is 'Rate our service'; no hover tooltip\"",
+    "expected": "Frame name is 'Rate our service'; no hover tooltip",
+    "history": [
+      {
+        "pr": 1235,
+        "sha": "0a26f8c6b9702258ec1c6622a8f3c2b38b0982bd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs a real screen reader to hear the output",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide Lab plugin frame",
+      "title": "Slide Lab slide frame is announced with the question text",
+      "preconditions": "Feature flag AUAP-52-screen-reader-frame-label-toasts switched on in Unleash for staging. A presentation on staging with one Slide Lab (Gen 4) slide whose question is 'Rate our service'; a participant browser at audience.staging.ahaslide.com with the access code, screen reader running",
+      "guards": "src/widgets/slide/ui/SlidePluginContent.vue: pluginFrameLabelProps adds frameLabel only when canAnnounceToScreenReader",
+      "risk_kind": "main-path",
+      "flag": "AUAP-52-screen-reader-frame-label-toasts",
+      "beyond_unit": "The zoid frame is rendered by the plugin runtime; only a browser shows the real accessible name",
+      "steps": [
+        {
+          "action": "On the participant browser, move screen reader focus onto the slide frame",
+          "data": null,
+          "expected": "Reader announces 'Rate our service'"
+        },
+        {
+          "action": "Hover the frame with the mouse",
+          "data": null,
+          "expected": "No browser tooltip appears"
+        }
+      ],
+      "expected": "Frame name is 'Rate our service'; no hover tooltip",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real screen reader to hear the output"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "from-your-team-block",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging that is a plain member (not owner or admin) of a team with at least one teammate who shared a presentation with the team in the last 30 days. general-api GET /api/team-activity must be deployed to the same env (separate PR). Open Home at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7942/?homeSegment=team.all&unleashOverride=RPRT-978-home-from-your-team:on (flag RPRT-978-home-from-your-team). Start every presentation title you create with 'JEVT-7942-MC1'. Steps: 1. Open the Home URL from the precondition and open DevTools Network, filter team-activity (?homeSegment=team.all&unleashOverride=RPRT-978-home-from-your-team:on). 2. On Home, look at the block straight after the screening block. 3. On Home, click the \"Last 30 days\" stats card. 4. On Home, click a presentation activity row in \"From your team\". 5. Navigate back to Home and reload the page. Then check that the member sees the \"From your team\" block with the \"Last 30 days\" stats card, a presentation row opens /presentation/<id>, and that row is still shown after reload.",
+  "meta": {
+    "area": "home team",
+    "short_name": "from your team block",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7942,
+    "sha": "c6af48ace3498f3f34611f409fb82d1475390286",
+    "case_id": "MC-1",
+    "mark": "JEVT-7942-MC1",
+    "priority": "critical",
+    "feature": "Home \"From your team\" section",
+    "title": "A team member sees \"From your team\" with real activity and a clicked row stays on Home after reload",
+    "purpose": "Guards that a plain team member sees the From your team block with the Last 30 days stats card, and a clicked row stays listed after a reload.",
+    "expected": "The member sees the \"From your team\" block with the \"Last 30 days\" stats card, a presentation row opens /presentation/<id>, and that row is still shown after reload",
+    "history": [
+      {
+        "pr": 7942,
+        "sha": "c6af48ace3498f3f34611f409fb82d1475390286",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home \"From your team\" section",
+      "title": "A team member sees \"From your team\" with real activity and a clicked row stays on Home after reload",
+      "preconditions": "A presenter account on staging that is a plain member (not owner or admin) of a team with at least one teammate who shared a presentation with the team in the last 30 days. general-api GET /api/team-activity must be deployed to the same env (separate PR). Open Home at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7942/?homeSegment=team.all&unleashOverride=RPRT-978-home-from-your-team:on (flag RPRT-978-home-from-your-team).",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: showsFromTeam (flag on, homeSegment team.all, not holdout) places the from-team block and loads team activity; HomeTeamActivity.vue shows stats without the owner/admin check",
+      "risk_kind": "main-path",
+      "flag": "RPRT-978-home-from-your-team",
+      "beyond_unit": "real general-api /api/team-activity response, flag resolution in a real session and click memory across a page reload",
+      "steps": [
+        {
+          "action": "Open the Home URL from the precondition and open DevTools Network, filter team-activity",
+          "data": "?homeSegment=team.all&unleashOverride=RPRT-978-home-from-your-team:on",
+          "expected": "one GET /api/team-activity returning 200"
+        },
+        {
+          "action": "On Home, look at the block straight after the screening block",
+          "data": null,
+          "expected": "a \"From your team\" block with up to 3 activity rows and a stats card headed \"Last 30 days\""
+        },
+        {
+          "action": "On Home, click the \"Last 30 days\" stats card",
+          "data": null,
+          "expected": "nothing opens and the URL stays on Home"
+        },
+        {
+          "action": "On Home, click a presentation activity row in \"From your team\"",
+          "data": null,
+          "expected": "the URL changes to /presentation/<id>"
+        },
+        {
+          "action": "Navigate back to Home and reload the page",
+          "data": null,
+          "expected": "the clicked row is still listed in \"From your team\""
+        }
+      ],
+      "expected": "The member sees the \"From your team\" block with the \"Last 30 days\" stats card, a presentation row opens /presentation/<id>, and that row is still shown after reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a plain member of a team whose teammate shared a presentation in the last 30 days, with general-api team-activity deployed; the QA manual account has no such team activity, and the block is absent without real data."
+  }
+}

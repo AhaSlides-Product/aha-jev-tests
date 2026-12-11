@@ -1,0 +1,82 @@
+{
+  "name": "bar-hidden-on-quiz",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, AHA-50067-before-you-go-drawer on in Unleash (the audience app has no URL override); a live session with a scored plugin quiz slide followed by a plain slide; join as audience on a phone-width viewport. Start every presentation title you create with 'JEVT-1467-MC1'. Steps: 1. Presenter: start the session and advance to the scored plugin quiz. 2. Audience: answer the question. 3. Presenter: advance to the plain slide. Then check that bar never overlaps the result banner or streak on the quiz slide; it returns on the plain slide.",
+  "meta": {
+    "area": "before you",
+    "short_name": "bar hidden on quiz",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1467,
+    "sha": "94b93d4f9d1c4fce27b2243edbd69734831191fb",
+    "case_id": "MC-1",
+    "mark": "JEVT-1467-MC1",
+    "priority": "critical",
+    "feature": "Before you go bar on live quiz slides",
+    "title": "Bar hidden on a scored plugin quiz question (live)",
+    "purpose": "Guards against the Before you go bar covering the result banner and streak on a live scored plugin quiz slide.",
+    "expected": "Bar never overlaps the result banner or streak on the quiz slide; it returns on the plain slide",
+    "history": [
+      {
+        "pr": 1467,
+        "sha": "94b93d4f9d1c4fce27b2243edbd69734831191fb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Before you go bar on live quiz slides",
+      "title": "Bar hidden on a scored plugin quiz question (live)",
+      "preconditions": "Staging, AHA-50067-before-you-go-drawer on in Unleash (the audience app has no URL override); a live session with a scored plugin quiz slide followed by a plain slide; join as audience on a phone-width viewport",
+      "guards": "src/components/end-actions/EndActions.vue: isQuizClear returns !isQuizSlide(activeActivity) when canUseBeforeYouGoDrawer",
+      "risk_kind": "state",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "beyond_unit": "The real store getter with a live plugin quiz and the visual overlap on a device cannot be seen in a mounted unit test",
+      "steps": [
+        {
+          "action": "Presenter: start the session and advance to the scored plugin quiz",
+          "data": null,
+          "expected": "Audience sees the question"
+        },
+        {
+          "action": "Audience: answer the question",
+          "data": null,
+          "expected": "Result banner and streak show with no Wrap up bar over them"
+        },
+        {
+          "action": "Presenter: advance to the plain slide",
+          "data": null,
+          "expected": "The Wrap up bar is back"
+        }
+      ],
+      "expected": "Bar never overlaps the result banner or streak on the quiz slide; it returns on the plain slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a scored plugin quiz slide in a live session; the driver cannot build a marketplace plugin quiz, and a native quiz is not the path PR 1467 changed."
+  }
+}

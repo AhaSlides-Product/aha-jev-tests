@@ -1,0 +1,75 @@
+{
+  "name": "trial-survey-card",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account with salesTrial whose survey is due; flags LAEX-489-trial-in-app-survey and PRHO-35-home-survey-block both on in Unleash (unleashOverride). Start every presentation title you create with 'JEVT-7883-MC3'. Steps: 1. Open the Home page. 2. Close the card. 3. Move the clock 7 days on, or set hiddenUntil in the sales-trial-survey-card:<userId> localStorage entry to the past, and reload. 4. Reload with the trial survey flag off. Then check that only one survey card shows at a time; a close hides it for 7 days, not for good; the regular promo is hidden while the trial card shows.",
+  "meta": {
+    "area": "home launchpad",
+    "short_name": "trial survey card",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7883,
+    "sha": "5390fca11222eb729143c589e9b105b194fca21b",
+    "case_id": "MC-3",
+    "mark": "JEVT-7883-MC3",
+    "priority": "normal",
+    "feature": "Home launchpad",
+    "title": "Trial survey card replaces the Home survey block",
+    "purpose": "Guards that the trial survey card replaces the regular Home survey block for a trial user and returns seven days after it is closed.",
+    "expected": "Only one survey card shows at a time; a close hides it for 7 days, not for good; the regular promo is hidden while the trial card shows",
+    "history": [
+      {
+        "pr": 7883,
+        "sha": "5390fca11222eb729143c589e9b105b194fca21b",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Home launchpad",
+      "title": "Trial survey card replaces the Home survey block",
+      "preconditions": "Account with salesTrial whose survey is due; flags LAEX-489-trial-in-app-survey and PRHO-35-home-survey-block both on in Unleash (unleashOverride)",
+      "steps": [
+        {
+          "action": "Open the Home page",
+          "data": null,
+          "expected": "Trial survey card appears in the survey slot"
+        },
+        {
+          "action": "Close the card",
+          "data": null,
+          "expected": "Card disappears"
+        },
+        {
+          "action": "Move the clock 7 days on, or set hiddenUntil in the sales-trial-survey-card:<userId> localStorage entry to the past, and reload",
+          "data": null,
+          "expected": "Card returns, if fewer than 5 days have shown it"
+        },
+        {
+          "action": "Reload with the trial survey flag off",
+          "data": null,
+          "expected": "Regular Home survey block returns"
+        }
+      ],
+      "expected": "Only one survey card shows at a time; a close hides it for 7 days, not for good; the regular promo is hidden while the trial card shows",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "guards": "src/features/sales-trial/model/surveyCardRules.js: canShowSurveyCard checks hiddenUntil and the 5-day cap"
+    },
+    "skip_reason": "Needs a sales-trial account whose survey is due (day 10 of the trial or 5 days before its end); the QA manual account has no trial."
+  }
+}

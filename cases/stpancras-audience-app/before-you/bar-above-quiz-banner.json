@@ -1,0 +1,83 @@
+{
+  "name": "bar-above-quiz-banner",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Pick answer' (a scored quiz), with the question 'JEVT-1467-MC2 colour' and the two options 'Red' and 'Blue'; leave the correct-answer marking as it is. The editor adds a 'Leaderboard' slide as slide 2 by itself: delete it (click it in the slide list, then use its delete or trash control or the 'Delete' item of its menu, and confirm if asked) so the quiz is the only slide. Open 'Settings', click the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons; the line 'To invite your audience, please go to Share' then appears under the options. Then close the settings. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-1467-MC2 bar' and pressing Enter. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page may be in Vietnamese and sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; joining is done when the question 'JEVT-1467-MC2 colour' shows with the answer cards 'Red' and 'Blue'; once joined do not repeat the step and never open the menu button at the top left, and if a side menu listing 'Live presentation' is open, close it with its X first). In the audience tab tap the large answer card 'Red' (not the menu button at the top left); the answer is recorded at once and a banner reading 'Correct' or 'Incorrect' slides up at the bottom. Do not click anything after that. Then check that on the audience screen the result banner ('Correct' or 'Incorrect') is shown and the 'Before you go' bar sits directly above it.",
+  "assert": "if(window!==top) return false; const b=document.querySelector('.quiz-result-container'); const w=document.querySelector('[data-testid=audience-end-actions-wrap-up-button]'); if(!b||!w) return false; const rb=b.getBoundingClientRect(), rw=w.getBoundingClientRect(); const m=parseFloat(document.body.style.getPropertyValue('--h-quiz-result-measured')); return rb.height>0 && rw.height>0 && Math.abs(rw.bottom-rb.top)<=3 && Math.abs(m-b.offsetHeight)<=1;",
+  "meta": {
+    "area": "before you",
+    "short_name": "bar above quiz banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1467,
+    "sha": "94b93d4f9d1c4fce27b2243edbd69734831191fb",
+    "case_id": "MC-2",
+    "mark": "JEVT-1467-MC2",
+    "priority": "critical",
+    "feature": "Before you go bar above the result banner (self-paced)",
+    "title": "Bar sits above the result banner (self-paced)",
+    "purpose": "Guards against the Before you go bar overlapping the result banner of a self-paced quiz, so the bar sits directly above its measured height.",
+    "expected": "Bar is directly above the banner at every height, with no overlap or gap",
+    "history": [
+      {
+        "pr": 1467,
+        "sha": "94b93d4f9d1c4fce27b2243edbd69734831191fb",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Before you go bar above the result banner (self-paced)",
+      "title": "Bar sits above the result banner (self-paced)",
+      "preconditions": "Staging, AHA-50067-before-you-go-drawer on in Unleash (the audience app has no URL override); a self-paced quiz deck with scoring and streak; join as audience on a phone-width viewport",
+      "guards": "src/components/quiz/QuizResult.vue: observeBannerHeight publishes --h-quiz-result-measured only when canUseBeforeYouGoDrawer is on",
+      "risk_kind": "state",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "beyond_unit": "Real layout heights from a browser ResizeObserver are mocked in the unit spec",
+      "steps": [
+        {
+          "action": "Open the self-paced link and answer the first quiz question correctly",
+          "data": null,
+          "expected": "Result banner shows with the streak"
+        },
+        {
+          "action": "Look at the bottom of the screen",
+          "data": null,
+          "expected": "The Wrap up bar sits just above the banner"
+        },
+        {
+          "action": "Answer the next question wrongly",
+          "data": null,
+          "expected": "Banner height changes and the bar follows it"
+        }
+      ],
+      "expected": "Bar is directly above the banner at every height, with no overlap or gap",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver cannot reliably build a one-slide self-paced quiz: deleting the auto-added Leaderboard slide and tapping the answer card both failed in repeated runs, and the bar only shows on the last slide."
+  }
+}

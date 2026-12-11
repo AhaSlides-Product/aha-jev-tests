@@ -1,0 +1,77 @@
+{
+  "name": "posting-a-new-2",
+  "meta": {
+    "area": "slide type",
+    "short_name": "posting a new 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7910,
+    "sha": "da26e6a4332648f9214a08d92fa15c779246b167",
+    "case_id": "MC-2",
+    "mark": "JEVT-7910-MC2",
+    "priority": "critical",
+    "feature": "Slide type ratings and comments",
+    "title": "Posting a new comment with Show my name publicly ticked keeps the presenter's own Community login",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The comment is listed as the presenter's own review under their Community name with edit and delete available, and no request to /api/slide/slide-type-feedback was sent\"",
+    "expected": "The comment is listed as the presenter's own review under their Community name with edit and delete available, and no request to /api/slide/slide-type-feedback was sent",
+    "history": [
+      {
+        "pr": 7910,
+        "sha": "da26e6a4332648f9214a08d92fa15c779246b167",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a presenter signed in to the AhaSlides Community through the Authorise popup, which an agent cannot complete",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide type ratings and comments",
+      "title": "Posting a new comment with Show my name publicly ticked keeps the presenter's own Community login",
+      "preconditions": "A presenter account on staging that is not one of the automation accounts, has never commented on the Pick answer slide type and is signed in to the AhaSlides Community. Open the editor of any presentation with ?unleashOverride=GRUC-356-presenter-name-on-community:true,SLPL-1074-slide-type-feedback-relay:true,release-unified-slide-type-reviews:true,PRE-294-slide-type-rating-comments:true appended to the URL. Open browser devtools Network.",
+      "guards": "src/features/slide-type-rating-comments/ui/reviewComposer.mixin.js: postComment falls through to saveComment when the checkbox is ticked",
+      "risk_kind": "logic",
+      "flag": "GRUC-356-presenter-name-on-community",
+      "beyond_unit": "the real Community own-login post and the review list rendering it as the presenter's own",
+      "steps": [
+        {
+          "action": "In the presenter editor click New slide",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "In the slide type picker open the details of the Pick answer slide type",
+          "data": "Pick answer",
+          "expected": "the slide type details modal opens with a Ratings and comments section"
+        },
+        {
+          "action": "Click the comment field in Ratings and comments",
+          "data": null,
+          "expected": "the composer opens with a Show my name publicly checkbox, ticked"
+        },
+        {
+          "action": "Type a comment in the composer, leaving the box ticked",
+          "data": "Regression check GRUC-356 ticked",
+          "expected": null
+        },
+        {
+          "action": "Click Post",
+          "data": null,
+          "expected": "no POST to /api/slide/slide-type-feedback appears in Network"
+        },
+        {
+          "action": "Look at the Ratings and comments list",
+          "data": null,
+          "expected": "the comment shows as the presenter's own review under their Community name with edit and delete available"
+        }
+      ],
+      "expected": "The comment is listed as the presenter's own review under their Community name with edit and delete available, and no request to /api/slide/slide-type-feedback was sent",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a presenter signed in to the AhaSlides Community through the Authorise popup, which an agent cannot complete"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "team-segment-home",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=team.all&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the Team segment of the new Home with homeSegment=team.all. The case creates nothing; its mark is JEVT-7909-MC1. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Wait for the page to load. Then check that the Home content area shows the 'Create with AI' prompt box and the left sidebar shows a 'Home' row.",
+  "steps": [
+    {
+      "expect": "the Home content area shows the 'Create with AI' prompt box and the left sidebar shows a 'Home' row"
+    }
+  ],
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return location.search.includes('homeSegment=team.all')&&all(document,'[data-testid=new-homepage-root]').some(vis)&&all(document,'[data-testid=sidebar-home-link]').some(vis)&&all(document,'textarea').some((e)=>vis(e)&&/Create a new presentation with AI/.test(e.placeholder||''));",
+  "meta": {
+    "area": "home team",
+    "short_name": "team segment home",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7909,
+    "sha": "9353098355a893770d14bdcb45411854679d5b37",
+    "case_id": "MC-1",
+    "mark": "JEVT-7909-MC1",
+    "priority": "critical",
+    "feature": "Home Team segment",
+    "title": "A user in the Team segment gets the Team Home and sidebar",
+    "purpose": "Guards that a Team segment user gets the organisation Home with its prompt box and sidebar, not a blank page.",
+    "expected": "Home renders the organisation (Workplace) sections and sidebar for the team user, with no blank area and no uncaught console error.",
+    "history": [
+      {
+        "pr": 7909,
+        "sha": "9353098355a893770d14bdcb45411854679d5b37",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home Team segment",
+      "title": "A user in the Team segment gets the Team Home and sidebar",
+      "preconditions": "Staging, with stpancras-general-api PR #4070 deployed and flag BOO-1680-team-segment-track on (it was on at 100% on staging on 10 Dec). Sign in with an account that has a live paid plan or a team of 2+ users. Before #4070 is deployed, open /apps/home?homeSegment=team.all instead: this proves the render only, not the targeting.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/homeTrack.js: trackFromUserTrackResponse takes the team track from the segment row (segment.track) and HOME_TRACK_BY_SEGMENT_TRACK maps it to the organisation Home track",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The real general-api team.<stage> response flowing through to a rendered Home and sidebar in the browser",
+      "steps": [
+        {
+          "action": "Open /apps/home with DevTools Network open and find the GET /api/user-track response",
+          "data": null,
+          "expected": "segment.value starts with 'team.' (preview route: the URL keeps homeSegment=team.all)"
+        },
+        {
+          "action": "Wait for Home to finish loading and compare the main column with the Home of a Workplace account (?homeSegment=champion_organisation.free_other)",
+          "data": null,
+          "expected": "The Create with AI prompt box and the same section headings as the Workplace Home are shown, with no uncaught error in the console"
+        },
+        {
+          "action": "Look at the left sidebar",
+          "data": null,
+          "expected": "It lists the same default items as a Workplace account's sidebar"
+        }
+      ],
+      "expected": "Home renders the organisation (Workplace) sections and sidebar for the team user, with no blank area and no uncaught console error.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

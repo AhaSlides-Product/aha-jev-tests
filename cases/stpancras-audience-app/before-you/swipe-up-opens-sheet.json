@@ -1,0 +1,82 @@
+{
+  "name": "swipe-up-opens-sheet",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Live deck of 5 content slides; flags AHA-50067-before-you-go-follow-slide and AHA-50067-before-you-go-drawer on in Unleash (stpancras-audience-app has no unleashOverride); presenter on slide 5 of 5 so the bar is visible; audience on a real phone. Start every presentation title you create with 'JEVT-1468-MC2'. Steps: 1. Swipe up more than 24px on the collapsed Before you go bar. 2. Close the sheet, then swipe down on the bar. 3. Tap the bar with a slight finger jitter. Then check that the sheet opens on swipe up and on tap, stays open after the swipe, and does not open on swipe down.",
+  "meta": {
+    "area": "before you",
+    "short_name": "swipe up opens sheet",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1468,
+    "sha": "e2cedb522420148c7f25bc8bd3264d08b7bac78a",
+    "case_id": "MC-2",
+    "mark": "JEVT-1468-MC2",
+    "priority": "critical",
+    "feature": "Before you go bar open gesture",
+    "title": "Swipe up on the collapsed bar opens the sheet",
+    "purpose": "Guards that a real upward swipe on the collapsed Before you go bar opens the sheet on a phone, and a downward swipe does not.",
+    "expected": "The sheet opens on swipe up and on tap, stays open after the swipe, and does not open on swipe down",
+    "history": [
+      {
+        "pr": 1468,
+        "sha": "e2cedb522420148c7f25bc8bd3264d08b7bac78a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Before you go bar open gesture",
+      "title": "Swipe up on the collapsed bar opens the sheet",
+      "preconditions": "Live deck of 5 content slides; flags AHA-50067-before-you-go-follow-slide and AHA-50067-before-you-go-drawer on in Unleash (stpancras-audience-app has no unleashOverride); presenter on slide 5 of 5 so the bar is visible; audience on a real phone",
+      "guards": "src/components/end-actions/EndActionsDrawer.vue: onPointerEnd opens the collapsed bar when the upward delta exceeds 24px",
+      "risk_kind": "main-path",
+      "flag": "AHA-50067-before-you-go-follow-slide",
+      "beyond_unit": "Real touch input: the browser must not take the vertical swipe as a page scroll, which jsdom cannot show",
+      "steps": [
+        {
+          "action": "Swipe up more than 24px on the collapsed Before you go bar",
+          "data": null,
+          "expected": "The sheet opens and stays open after the swipe"
+        },
+        {
+          "action": "Close the sheet, then swipe down on the bar",
+          "data": null,
+          "expected": "Nothing happens"
+        },
+        {
+          "action": "Tap the bar with a slight finger jitter",
+          "data": null,
+          "expected": "The sheet opens"
+        }
+      ],
+      "expected": "The sheet opens on swipe up and on tap, stays open after the swipe, and does not open on swipe down",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a real touch swipe on a phone; the driver has clicks, typing and key presses only."
+  }
+}

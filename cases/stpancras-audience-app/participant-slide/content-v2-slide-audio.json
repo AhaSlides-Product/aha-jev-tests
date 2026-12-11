@@ -1,0 +1,71 @@
+{
+  "name": "content-v2-slide-audio",
+  "meta": {
+    "area": "participant slide",
+    "short_name": "content v2 slide audio",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1471,
+    "sha": "e129c8048cf71079b1c321cec1a00e7ced688ada",
+    "case_id": "MC-1",
+    "mark": "JEVT-1471-MC1",
+    "priority": "critical",
+    "feature": "Participant slide audio",
+    "title": "Content v2 slide audio shows a player and plays on a phone",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The phone shows the player above the slide, plays the track, and the slide below is not cut off sideways\"",
+    "expected": "The phone shows the player above the slide, plays the track, and the slide below is not cut off sideways",
+    "history": [
+      {
+        "pr": 1471,
+        "sha": "e129c8048cf71079b1c321cec1a00e7ced688ada",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Hearing the audio on a real phone",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant slide audio",
+      "title": "Content v2 slide audio shows a player and plays on a phone",
+      "preconditions": "Pro presenter account on staging; AHA-50370-full-canvas-slide-audio on in Unleash; a presentation whose slide 1 is a Content v2 slide with one text block",
+      "guards": "src/widgets/slide/ui/SlidePluginContent.vue: showFullCanvasSlideAudio block renders AudioControl above a full-canvas slide",
+      "risk_kind": "main-path",
+      "flag": "AHA-50370-full-canvas-slide-audio",
+      "beyond_unit": "Real audio playback on a phone and the player's layout next to the slide frame",
+      "steps": [
+        {
+          "action": "In the presenter editor on slide 1, add a slide audio track",
+          "data": null,
+          "expected": "The audio chip shows"
+        },
+        {
+          "action": "In the audio chip's settings, tick Playable on audience's devices",
+          "data": null,
+          "expected": "The box stays ticked"
+        },
+        {
+          "action": "In the presenter editor, click Present",
+          "data": null,
+          "expected": "Slide 1 is live"
+        },
+        {
+          "action": "On a phone, join with the presentation's access code",
+          "data": null,
+          "expected": "The slide shows with an audio player above it"
+        },
+        {
+          "action": "On the phone, tap the screen, or Play audio now if shown",
+          "data": null,
+          "expected": "The track is heard"
+        }
+      ],
+      "expected": "The phone shows the player above the slide, plays the track, and the slide below is not cut off sideways",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Hearing the audio on a real phone"
+    }
+  }
+}

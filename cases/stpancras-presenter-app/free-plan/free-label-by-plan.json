@@ -1,0 +1,79 @@
+{
+  "name": "free-label-by-plan",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Two accounts on staging: a Free plan presenter account and a Pro plan presenter account. For each, open https://staging.ahaslide.com/templates with ?unleashOverride=TMPL-371-sort-and-free-labels:true appended to the URL (the flag is off by default). Open devtools Network and filter on templates/slide-types. Start every presentation title you create with 'JEVT-7920-MC2'. Steps: 1. Signed in as the Free plan account, open the template library home page. 2. Look at the first row of template cards under the Discover section. 3. Click the first template card to open its preview. 4. Sign out, sign in as the Pro plan account, and open the template library home page with the same override. Then check that the Free account shows a label on every template card and in the preview; the Pro account shows no label on any card.",
+  "meta": {
+    "area": "free plan",
+    "short_name": "free label by plan",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7920,
+    "sha": "ec19345fe0f6bf8578f7d4ca5b979bad679636eb",
+    "case_id": "MC-2",
+    "mark": "JEVT-7920-MC2",
+    "priority": "critical",
+    "feature": "Free plan template labels",
+    "title": "A Free plan user sees a Free label on library template cards and a paid user sees none",
+    "purpose": "Guards that a Free-plan account sees a Free label on library template cards while a paid account sees none.",
+    "expected": "the Free account shows a label on every template card and in the preview; the Pro account shows no label on any card",
+    "history": [
+      {
+        "pr": 7920,
+        "sha": "ec19345fe0f6bf8578f7d4ca5b979bad679636eb",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Free plan template labels",
+      "title": "A Free plan user sees a Free label on library template cards and a paid user sees none",
+      "preconditions": "Two accounts on staging: a Free plan presenter account and a Pro plan presenter account. For each, open https://staging.ahaslide.com/templates with ?unleashOverride=TMPL-371-sort-and-free-labels:true appended to the URL (the flag is off by default). Open devtools Network and filter on templates/slide-types.",
+      "guards": "src/features/template-sort-and-free-labels/model/freePlanTemplateLabel.js: isFreePlanUser() and readFreePlanLabelContext() decide whether any label shows",
+      "risk_kind": "permission",
+      "flag": "TMPL-371-sort-and-free-labels",
+      "beyond_unit": "the real plan benefit of a signed-in account and the real GET /api/templates/slide-types response driving the label",
+      "steps": [
+        {
+          "action": "Signed in as the Free plan account, open the template library home page",
+          "data": null,
+          "expected": "template cards render"
+        },
+        {
+          "action": "Look at the first row of template cards under the Discover section",
+          "data": null,
+          "expected": "each card shows one of the labels Free, Free up to 3 people or Upgrade to present, and a request GET /api/templates/slide-types?ids=... returns 200"
+        },
+        {
+          "action": "Click the first template card to open its preview",
+          "data": null,
+          "expected": "the preview shows the same label as the card; Upgrade to present or Free up to 3 people also shows a one-line reason such as 4 question types; Free allows 2"
+        },
+        {
+          "action": "Sign out, sign in as the Pro plan account, and open the template library home page with the same override",
+          "data": null,
+          "expected": "template cards render and none of them shows a Free, Free up to 3 people or Upgrade to present label"
+        }
+      ],
+      "expected": "the Free account shows a label on every template card and in the preview; the Pro account shows no label on any card",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free plan account and a Pro account in one flow; the driver login is the QA manual Pro account, no Free login exists since the agent cookie was revoked"
+  }
+}

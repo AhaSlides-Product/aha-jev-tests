@@ -1,0 +1,84 @@
+{
+  "name": "untick-name-in-picker",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=GRUC-356-presenter-name-on-community:true,SLPL-1074-slide-type-feedback-relay:true,release-unified-slide-type-reviews:false,PRE-294-slide-type-rating-comments:false",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-7936-MC1 name' and press Enter. Open the New slide picker (click 'New slide' in the left column if it is not open). Click the 'Search slide types' field and type 'Word Cloud'. Hover the Word Cloud card and click its 'View details' button (never click the card body, which adds a slide); the details open. Scroll down inside the details to the 'Rate this slide type' footer at the bottom. Click the thumbs-up button in that footer. Do not type any feedback and never click the send button. Click the 'Show my name publicly' checkbox once. Then check that the 'Show my name publicly' checkbox is unticked.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "untick name in picker",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7936,
+    "sha": "40e2088da49341b61799ed4dc2e52b7d873ebfa6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7936-MC1",
+    "priority": "critical",
+    "feature": "Slide type feedback (name sharing choice)",
+    "title": "Unticking Show my name publicly in the New slide picker footer",
+    "purpose": "Guards that the New slide picker feedback footer offers the Show my name publicly checkbox, ticked by default, so a presenter can untick it before sending.",
+    "expected": "The footer shows a ticked Show my name publicly checkbox, and after unticking and submitting the relay request body contains showName false",
+    "history": [
+      {
+        "pr": 7936,
+        "sha": "40e2088da49341b61799ed4dc2e52b7d873ebfa6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type feedback (name sharing choice)",
+      "title": "Unticking Show my name publicly in the New slide picker footer posts feedback without the name",
+      "preconditions": "A Pro presenter account on staging with a presentation open in the editor. Open the editor URL with ?unleashOverride=GRUC-356-presenter-name-on-community:true,SLPL-1074-slide-type-feedback-relay:true,release-unified-slide-type-reviews:false,PRE-294-slide-type-rating-comments:false appended, so the old thumbs box shows in the picker.",
+      "guards": "src/pages/presentation-editor/ui/new-slide/SlideTypePickerV2.vue: CommunityNameCheckbox under canUsePresenterNameOnCommunity && nameChoiceOffered, feeding the communityShowName ref",
+      "risk_kind": "data",
+      "flag": "GRUC-356-presenter-name-on-community",
+      "beyond_unit": "the real relay request body from a browser session with the flag resolved",
+      "steps": [
+        {
+          "action": "In the presenter editor left column, click Add slide",
+          "data": null,
+          "expected": "the New slide picker opens"
+        },
+        {
+          "action": "In the New slide picker, click a slide type card that has a Community topic",
+          "data": null,
+          "expected": "the inline details open with a Rate this slide type footer"
+        },
+        {
+          "action": "In the footer, click the thumbs-up button",
+          "data": null,
+          "expected": "a feedback field and a Show my name publicly checkbox appear, ticked"
+        },
+        {
+          "action": "Click the Show my name publicly checkbox",
+          "data": null,
+          "expected": "the checkbox shows unticked"
+        },
+        {
+          "action": "Type in the feedback field, then press the feedback submit button",
+          "data": "Clear and quick to use",
+          "expected": "the Network tab shows the relay request with showName false in its body"
+        }
+      ],
+      "expected": "The footer shows a ticked Show my name publicly checkbox, and after unticking and submitting the relay request body contains showName false",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "on staging the New slide picker details footer shows a 5-star Rate this slide type box with a comment field, even with the flag combination from the manual case, so the thumbs-up and Show my name publicly checkbox it checks cannot be reached"
+  }
+}

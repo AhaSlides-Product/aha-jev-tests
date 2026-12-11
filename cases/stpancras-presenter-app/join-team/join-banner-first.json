@@ -1,0 +1,82 @@
+{
+  "name": "join-banner-first",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging whose verified email domain matches a company that already has a team plan, not yet in that team, with no pending join request and the banner not dismissed. Open the presenter Home at staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment,LAEX-16-team-join-domain-match:on,LAEX-517-new-home-join-team-banner:on appended. Start every presentation title you create with 'JEVT-7913-MC1'. Steps: 1. Open the presenter Home URL from the precondition in a 1280 px wide window, signed in as that account. 2. Look at the first block under the page header. 3. Click the close control on the banner. Then check that the element [data-testid=\"team-join-banner-home\"] is the first child of the Home content with its left edge matching the blocks below it, and it is absent after closing it.",
+  "meta": {
+    "area": "join team",
+    "short_name": "join banner first",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7913,
+    "sha": "0b73b0cad114808dd0155845ccfd6411a3d91560",
+    "case_id": "MC-1",
+    "mark": "JEVT-7913-MC1",
+    "priority": "critical",
+    "feature": "Join-team banner on the new Home",
+    "title": "Eligible person on the new Home sees the join-team banner first when the flag is on",
+    "purpose": "Guards that an eligible person on the new Home sees the join-team banner as the first block, and that closing it removes it.",
+    "expected": "The element [data-testid=\"team-join-banner-home\"] is the first child of the Home content with its left edge matching the blocks below it, and it is absent after closing it",
+    "history": [
+      {
+        "pr": 7913,
+        "sha": "0b73b0cad114808dd0155845ccfd6411a3d91560",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Join-team banner on the new Home",
+      "title": "Eligible person on the new Home sees the join-team banner first when the flag is on",
+      "preconditions": "A presenter account on staging whose verified email domain matches a company that already has a team plan, not yet in that team, with no pending join request and the banner not dismissed. Open the presenter Home at staging with ?unleashOverride=DABM-117-new-home-and-screening:treatment,LAEX-16-team-join-domain-match:on,LAEX-517-new-home-join-team-banner:on appended.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: JoinTeamBanner mount under FlagGate LAEX-517-new-home-join-team-banner and canUseTeamJoinDomainMatch",
+      "risk_kind": "logic",
+      "flag": "LAEX-517-new-home-join-team-banner",
+      "beyond_unit": "the real eligibility response and flag resolution in a signed-in browser session",
+      "steps": [
+        {
+          "action": "Open the presenter Home URL from the precondition in a 1280 px wide window, signed in as that account",
+          "data": null,
+          "expected": "the new Home loads and its content blocks render"
+        },
+        {
+          "action": "Look at the first block under the page header",
+          "data": null,
+          "expected": "the element [data-testid=\"team-join-banner-home\"] is the first child of the Home content and shows the heading Join the rest of your team or Join a team at your company"
+        },
+        {
+          "action": "Click the close control on the banner",
+          "data": null,
+          "expected": "the element [data-testid=\"team-join-banner-home\"] is no longer in the page"
+        }
+      ],
+      "expected": "The element [data-testid=\"team-join-banner-home\"] is the first child of the Home content with its left edge matching the blocks below it, and it is absent after closing it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs an account whose verified email domain matches a company with a team plan, not yet in that team; the QA manual account is not eligible, so no banner renders."
+  }
+}

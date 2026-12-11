@@ -1,0 +1,44 @@
+{
+  "name": "team-segment-home.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?homeSegment=team.all&unleashOverride=DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'DABM-117-new-home-and-screening' to treatment and previews the Team segment of the new Home with homeSegment=team.all. The case creates nothing; its mark is JEVT-7909-MC1. If an upgrade or promo dialog opens by itself as the page loads, close it with its 'Close' (X) button first. Wait for the page to load. Then check that the Home content area shows no 'Create with AI' prompt box and the left sidebar shows no 'Home' row.",
+  "steps": [
+    {
+      "expect": "The Home content area shows no 'Create with AI' prompt box and the left sidebar shows no 'Home' row"
+    }
+  ],
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach((e)=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=(e)=>{const b=e.getBoundingClientRect();return b.width>0&&b.height>0};return all(document,'[data-testid=new-homepage-root]').some(vis)&&!all(document,'[data-testid=sidebar-home-link]').some(vis)&&!all(document,'textarea').some((e)=>vis(e)&&/Create a new presentation with AI/.test(e.placeholder||''));",
+  "meta": {
+    "area": "home team",
+    "short_name": "team segment home",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7909,
+    "sha": "9353098355a893770d14bdcb45411854679d5b37",
+    "case_id": "MC-1",
+    "mark": "JEVT-7909-MC1",
+    "priority": "critical",
+    "feature": "Home Team segment",
+    "title": "A user in the Team segment gets the Team Home and sidebar",
+    "purpose": "Guards that a Team segment user gets the organisation Home with its prompt box and sidebar, not a blank page.",
+    "expected": "Home renders the organisation (Workplace) sections and sidebar for the team user, with no blank area and no uncaught console error.",
+    "history": [
+      {
+        "pr": 7909,
+        "sha": "9353098355a893770d14bdcb45411854679d5b37",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}
