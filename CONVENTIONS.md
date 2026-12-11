@@ -92,6 +92,31 @@ planner skips tidy-up steps the goal does not ask for. So a case that changes an
 it on)"), never assumes the opposite state, and the person running it restores the setting afterwards.
 Prefer data the case creates itself (a new presentation) over account state.
 
+## Cases that sign up a new account
+
+A case that needs a brand-new account starts logged out (no `auth`) on `/pages/register` and carries
+hand-written `steps` (see `cases/stpancras-presenter-app/sign-up/`), because three things are out of
+the planner's reach:
+
+- **A new email on every run.** A check step's `assert` types
+  `qa.ahaslides+<mark>-<Date.now()>@gmail.com` into the email field. That address pattern also skips
+  reCAPTCHA on sign-up (`RegisterV3.vue`).
+- **The submit and its wait.** After a click, Jev judges the busy button or loading screen as "not
+  done", and the run stops. So one check step's `assert` clicks the sign-up button once, then keeps
+  returning false (retried for up to 10 s) until the form is gone from the page, not just the URL. A
+  second check step follows it with the same condition. Word each `expect` for what the page showed
+  BEFORE that step's `assert` ran: the end-of-run audit judges a check step from the page state taken
+  before its `assert`, so the first step still sees the filled-in form, and only the second sees the
+  page after it.
+- **A browser language.** The driver sets no locale (`newContext` gets no `locale`), so the pooled
+  Chrome always reports English. An `assert` overrides `navigator.language` in the page and reopens
+  the sign-up page inside the app (to `/pages/login`, then 1.5 s later back to `/pages/register`,
+  because two pushes in one tick do not remount it). This covers what the presenter reads
+  (`navigator.language`), but not the `Accept-Language` header.
+
+Each run leaves one new staging account and one presentation behind. The JEVT mark cleanup cannot
+find them, because it runs as the shared agent account.
+
 ## Status lifecycle
 
 | status | meaning | run? |
