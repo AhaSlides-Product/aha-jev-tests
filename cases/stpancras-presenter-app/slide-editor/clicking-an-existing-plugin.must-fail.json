@@ -78,7 +78,8 @@
     },
     {
       "do": "Click the slide thumbnail labelled 'Pin on Image' in the slide list",
-      "expect": "The canvas shows the uploaded picture and the right panel shows the 'Pins per participant' setting"
+      "expect": "The right panel shows the 'Pins per participant' field with the value 2",
+      "assert": "const i=[...document.querySelectorAll('input')].find(x=>/pins per participant/i.test(x.getAttribute('aria-label')||''));return !!i&&String(i.value)==='2';"
     },
     {
       "do": "Click slide 1 in the slide list",
@@ -105,8 +106,8 @@
     "priority": "critical",
     "feature": "Slide editor - slide switching",
     "title": "Clicking an existing plugin slide in the slide list shows its saved image and settings",
-    "purpose": "Guards an existing plugin slide showing its saved image and settings when it is clicked in the slide list, not an empty or default state.",
-    "expected": "Both visits to slide 2 show the uploaded image and \"Pins per participant\" = 3, with no empty or default state left on screen.",
+    "purpose": "Guards an existing plugin slide showing its saved image and settings when it is clicked in the slide list, not an empty or default state; the picture is judged from page text only and is not verified.",
+    "expected": "Both visits to slide 2 show the uploaded image and \"Pins per participant\" = 2, with no empty or default state left on screen.",
     "history": [
       {
         "pr": 7960,

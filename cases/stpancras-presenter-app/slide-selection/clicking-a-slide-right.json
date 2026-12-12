@@ -76,7 +76,7 @@
   "meta": {
     "area": "slide selection",
     "short_name": "clicking a slide right",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7950,
@@ -133,6 +133,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "the driver cannot click within 100 ms of Duplicate, so the case passes with presenter-app#7950 reverted"
   }
 }

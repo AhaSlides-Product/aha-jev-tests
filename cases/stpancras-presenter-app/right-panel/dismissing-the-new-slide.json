@@ -43,7 +43,8 @@
     },
     {
       "do": "Press Escape",
-      "expect": "The right panel shows 'Select slide type' with its type list open"
+      "expect": "The right panel shows 'Select slide type' with its type list open",
+      "key": "Escape"
     },
     {
       "do": "Click 'Poll' in the right-panel type list",

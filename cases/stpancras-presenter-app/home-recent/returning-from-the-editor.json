@@ -61,7 +61,7 @@
       "expect": "The first card under 'Your recent works' is titled 'JEVT-7973-MC2 renamed' and no card is titled 'JEVT-7973-MC2 first'"
     }
   ],
-  "assert": "const t=document.body.innerText||'';return location.pathname==='/apps/home'&&t.includes('Your recent works')&&t.includes('JEVT-7973-MC2 renamed')&&!t.includes('JEVT-7973-MC2 first');",
+  "assert": "const c=document.querySelector('[data-testid^=home-recent-work-]');return location.pathname==='/apps/home'&&!!c&&/: JEVT-7973-MC2 renamed$/.test(c.getAttribute('aria-label')||'');",
   "meta": {
     "area": "home recent",
     "short_name": "returning from the editor",
