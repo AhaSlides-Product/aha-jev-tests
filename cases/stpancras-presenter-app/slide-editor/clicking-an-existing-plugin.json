@@ -96,7 +96,7 @@
   "meta": {
     "area": "slide editor",
     "short_name": "clicking an existing plugin",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 7960,
@@ -154,6 +154,7 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "the driver ignores an assert on a click step and its audit rejects the same value check as a separate step (2 runs of 2) although the page shows 2, so the first post-reload value cannot be asserted"
   }
 }
