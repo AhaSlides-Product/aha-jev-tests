@@ -1,0 +1,58 @@
+{
+  "name": "join-team-banner-and",
+  "meta": {
+    "area": "join team",
+    "short_name": "join team banner and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7968,
+    "sha": "3fe7ee6811497c4ef4c27519738cdf02022b6717",
+    "case_id": "MC-1",
+    "mark": "JEVT-7968-MC1",
+    "priority": "normal",
+    "feature": "Join-team banner",
+    "title": "Join-team banner and team list show Vietnamese text",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Banner heading, body text, button and team list are all in Vietnamese, with {teamName}, {domain} and {count} replaced by real values.\"",
+    "expected": "Banner heading, body text, button and team list are all in Vietnamese, with {teamName}, {domain} and {count} replaced by real values.",
+    "history": [
+      {
+        "pr": 7968,
+        "sha": "3fe7ee6811497c4ef4c27519738cdf02022b6717",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs an unverified work-email account on a domain with a paid team, plus access to its inbox",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Join-team banner",
+      "title": "Join-team banner and team list show Vietnamese text",
+      "preconditions": "Presenter app language Vietnamese; flag LAEX-16-team-join-domain-match on (?unleashOverride=LAEX-16-team-join-domain-match:on); account outside the EU, unverified work email, not in a team, whose company domain has a paid team that can be listed.",
+      "flag": "LAEX-16-team-join-domain-match",
+      "steps": [
+        {
+          "action": "Sign in to the Presenter app with the precondition account and open Home",
+          "data": null,
+          "expected": "The join-team banner shows a Vietnamese heading, body text and button"
+        },
+        {
+          "action": "Click the banner's verify button, labelled in Vietnamese ('Verify email to join' key)",
+          "data": null,
+          "expected": "The body changes to the Vietnamese 'We've sent a verification link' text"
+        },
+        {
+          "action": "Open the verification link from the inbox, return to Home and click the banner's 'See teams' button when more than one team is listed",
+          "data": null,
+          "expected": "The team list title, member counts and 'Send request' button are in Vietnamese"
+        }
+      ],
+      "expected": "Banner heading, body text, button and team list are all in Vietnamese, with {teamName}, {domain} and {count} replaced by real values.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs an unverified work-email account on a domain with a paid team, plus access to its inbox"
+    }
+  }
+}

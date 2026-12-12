@@ -1,0 +1,99 @@
+{
+  "name": "clicking-a-slide-right.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7950-MC1 selection' into the name box and press Enter. The new deck starts with one empty slide showing a 'Choose a slide' card: click 'Choose a slide' to open the full-screen slide type picker with a 'Search slide types' field. Search 'Word Cloud' and click it (slide A). Click 'New slide' and click 'Poll' (slide B). Click 'New slide' and click 'Heading' (slide C), so the list shows a Word Cloud, a Poll and a Heading slide. Click slide A (the Word Cloud) in the slide list, right-click it and choose 'Duplicate', then straight away click the Heading slide (slide C) in the slide list. Then check that the stage shows a word cloud and the right panel header reads 'Word Cloud', not 'Heading'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-7950-MC1 selection' into the name box and press Enter",
+      "expect": "The editor header shows 'JEVT-7950-MC1 selection'"
+    },
+    {
+      "do": "Click 'Choose a slide'",
+      "expect": "The full-screen slide type picker opens with a 'Search slide types' field"
+    },
+    {
+      "do": "Type 'Word Cloud' into the 'Search slide types' field",
+      "expect": "The picker shows the 'Word Cloud' slide type"
+    },
+    {
+      "do": "Click 'Word Cloud'",
+      "expect": "The picker closes and a Word Cloud slide appears in the slide list"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The slide type picker opens"
+    },
+    {
+      "do": "Click 'Poll'",
+      "expect": "A Poll slide appears in the slide list after the Word Cloud slide"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The slide type picker opens"
+    },
+    {
+      "do": "Click 'Heading'",
+      "expect": "The slide list shows a Word Cloud, a Poll and a Heading slide"
+    },
+    {
+      "do": "Click the Word Cloud slide in the slide list",
+      "expect": "The Word Cloud slide is selected and the right panel header reads 'Word Cloud'"
+    },
+    {
+      "do": "Right-click the Word Cloud slide in the slide list",
+      "expect": "A context menu with 'Duplicate' is shown"
+    },
+    {
+      "do": "Click 'Duplicate'",
+      "expect": "A copy of the Word Cloud slide appears in the slide list"
+    },
+    {
+      "do": "Click the Heading slide in the slide list",
+      "expect": "The Heading slide is selected in the slide list"
+    },
+    {
+      "expect": "The stage shows a word cloud and the right panel header reads 'Word Cloud', not 'Heading'"
+    }
+  ],
+  "meta": {
+    "area": "slide selection",
+    "short_name": "clicking a slide right",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7950,
+    "sha": "105b2c386fd83243b27de1a4e3f8d74f439d134a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7950-MC1",
+    "priority": "critical",
+    "feature": "Slide selection from the left slide list",
+    "title": "Clicking a slide right after duplicating another keeps the clicked slide active",
+    "purpose": "Guards the slide clicked right after a Duplicate staying the active one instead of an older selection overtaking it.",
+    "expected": "After 2 seconds the stage shows slide C and only slide C is highlighted in the list",
+    "history": [
+      {
+        "pr": 7950,
+        "sha": "105b2c386fd83243b27de1a4e3f8d74f439d134a",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

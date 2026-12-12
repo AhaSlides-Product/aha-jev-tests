@@ -1,0 +1,158 @@
+{
+  "name": "clicking-an-existing-plugin",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7960-MC1 plugin click' into the name box and press Enter. Make the empty first slide a Pick Answer slide, then add a Pin on Image slide as slide 2, upload an image ('fixtures/logo.png') and save it, and set 'Pins per participant' to 2. Click slide 1 and reload the page. Click slide 2, then slide 1, then slide 2 again. Then check that slide 2 shows the uploaded picture and 'Pins per participant' is 2 on both visits.",
+  "assert": "const i=[...document.querySelectorAll('input')].find(x=>/pins per participant/i.test(x.getAttribute('aria-label')||''));return !!i&&String(i.value)==='2';",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with the name 'My new presentation' in the header; the slide-type picker may already be open"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "The presentation name becomes an editable name box"
+    },
+    {
+      "do": "Type 'JEVT-7960-MC1 plugin click' into the name box and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-7960-MC1 plugin click'"
+    },
+    {
+      "do": "Click the 'Choose a slide' card on the empty first slide",
+      "expect": "The slide-type picker with a 'Search slide types' field is open"
+    },
+    {
+      "do": "Click the 'Pick Answer' slide type (search 'Pick Answer' first if it is not in view)",
+      "expect": "A Pick Answer slide is added to the slide list"
+    },
+    {
+      "do": "Click 'New slide' in the slide list",
+      "expect": "The slide-type picker with a 'Search slide types' field is open"
+    },
+    {
+      "do": "Type 'Pin on' into 'Search slide types'",
+      "expect": "The list shows the Pin on Image slide type"
+    },
+    {
+      "do": "Click the button named exactly 'Pin on Image' (not 'Pin on Image Quiz')",
+      "expect": "The page shows either a Pin on Image slide or an image upload dialog"
+    },
+    {
+      "do": "Choose the 'Click to upload or drag files here' area in the image dialog",
+      "upload": "fixtures/logo.png",
+      "expect": "The page is no longer showing the empty upload area"
+    },
+    {
+      "do": "If a crop popup titled 'Edit' is shown click its 'Save' button, otherwise wait for the upload to finish",
+      "expect": "No popup is open and the Image box in the right panel shows a picture instead of a loading spinner"
+    },
+    {
+      "do": "In the right panel, click the 'Increase Value' button of 'Pins per participant' once",
+      "expect": "The right panel shows the 'Pins per participant' setting"
+    },
+    {
+      "do": "Click slide 1 (the Pick Answer slide) in the slide list",
+      "expect": "The editor with its slide list is shown"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor with its slide list is shown"
+    },
+    {
+      "do": "Click the slide thumbnail labelled 'Pin on Image' in the slide list",
+      "expect": "The canvas shows the uploaded picture and the right panel shows the 'Pins per participant' setting"
+    },
+    {
+      "do": "Click slide 1 in the slide list",
+      "expect": "The editor with its slide list is shown"
+    },
+    {
+      "do": "Click slide 2 in the slide list",
+      "expect": "The editor with its slide list is shown"
+    },
+    {
+      "expect": "The Pin on Image slide is open in the editor"
+    }
+  ],
+  "meta": {
+    "area": "slide editor",
+    "short_name": "clicking an existing plugin",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7960,
+    "sha": "1178dbff8126faf228149853f001cf55461ece32",
+    "case_id": "MC-1",
+    "mark": "JEVT-7960-MC1",
+    "priority": "critical",
+    "feature": "Slide editor - slide switching",
+    "title": "Clicking an existing plugin slide in the slide list shows its saved image and settings",
+    "purpose": "Guards an existing plugin slide showing its saved image and settings when it is clicked in the slide list, not an empty or default state.",
+    "expected": "Both visits to slide 2 show the uploaded image and \"Pins per participant\" = 3, with no empty or default state left on screen.",
+    "history": [
+      {
+        "pr": 7960,
+        "sha": "1178dbff8126faf228149853f001cf55461ece32",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide editor - slide switching",
+      "title": "Clicking an existing plugin slide in the slide list shows its saved image and settings",
+      "preconditions": "Account on staging that owns a new presentation with, in this order: slide 1 a Pick Answer quiz slide; slide 2 added with \"New slide\" > \"Pin on Image\", with an uploaded image and \"Pins per participant\" set to 3. Wait until it is saved, click slide 1, then reload the editor so slide 1 is the active slide.",
+      "guards": "src/features/slide-switch-prefetch/model/prefetch-slide-attributes.js: for a plugin slide that is not active, the settings read starts at the click, before the slide is switched",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The real plugin iframes (canvas and right panel) receiving the read that started at the click; the unit test only checks that the action is dispatched.",
+      "steps": [
+        {
+          "action": "In the slide list, click slide 2 (Pin on Image)",
+          "data": null,
+          "expected": "The canvas shows the uploaded image, not the default image"
+        },
+        {
+          "action": "Look at \"Pins per participant\" in the right panel",
+          "data": null,
+          "expected": "The value is 3"
+        },
+        {
+          "action": "In the slide list, click slide 1",
+          "data": null,
+          "expected": "The quiz slide is shown on the canvas"
+        },
+        {
+          "action": "In the slide list, click slide 2",
+          "data": null,
+          "expected": "The uploaded image is shown and \"Pins per participant\" is 3"
+        }
+      ],
+      "expected": "Both visits to slide 2 show the uploaded image and \"Pins per participant\" = 3, with no empty or default state left on screen.",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

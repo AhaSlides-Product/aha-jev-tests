@@ -1,0 +1,88 @@
+{
+  "name": "returning-from-the-editor.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-349-home-recent-works-fast-load:treatment,DABM-117-new-home-and-screening:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces PRE-349-home-recent-works-fast-load and DABM-117-new-home-and-screening to treatment, so Home shows 'Your recent works'. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7973-MC2 first' into the name box and press Enter. Go back to the home page with the back button at the top left of the editor, scroll to 'Your recent works' and click the card of 'JEVT-7973-MC2 first': it opens in the editor (if a sheet opens with an 'Edit' button, click 'Edit'). In the editor header click the presentation name, type 'JEVT-7973-MC2 renamed' and press Enter, then click the back button at the top left of the editor. Then check that the first card under 'Your recent works' is still titled 'JEVT-7973-MC2 first'.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens with the presentation name 'My new presentation' in the header, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7973-MC2 first' into the name box and press Enter",
+      "expect": "The editor header shows 'JEVT-7973-MC2 first'"
+    },
+    {
+      "do": "Click the back button at the top left of the editor",
+      "expect": "The home page is shown with 'Your recent works'"
+    },
+    {
+      "do": "Scroll to 'Your recent works'",
+      "expect": "'Your recent works' is in view with a card titled 'JEVT-7973-MC2 first'"
+    },
+    {
+      "do": "Click the card 'JEVT-7973-MC2 first' under 'Your recent works'",
+      "expect": "The presentation 'JEVT-7973-MC2 first' opens in the editor, or a sheet with an 'Edit' button opens"
+    },
+    {
+      "do": "Click 'Edit' if a sheet with an 'Edit' button is open",
+      "expect": "The editor shows 'JEVT-7973-MC2 first' in the header"
+    },
+    {
+      "do": "Click 'JEVT-7973-MC2 first' in the editor header",
+      "expect": "The presentation name box becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7973-MC2 renamed' into the name box and press Enter",
+      "expect": "The editor header shows 'JEVT-7973-MC2 renamed'"
+    },
+    {
+      "do": "Click the back button at the top left of the editor",
+      "expect": "The home page is shown with 'Your recent works'"
+    },
+    {
+      "do": "Scroll to 'Your recent works'",
+      "expect": "'Your recent works' is in view with its cards"
+    },
+    {
+      "expect": "The first card under 'Your recent works' is still titled 'JEVT-7973-MC2 first'"
+    }
+  ],
+  "assert": "const t=document.body.innerText||'';return location.pathname==='/apps/home'&&t.includes('JEVT-7973-MC2 first')&&!t.includes('JEVT-7973-MC2 renamed');",
+  "meta": {
+    "area": "home recent",
+    "short_name": "returning from the editor",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7973,
+    "sha": "573bde392b286c604c5016ec32086b6cca78cf66",
+    "case_id": "MC-2",
+    "mark": "JEVT-7973-MC2",
+    "priority": "critical",
+    "feature": "Home recent works",
+    "title": "Returning from the editor to Home right after renaming a deck shows the new name",
+    "purpose": "Guards the Home recent list showing a deck's new name after a rename and an immediate return, instead of an older prefetched list.",
+    "expected": "The first recent-work card is titled Prefetch renamed",
+    "history": [
+      {
+        "pr": 7973,
+        "sha": "573bde392b286c604c5016ec32086b6cca78cf66",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

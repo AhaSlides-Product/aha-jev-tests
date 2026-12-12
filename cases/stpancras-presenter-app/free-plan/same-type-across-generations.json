@@ -1,0 +1,73 @@
+{
+  "name": "same-type-across-generations",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan presenter account on a build where the served ruleset carries sameTypes mapping Gen 1 Poll and Gen 4 Poll to one group (general-api#4112 deployed; no flag). Start every presentation title you create with 'JEVT-7958-MC1'. Steps: 1. Open a deck and add a Gen 1 Poll slide. 2. Add a Gen 4 Poll slide. 3. Click Present. Then check that the two Poll generations count as one type; Present is not blocked by the distinct-type limit and the types you are using list names Poll once.",
+  "meta": {
+    "area": "free plan",
+    "short_name": "same type across generations",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7958,
+    "sha": "026bb479156813a0a44033d211ffc5a6ab10b46b",
+    "case_id": "MC-1",
+    "mark": "JEVT-7958-MC1",
+    "priority": "normal",
+    "feature": "Free-plan distinct slide-type limit",
+    "title": "Same type across generations counts once",
+    "purpose": "Guards the Free-plan distinct-type limit counting a Gen 1 Poll and a Gen 4 Poll as one type, so Present is not blocked.",
+    "expected": "The two Poll generations count as one type; Present is not blocked by the distinct-type limit and the types you are using list names Poll once",
+    "history": [
+      {
+        "pr": 7958,
+        "sha": "026bb479156813a0a44033d211ffc5a6ab10b46b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Free-plan distinct slide-type limit",
+      "title": "Same type across generations counts once",
+      "preconditions": "Free-plan presenter account on a build where the served ruleset carries sameTypes mapping Gen 1 Poll and Gen 4 Poll to one group (general-api#4112 deployed; no flag)",
+      "guards": "src/entities/plan/lib/slideLimitEvaluator.js: groups raw type identities through sameTypes before comparing with the limit",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Unit tests cannot see the served ruleset from general-api or the real Present gate and types-in-use list in the editor",
+      "steps": [
+        {
+          "action": "Open a deck and add a Gen 1 Poll slide",
+          "data": null,
+          "expected": "Slide is added"
+        },
+        {
+          "action": "Add a Gen 4 Poll slide",
+          "data": null,
+          "expected": "Slide is added"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "Presenting starts and the types-in-use list shows Poll once"
+        }
+      ],
+      "expected": "The two Poll generations count as one type; Present is not blocked by the distinct-type limit and the types you are using list names Poll once",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free-plan account; the QA manual login is Pro yearly and the Free agent login is revoked"
+  }
+}
