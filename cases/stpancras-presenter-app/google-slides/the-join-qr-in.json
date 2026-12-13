@@ -1,0 +1,82 @@
+{
+  "name": "the-join-qr-in",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging that is not white-label, with a presentation holding one Poll slide. Both ZOIN-31-audience-integration-tracking and ZOIN-31-google-slides-tab-tracking on: add &unleashOverride=ZOIN-31-audience-integration-tracking:on,ZOIN-31-google-slides-tab-tracking:on to the presenter URL. Start every presentation title you create with 'JEVT-7980-MC1'. Steps: 1. On the staging presenter app, open /presentation/<id>?presenting=true&presentFrom=google-slide in a new tab with the override from the preconditions appended. 2. Scan the join QR with a phone camera and read the link. 3. Open that link on the phone. Then check that the QR link is <audience host>/<access code>?integration=google_slides and opening it joins the session.",
+  "meta": {
+    "area": "google slides",
+    "short_name": "the join qr in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7980,
+    "sha": "ae22358e61e872e7a03793d8d3c293ec8b8787a1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7980-MC1",
+    "priority": "critical",
+    "feature": "Google Slides add-on join link",
+    "title": "The join QR in a tab opened with presentFrom=google-slide carries integration=google_slides and still joins the session",
+    "purpose": "Guards that the join QR in a tab opened by the Google Slides add-on is tagged and still joins the session.",
+    "expected": "The QR link is <audience host>/<access code>?integration=google_slides and opening it joins the session",
+    "history": [
+      {
+        "pr": 7980,
+        "sha": "ae22358e61e872e7a03793d8d3c293ec8b8787a1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Google Slides add-on join link",
+      "title": "The join QR in a tab opened with presentFrom=google-slide carries integration=google_slides and still joins the session",
+      "preconditions": "A presenter account on staging that is not white-label, with a presentation holding one Poll slide. Both ZOIN-31-audience-integration-tracking and ZOIN-31-google-slides-tab-tracking on: add &unleashOverride=ZOIN-31-audience-integration-tracking:on,ZOIN-31-google-slides-tab-tracking:on to the presenter URL.",
+      "guards": "src/shared/lib/audience-integration-tracking.js: presentFrom is read in tagAudienceUrl only when canUseGoogleSlidesTabTracking is on",
+      "risk_kind": "main-path",
+      "flag": "ZOIN-31-google-slides-tab-tracking",
+      "beyond_unit": "the flag resolving in a real session before the QR is built on mount, and the audience app joining from the tagged link",
+      "steps": [
+        {
+          "action": "On the staging presenter app, open /presentation/<id>?presenting=true&presentFrom=google-slide in a new tab with the override from the preconditions appended",
+          "data": null,
+          "expected": "the presenting screen shows the join QR"
+        },
+        {
+          "action": "Scan the join QR with a phone camera and read the link",
+          "data": null,
+          "expected": "the link ends with <access code>?integration=google_slides"
+        },
+        {
+          "action": "Open that link on the phone",
+          "data": null,
+          "expected": "the audience app shows the Poll slide of this presentation"
+        }
+      ],
+      "expected": "The QR link is <audience host>/<access code>?integration=google_slides and opening it joins the session",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the integration=google_slides tag exists only inside the join QR image; the driver cannot decode a QR code, so a person has to scan it"
+  }
+}
