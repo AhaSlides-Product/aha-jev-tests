@@ -1,0 +1,48 @@
+{
+  "name": "retake-opened-from-session.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. AHA-49118-replay on in Unleash (treatment). A presenter account with a presenter-paced deck that has one poll slide and Review slides turned on, never set to Retake off. The presenter has presented it once and stopped presenting. A second browser that has never joined it. Start every presentation title you create with 'JEVT-1452-MC1'. Steps: 1. Audience app: open the deck's join link in the second browser. 2. Session finished screen: press the Play again button (labelled Retake if the retake wording is on). 3. Slide screen: look below the slide. 4. Slide screen: open the menu button at the top. Then check that TODO: write an expectation that contradicts \"After pressing Play again the deck plays as a Retake: no reaction bar on the slide and no Share QR code entry in the menu.\".",
+  "meta": {
+    "area": "retake player",
+    "short_name": "retake opened from session",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1452,
+    "sha": "c007be09597cb1a0649dac281b1d50df1325c587",
+    "case_id": "MC-1",
+    "mark": "JEVT-1452-MC1",
+    "priority": "normal",
+    "feature": "Retake player",
+    "title": "Retake opened from Session finished still plays as a Retake",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After pressing Play again the deck plays as a Retake: no reaction bar on the slide and no Share QR code entry in the menu.\"",
+    "expected": "After pressing Play again the deck plays as a Retake: no reaction bar on the slide and no Share QR code entry in the menu.",
+    "history": [
+      {
+        "pr": 1452,
+        "sha": "c007be09597cb1a0649dac281b1d50df1325c587",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a second browser that never joined the deck"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "uppercase-answers-setting",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-BOO-1688-wordcloud-uppercase:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Word Cloud'. Rename the presentation: click its name in the editor header, type 'JEVT-7925-MC1 cloud' and press Enter. In the right panel find the switch 'Answers in uppercase' directly under 'Entries per participant' and turn it on. Wait 3 seconds, then reload the page and click the Word Cloud slide in the left column. Then check that the 'Answers in uppercase' switch is on.",
+  "meta": {
+    "area": "word cloud",
+    "short_name": "uppercase answers setting",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7925,
+    "sha": "113239af89abc8752cf02081b3c798aae83db755",
+    "case_id": "MC-1",
+    "mark": "JEVT-7925-MC1",
+    "priority": "critical",
+    "feature": "Word Cloud presenter canvas and shared screen",
+    "title": "Turning on Answers in uppercase keeps the setting after reload",
+    "purpose": "Guards that the Word Cloud Answers in uppercase switch is offered under Entries per participant and its saved state survives a reload.",
+    "expected": "The cloud draws STRASSE and HELLO with the switch on, and the switch is still on after reload",
+    "history": [
+      {
+        "pr": 7925,
+        "sha": "113239af89abc8752cf02081b3c798aae83db755",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Word Cloud presenter canvas and shared screen",
+      "title": "Turning on Answers in uppercase shows submitted words in capitals on the cloud and keeps the setting after reload",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Word Cloud slide titled \"Uppercase check\". Open the editor URL with ?unleashOverride=release-BOO-1688-wordcloud-uppercase:on appended (sandbox: https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7925/?unleashOverride=release-BOO-1688-wordcloud-uppercase:on). One audience browser joins at the audience site with the access code.",
+      "guards": "src/components/presentations/contents/WordCloudController.js: wordsToDisplayInAnswerCase branch when canUseWordCloudUppercaseAnswers and slide.metadata.uppercaseAnswers are on",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1688-wordcloud-uppercase",
+      "beyond_unit": "real d3-cloud layout and the saved slide metadata surviving a reload in a browser",
+      "steps": [
+        {
+          "action": "In the editor, select the Word Cloud slide and find Answers in uppercase directly under Entries per participant",
+          "data": null,
+          "expected": "the switch is off"
+        },
+        {
+          "action": "Click Present, and in the audience browser submit two words",
+          "data": "Stra\u00dfe, then hello",
+          "expected": "the cloud shows Stra\u00dfe and hello as typed"
+        },
+        {
+          "action": "Return to the editor and switch Answers in uppercase on",
+          "data": null,
+          "expected": "the switch stays on"
+        },
+        {
+          "action": "Click Present again",
+          "data": null,
+          "expected": "the cloud shows STRASSE and HELLO"
+        },
+        {
+          "action": "Reload the editor URL with the same override and select the Word Cloud slide",
+          "data": null,
+          "expected": "the Answers in uppercase switch is still on"
+        }
+      ],
+      "expected": "The cloud draws STRASSE and HELLO with the switch on, and the switch is still on after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "with the flag forced on, the Word Cloud right panel on staging has no Answers in uppercase switch (the flag getter resolves true but the row is not rendered), so the setting cannot be reached; needs the product owner to say which slide type or editor arm shows it"
+  }
+}

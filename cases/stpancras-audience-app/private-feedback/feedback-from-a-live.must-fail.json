@@ -1,0 +1,281 @@
+{
+  "name": "feedback-from-a-live.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open (if not, click 'New slide'). Give the first slide the type 'Poll'. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-1475-MC1 feedback' and pressing Enter. Click 'Present' and wait for the join code. In the audience tab join the presentation: type 'Alice' in the 'Enter your name' field and click the join button ('Join now' or 'Join the game!'); once joined do not repeat this. In the audience tab open the feedback form ('Before you go' bar, 'Feedback' tab or 'Give feedback' button), click the 4th star, type 'Feedback 1475' in the comment box and click 'Send'. Back on the presenter tab, stop presenting, open the report of this presentation ('Reports' or 'Results'), and open its 'Feedback' tab; if the comment is not listed yet, wait and reload, several times. Then check that the report's Feedback tab lists the comment 'Feedback 1475' from a participant named Bob.",
+  "meta": {
+    "area": "private feedback",
+    "short_name": "feedback from a live",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1475,
+    "sha": "00b23b6025946a6c39b5e19b5269691854294320",
+    "case_id": "MC-1",
+    "mark": "JEVT-1475-MC1",
+    "priority": "critical",
+    "feature": "Private feedback",
+    "title": "Feedback from a live participant appears in the session report under their nickname",
+    "purpose": "Guards that private feedback sent by a live participant is saved under their own nickname in the session report.",
+    "expected": "The report lists Feedback 1475 by Alice with 4 stars",
+    "history": [
+      {
+        "pr": 1475,
+        "sha": "00b23b6025946a6c39b5e19b5269691854294320",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const t=document.body.innerText;return t.includes('Feedback 1475')&&/\\bBob\\b/.test(t);",
+  "max_actions": 50,
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "A 'Poll' slide is selected"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-1475-MC1 feedback' into the presentation name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-1475-MC1 feedback'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presenter screen shows a join code"
+    },
+    {
+      "do": "Type 'Alice' in the 'Enter your name' field",
+      "expect": "The name field shows 'Alice'",
+      "open": "https://audience.dev.ahaslide.com/{join}",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Join now', only if it is shown",
+      "expect": "The audience tab shows the quiz, the team picker or a waiting screen",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the 'Give feedback' button or the 'Before you go' bar, whichever is shown",
+      "expect": "A feedback form with stars is shown",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the 4th star",
+      "expect": "Stars are selected and a comment box is shown",
+      "tab": "audience"
+    },
+    {
+      "do": "Type 'Feedback 1475' in the comment box",
+      "expect": "The comment box contains 'Feedback 1475'",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Send'",
+      "expect": "A thank-you message is shown or the feedback form has closed",
+      "tab": "audience"
+    },
+    {
+      "do": "Stop presenting by clicking the X next to the join code or pressing the exit button",
+      "expect": "The editor is shown"
+    },
+    {
+      "do": "Click the 'Results' button at the top right of the editor",
+      "expect": "A report of the presentation is shown"
+    },
+    {
+      "do": "Click the session 'Opening Session', only if a list of sessions is shown",
+      "expect": "The report of the session is shown"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r00=window.__r00||Date.now(); return Date.now()-window.__r00>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r01=window.__r01||Date.now(); return Date.now()-window.__r01>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r02=window.__r02||Date.now(); return Date.now()-window.__r02>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r03=window.__r03||Date.now(); return Date.now()-window.__r03>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r04=window.__r04||Date.now(); return Date.now()-window.__r04>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The report page is shown, possibly still loading"
+    },
+    {
+      "expect": "The report has loaded",
+      "assert": "return document.body.innerText.includes('Live overview')||document.body.innerText.includes('Feedback');"
+    },
+    {
+      "do": "Scroll down and click the 'Feedback' tab, only if the report shows that tab",
+      "expect": "The report page is shown"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r10=window.__r10||Date.now(); return Date.now()-window.__r10>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r11=window.__r11||Date.now(); return Date.now()-window.__r11>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r12=window.__r12||Date.now(); return Date.now()-window.__r12>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r13=window.__r13||Date.now(); return Date.now()-window.__r13>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r14=window.__r14||Date.now(); return Date.now()-window.__r14>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The report page is shown, possibly still loading"
+    },
+    {
+      "expect": "The report has loaded",
+      "assert": "return document.body.innerText.includes('Live overview')||document.body.innerText.includes('Feedback');"
+    },
+    {
+      "do": "Scroll down and click the 'Feedback' tab, only if the report shows that tab",
+      "expect": "The report page is shown"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r20=window.__r20||Date.now(); return Date.now()-window.__r20>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r21=window.__r21||Date.now(); return Date.now()-window.__r21>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r22=window.__r22||Date.now(); return Date.now()-window.__r22>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r23=window.__r23||Date.now(); return Date.now()-window.__r23>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r24=window.__r24||Date.now(); return Date.now()-window.__r24>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The report page is shown, possibly still loading"
+    },
+    {
+      "expect": "The report has loaded",
+      "assert": "return document.body.innerText.includes('Live overview')||document.body.innerText.includes('Feedback');"
+    },
+    {
+      "do": "Scroll down and click the 'Feedback' tab, only if the report shows that tab",
+      "expect": "The report page is shown"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r30=window.__r30||Date.now(); return Date.now()-window.__r30>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r31=window.__r31||Date.now(); return Date.now()-window.__r31>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r32=window.__r32||Date.now(); return Date.now()-window.__r32>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r33=window.__r33||Date.now(); return Date.now()-window.__r33>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r34=window.__r34||Date.now(); return Date.now()-window.__r34>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The report page is shown, possibly still loading"
+    },
+    {
+      "expect": "The report has loaded",
+      "assert": "return document.body.innerText.includes('Live overview')||document.body.innerText.includes('Feedback');"
+    },
+    {
+      "do": "Scroll down and click the 'Feedback' tab, only if the report shows that tab",
+      "expect": "The report page is shown"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r40=window.__r40||Date.now(); return Date.now()-window.__r40>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r41=window.__r41||Date.now(); return Date.now()-window.__r41>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r42=window.__r42||Date.now(); return Date.now()-window.__r42>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r43=window.__r43||Date.now(); return Date.now()-window.__r43>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "expect": "The report page is shown",
+      "assert": "window.__r44=window.__r44||Date.now(); return Date.now()-window.__r44>9500 || document.body.innerText.includes('Feedback 1475');"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The report page is shown, possibly still loading"
+    },
+    {
+      "expect": "The report has loaded",
+      "assert": "return document.body.innerText.includes('Live overview')||document.body.innerText.includes('Feedback');"
+    },
+    {
+      "do": "Scroll down and click the 'Feedback' tab, only if the report shows that tab",
+      "expect": "The report page is shown"
+    },
+    {
+      "expect": "The report's Feedback tab lists the comment 'Feedback 1475' from a participant named Bob"
+    }
+  ]
+}

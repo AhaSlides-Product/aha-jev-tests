@@ -1,0 +1,68 @@
+{
+  "name": "home-falls-back-to",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging; desktop Chrome with DevTools Network request blocking set to */onboarding/home*; open /apps/home?unleashOverride=DABM-117-new-home-and-screening:control. Start every presentation title you create with 'JEVT-7891-MC2'. Steps: 1. Turn on request blocking for the pattern, then open /apps/home?unleashOverride=DABM-117-new-home-and-screening:control (*/onboarding/home*). 2. Wait up to 20 seconds. Then check that A usable in-app Home is shown with the New presentation button.",
+  "meta": {
+    "area": "presenter home",
+    "short_name": "home falls back to",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7891,
+    "sha": "391f373bfd3cfe31fdc04455842b4a9d9900cf13",
+    "case_id": "MC-2",
+    "mark": "JEVT-7891-MC2",
+    "priority": "critical",
+    "feature": "Presenter Home",
+    "title": "Home falls back to the in-app Home when the embedded one cannot load",
+    "purpose": "Guards against presenters seeing a blank Home when the embedded Home screen fails to load.",
+    "expected": "A usable in-app Home is shown with the New presentation button",
+    "history": [
+      {
+        "pr": 7891,
+        "sha": "391f373bfd3cfe31fdc04455842b4a9d9900cf13",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Presenter Home",
+      "title": "Home falls back to the in-app Home when the embedded one cannot load",
+      "preconditions": "A presenter account on staging; desktop Chrome with DevTools Network request blocking set to */onboarding/home*; open /apps/home?unleashOverride=DABM-117-new-home-and-screening:control",
+      "guards": "src/pages/home/ui/HomePageToggle.vue: the fallback event sets useInApp and the in-app Home renders",
+      "risk_kind": "state",
+      "flag": "DABM-117-new-home-and-screening",
+      "beyond_unit": "a real blocked iframe timing out and the fallback event firing",
+      "steps": [
+        {
+          "action": "Turn on request blocking for the pattern, then open /apps/home?unleashOverride=DABM-117-new-home-and-screening:control",
+          "data": "*/onboarding/home*",
+          "expected": "the page starts loading"
+        },
+        {
+          "action": "Wait up to 20 seconds",
+          "data": null,
+          "expected": "the in-app Home appears with the New presentation button"
+        }
+      ],
+      "expected": "A usable in-app Home is shown with the New presentation button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the embedded Home request blocked in DevTools; the driver cannot block requests."
+  }
+}

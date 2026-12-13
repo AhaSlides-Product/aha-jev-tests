@@ -1,0 +1,108 @@
+{
+  "name": "audience-joining-while-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on dev staging (https://presenter.dev.ahaslide.com), using Chrome with DevTools. A presentation with three Heading slides titled \"Slide A\", \"Slide B\", \"Slide C\", not audience-paced. The audience side is the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1446/ in a second browser that has not joined this presentation before. The flag AHA-50318-audience-join-live-slide-sync is on in Unleash for the development environment (Unleash targeting used, no URL override); confirm it reads enabled before starting. Start every presentation title you create with 'JEVT-1446-MC1'. Steps: 1. In the presenter editor, select Slide A and click Present. 2. In the presenter browser, open DevTools, then Network request blocking, enable blocking and add a pattern (*/api/aha-sync/*). 3. On the presenter screen, press Next twice. 4. Wait 30 seconds, then in the second browser open the sandbox audience URL and enter the access code (access code from the presenter screen). 5. If a name field appears, type a name and press Enter (Alice). 6. Read the heading on the audience screen. 7. Reload the audience page. 8. In the presenter DevTools, untick the blocking pattern, then press Previous once on the presenter screen. Then check that the audience shows Slide C on join and after reload while the live key still names Slide A, then follows the presenter to Slide B.",
+  "meta": {
+    "area": "audience join",
+    "short_name": "audience joining while the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1446,
+    "sha": "eed21a24a3df31391f2dac2be96ed84b5465622a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1446-MC1",
+    "priority": "critical",
+    "feature": "Audience join",
+    "title": "Audience joining while the live slide key lags behind the presenter lands on the slide the presenter is showing",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The audience shows Slide C on join and after reload while the live key still names Slide A, then follows the presenter to Slide B\"",
+    "expected": "The audience shows Slide C on join and after reload while the live key still names Slide A, then follows the presenter to Slide B",
+    "history": [
+      {
+        "pr": 1446,
+        "sha": "eed21a24a3df31391f2dac2be96ed84b5465622a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience join",
+      "title": "Audience joining while the live slide key lags behind the presenter lands on the slide the presenter is showing",
+      "preconditions": "A Pro presenter account on dev staging (https://presenter.dev.ahaslide.com), using Chrome with DevTools. A presentation with three Heading slides titled \"Slide A\", \"Slide B\", \"Slide C\", not audience-paced. The audience side is the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1446/ in a second browser that has not joined this presentation before. The flag AHA-50318-audience-join-live-slide-sync is on in Unleash for the development environment (Unleash targeting used, no URL override); confirm it reads enabled before starting.",
+      "guards": "src/store/modules/nextback/nextback.module.js: liveKeyLosesToRowAction returns true when presenting and the key timestamp is older than the row's slideActiveTimestamp",
+      "risk_kind": "state",
+      "flag": "AHA-50318-audience-join-live-slide-sync",
+      "beyond_unit": "the real audience-data row timestamps and the real retained MQTT replay in a browser, both stubbed in the Jest store",
+      "steps": [
+        {
+          "action": "In the presenter editor, select Slide A and click Present",
+          "data": null,
+          "expected": "Slide A is shown in presenting mode with an access code"
+        },
+        {
+          "action": "In the presenter browser, open DevTools, then Network request blocking, enable blocking and add a pattern",
+          "data": "*/api/aha-sync/*",
+          "expected": "the pattern is listed and ticked"
+        },
+        {
+          "action": "On the presenter screen, press Next twice",
+          "data": null,
+          "expected": "the presenter shows Slide C; DevTools Network shows blocked /api/aha-sync/ requests and successful update-next-slide requests"
+        },
+        {
+          "action": "Wait 30 seconds, then in the second browser open the sandbox audience URL and enter the access code",
+          "data": "access code from the presenter screen",
+          "expected": "the join form or a slide appears"
+        },
+        {
+          "action": "If a name field appears, type a name and press Enter",
+          "data": "Alice",
+          "expected": "the loading spinner disappears within 10 seconds"
+        },
+        {
+          "action": "Read the heading on the audience screen",
+          "data": null,
+          "expected": "the heading reads Slide C, not Slide A"
+        },
+        {
+          "action": "Reload the audience page",
+          "data": null,
+          "expected": "the heading reads Slide C again"
+        },
+        {
+          "action": "In the presenter DevTools, untick the blocking pattern, then press Previous once on the presenter screen",
+          "data": null,
+          "expected": "the audience heading changes to Slide B within 5 seconds"
+        }
+      ],
+      "expected": "The audience shows Slide C on join and after reload while the live key still names Slide A, then follows the presenter to Slide B",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second browser as the audience plus DevTools request blocking on the presenter"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "ask-a-question-hidden",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Deck with Q&A enabled for all slides and a Christmas Bauble Quiz plugin slide; flag AUAP-70-plugin-quiz-hide-qna on for the environment (Unleash). Start every presentation title you create with 'JEVT-1432-MC1'. Steps: 1. Present the deck and join as audience at phone width. 2. Move to the Christmas Bauble Quiz slide. 3. Look for the Ask a question button. Then check that the Ask a question button is not shown on the quiz slide; with the flag off it is shown.",
+  "meta": {
+    "area": "audience q",
+    "short_name": "ask a question hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1432,
+    "sha": "c7340da04d00fa2b11d182db5b3f77c86fdd3281",
+    "case_id": "MC-1",
+    "mark": "JEVT-1432-MC1",
+    "priority": "normal",
+    "feature": "Audience Q&A Ask a question button",
+    "title": "Ask a question hidden on a quiz-format plugin slide (flag on)",
+    "purpose": "Guards: the Ask a question button is not shown on the quiz slide; with the flag off it is shown.",
+    "expected": "The Ask a question button is not shown on the quiz slide; with the flag off it is shown",
+    "history": [
+      {
+        "pr": 1432,
+        "sha": "c7340da04d00fa2b11d182db5b3f77c86fdd3281",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Audience Q&A Ask a question button",
+      "title": "Ask a question hidden on a quiz-format plugin slide (flag on)",
+      "preconditions": "Deck with Q&A enabled for all slides and a Christmas Bauble Quiz plugin slide; flag AUAP-70-plugin-quiz-hide-qna on for the environment (Unleash)",
+      "guards": "src/views/Presentation.vue: _checkShowQASessionBtn hides the button when _isQnaHiddenForPluginQuiz is true",
+      "risk_kind": "logic",
+      "flag": "AUAP-70-plugin-quiz-hide-qna",
+      "beyond_unit": "The real manifest formats on the live plugin and the rendered phone chrome, which the Jest context mocks",
+      "steps": [
+        {
+          "action": "Present the deck and join as audience at phone width",
+          "data": null,
+          "expected": "Audience screen loads"
+        },
+        {
+          "action": "Move to the Christmas Bauble Quiz slide",
+          "data": null,
+          "expected": "The plugin renders"
+        },
+        {
+          "action": "Look for the Ask a question button",
+          "data": null,
+          "expected": "Button not shown with flag on; shown with flag off"
+        }
+      ],
+      "expected": "The Ask a question button is not shown on the quiz slide; with the flag off it is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a quiz-format marketplace plugin slide; the driver cannot build one from the editor"
+  }
+}

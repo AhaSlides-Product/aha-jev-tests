@@ -1,0 +1,39 @@
+{
+  "name": "clicking-upgrade-in-the.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free-plan presenter account on staging (presenter.staging.ahaslide.com), signed in and on the presentations list. Open or create a presentation and add slides from the editor's New slide button until the box 'To remove the limit, please upgrade or delete some slides' appears under the slide list. Start every presentation title you create with 'JEVT-7850-MC1'. Steps: 1. In the presenter editor, scroll the left slide list to the bottom box that reads 'To remove the limit, please upgrade or delete some slides'. 2. Open browser devtools Network and filter on 'checkout'. 3. Click the underlined 'upgrade' link in that box. 4. On the Stripe page read the line item under the product name. Then check that TODO: write an expectation that contradicts \"The Stripe checkout opens with the line item 'Billed yearly' and the checkout-session request plan ends in '-yearly', not '-monthly'\".",
+  "meta": {
+    "area": "free user",
+    "short_name": "clicking upgrade in the",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7850,
+    "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7850-MC1",
+    "priority": "critical",
+    "feature": "Free-user upgrade prompts",
+    "title": "Clicking upgrade in the editor slide-limit box opens a yearly Stripe checkout for a Free user",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Stripe checkout opens with the line item 'Billed yearly' and the checkout-session request plan ends in '-yearly', not '-monthly'\"",
+    "expected": "The Stripe checkout opens with the line item 'Billed yearly' and the checkout-session request plan ends in '-yearly', not '-monthly'",
+    "history": [
+      {
+        "pr": 7850,
+        "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a Free account; the shared account is Pro Yearly"
+  }
+}

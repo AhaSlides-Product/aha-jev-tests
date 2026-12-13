@@ -1,0 +1,117 @@
+{
+  "name": "before-80-f-still",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50008-end-of-session-drawer:on,AHA-50067-before-you-go-polish:on",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces AHA-50008-end-of-session-drawer and AHA-50067-before-you-go-polish on. Create a presentation named 'JEVT-7907-MC2 full screen' with a Word Cloud slide added after its first slide, present, go back to the first slide with the left arrow and press F. Then check that the presentation is full screen and no feedback drawer or 'Give feedback' tab appears.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7907-MC2 full screen' into the presentation name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7907-MC2 full screen'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Word Cloud' slide type",
+      "expect": "The left slide list shows a new Word Cloud slide below the first slide"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is presenting, showing the join address"
+    },
+    {
+      "key": [
+        "ArrowLeft",
+        "ArrowLeft"
+      ],
+      "expect": "The first slide is presenting with no feedback tab"
+    },
+    {
+      "expect": "The first slide of the presentation is showing",
+      "assert": "const r=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean); return !!r && r.$store.getters.isFullScreenMode===false;"
+    },
+    {
+      "key": "f",
+      "expect": "The presentation is presenting with no feedback tab at the right edge"
+    },
+    {
+      "expect": "The first slide is presented with no feedback drawer or tab"
+    }
+  ],
+  "assert": "const r=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean); const tab=!!document.querySelector('[data-testid=\"editor-middle-feedback-panel-collapsed-button\"]'); return !!r && r.$store.getters.isFullScreenMode===true && !tab;",
+  "meta": {
+    "area": "presenting full",
+    "short_name": "before 80 f still",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7907,
+    "sha": "aeb6152754c8571ae39885e59e744c10f42e049a",
+    "case_id": "MC-2",
+    "mark": "JEVT-7907-MC2",
+    "priority": "critical",
+    "feature": "Presenting full-screen hotkey",
+    "title": "Before 80%, F still switches to full screen",
+    "purpose": "Guards that moving the feedback shortcut to F did not take away F for full screen earlier in the session.",
+    "expected": "On slide 1 F enters full screen and no feedback drawer or tab appears",
+    "history": [
+      {
+        "pr": 7907,
+        "sha": "aeb6152754c8571ae39885e59e744c10f42e049a",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Presenting full-screen hotkey",
+      "title": "Before 80%, F still switches to full screen",
+      "preconditions": "Staging presenter account, a deck of 5 content slides, private feedback on. Open the deck with ?unleashOverride=AHA-50008-end-of-session-drawer:on,AHA-50067-before-you-go-polish:on on the presenter URL. Present in a normal browser window (not full screen).",
+      "guards": "src/components-v2/presentation-editor/middle/SlideWrapper.vue: the full-screen hotkey branch must still run while canShowFeedbackPanel is false (before 80%)",
+      "risk_kind": "main-path",
+      "flag": "AHA-50067-before-you-go-polish",
+      "beyond_unit": "Browser full screen is a real Fullscreen API call no unit test performs",
+      "steps": [
+        {
+          "action": "Editor top bar: click Present",
+          "data": null,
+          "expected": "Presenting view opens on slide 1"
+        },
+        {
+          "action": "Press F",
+          "data": null,
+          "expected": "The presentation enters browser full screen"
+        },
+        {
+          "action": "Press Esc",
+          "data": null,
+          "expected": "Full screen exits"
+        }
+      ],
+      "expected": "On slide 1 F enters full screen and no feedback drawer or tab appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

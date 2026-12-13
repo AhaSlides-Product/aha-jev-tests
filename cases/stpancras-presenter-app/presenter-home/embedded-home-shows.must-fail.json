@@ -1,0 +1,47 @@
+{
+  "name": "embedded-home-shows.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=DABM-117-new-home-and-screening:control",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page and wait for its content to appear. Do not click anything and create no presentation (mark JEVT-7891-MC1). Then check that the Home content is the in-app Home page, with no embedded screen.",
+  "steps": [
+    {
+      "expect": "The home page content appears, with a welcome greeting"
+    },
+    {
+      "expect": "The Home content is the in-app Home page, with no embedded screen"
+    }
+  ],
+  "assert": "return !!document.querySelector('[data-testid=home-page-v2]') && !document.querySelector('[data-testid=embedded-home-screen-iframe]');",
+  "meta": {
+    "area": "presenter home",
+    "short_name": "embedded home shows",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7891,
+    "sha": "391f373bfd3cfe31fdc04455842b4a9d9900cf13",
+    "case_id": "MC-1",
+    "mark": "JEVT-7891-MC1",
+    "priority": "critical",
+    "feature": "Presenter Home",
+    "title": "Signing in shows the embedded Home, not the in-app one",
+    "purpose": "Guards against signed-in presenters getting the old in-app Home, or no Home at all, instead of the embedded Home screen.",
+    "expected": "The embedded Home iframe is on the page and the in-app Home is not",
+    "history": [
+      {
+        "pr": 7891,
+        "sha": "391f373bfd3cfe31fdc04455842b4a9d9900cf13",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

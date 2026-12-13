@@ -1,0 +1,88 @@
+{
+  "name": "reloading-an-unanswered-self",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\". Start every presentation title you create with 'JEVT-1440-MC1'. Steps: 1. On the audience page open browser devtools Network. 2. Wait for the 2+2? question to appear with its answer options. 3. Wait 20 seconds, then reload the page. 4. Tap option 4 and submit within 5 seconds (4). Then check that the answer is recorded with a time of more than 20 seconds, counted from the first show.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "reloading an unanswered self",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1440,
+    "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1440-MC1",
+    "priority": "critical",
+    "feature": "Self-paced quiz timer",
+    "title": "Reloading an unanswered self-paced question keeps the time already spent",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The answer is recorded with a time of more than 20 seconds, counted from the first show\"",
+    "expected": "The answer is recorded with a time of more than 20 seconds, counted from the first show",
+    "history": [
+      {
+        "pr": 1440,
+        "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced quiz timer",
+      "title": "Reloading an unanswered self-paced question keeps the time already spent",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\".",
+      "guards": "src/widgets/quiz/lib/SelfPacedQuiz.js: resumedStart branch of _showSelfPacedQuestion reuses the stored stamp",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "a real page reload reading localStorage, and the time sent with the real answer request",
+      "steps": [
+        {
+          "action": "On the audience page open browser devtools Network",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Wait for the 2+2? question to appear with its answer options",
+          "data": null,
+          "expected": "the options 3 and 4 are clickable"
+        },
+        {
+          "action": "Wait 20 seconds, then reload the page",
+          "data": null,
+          "expected": "the question opens at once with the options, with no rules screen or 5-4-3-2-1 countdown"
+        },
+        {
+          "action": "Tap option 4 and submit within 5 seconds",
+          "data": "4",
+          "expected": "the answer is accepted and the answer request in Network carries audiencePacingTimeAnswer above 20000"
+        }
+      ],
+      "expected": "The answer is recorded with a time of more than 20 seconds, counted from the first show",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second browser for the participant"
+  }
+}

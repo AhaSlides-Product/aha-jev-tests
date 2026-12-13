@@ -1,0 +1,78 @@
+{
+  "name": "image-library-full-overlay",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7803-MC2 image' into the name box and press Enter. Give its first slide the type 'Poll'. In the right panel click the 'Design' tab, then the 'Themes' sub-tab, then click 'Create'. In the theme editor click the button that opens the image library. Then check that the image library opens as a full-screen overlay over the whole browser window, not inside the right panel.",
+  "meta": {
+    "area": "theme image",
+    "short_name": "image library full overlay",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7803,
+    "sha": "9fde1da518aa1426d0eb90fc6df26e5c5429f321",
+    "case_id": "MC-2",
+    "mark": "JEVT-7803-MC2",
+    "priority": "normal",
+    "feature": "Theme image library overlay",
+    "title": "The theme image library opens full screen from the theme editor",
+    "purpose": "Guards the theme image library opening inside the right panel instead of as a full-screen overlay.",
+    "expected": "The image library backdrop spans the full window and closing it returns to the theme editor",
+    "history": [
+      {
+        "pr": 7803,
+        "sha": "9fde1da518aa1426d0eb90fc6df26e5c5429f321",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Theme image library overlay",
+      "title": "The theme image library opens full screen from the theme editor",
+      "preconditions": "A Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). In the dashboard create a presentation with one Multiple choice poll slide and open it in the editor on a desktop window at least 1440 px wide. A brand kit with at least one saved logo, and the Create button in the Themes tab opens the in-editor theme editor.",
+      "guards": null,
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "overlay geometry against the real viewport, which a unit test cannot measure",
+      "steps": [
+        {
+          "action": "In the right panel open Design, then the Themes sub-tab, then click the Create button",
+          "data": "Create",
+          "expected": "the theme editor opens"
+        },
+        {
+          "action": "In the theme editor, click the button that opens the image library",
+          "data": null,
+          "expected": "the image library overlay opens over the theme editor"
+        },
+        {
+          "action": "Look at the area outside the right panel",
+          "data": null,
+          "expected": "the library backdrop covers the whole window including the slide list"
+        },
+        {
+          "action": "Press Escape or click the close button of the image library",
+          "data": null,
+          "expected": "the image library closes and the theme editor stays visible"
+        }
+      ],
+      "expected": "The image library backdrop spans the full window and closing it returns to the theme editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The run stopped on the slide-type picker before reaching the theme editor, and both runs failed, so the check proves nothing"
+  }
+}

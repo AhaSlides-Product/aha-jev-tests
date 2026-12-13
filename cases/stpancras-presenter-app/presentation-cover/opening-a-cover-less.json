@@ -1,0 +1,72 @@
+{
+  "name": "opening-a-cover-less",
+  "meta": {
+    "area": "presentation cover",
+    "short_name": "opening a cover less",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7923,
+    "sha": "4d14c18957c1ed2266eecc135bb5b2adb76f22ea",
+    "case_id": "MC-1",
+    "mark": "JEVT-7923-MC1",
+    "priority": "critical",
+    "feature": "Presentation cover thumbnail",
+    "title": "Opening a cover-less deck that starts with a Poll slide gives it a cover on Home",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One state request and no upload from the editor; the Home card then shows slide 1 as the cover\"",
+    "expected": "One state request and no upload from the editor; the Home card then shows slide 1 as the cover",
+    "history": [
+      {
+        "pr": 7923,
+        "sha": "4d14c18957c1ed2266eecc135bb5b2adb76f22ea",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an existing presentation with no cover; creating or editing one makes the server render a cover",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presentation cover thumbnail",
+      "title": "Opening a cover-less deck that starts with a Poll slide gives it a cover on Home",
+      "preconditions": "A presenter account on staging with Unleash flag PRE-380-client-cover-thumbnail on (on for 100% of development on 11 Dec 2026), and an existing presentation on that account whose card on the Home page shows the default placeholder cover and whose first slide is a Poll with a question. Editing a slide makes the server render a cover, so use an old presentation and do not edit it. Use Chrome.",
+      "guards": "src/features/presentation-cover-thumbnail/model/cover-thumbnail-sync.js: fillMissingCover claims a server render when coverSource is null and the first slide has a type",
+      "risk_kind": "main-path",
+      "flag": "PRE-380-client-cover-thumbnail",
+      "beyond_unit": "the real server claim lapse, render and callback after the editor's single state request",
+      "steps": [
+        {
+          "action": "On presenter.staging.ahaslide.com, open the Home page and find that presentation's card",
+          "data": null,
+          "expected": "the card shows the default placeholder cover"
+        },
+        {
+          "action": "Open browser devtools, Network tab, and filter by cover-thumbnail",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click the card to open the editor and wait 10 seconds without editing anything",
+          "data": null,
+          "expected": "exactly one GET .../cover-thumbnail/state returns 200 and no POST .../cover-thumbnail is sent"
+        },
+        {
+          "action": "Wait 2 more minutes with the editor open, still without editing",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Go to the Home page and reload it",
+          "data": null,
+          "expected": "the card shows the Poll slide with its question as the cover"
+        }
+      ],
+      "expected": "One state request and no upload from the editor; the Home card then shows slide 1 as the cover",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an existing presentation with no cover; creating or editing one makes the server render a cover"
+    }
+  }
+}

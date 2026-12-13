@@ -1,0 +1,56 @@
+{
+  "name": "editing-a-quiz-first",
+  "meta": {
+    "area": "deck cover",
+    "short_name": "editing a quiz first",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7927,
+    "sha": "e7a34994b72c952ec8bd21fc9448603790fc9f7c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7927-MC2",
+    "priority": "critical",
+    "feature": "Deck cover thumbnail",
+    "title": "Editing a quiz first slide plays no sound while its cover is drawn",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The editor stays silent while the cover is captured\"",
+    "expected": "The editor stays silent while the cover is captured",
+    "history": [
+      {
+        "pr": 7927,
+        "sha": "e7a34994b72c952ec8bd21fc9448603790fc9f7c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "sound has to be heard by a person",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Deck cover thumbnail",
+      "title": "Editing a quiz first slide plays no sound while its cover is drawn",
+      "preconditions": "Chrome, a presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7927/ opened with ?unleashOverride=PRE-380-client-cover-thumbnail:on. A presentation whose slide 1 is a Pick Answer slide, with quiz music left on. Device sound turned up.",
+      "guards": "src/main.ts: the isCoverCapture branch calls silenceMedia before the share page starts",
+      "risk_kind": "state",
+      "flag": "PRE-380-client-cover-thumbnail",
+      "beyond_unit": "audible playback from a real hidden frame after the presenter's own clicks",
+      "steps": [
+        {
+          "action": "Open the deck in the editor and click once on the slide canvas",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In the right panel, change the question text and listen for 20 seconds",
+          "data": "Question: Capital of Italy?",
+          "expected": "no music or sound effect is heard"
+        }
+      ],
+      "expected": "The editor stays silent while the cover is captured",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "sound has to be heard by a person"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "same-card-on-my",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro or first saw it in the current browser session. Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on). Start every presentation title you create with 'JEVT-7619-MC3'. Steps: 1. Hover Import in My presentations. 2. Open a presentation and hover Import in the left panel. Then check that card appears on both surfaces.",
+  "meta": {
+    "area": "my presentations",
+    "short_name": "same card on my",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7619,
+    "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+    "case_id": "MC-3",
+    "mark": "JEVT-7619-MC3",
+    "priority": "normal",
+    "feature": "My presentations and editor Import",
+    "title": "Same card on My presentations and the editor left panel",
+    "purpose": "Guards that the editable import intro also appears on My presentations and the editor left panel, not only on Home.",
+    "expected": "Card appears on both surfaces",
+    "history": [
+      {
+        "pr": 7619,
+        "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "My presentations and editor Import",
+      "title": "Same card on My presentations and the editor left panel",
+      "preconditions": "Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro or first saw it in the current browser session. Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on)",
+      "guards": "ToolBox.vue, LeftNavUpper.vue, LeftNavUpperV2.vue: FlagGate wraps the Import button with the anchor",
+      "risk_kind": "logic",
+      "flag": "RPRT-850-import-editable-intro-video",
+      "beyond_unit": "which left-panel variant prod renders",
+      "steps": [
+        {
+          "action": "Hover Import in My presentations",
+          "data": null,
+          "expected": "Card opens"
+        },
+        {
+          "action": "Open a presentation and hover Import in the left panel",
+          "data": null,
+          "expected": "Card opens"
+        }
+      ],
+      "expected": "Card appears on both surfaces",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "no repeatable way to open the card: a mouse hover uses it up on the shared QA login, and keyboard focus opens no card (likely product bug in stpancras-presenter-app#7619)"
+  }
+}

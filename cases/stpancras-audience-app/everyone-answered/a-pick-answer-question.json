@@ -1,0 +1,62 @@
+{
+  "name": "a-pick-answer-question",
+  "meta": {
+    "area": "everyone answered",
+    "short_name": "a pick answer question",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1472,
+    "sha": "8d2243e6d44a8ca20cbc4968c0e7a1f535747416",
+    "case_id": "MC-2",
+    "mark": "JEVT-1472-MC2",
+    "priority": "critical",
+    "feature": "Everyone-answered auto close",
+    "title": "A Pick Answer question closes early once both joined audiences have answered",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The question closes before the 60 second timer ends, after Bob's answer\"",
+    "expected": "The question closes before the 60 second timer ends, after Bob's answer",
+    "history": [
+      {
+        "pr": 1472,
+        "sha": "8d2243e6d44a8ca20cbc4968c0e7a1f535747416",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "livestats-quiz-submission-v2 is disabled in the Unleash development environment used by staging and the PR sandbox, so a person has to enable it there or test on production",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Everyone-answered auto close",
+      "title": "A Pick Answer question closes early once both joined audiences have answered",
+      "preconditions": "A Pro presenter account on production (or staging after livestats-quiz-submission-v2 is enabled in the Unleash development environment). Flag livestats-quiz-submission-v2=on: Unleash serves it at 100% in production and has it disabled in development (read 13 Dec 2026), EU is off. In the editor create a presentation with one Pick Answer slide \"2+2?\" (options 3 and 4, 4 marked correct, 60 second time limit), then start presenting. Two audience browsers join with the presentation's access code, names \"Alice\" and \"Bob\".",
+      "guards": "src/api/counting.js: sendCountingUnique sends the counting/unique PUT through sendWithLiveParticipantToken",
+      "risk_kind": "logic",
+      "flag": "livestats-quiz-submission-v2",
+      "beyond_unit": "the real liveproxy counting write and the presenter's realtime update",
+      "steps": [
+        {
+          "action": "On the presenter screen, click the quiz start button",
+          "data": null,
+          "expected": "the question \"2+2?\" opens on both audience screens with the timer running"
+        },
+        {
+          "action": "In Alice's browser open devtools Network and filter counting/unique, then Alice taps option 4 and Submit",
+          "data": "4",
+          "expected": "a PUT to /api/live/counting/unique returns a 2xx status"
+        },
+        {
+          "action": "Bob taps option 3 and then Submit",
+          "data": "3",
+          "expected": "the presenter shows the everyone-answered banner and the question closes while the timer still has time left"
+        }
+      ],
+      "expected": "The question closes before the 60 second timer ends, after Bob's answer",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "livestats-quiz-submission-v2 is disabled in the Unleash development environment used by staging and the PR sandbox, so a person has to enable it there or test on production"
+    }
+  }
+}

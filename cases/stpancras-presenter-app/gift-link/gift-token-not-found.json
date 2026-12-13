@@ -1,0 +1,73 @@
+{
+  "name": "gift-token-not-found",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/gift/abc123",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the address https://presenter.dev.ahaslide.com/gift/abc123 (a gift link with the token 'abc123'). Wait until the page has finished loading and do not click anything. The case creates nothing; its mark is JEVT-7805-MC1. Then check that the page shows the page-not-found screen and no gift redeem page.",
+  "meta": {
+    "area": "gift link",
+    "short_name": "gift token not found",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7805,
+    "sha": "b003860e0b2b89cf94e8388f80eadf99d4520765",
+    "case_id": "MC-1",
+    "mark": "JEVT-7805-MC1",
+    "priority": "critical",
+    "feature": "Gift link redeem route",
+    "title": "Opening a /gift/<token> link shows the page-not-found screen instead of a redeem page",
+    "purpose": "Guards that a /gift/<token> link no longer opens a redeem page after the colleague-gift feature was removed.",
+    "expected": "/gift/abc123 shows the page-not-found screen, while /gift and /gift/success still render their gift subscription pages",
+    "history": [
+      {
+        "pr": 7805,
+        "sha": "b003860e0b2b89cf94e8388f80eadf99d4520765",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gift link redeem route",
+      "title": "Opening a /gift/<token> link shows the page-not-found screen instead of a redeem page",
+      "preconditions": "Any presenter account signed in on https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7805/ (the PR sandbox). No flag is involved: the colleague-gift flag is removed in this PR.",
+      "guards": "src/router.js: the colleague-gift route spread is gone so /gift/:token falls to the catch-all 404",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The router resolving a deleted route to the real catch-all 404 page in a built app; a unit test cannot see the route table fall through.",
+      "steps": [
+        {
+          "action": "In the browser address bar open the sandbox URL followed by /gift/abc123 (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7805/gift/abc123)",
+          "data": "token abc123",
+          "expected": "The page-not-found screen renders; no gift redeem form or Redeem button appears"
+        },
+        {
+          "action": "Open the sandbox URL followed by /gift (the gift subscription page)",
+          "data": null,
+          "expected": "The gift subscription page still renders and is not the not-found screen"
+        },
+        {
+          "action": "Open the sandbox URL followed by /gift/success",
+          "data": null,
+          "expected": "The gift success page still renders and is not the not-found screen"
+        }
+      ],
+      "expected": "/gift/abc123 shows the page-not-found screen, while /gift and /gift/success still render their gift subscription pages",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "An unknown token such as abc123 may already have shown the 404 before the change, so the case passes with the change reverted; it needs a token the old route accepted"
+  }
+}

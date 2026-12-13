@@ -1,0 +1,73 @@
+{
+  "name": "create-theme-full-overlay",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7803-MC1 theme' into the name box and press Enter. Give its first slide the type 'Poll'. In the right panel click the 'Design' tab, then the 'Themes' sub-tab, then click 'Create'. Then check that the theme editor overlay dims the whole browser window, including the slide list on the left and the top bar.",
+  "meta": {
+    "area": "theme editor",
+    "short_name": "create theme full overlay",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7803,
+    "sha": "9fde1da518aa1426d0eb90fc6df26e5c5429f321",
+    "case_id": "MC-1",
+    "mark": "JEVT-7803-MC1",
+    "priority": "normal",
+    "feature": "Theme editor overlay",
+    "title": "The Create theme overlay dims the whole screen, not only the right panel",
+    "purpose": "Guards the Create theme overlay dimming only the right panel instead of the whole screen.",
+    "expected": "The theme editor backdrop spans the full browser window and the slide list and top bar sit under it",
+    "history": [
+      {
+        "pr": 7803,
+        "sha": "9fde1da518aa1426d0eb90fc6df26e5c5429f321",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Theme editor overlay",
+      "title": "The Create theme overlay dims the whole screen, not only the right panel",
+      "preconditions": "A Pro presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/). In the dashboard create a presentation with one Multiple choice poll slide and open it in the editor on a desktop window at least 1440 px wide. The Create button in the Themes tab opens the in-editor theme editor rather than a new browser tab.",
+      "guards": null,
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "overlay geometry against the real viewport, which a unit test cannot measure",
+      "steps": [
+        {
+          "action": "In the editor left of the canvas, click the Design tab in the right panel",
+          "data": "Design",
+          "expected": null
+        },
+        {
+          "action": "Click the Themes sub-tab, then click the Create button",
+          "data": "Create",
+          "expected": "the theme editor overlay opens"
+        },
+        {
+          "action": "Look at the left slide list and the top bar behind the overlay",
+          "data": null,
+          "expected": "the dark backdrop covers the slide list, the canvas and the top bar, not only the right panel"
+        }
+      ],
+      "expected": "The theme editor backdrop spans the full browser window and the slide list and top bar sit under it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "A dimmed backdrop is visual: the run's screenshot shows the dim over the whole window but the case and its must-fail both failed, so the check proves nothing without a DOM assert"
+  }
+}

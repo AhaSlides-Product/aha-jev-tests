@@ -1,0 +1,119 @@
+{
+  "name": "newest-in-editor-popup",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=TMPL-371-sort-and-free-labels:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address forces the flag 'TMPL-371-sort-and-free-labels' on. Create a new presentation and rename it to 'JEVT-7920-MC1 template search'. In the editor right column click the 'Templates' tab; a Templates popup opens with a 'Search templates' box. Type business into that box and press Enter. Open the sort control (it shows 'Best match') and choose 'Newest'. Then check that the sort control now reads 'Newest' and template cards are listed below it.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "A new presentation opens in the editor"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The title box at the top left is highlighted or shows an edit cursor"
+    },
+    {
+      "do": "Replace the title text with 'JEVT-7920-MC1 template search'",
+      "expect": "The title field shows 'JEVT-7920-MC1 template search'"
+    },
+    {
+      "key": "Enter",
+      "expect": "The editor header shows the title 'JEVT-7920-MC1 template search'"
+    },
+    {
+      "do": "Click the 'Templates' tab in the editor right column",
+      "expect": "A Templates popup opens with a 'Search templates' box"
+    },
+    {
+      "do": "Type 'business' into the 'Search templates' box",
+      "expect": "The box shows 'business'"
+    },
+    {
+      "key": "Enter",
+      "expect": "Search results for 'business' are shown with a sort control reading 'Best match'"
+    },
+    {
+      "do": "Click the sort control 'Best match'",
+      "expect": "A list of sort options opens, including 'Newest'"
+    },
+    {
+      "do": "Click 'Newest'",
+      "expect": "The Sort by control at the top right of the results shows 'Newest'"
+    },
+    {
+      "expect": "The sort control now reads 'Newest' and template cards are listed below it"
+    }
+  ],
+  "meta": {
+    "area": "template search",
+    "short_name": "newest in editor popup",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7920,
+    "sha": "ec19345fe0f6bf8578f7d4ca5b979bad679636eb",
+    "case_id": "MC-1",
+    "mark": "JEVT-7920-MC1",
+    "priority": "critical",
+    "feature": "Template search sort",
+    "title": "Choosing Newest in the editor template popup search reloads page 1 sorted by newest and requests sort=newest",
+    "purpose": "Guards that the editor template popup search can be re-sorted by Newest and still lists results; result order, the sort=newest request and Load more are not checked.",
+    "expected": "after choosing Newest the sort control shows Newest and the popup still lists template cards. The sort=newest request, result order, Load more and duplicate cards are not checked",
+    "history": [
+      {
+        "pr": 7920,
+        "sha": "ec19345fe0f6bf8578f7d4ca5b979bad679636eb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Template search sort",
+      "title": "Choosing Newest in the editor template popup search reloads page 1 sorted by newest and requests sort=newest",
+      "preconditions": "Any presenter account on staging with a presentation open in the editor. Open the editor URL with ?unleashOverride=TMPL-371-sort-and-free-labels:true appended (the flag is off by default, so the override is the only way to reach the new search). Open the browser devtools Network tab and filter on templates/search.",
+      "guards": "src/widgets/template-library-modal/ui/TemplateLibraryModal.vue: searchTemplate() hands the search to TemplateSearchWithSort when canUseTemplateSortAndFreeLabels is on",
+      "risk_kind": "main-path",
+      "flag": "TMPL-371-sort-and-free-labels",
+      "beyond_unit": "the real GET /api/templates/search/ request and rendered result order inside the editor popup, with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "In the presenter editor right column, click the Templates tab",
+          "data": null,
+          "expected": "the template library popup opens"
+        },
+        {
+          "action": "Click the popup search box and type the term, then press Enter",
+          "data": "business",
+          "expected": "template cards render and a sort control showing Best match is visible; the request GET /api/templates/search/?q=business&page=1&pageSize=... has no sort parameter"
+        },
+        {
+          "action": "Open the sort control and choose Newest",
+          "data": "Newest",
+          "expected": "the sort control now shows Newest and a request GET /api/templates/search/?q=business&page=1&pageSize=...&sort=newest returns 200"
+        },
+        {
+          "action": "Scroll to the end of the results and click Load more",
+          "data": null,
+          "expected": "a request with page=2 and sort=newest returns 200 and no template card appears twice"
+        }
+      ],
+      "expected": "after choosing Newest the sort control shows Newest and the popup still lists template cards. The sort=newest request, result order, Load more and duplicate cards are not checked",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

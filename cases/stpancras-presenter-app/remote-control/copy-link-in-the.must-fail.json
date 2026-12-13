@@ -1,0 +1,39 @@
+{
+  "name": "copy-link-in-the.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with the app language set to English. Create a presentation with one slide in the editor, then open https://presenter.dev.ahaslide.com/presentation/{presentationId}/backstage?unleashOverride=LONG-13846-remote-control-copy-error:on in desktop Chrome (Unleash flag LONG-13846-remote-control-copy-error on). Start every presentation title you create with 'JEVT-7857-MC1'. Steps: 1. In the Backstage header, click Remote control. 2. Wait for the QR code to appear, then click Copy link. 3. Paste into the address bar of a private window. 4. Press Enter. Then check that TODO: write an expectation that contradicts \"Link copied! is shown and the pasted source=copy_link URL opens the remote controller for this presentation\".",
+  "meta": {
+    "area": "remote control",
+    "short_name": "copy link in the",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7857,
+    "sha": "286ec403d8f42651e0594ee827c11c9cc4121425",
+    "case_id": "MC-1",
+    "mark": "JEVT-7857-MC1",
+    "priority": "critical",
+    "feature": "Remote control",
+    "title": "Copy link in the Backstage remote control popover puts a working remote link on the clipboard",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Link copied! is shown and the pasted source=copy_link URL opens the remote controller for this presentation\"",
+    "expected": "Link copied! is shown and the pasted source=copy_link URL opens the remote controller for this presentation",
+    "history": [
+      {
+        "pr": 7857,
+        "sha": "286ec403d8f42651e0594ee827c11c9cc4121425",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the real clipboard and a private window"
+  }
+}

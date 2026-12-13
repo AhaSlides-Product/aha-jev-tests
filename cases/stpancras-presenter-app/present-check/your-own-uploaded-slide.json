@@ -1,0 +1,62 @@
+{
+  "name": "your-own-uploaded-slide",
+  "meta": {
+    "area": "present check",
+    "short_name": "your own uploaded slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7830,
+    "sha": "6187223b396fe579e9bcff3dbd4a9b40c7fc6ba6",
+    "case_id": "MC-2",
+    "mark": "JEVT-7830-MC2",
+    "priority": "critical",
+    "feature": "Present check popup",
+    "title": "Your own uploaded slide background and slide audio are listed as paid",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The popup lists both a background image row and a slide audio row for slide 1\"",
+    "expected": "The popup lists both a background image row and a slide audio row for slide 1",
+    "history": [
+      {
+        "pr": 7830,
+        "sha": "6187223b396fe579e9bcff3dbd4a9b40c7fc6ba6",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a human to upload files and judge the popup rows; exact setting labels not confirmed",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Present check popup",
+      "title": "Your own uploaded slide background and slide audio are listed as paid",
+      "preconditions": "A newly signed-up Free presenter account on staging (not in the automation exclusion segment), with stpancras-general-api PR #4002 also deployed. Open the presenter app with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment2 appended to the URL, with the browser devtools Network tab open. Create a new blank presentation with one Quiz slide.",
+      "guards": "src/features/present-check/model/presentCheck.js: slide background and slide audio count only when the file path is under static/<currentUserId>/",
+      "beyond_unit": "whether real image and audio uploads are stored under the current user's own folder",
+      "steps": [
+        {
+          "action": "In the Quiz slide's background setting, upload a background image of your own",
+          "data": "any small JPG",
+          "expected": "the canvas shows the uploaded background"
+        },
+        {
+          "action": "In the Quiz slide's audio setting, upload an audio file of your own",
+          "data": "any short MP3",
+          "expected": "the slide shows the uploaded audio"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "the popup lists a background image row and a slide audio row for slide 1"
+        }
+      ],
+      "expected": "The popup lists both a background image row and a slide audio row for slide 1",
+      "needs_human_reason": "needs a human to upload files and judge the popup rows; exact setting labels not confirmed",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true
+    }
+  }
+}

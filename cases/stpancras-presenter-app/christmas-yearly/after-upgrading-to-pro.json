@@ -1,0 +1,61 @@
+{
+  "name": "after-upgrading-to-pro",
+  "meta": {
+    "area": "christmas yearly",
+    "short_name": "after upgrading to pro",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7841,
+    "sha": "9da9765dc6eecf2fa346f91dba996a7da7a9f52b",
+    "case_id": "MC-3",
+    "mark": "JEVT-7841-MC3",
+    "priority": "critical",
+    "feature": "Christmas yearly banner",
+    "title": "After upgrading to Pro Yearly from the Christmas banner the account has the Christmas Party Pack it was promised",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The upgraded account can add the Christmas Party Pack games without paying again\"",
+    "expected": "The upgraded account can add the Christmas Party Pack games without paying again",
+    "history": [
+      {
+        "pr": 7841,
+        "sha": "9da9765dc6eecf2fa346f91dba996a7da7a9f52b",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "the grant is not in this diff (PR open assumption 1), so a person has to confirm which games and screen prove it",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Christmas yearly banner",
+      "title": "After upgrading to Pro Yearly from the Christmas banner the account has the Christmas Party Pack it was promised",
+      "preconditions": "On presenter.staging.ahaslide.com sign up a new account and buy Pro Monthly from My Plan with Stripe test card 4242 4242 4242 4242, any future date, any CVC. In Chrome DevTools > Sources > Overrides, override the response of GET /api/pricing/my-plan/ so that subscription.current_period_start is 1796274000000 (3 Dec 2026) and subscription.status stays active. Open Home with ?unleashOverride=release-BOO-1656-christmas-yearly-banner:on appended. About 1 account in 5 is in the home holdout and never sees the banner: if it does not appear, use a second new account.",
+      "guards": "src/features/christmas-yearly-banner/ui/ChristmasYearlyBanner.vue: the heading and gift line promise the Party Pack free with Pro Yearly",
+      "risk_kind": "data",
+      "flag": "release-BOO-1656-christmas-yearly-banner",
+      "beyond_unit": "the Party Pack grant happens outside this PR, after a real payment",
+      "steps": [
+        {
+          "action": "On Home, click Claim my gift on the Christmas banner",
+          "data": null,
+          "expected": "billing.stripe.com opens with Pro yearly"
+        },
+        {
+          "action": "Confirm the change on the Stripe page",
+          "data": null,
+          "expected": "the browser returns to the presenter app and My Plan shows Pro billed yearly"
+        },
+        {
+          "action": "Create a presentation and add the Santa Rush slide",
+          "data": null,
+          "expected": "the slide is added with no purchase or upgrade prompt"
+        }
+      ],
+      "expected": "The upgraded account can add the Christmas Party Pack games without paying again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the grant is not in this diff (PR open assumption 1), so a person has to confirm which games and screen prove it"
+    }
+  }
+}

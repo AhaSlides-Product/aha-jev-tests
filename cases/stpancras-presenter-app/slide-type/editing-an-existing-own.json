@@ -1,0 +1,61 @@
+{
+  "name": "editing-an-existing-own",
+  "meta": {
+    "area": "slide type",
+    "short_name": "editing an existing own",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7910,
+    "sha": "da26e6a4332648f9214a08d92fa15c779246b167",
+    "case_id": "MC-3",
+    "mark": "JEVT-7910-MC3",
+    "priority": "normal",
+    "feature": "Slide type ratings and comments",
+    "title": "Editing an existing own-login comment shows no Show my name publicly checkbox",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The edit composer for the existing own-login comment shows no Show my name publicly checkbox\"",
+    "expected": "The edit composer for the existing own-login comment shows no Show my name publicly checkbox",
+    "history": [
+      {
+        "pr": 7910,
+        "sha": "da26e6a4332648f9214a08d92fa15c779246b167",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs a presenter with an existing own-login Community comment, which requires the Authorise popup",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Slide type ratings and comments",
+      "title": "Editing an existing own-login comment shows no Show my name publicly checkbox",
+      "preconditions": "A presenter account on staging that is not one of the automation accounts and already has its own-login comment on the Pick answer slide type, posted with Show my name publicly ticked. Open the editor of any presentation with ?unleashOverride=GRUC-356-presenter-name-on-community:true,SLPL-1074-slide-type-feedback-relay:true,release-unified-slide-type-reviews:true,PRE-294-slide-type-rating-comments:true appended to the URL.",
+      "guards": "src/features/slide-type-rating-comments/ui/reviewComposer.mixin.js: offersNameChoice is false when mine.postId is set",
+      "risk_kind": "state",
+      "flag": "GRUC-356-presenter-name-on-community",
+      "beyond_unit": "the presenter's saved review loaded from the real Community",
+      "steps": [
+        {
+          "action": "In the presenter editor click New slide",
+          "data": null,
+          "expected": "the slide type picker opens"
+        },
+        {
+          "action": "In the slide type picker open the details of the Pick answer slide type",
+          "data": "Pick answer",
+          "expected": "Ratings and comments shows the presenter's own comment"
+        },
+        {
+          "action": "Click edit on the presenter's own comment",
+          "data": null,
+          "expected": "the edit composer opens with no Show my name publicly checkbox"
+        }
+      ],
+      "expected": "The edit composer for the existing own-login comment shows no Show my name publicly checkbox",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a presenter with an existing own-login Community comment, which requires the Authorise popup"
+    }
+  }
+}

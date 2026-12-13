@@ -1,0 +1,56 @@
+{
+  "name": "a-phone-with-a",
+  "meta": {
+    "area": "self paced",
+    "short_name": "a phone with a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1440,
+    "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+    "case_id": "MC-5",
+    "mark": "JEVT-1440-MC5",
+    "priority": "critical",
+    "feature": "Self-paced quiz timer",
+    "title": "A phone with a wrong clock still gets the right self-paced time left",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The time left is about 10 seconds, the same as on a phone with the right clock\"",
+    "expected": "The time left is about 10 seconds, the same as on a phone with the right clock",
+    "history": [
+      {
+        "pr": 1440,
+        "sha": "38f3fc626a0766ae70f5a8603ce695df7784c36a",
+        "case_id": "MC-5"
+      }
+    ],
+    "skip_reason": "the phone's system clock has to be changed by hand",
+    "source_case": {
+      "id": "MC-5",
+      "priority": "critical",
+      "feature": "Self-paced quiz timer",
+      "title": "A phone with a wrong clock still gets the right self-paced time left",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer slide titled \"2+2?\" (options 3 and 4, 4 marked correct) with a 30 second time limit, then in Settings > Who takes the lead choose Audience (self-paced). Before merge the change runs only on the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1440/ ; after merge use audience.staging.ahaslide.com. A participant joins there with the presentation's access code, name \"Alice\".",
+      "guards": "src/widgets/quiz/lib/SelfPacedQuiz.js: _serverNow is used for both the stored start and the remainder",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "a real device clock that differs from the server, across a real reload",
+      "steps": [
+        {
+          "action": "Set the participant phone's clock 2 minutes ahead, then join and wait for the 2+2? question",
+          "data": null,
+          "expected": "the options 3 and 4 are clickable and the timer bar starts full"
+        },
+        {
+          "action": "Wait 20 seconds, then reload the page",
+          "data": null,
+          "expected": "the question is still answerable and the bar finishes about 10 seconds later"
+        }
+      ],
+      "expected": "The time left is about 10 seconds, the same as on a phone with the right clock",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the phone's system clock has to be changed by hand"
+    }
+  }
+}

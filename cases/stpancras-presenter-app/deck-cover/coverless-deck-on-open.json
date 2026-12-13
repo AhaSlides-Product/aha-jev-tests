@@ -1,0 +1,74 @@
+{
+  "name": "coverless-deck-on-open",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-380-client-cover-thumbnail:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: a presenter account on staging with an existing presentation that has no cover. Open it in the editor, change nothing and wait 5 seconds. Then go to My presentations. Then check that the presentation card shows slide 1 as its cover.",
+  "meta": {
+    "area": "deck cover",
+    "short_name": "coverless deck on open",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7912,
+    "sha": "08a83d06769b3f55e6908a4ef44c1db400ec0b34",
+    "case_id": "MC-1",
+    "mark": "JEVT-7912-MC1",
+    "priority": "critical",
+    "feature": "Deck cover thumbnail",
+    "title": "Opening a coverless deck gives it a cover",
+    "purpose": "Guards that a deck opened in the editor with no cover gets one cover upload without any edit.",
+    "expected": "The deck gets a cover from one upload with no edit",
+    "history": [
+      {
+        "pr": 7912,
+        "sha": "08a83d06769b3f55e6908a4ef44c1db400ec0b34",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Deck cover thumbnail",
+      "title": "Opening a coverless deck gives it a cover",
+      "preconditions": "Chrome, presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7912/ with ?unleashOverride=PRE-380-client-cover-thumbnail:on, a deck with a content slide 1 whose card shows the default placeholder",
+      "guards": "src/features/presentation-cover-thumbnail/model/cover-thumbnail-sync.js: scheduleMissingCoverCapture runs one refresh when the loaded deck has no cover",
+      "risk_kind": "main-path",
+      "flag": "PRE-380-client-cover-thumbnail",
+      "beyond_unit": "the real editor detail payload, a real capture and the uploaded image on the Home card",
+      "steps": [
+        {
+          "action": "Open the deck in the editor and change nothing",
+          "data": null,
+          "expected": "The editor loads"
+        },
+        {
+          "action": "Wait 5 s with the DevTools Network tab open",
+          "data": null,
+          "expected": "One GET .../cover-thumbnail/state then one POST .../cover-thumbnail returning 200"
+        },
+        {
+          "action": "Go to My presentations",
+          "data": null,
+          "expected": "The deck card shows slide 1"
+        }
+      ],
+      "expected": "The deck gets a cover from one upload with no edit",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an existing presentation with no cover; creating or editing one gives it a cover, so the open-without-edit path cannot be reached"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "opening-a-cover-2",
+  "meta": {
+    "area": "presentation cover",
+    "short_name": "opening a cover 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7923,
+    "sha": "4d14c18957c1ed2266eecc135bb5b2adb76f22ea",
+    "case_id": "MC-2",
+    "mark": "JEVT-7923-MC2",
+    "priority": "normal",
+    "feature": "Presentation cover thumbnail",
+    "title": "Opening a cover-less deck in Firefox gives it a server-rendered cover on Home",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Home card shows slide 1 as the cover although Firefox uploaded nothing\"",
+    "expected": "The Home card shows slide 1 as the cover although Firefox uploaded nothing",
+    "history": [
+      {
+        "pr": 7923,
+        "sha": "4d14c18957c1ed2266eecc135bb5b2adb76f22ea",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs an existing presentation with no cover; creating or editing one makes the server render a cover; also needs a real Firefox",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Presentation cover thumbnail",
+      "title": "Opening a cover-less deck in Firefox gives it a server-rendered cover on Home",
+      "preconditions": "A presenter account on staging with Unleash flag PRE-380-client-cover-thumbnail on, and an existing presentation on that account whose Home card shows the default placeholder cover and whose first slide is a Content slide with a heading. Do not edit it. Use Firefox.",
+      "flag": "PRE-380-client-cover-thumbnail",
+      "steps": [
+        {
+          "action": "In Firefox, open devtools Network on presenter.staging.ahaslide.com and filter by cover-thumbnail",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "On the Home page, click that presentation's card and wait 10 seconds without editing",
+          "data": null,
+          "expected": "exactly one GET .../cover-thumbnail/state returns 200 and no POST .../cover-thumbnail is sent"
+        },
+        {
+          "action": "Wait 2 more minutes, then go to the Home page and reload it",
+          "data": null,
+          "expected": "the card shows the Content slide heading as the cover"
+        }
+      ],
+      "expected": "The Home card shows slide 1 as the cover although Firefox uploaded nothing",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an existing presentation with no cover; creating or editing one makes the server render a cover; also needs a real Firefox"
+    }
+  }
+}

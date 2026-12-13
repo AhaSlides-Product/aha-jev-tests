@@ -1,0 +1,94 @@
+{
+  "name": "copy-link-button",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-profile?unleashOverride=NAWO-76-presenter-profile:true,NAWO-133-profile-owner-page:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the My Profile page and scroll to the 'Public profile' card; wait until it has loaded. The case creates nothing; its mark is JEVT-7834-MC1. If the card shows a 'Create my public profile' button instead of a page address, click it and wait for the page address to show. Hover the copy icon button next to the page address, then click it. Then check that a toast reading 'Link copied' appears.",
+  "steps": [
+    {
+      "do": "Scroll to 'Public profile'",
+      "expect": "The 'Public profile' card is in view and loaded, showing the 'Live' status and the page address with a copy icon button next to it"
+    },
+    {
+      "do": "Hover the copy icon button next to the page address in the 'Public profile' card",
+      "expect": "The copy icon button shows its hover state"
+    },
+    {
+      "do": "Click the copy icon button next to the page address in the 'Public profile' card",
+      "expect": "A toast reading 'Link copied' appears"
+    },
+    {
+      "expect": "A toast reading 'Link copied' appears"
+    }
+  ],
+  "meta": {
+    "area": "public profile",
+    "short_name": "copy link button",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7834,
+    "sha": "c70b1e0ab44b7356ea05e180e797952296397cf1",
+    "case_id": "MC-1",
+    "mark": "JEVT-7834-MC1",
+    "priority": "critical",
+    "feature": "Public profile card",
+    "title": "Copy link icon button on the Public profile card copies the page address and shows the Link copied toast",
+    "purpose": "Guards the copy icon button on the Public profile address line showing a Link copied toast; the copied address itself is not checked.",
+    "expected": "A toast reading Link copied appears; the copied address itself is not checked",
+    "history": [
+      {
+        "pr": 7834,
+        "sha": "c70b1e0ab44b7356ea05e180e797952296397cf1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Public profile card",
+      "title": "Copy link icon button on the Public profile card copies the page address and shows the Link copied toast",
+      "preconditions": "A signed-in (not guest) AhaSlides presenter account on staging (.com region) that already has a public profile not yet sent for review. The flag NAWO-133-profile-owner-page is on in Unleash for staging. Open My Profile; if the Public profile card shows Create public profile page, click it, create the profile on the library page that opens, then reload My Profile until the card shows the Draft badge.",
+      "guards": "src/features/presenter-public-profile/ui/ProfileOwnerPageLink.vue: the icon-only copy button wrapped in aha-tooltip still fires copyLink",
+      "risk_kind": "main-path",
+      "flag": "NAWO-133-profile-owner-page",
+      "beyond_unit": "a real click on the upgraded design-system button inside its tooltip and a real browser clipboard",
+      "steps": [
+        {
+          "action": "On My Profile, scroll to the Public profile card",
+          "data": null,
+          "expected": "the Page address field and a square copy icon button sit on one line"
+        },
+        {
+          "action": "Hover the copy icon button",
+          "data": null,
+          "expected": "a tooltip reads Copy link"
+        },
+        {
+          "action": "Click the copy icon button",
+          "data": null,
+          "expected": "a toast reads Link copied."
+        },
+        {
+          "action": "Paste into the browser address bar",
+          "data": null,
+          "expected": "the pasted text equals the Page address field value"
+        }
+      ],
+      "expected": "The clipboard holds exactly the address shown in the Page address field and a toast reads Link copied.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

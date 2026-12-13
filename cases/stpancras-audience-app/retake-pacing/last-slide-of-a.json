@@ -1,0 +1,87 @@
+{
+  "name": "last-slide-of-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A self-paced deck with Retake on (a replay copy) whose last slide is a poll or word cloud (not a quiz), opened by a learner as a Retake (`retake=1` with a replay ticket), on a viewport around 390x664. The flag AHA-50311-retake-end-strip is on in Unleash for the learner (the audience app has no URL override, so the flag state comes from Unleash). Variant for the flag-off case: the same deck with the flag off in Unleash. Start every presentation title you create with 'JEVT-1423-MC1'. Steps: 1. Open the Retake link and answer each slide using the pacing bar's Next button. 2. Move to the last slide (the poll) and scroll the page to the bottom. 3. Read the primary button in the pacing bar before answering the poll. 4. Answer the poll, then click Finish in the pacing bar. Then check that on the last slide the bar holds a labelled Finish button that is disabled until the last answer is in and opens the result when clicked; nothing renders under the slide.",
+  "meta": {
+    "area": "retake pacing",
+    "short_name": "last slide of a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1423,
+    "sha": "b20c9dd98b9eb40164ec1e037ed51728c6074406",
+    "case_id": "MC-1",
+    "mark": "JEVT-1423-MC1",
+    "priority": "critical",
+    "feature": "Retake pacing bar: Finish on the last slide",
+    "title": "Last slide of a Retake shows a labelled Finish in the bar and no card under the slide",
+    "purpose": "Guards: on the last slide the bar holds a labelled Finish button that is disabled until the last answer is in and opens the result when clicked; nothing renders under the slide.",
+    "expected": "On the last slide the bar holds a labelled Finish button that is disabled until the last answer is in and opens the result when clicked; nothing renders under the slide.",
+    "history": [
+      {
+        "pr": 1423,
+        "sha": "b20c9dd98b9eb40164ec1e037ed51728c6074406",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake pacing bar: Finish on the last slide",
+      "title": "Last slide of a Retake shows a labelled Finish in the bar and no card under the slide",
+      "preconditions": "A self-paced deck with Retake on (a replay copy) whose last slide is a poll or word cloud (not a quiz), opened by a learner as a Retake (`retake=1` with a replay ticket), on a viewport around 390x664. The flag AHA-50311-retake-end-strip is on in Unleash for the learner (the audience app has no URL override, so the flag state comes from Unleash). Variant for the flag-off case: the same deck with the flag off in Unleash.",
+      "guards": "src/components/replay/RetakePacingNavigation.vue: the last-slide Next renders as the labelled Finish button only when AHA-50311-retake-end-strip is on",
+      "risk_kind": "main-path",
+      "flag": "AHA-50311-retake-end-strip",
+      "beyond_unit": "Layout at real viewport sizes: the unit tests mount shallowly, so only a browser shows whether anything still peeks above or sits behind the fixed bar.",
+      "steps": [
+        {
+          "action": "Open the Retake link and answer each slide using the pacing bar's Next button",
+          "data": null,
+          "expected": "The bar shows the position as 'n/total' and Next stays an icon-only button until the last slide"
+        },
+        {
+          "action": "Move to the last slide (the poll) and scroll the page to the bottom",
+          "data": null,
+          "expected": "No empty bordered sliver shows above the bar and no Finish card sits under the slide"
+        },
+        {
+          "action": "Read the primary button in the pacing bar before answering the poll",
+          "data": null,
+          "expected": "It reads Finish and is disabled"
+        },
+        {
+          "action": "Answer the poll, then click Finish in the pacing bar",
+          "data": null,
+          "expected": "The Retake result opens"
+        }
+      ],
+      "expected": "On the last slide the bar holds a labelled Finish button that is disabled until the last answer is in and opens the result when clicked; nothing renders under the slide.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link with a replay ticket from a published self-paced deck; the sibling retake-finish cases are skipped for the same reason"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "templates-off-hides-library",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: On presenter staging, where flag AHA-48830-hide-public-templates is on in Unleash (development environment, 100%). A team workspace on a plan that can save Presentation defaults, with two accounts: owner account A and member account B, both signed in to that team in separate browser profiles. The team's Public templates setting starts on. Start every presentation title you create with 'JEVT-7926-MC1'. Steps: 1. As owner A, open /apps/team/settings and find the Presentation defaults section. 2. Turn the Public templates switch off and click Save. 3. As member B, reload /apps/home and look at the left sidebar. 4. As member B, open the My presentations page. 5. As member B, type /apps/template-library in the address bar and press Enter. 6. As owner A, on /apps/team/settings turn the Public templates switch on and click Save. 7. As member B, reload /apps/home and click Templates in the left sidebar. Then check that with the setting off member B has no Templates link or panel and the library URL lands on My presentations; with it on again the library opens with template cards.",
+  "meta": {
+    "area": "hide public",
+    "short_name": "templates off hides library",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7926,
+    "sha": "86d2af162929dc254171693416efd073a3070f26",
+    "case_id": "MC-1",
+    "mark": "JEVT-7926-MC1",
+    "priority": "critical",
+    "feature": "Hide public templates team setting",
+    "title": "Turning Public templates off removes the Templates link and panel for a member and redirects the library URL, and turning it on restores them",
+    "purpose": "Guards that turning Public templates off in team settings hides the Templates link and library for a team member.",
+    "expected": "With the setting off member B has no Templates link or panel and the library URL lands on My presentations; with it on again the library opens with template cards",
+    "history": [
+      {
+        "pr": 7926,
+        "sha": "86d2af162929dc254171693416efd073a3070f26",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Hide public templates team setting",
+      "title": "Turning Public templates off removes the Templates link and panel for a member and redirects the library URL, and turning it on restores them",
+      "preconditions": "On presenter staging, where flag AHA-48830-hide-public-templates is on in Unleash (development environment, 100%). A team workspace on a plan that can save Presentation defaults, with two accounts: owner account A and member account B, both signed in to that team in separate browser profiles. The team's Public templates setting starts on.",
+      "guards": "src/components-v2/common/sidebar/SideBar.vue: v-else-if on !isPublicTemplateSectionHidden for the Templates link",
+      "risk_kind": "permission",
+      "flag": "AHA-48830-hide-public-templates",
+      "beyond_unit": "the saved team attribute reaching a second account's feature settings through the real backend after reload",
+      "steps": [
+        {
+          "action": "As owner A, open /apps/team/settings and find the Presentation defaults section",
+          "data": null,
+          "expected": "a Public templates switch is shown and is on"
+        },
+        {
+          "action": "Turn the Public templates switch off and click Save",
+          "data": null,
+          "expected": "a Settings saved message appears"
+        },
+        {
+          "action": "As member B, reload /apps/home and look at the left sidebar",
+          "data": null,
+          "expected": "no Templates link is in the sidebar"
+        },
+        {
+          "action": "As member B, open the My presentations page",
+          "data": null,
+          "expected": "no Start from a template panel is shown"
+        },
+        {
+          "action": "As member B, type /apps/template-library in the address bar and press Enter",
+          "data": null,
+          "expected": "the browser lands on the My presentations page, possibly after the library shows briefly"
+        },
+        {
+          "action": "As owner A, on /apps/team/settings turn the Public templates switch on and click Save",
+          "data": null,
+          "expected": "a Settings saved message appears"
+        },
+        {
+          "action": "As member B, reload /apps/home and click Templates in the left sidebar",
+          "data": null,
+          "expected": "the template library page opens and lists template cards"
+        }
+      ],
+      "expected": "With the setting off member B has no Templates link or panel and the library URL lands on My presentations; with it on again the library opens with template cards",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team owner and a second team member account in separate sessions; the driver has one account"
+  }
+}

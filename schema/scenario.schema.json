@@ -27,6 +27,7 @@
       "pattern": "^https://(presenter|audience)\\.dev\\.ahaslide\\.com/",
       "description": "Start page. Staging hosts only: the shared agent account must never touch production."
     },
+    "max_actions": { "type": "integer", "minimum": 1, "maximum": 150 },
     "load_ms": {
       "type": "integer",
       "minimum": 0,

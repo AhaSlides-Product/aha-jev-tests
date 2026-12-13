@@ -1,0 +1,61 @@
+{
+  "name": "plugin-slide-loads-on",
+  "meta": {
+    "area": "presenter and",
+    "short_name": "plugin slide loads on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7855,
+    "sha": "e75517548cb3dd94365a750cef61560941ca92ae",
+    "case_id": "MC-1",
+    "mark": "JEVT-7855-MC1",
+    "priority": "critical",
+    "feature": "Presenter and audience slide plugin frames over penpal",
+    "title": "Plugin slide loads on Safari older than 17.4",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The diagram renders in the editor and on the canvas. No Promise.withResolvers is not a function error appears in the console or in Sentry.\"",
+    "expected": "The diagram renders in the editor and on the canvas. No Promise.withResolvers is not a function error appears in the console or in Sentry.",
+    "history": [
+      {
+        "pr": 7855,
+        "sha": "e75517548cb3dd94365a750cef61560941ca92ae",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real Safari older than 17.4 (iOS 16); no automated browser here runs that engine.",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenter and audience slide plugin frames over penpal",
+      "title": "Plugin slide loads on Safari older than 17.4",
+      "preconditions": "A real iPhone or iPad on iOS 16 (or Safari 16 in BrowserStack) with the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7855/ ; a presentation with a Diagram slide; PLST-59-penpal-bridge is on for the user on dev, or force it with ?unleashOverride=PLST-59-penpal-bridge:treatment on the page URL",
+      "guards": "src/shared/lib/penpal-slide-frame/penpalRuntime.js: loads the Promise.withResolvers and Object.hasOwn fills before penpal connects",
+      "risk_kind": "logic",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "The unit test deletes the APIs in Node; only an old Safari proves penpal connects end to end with the fill in a real browser.",
+      "steps": [
+        {
+          "action": "Open the presentation in the editor on the iOS 16 device",
+          "data": null,
+          "expected": "The editor opens"
+        },
+        {
+          "action": "Select the Diagram slide",
+          "data": null,
+          "expected": "The plugin frame loads with no error"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "The presenter canvas shows the diagram"
+        }
+      ],
+      "expected": "The diagram renders in the editor and on the canvas. No Promise.withResolvers is not a function error appears in the console or in Sentry.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real Safari older than 17.4 (iOS 16); no automated browser here runs that engine."
+    }
+  }
+}

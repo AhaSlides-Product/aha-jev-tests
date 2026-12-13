@@ -1,0 +1,160 @@
+{
+  "name": "vietnamese-replay-drawer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Heading' with the heading 'JEVT-1464-MC1 one', then add a second 'Heading' slide with the heading 'JEVT-1464-MC1 two'. Open 'Settings': make sure 'Presentation language' is 'Tiếng Việt' (it may already be; if it is, leave it), click the tab 'Who takes the lead'. Select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons; the line 'To invite your audience, please go to Share' then appears under the options. Then close the settings. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-1464-MC1 end' and pressing Enter. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page is in Vietnamese and sometimes asks for a name: then type 'Jev tester' and click the join button; once joined do not repeat the step). Joining is done when the slide 'JEVT-1464-MC1 one' shows with a bar at the bottom reading '1 / 2'. In the audience tab tap the right arrow of that bar once so it reaches the last slide, then tap the bar 'Trước khi bạn đi'. Then check that the drawer that opened is in Vietnamese and offers 'Chơi lại' with a rewind icon.",
+  "assert": "const d=document.querySelector('[data-testid=audience-end-actions-drawer]'); const b=d&&d.querySelector('[data-testid=audience-end-actions-popup-play-again-button]'); return !!b && b.innerText.trim()==='Chơi lại' && !!b.querySelector('aha-icon, ds-icon, svg') && !d.querySelector('[data-testid=audience-end-actions-hint]');",
+  "meta": {
+    "area": "before you",
+    "short_name": "vietnamese replay drawer",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1464,
+    "sha": "eb00560e86eec5504b2d1fd3d97342a4a47364c0",
+    "case_id": "MC-1",
+    "mark": "JEVT-1464-MC1",
+    "priority": "normal",
+    "feature": "Before you go drawer",
+    "title": "Vietnamese audience sees the translated drawer and the Replay button restarts a self-paced deck",
+    "purpose": "Guards against Vietnamese audiences seeing an English or broken replay choice in the end-of-deck drawer.",
+    "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\" and has no private-feedback line. Tapping the button is not checked",
+    "history": [
+      {
+        "pr": 1464,
+        "sha": "eb00560e86eec5504b2d1fd3d97342a4a47364c0",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Before you go drawer",
+      "title": "Vietnamese audience sees the translated drawer and the Replay button restarts a self-paced deck",
+      "preconditions": "Staging. Flags AHA-50067-before-you-go-drawer and AHA-50061-retake-wording are on for everyone on staging (read 10 Dec 2026). AHA-50067-before-you-go-polish does not exist in Unleash yet (read 10 Dec 2026), so it is off; create it and turn it on in Unleash for the tester before this case (the audience app has no unleashOverride). A presenter account on staging creates a presentation with 2 content slides, sets the presentation language to Vietnamese and the pacing to Audience (self-paced), and copies the audience link. The tester is not signed in and opens that link in a new browser.",
+      "steps": [
+        {
+          "action": "On the audience page, join with the name \"Alice\" if asked, then move to the last slide (slide 2)",
+          "data": "Alice",
+          "expected": "The bar at the bottom reads \"Trước khi bạn đi\""
+        },
+        {
+          "action": "Tap the bar \"Trước khi bạn đi\"",
+          "data": null,
+          "expected": "The drawer shows the stars, then the button \"Chơi lại\" with a rewind icon; no line about feedback going privately to the presenter"
+        },
+        {
+          "action": "Tap \"Chơi lại\" in the drawer",
+          "data": null,
+          "expected": "The drawer closes and the deck is back on slide 1"
+        }
+      ],
+      "expected": "The drawer is in Vietnamese with the rewind icon on \"Chơi lại\" and has no private-feedback line. Tapping the button is not checked",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The first slide is a 'Heading' slide"
+    },
+    {
+      "do": "Type 'JEVT-1464-MC1 one' into the heading field",
+      "expect": "The first slide shows the heading 'JEVT-1464-MC1 one'"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The slide-type picker opens"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "A second 'Heading' slide is added and selected"
+    },
+    {
+      "do": "Type 'JEVT-1464-MC1 two' into the heading field",
+      "expect": "The second slide shows the heading 'JEVT-1464-MC1 two'"
+    },
+    {
+      "do": "Click 'Settings'",
+      "expect": "The settings dialog opens"
+    },
+    {
+      "do": "Click 'Presentation language'",
+      "expect": "The 'Presentation language' choices or the current value are shown"
+    },
+    {
+      "do": "Click 'Tiếng Việt'",
+      "expect": "'Presentation language' shows 'Tiếng Việt'"
+    },
+    {
+      "do": "Click the tab 'Who takes the lead'",
+      "expect": "The 'Who takes the lead' options are shown, including 'Audience (self-paced)'"
+    },
+    {
+      "do": "Click the last unnamed clickable control, listed after the two 'More info' buttons",
+      "expect": "'Audience (self-paced)' is selected and the line 'To invite your audience, please go to Share' appears under the options"
+    },
+    {
+      "do": "Click the close button of the settings",
+      "expect": "The settings dialog is closed and the editor is shown"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-1464-MC1 end' and press Enter",
+      "expect": "The editor header shows the name 'JEVT-1464-MC1 end'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is being presented and a join code is shown"
+    },
+    {
+      "do": "Type 'Jev tester' into the name field and click the join button",
+      "expect": "The slide 'JEVT-1464-MC1 one' shows with a bar at the bottom reading '1 / 2'",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    },
+    {
+      "do": "Tap the right arrow of the bar at the bottom",
+      "expect": "The bar at the bottom reads '2 / 2' and the slide 'JEVT-1464-MC1 two' shows",
+      "tab": "audience"
+    },
+    {
+      "do": "Tap the bar 'Trước khi bạn đi'",
+      "expect": "A drawer opens",
+      "tab": "audience"
+    },
+    {
+      "expect": "The drawer that opened is in Vietnamese and offers 'Chơi lại' with a rewind icon",
+      "tab": "audience"
+    }
+  ]
+}

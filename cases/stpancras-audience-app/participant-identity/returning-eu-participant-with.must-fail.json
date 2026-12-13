@@ -1,0 +1,48 @@
+{
+  "name": "returning-eu-participant-with.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: An EU build of the audience app, general-api EU with the signing key and LIVE_TOKEN_LEGACY_PARTICIPANT_CLAIM=true, a presentation with one Poll slide in Presenting mode, a browser that already joined it as Alice. Start every presentation title you create with 'JEVT-1462-MC2'. Steps: 1. In devtools open Application, Local Storage, note the participantId inside the aha-live-token-<presentationId> entry, then delete only that entry (the presentation id). 2. Open devtools Network filtered on participant-tokens and reload the page. Then check that TODO: write an expectation that contradicts \"The mint response returns the same participantId, Alice is still joined and the presenter view shows no second participant\".",
+  "meta": {
+    "area": "participant identity",
+    "short_name": "returning eu participant with",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1462,
+    "sha": "265ef3e2e1bfbcda2815c9e60c42b6875847b09c",
+    "case_id": "MC-2",
+    "mark": "JEVT-1462-MC2",
+    "priority": "critical",
+    "feature": "Participant identity",
+    "title": "Returning EU participant with no stored token keeps the same participant",
+    "purpose": "Guards against a returning EU participant being counted as a new person.",
+    "expected": "The mint response returns the same participantId, Alice is still joined and the presenter view shows no second participant",
+    "history": [
+      {
+        "pr": 1462,
+        "sha": "265ef3e2e1bfbcda2815c9e60c42b6875847b09c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs the EU audience build and EU general-api; staging dev has neither."
+  }
+}

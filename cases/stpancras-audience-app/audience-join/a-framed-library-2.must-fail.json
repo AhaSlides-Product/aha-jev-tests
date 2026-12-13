@@ -1,0 +1,48 @@
+{
+  "name": "a-framed-library-2.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging with a presentation holding one Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct), audience pacing set to Self-paced, and Collect audience info turned on with a required Email field. Unleash flag LASP-175-library-player-name on for staging (it was on at 100% on 2026-12-10). A local file frame.html containing only an iframe whose src is https://audience.staging.ahaslide.com/<access code>?embed=1&newAttempt=1&endScreen=1&playerName=Ada#playerInfo=eyJlbWFpbCI6InFhK2xhc3AxNzVAZXhhbXBsZS5jb20ifQ (width 400, height 700). Start every presentation title you create with 'JEVT-1460-MC3'. Steps: 1. In Chrome open frame.html (frame.html). 2. Look at the iframe content. 3. In DevTools choose the iframe as the console context and run location.href (location.href). 4. In the presenter app open the presentation's report. Then check that TODO: write an expectation that contradicts \"The info form is never shown, the quiz starts, the fragment is gone from the frame URL and the report lists Ada with qa+lasp175@example.com\".",
+  "meta": {
+    "area": "audience join",
+    "short_name": "a framed library 2",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1460,
+    "sha": "a5eda4ad7a24af4f8211499530bb6199f21ded3a",
+    "case_id": "MC-3",
+    "mark": "JEVT-1460-MC3",
+    "priority": "critical",
+    "feature": "Audience join - name seeding",
+    "title": "A framed library player whose email comes from the game page joins a collect-audience-info deck without seeing the form",
+    "purpose": "Guards against a framed library player being asked to join in a way the host page cannot complete.",
+    "expected": "The info form is never shown, the quiz starts, the fragment is gone from the frame URL and the report lists Ada with qa+lasp175@example.com",
+    "history": [
+      {
+        "pr": 1460,
+        "sha": "a5eda4ad7a24af4f8211499530bb6199f21ded3a",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs the game inside an iframe on a host page; the driver opens staging presenter and audience pages only."
+  }
+}

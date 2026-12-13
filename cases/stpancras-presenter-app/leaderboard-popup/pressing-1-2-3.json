@@ -1,0 +1,153 @@
+{
+  "name": "pressing-1-2-3",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BAY-86-leaderboard-popup-hotkeys:on,AHA-48820-leaderboard-scope:on",
+  "load_ms": 6000,
+  "settle_ms": 1200,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces BAY-86-leaderboard-popup-hotkeys and AHA-48820-leaderboard-scope on. Create a presentation named 'JEVT-7877-MC1 popup keys' with a Pick answer quiz slide, present it, press L to open the leaderboard popup, then press 2, 3 and 1. Then check that the popup's 'Rank by' switch shows the key chips 1, 2 and 3 and 'Whole quiz' is the selected choice.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-7877-MC1 popup keys' into the presentation name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7877-MC1 popup keys'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "If 'Pick answer' is not in the list, click 'See all'",
+      "expect": "The 'Pick answer' slide type is visible in the picker"
+    },
+    {
+      "do": "Click 'Pick answer'",
+      "expect": "A 'Pick answer' quiz slide is open in the editor and a 'Leaderboard' slide follows it in the left slide list"
+    },
+    {
+      "do": "Type 'JEVT-7877-MC1 2+2?' into the question field",
+      "expect": "The question shows 'JEVT-7877-MC1 2+2?'"
+    },
+    {
+      "do": "Type '3' into the first option field",
+      "expect": "The first option shows '3'"
+    },
+    {
+      "do": "Type '4' into the second option field",
+      "expect": "The second option shows '4'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presentation is presenting the 'Pick answer' quiz slide"
+    },
+    {
+      "key": "l",
+      "expect": "A leaderboard popup with a 'Rank by' switch is shown over the slide"
+    },
+    {
+      "key": "2",
+      "expect": "'This round' is selected in the popup's 'Rank by' switch"
+    },
+    {
+      "expect": "'This round' is selected in the popup's 'Rank by' switch",
+      "assert": "const c=document.querySelector('[data-testid=\"leaderboard-popup-scope-segmented\"]'); const v=c&&(c.value??c.getAttribute('value')); return v==='since_last';"
+    },
+    {
+      "key": "3",
+      "expect": "'This slide' is selected in the popup's 'Rank by' switch"
+    },
+    {
+      "expect": "'This slide' is selected in the popup's 'Rank by' switch",
+      "assert": "const c=document.querySelector('[data-testid=\"leaderboard-popup-scope-segmented\"]'); const v=c&&(c.value??c.getAttribute('value')); return v==='slide';"
+    },
+    {
+      "key": "1",
+      "expect": "'Whole quiz' is selected in the popup's 'Rank by' switch"
+    },
+    {
+      "expect": "The popup's 'Rank by' switch shows the key chips 1, 2 and 3 and 'Whole quiz' is the selected choice"
+    }
+  ],
+  "assert": "const c=document.querySelector('[data-testid=\"leaderboard-popup-scope-segmented\"]'); const v=c&&(c.value??c.getAttribute('value')); return !!c && c.getAttribute('aria-keyshortcuts')==='1 2 3' && v==='whole_quiz';",
+  "meta": {
+    "area": "leaderboard popup",
+    "short_name": "pressing 1 2 3",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7877,
+    "sha": "5ec548ecc24298a9dab2f6a2d2146226ee6276d5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7877-MC1",
+    "priority": "normal",
+    "feature": "Leaderboard popup scope switch",
+    "title": "Pressing 1, 2, 3 in the open leaderboard popup switches Rank by scope and chips show",
+    "purpose": "Guards that the number keys switch the ranking scope in the open leaderboard popup, so a presenter can change it without the mouse.",
+    "expected": "The chip digits 1/2/3 match Whole quiz / This round / This slide, each key selects only that option while the popup is open, and keys do nothing when focus is in an editable field or the popup is closed",
+    "history": [
+      {
+        "pr": 7877,
+        "sha": "5ec548ecc24298a9dab2f6a2d2146226ee6276d5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Leaderboard popup scope switch",
+      "title": "Pressing 1, 2, 3 in the open leaderboard popup switches Rank by scope and chips show",
+      "preconditions": "Pro presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7877/ . Create a presentation with a Quiz slide, a second Quiz slide in another round, and a Leaderboard slide; one audience browser joins with the access code as \"Alice\" and answers both quizzes. Open the presenter URL with ?unleashOverride=BAY-86-leaderboard-popup-hotkeys:on,AHA-48820-leaderboard-scope:on",
+      "steps": [
+        {
+          "action": "Present the deck, go to the second quiz slide and press L",
+          "data": null,
+          "expected": "The leaderboard popup opens with a Rank by switch showing chips 1, 2, 3"
+        },
+        {
+          "action": "Press 1",
+          "data": null,
+          "expected": "Whole quiz is selected"
+        },
+        {
+          "action": "Press 2",
+          "data": null,
+          "expected": "This round is selected"
+        },
+        {
+          "action": "Press 3",
+          "data": null,
+          "expected": "This slide is selected"
+        },
+        {
+          "action": "Click into an editable field outside the switch and press 2",
+          "data": null,
+          "expected": "The scope does not change"
+        },
+        {
+          "action": "Close the popup and press 2",
+          "data": null,
+          "expected": "No scope change happens"
+        }
+      ],
+      "expected": "The chip digits 1/2/3 match Whole quiz / This round / This slide, each key selects only that option while the popup is open, and keys do nothing when focus is in an editable field or the popup is closed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

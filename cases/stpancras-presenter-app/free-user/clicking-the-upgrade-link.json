@@ -1,0 +1,79 @@
+{
+  "name": "clicking-the-upgrade-link",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free-plan presenter account on staging (presenter.staging.ahaslide.com), signed in and on the presentations list. Open any presentation in the editor; the line 'As a free user you can host up to N participants' shows in the middle toolbar area with an upgrade button or link. Start every presentation title you create with 'JEVT-7850-MC2'. Steps: 1. In the presenter editor, find the host-limit line starting 'As a free user you can host up to'. 2. Open browser devtools Network and filter on 'checkout'. 3. Click the upgrade button or link on that line. 4. On the Stripe page read the line item under the product name. Then check that the Stripe checkout opens with the line item 'Billed yearly'; the yearly per-month price shown on the host-limit line matches the checkout cycle.",
+  "meta": {
+    "area": "free user",
+    "short_name": "clicking the upgrade link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7850,
+    "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7850-MC2",
+    "priority": "critical",
+    "feature": "Free-user upgrade prompts",
+    "title": "Clicking the upgrade link on the editor host-limit line opens a yearly Stripe checkout for a Free user",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Stripe checkout opens with the line item 'Billed yearly'; the yearly per-month price shown on the host-limit line matches the checkout cycle\"",
+    "expected": "The Stripe checkout opens with the line item 'Billed yearly'; the yearly per-month price shown on the host-limit line matches the checkout cycle",
+    "history": [
+      {
+        "pr": 7850,
+        "sha": "242e29ba678054b12e659fa26b0d382bd5f7693c",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Free-user upgrade prompts",
+      "title": "Clicking the upgrade link on the editor host-limit line opens a yearly Stripe checkout for a Free user",
+      "preconditions": "A Free-plan presenter account on staging (presenter.staging.ahaslide.com), signed in and on the presentations list. Open any presentation in the editor; the line 'As a free user you can host up to N participants' shows in the middle toolbar area with an upgrade button or link.",
+      "guards": "src/components-v2/presentation-editor/middle/MiddleYouCanHostUpTo.vue: freeUserYearlyPlan applied to the plan sent by the host-limit upgrade click",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real checkout session created for a Free account and the cycle Stripe shows on the hosted page",
+      "steps": [
+        {
+          "action": "In the presenter editor, find the host-limit line starting 'As a free user you can host up to'",
+          "data": null,
+          "expected": "the line is visible with an upgrade button or link beside it"
+        },
+        {
+          "action": "Open browser devtools Network and filter on 'checkout'",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Click the upgrade button or link on that line",
+          "data": null,
+          "expected": "the browser navigates to checkout.stripe.com and a checkout-session request returns 200 with a plan ending in '-yearly'"
+        },
+        {
+          "action": "On the Stripe page read the line item under the product name",
+          "data": null,
+          "expected": "the line item reads 'Billed yearly'"
+        }
+      ],
+      "expected": "The Stripe checkout opens with the line item 'Billed yearly'; the yearly per-month price shown on the host-limit line matches the checkout cycle",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account; the shared account is Pro Yearly"
+  }
+}

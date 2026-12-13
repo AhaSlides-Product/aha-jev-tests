@@ -1,0 +1,72 @@
+{
+  "name": "ahaslides-starter-files-are",
+  "meta": {
+    "area": "present check",
+    "short_name": "ahaslides starter files are",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7830,
+    "sha": "6187223b396fe579e9bcff3dbd4a9b40c7fc6ba6",
+    "case_id": "MC-1",
+    "mark": "JEVT-7830-MC1",
+    "priority": "critical",
+    "feature": "Present check popup",
+    "title": "AhaSlides starter files are not listed as paid, your own uploaded logo is, and Present makes no server check",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Starter files add no row to the popup, your own logo adds a Canvas logo row, and no /present-check request is sent\"",
+    "expected": "Starter files add no row to the popup, your own logo adds a Canvas logo row, and no /present-check request is sent",
+    "history": [
+      {
+        "pr": 7830,
+        "sha": "6187223b396fe579e9bcff3dbd4a9b40c7fc6ba6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a starter deck that carries AhaSlides files; not confirmed that staging starter decks do",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present check popup",
+      "title": "AhaSlides starter files are not listed as paid, your own uploaded logo is, and Present makes no server check",
+      "preconditions": "A newly signed-up Free presenter account on staging (not in the automation exclusion segment), with stpancras-general-api PR #4002 also deployed. Open the presenter app with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment2 appended to the URL, with the browser devtools Network tab open. In My presentations open an onboarding starter deck that came with an AhaSlides logo and background. The deck has a Quiz slide; add one with New slide if it has none.",
+      "guards": "src/features/present-check/model/presentCheck.js: canvasLogo reason is added only when the logo path is under static/<currentUserId>/",
+      "beyond_unit": "the real served file URLs of a cloned starter deck, and the requests sent on Present",
+      "steps": [
+        {
+          "action": "In the starter deck editor, select the Quiz slide and switch on Time limit in the slide settings panel",
+          "data": null,
+          "expected": "Time limit is on for that slide"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "the popup lists a Time limit row, no Canvas logo row and no background row; Network shows no request ending in /present-check for this presentation"
+        },
+        {
+          "action": "Click Back to edit",
+          "data": null,
+          "expected": "the popup closes and the editor is shown"
+        },
+        {
+          "action": "Click the logo on the canvas, then its upload button, and upload an image of your own",
+          "data": "any small PNG",
+          "expected": "the canvas shows the uploaded image as the logo"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "the popup lists both a Time limit row and a Canvas logo row"
+        }
+      ],
+      "expected": "Starter files add no row to the popup, your own logo adds a Canvas logo row, and no /present-check request is sent",
+      "needs_human_reason": "needs a starter deck that carries AhaSlides files; not confirmed that staging starter decks do",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "home-survey-card-shows",
+  "meta": {
+    "area": "home survey",
+    "short_name": "home survey card shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7799,
+    "sha": "741d316787bdccded46e5cab72f2d3cc234c0b30",
+    "case_id": "MC-2",
+    "mark": "JEVT-7799-MC2",
+    "priority": "critical",
+    "feature": "Home survey block display rules",
+    "title": "Home survey card shows at 3 hosted sessions and hides again when the rule is raised to 4",
+    "purpose": "Guards: the card is visible for 3 hosted sessions against min 3 and absent against min 4.",
+    "expected": "the card is visible for 3 hosted sessions against min 3 and absent against min 4",
+    "history": [
+      {
+        "pr": 7799,
+        "sha": "741d316787bdccded46e5cab72f2d3cc234c0b30",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "requires editing the flag's JSON payload in the Unleash development environment",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home survey block display rules",
+      "title": "Home survey card shows at 3 hosted sessions and hides again when the rule is raised to 4",
+      "preconditions": "Sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7799/ . A presenter account that has hosted 3 sessions, the latest within the last 14 days. In the development environment of Unleash, flag PRHO-35-home-survey-block enabled for that account with JSON payload {\"shortCode\":\"abc123\",\"endsAt\":\"2026-12-31\",\"rules\":[{\"type\":\"hostedSessions\",\"min\":3},{\"type\":\"daysSinceLastHosted\",\"max\":14}]} (Unleash targeting used, no URL override).",
+      "guards": "src/features/home-survey-block/model/displayRules.js: meetsDisplayRules requires every rule to hold",
+      "risk_kind": "logic",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the real hosting history of an account and the Unleash payload resolved in a live Home session",
+      "steps": [
+        {
+          "action": "On the sandbox Home page, sign in as the account that has hosted 3 sessions",
+          "data": null,
+          "expected": "Home loads"
+        },
+        {
+          "action": "Look for the element with data-testid home-survey-block",
+          "data": null,
+          "expected": "the survey card is shown and contains an iframe with data-testid home-survey-block-frame"
+        },
+        {
+          "action": "In Unleash development, edit the payload so the hostedSessions rule reads min 4",
+          "data": "{\"type\":\"hostedSessions\",\"min\":4}",
+          "expected": null
+        },
+        {
+          "action": "Open the sandbox Home page again in a new browser tab",
+          "data": null,
+          "expected": "no element with data-testid home-survey-block is in the page"
+        }
+      ],
+      "expected": "the card is visible for 3 hosted sessions against min 3 and absent against min 4",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires editing the flag's JSON payload in the Unleash development environment"
+    }
+  }
+}

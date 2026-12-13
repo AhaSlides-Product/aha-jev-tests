@@ -1,0 +1,83 @@
+{
+  "name": "deep-link-creates-nothing",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: On presenter staging, where flag AHA-48830-hide-public-templates is on in Unleash (development environment, 100%). A team workspace on a plan that can save Presentation defaults, with two accounts: owner account A and member account B, both signed in to that team in separate browser profiles. The team's Public templates setting starts on. Flag release-AHA-42424-create-from-template-deeplink is on in Unleash. Note the numeric id of any public template, taken from the template library while the setting is still on. Start every presentation title you create with 'JEVT-7926-MC3'. Steps: 1. As owner A, open /apps/team/settings and find the Presentation defaults section. 2. Turn the Public templates switch off and click Save. 3. As member B, open My presentations and count the presentations. 4. As member B, type /apps/create-from-template?templateId= followed by the noted id in the address bar and press Enter (the noted public template id). 5. Reload the My presentations page. Then check that the deep link lands on My presentations and member B's presentation count does not increase.",
+  "meta": {
+    "area": "hide public",
+    "short_name": "deep link creates nothing",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7926,
+    "sha": "86d2af162929dc254171693416efd073a3070f26",
+    "case_id": "MC-3",
+    "mark": "JEVT-7926-MC3",
+    "priority": "critical",
+    "feature": "Hide public templates team setting",
+    "title": "With Public templates off the create-from-template deep link redirects and creates no presentation",
+    "purpose": "Guards that with Public templates off the create-from-template deep link creates no presentation for a team member.",
+    "expected": "The deep link lands on My presentations and member B's presentation count does not increase",
+    "history": [
+      {
+        "pr": 7926,
+        "sha": "86d2af162929dc254171693416efd073a3070f26",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Hide public templates team setting",
+      "title": "With Public templates off the create-from-template deep link redirects and creates no presentation",
+      "preconditions": "On presenter staging, where flag AHA-48830-hide-public-templates is on in Unleash (development environment, 100%). A team workspace on a plan that can save Presentation defaults, with two accounts: owner account A and member account B, both signed in to that team in separate browser profiles. The team's Public templates setting starts on. Flag release-AHA-42424-create-from-template-deeplink is on in Unleash. Note the numeric id of any public template, taken from the template library while the setting is still on.",
+      "guards": "src/router.js: beforeEnter createPublicTemplatesRedirect on /apps/create-from-template",
+      "risk_kind": "data",
+      "flag": "AHA-48830-hide-public-templates",
+      "beyond_unit": "no presentation is written by the real backend on a full page load of the deep link",
+      "steps": [
+        {
+          "action": "As owner A, open /apps/team/settings and find the Presentation defaults section",
+          "data": null,
+          "expected": "a Public templates switch is shown and is on"
+        },
+        {
+          "action": "Turn the Public templates switch off and click Save",
+          "data": null,
+          "expected": "a Settings saved message appears"
+        },
+        {
+          "action": "As member B, open My presentations and count the presentations",
+          "data": null,
+          "expected": "the current count is visible"
+        },
+        {
+          "action": "As member B, type /apps/create-from-template?templateId= followed by the noted id in the address bar and press Enter",
+          "data": "the noted public template id",
+          "expected": "the browser lands on the My presentations page and no editor opens"
+        },
+        {
+          "action": "Reload the My presentations page",
+          "data": null,
+          "expected": "the presentation count equals the count noted before"
+        }
+      ],
+      "expected": "The deep link lands on My presentations and member B's presentation count does not increase",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a team owner and a second team member account in separate sessions; the driver has one account"
+  }
+}

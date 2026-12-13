@@ -1,0 +1,196 @@
+{
+  "name": "participant-changing-team",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open (if not, click 'New slide'). Give the first slide the type 'Pick Answer' with the question '2+2?' and two options '3' and '4', mark '4' correct, then in the quiz settings switch on 'Play as teams' (if it is already on, leave it on) and keep teams that participants pick themselves, not auto-assigned. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-1474-MC1 team' and pressing Enter. Click 'Present' and wait for the join code. In the audience tab join the presentation: type 'Alice' in the name field, pick the FIRST team under 'Pick your team:' and tap 'Join the game!'. Look at the team lobby on the presenter tab. In the audience tab click 'change team', then pick the SECOND team and tap 'Join the game!'. Go to the presenter tab. Then check that the presenter's team lobby lists Alice exactly once, under the second team, and not under the first team.",
+  "meta": {
+    "area": "quiz team",
+    "short_name": "participant changing team",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1474,
+    "sha": "ed547ac477aae73a29bfac849e01c155db6b5765",
+    "case_id": "MC-1",
+    "mark": "JEVT-1474-MC1",
+    "priority": "critical",
+    "feature": "Quiz team play",
+    "title": "Participant changing team leaves the old team in the presenter lobby and joins only the new one",
+    "purpose": "Guards that a participant who changes team leaves the old team in the presenter lobby and is not counted in both.",
+    "expected": "Alice leaves the first team in the presenter lobby and appears only under the second team; the leave-team request returns 200",
+    "history": [
+      {
+        "pr": 1474,
+        "sha": "ed547ac477aae73a29bfac849e01c155db6b5765",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz team play",
+      "title": "Participant changing team leaves the old team in the presenter lobby and joins only the new one",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct), open the quiz settings, turn on \"Play as teams\" and keep two teams that participants pick themselves (not auto-assigned). Click Present. In a second browser join as a participant at audience.staging.ahaslide.com with the access code, name \"Alice\".",
+      "guards": "src/components/types/PickAnswerContent.vue: changeQuizTeam() sends POST leave-team through sendWithLiveParticipantToken",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the browser CORS preflight for the new header and the presenter lobby update over the socket",
+      "steps": [
+        {
+          "action": "On the participant join form, under \"Pick your team:\" choose the first team and tap \"Join the game!\"",
+          "data": "Alice, first team",
+          "expected": "the participant screen reads \"You are in\" the first team, followed by a \"change team\" link"
+        },
+        {
+          "action": "Look at the team lobby on the presenter screen",
+          "data": null,
+          "expected": "Alice is listed under the first team"
+        },
+        {
+          "action": "In the participant browser open devtools Network, then tap \"change team\"",
+          "data": null,
+          "expected": "POST /api/quiz/leave-team/ returns 200, sends the X-Aha-Participant-Token request header and its body t is the first team's id"
+        },
+        {
+          "action": "Look at the team lobby on the presenter screen",
+          "data": null,
+          "expected": "Alice is no longer listed under the first team"
+        },
+        {
+          "action": "On the participant join form choose the second team and tap \"Join the game!\"",
+          "data": "second team",
+          "expected": "the presenter lobby lists Alice once, under the second team"
+        }
+      ],
+      "expected": "Alice leaves the first team in the presenter lobby and appears only under the second team; the leave-team request returns 200",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const t=document.body.innerText;const i=t.indexOf('Team 2'),j=t.indexOf('Team 3'),n=t.indexOf('Alice');return i>=0&&j>i&&n>i&&n<j&&t.indexOf('Alice',n+1)<0;",
+  "max_actions": 50,
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Pick Answer' slide type",
+      "expect": "The editor is shown with the new quiz slide"
+    },
+    {
+      "do": "Type '2+2?' into the question field",
+      "expect": "The question field shows '2+2?'"
+    },
+    {
+      "do": "Type '3' into the first option field",
+      "expect": "The first option shows '3'"
+    },
+    {
+      "do": "Type '4' into the second option field",
+      "expect": "The second option shows '4'"
+    },
+    {
+      "do": "Click the round correct-answer marker to the left of the option '4'",
+      "expect": "The options '3' and '4' are listed under 'Options'"
+    },
+    {
+      "do": "Open the quiz settings and switch on 'Play as teams' (leave it on if it is already on)",
+      "expect": "'Play as teams' is on"
+    },
+    {
+      "do": "Select the option where participants pick their own team (leave it if it is already selected)",
+      "expect": "Participants pick their team themselves"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-1474-MC1 team' into the presentation name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-1474-MC1 team'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presenter screen shows a join code"
+    },
+    {
+      "do": "Type 'Alice' in the 'Enter your name' field",
+      "expect": "The name field shows 'Alice'",
+      "open": "https://audience.dev.ahaslide.com/{join}",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Join now', only if it is shown",
+      "expect": "The audience tab shows the quiz, the team picker or a waiting screen",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the 'Select your team' dropdown",
+      "expect": "A list with 'Team 1' and 'Team 2' is shown",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Team 1' in the list",
+      "expect": "'Team 1' is selected",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Join the game!'",
+      "expect": "A waiting screen with a 'change team' link is shown",
+      "tab": "audience"
+    },
+    {
+      "expect": "The presenter's team lobby lists Alice under 'Team 1'"
+    },
+    {
+      "do": "Click 'change team'",
+      "expect": "The join form with 'Pick your team' is shown again",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the 'Select your team' dropdown, only if the list of teams is not already open",
+      "expect": "A list with 'Team 1' and 'Team 2' is shown",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Team 2' in the list",
+      "expect": "'Team 2' is selected",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'Join the game!'",
+      "expect": "A waiting screen is shown",
+      "tab": "audience"
+    },
+    {
+      "expect": "The presenter's team lobby lists Alice exactly once, under 'Team 2'"
+    }
+  ]
+}

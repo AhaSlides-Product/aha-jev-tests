@@ -1,0 +1,114 @@
+{
+  "name": "end-box-click-through.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-99-quiz-plugin-overlay-click-through:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Control run with the flag forced off. Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Short Answer' with the question 'JEVT-7896-MC1 capital' and the correct answer 'Hanoi'. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-7896-MC1 quiz' and pressing Enter. Click 'Present' and wait for the join code. In the audience tab join the presentation (the join page may be in Vietnamese and sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; once joined do not repeat the step). In the presenter tab, only if the quiz has not started yet, click the button that starts it. In the audience tab type 'Paris' as the answer and submit it. In the presenter tab click 'End now' if the quiz is still running, then click 'Show answers'. Then check that the presenter screen lists the answers 'Hanoi' and 'Paris' on the finished quiz slide.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "Click 'Short Answer'",
+      "expect": "The first slide is a Short Answer slide"
+    },
+    {
+      "do": "Type 'JEVT-7896-MC1 capital' into the question field",
+      "expect": "The question shows 'JEVT-7896-MC1 capital'"
+    },
+    {
+      "do": "Type 'Hanoi' into the correct answer field",
+      "expect": "The correct answer shows 'Hanoi'"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-7896-MC1 quiz' and press Enter",
+      "expect": "The editor header shows 'JEVT-7896-MC1 quiz'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "The presenter screen shows the join code"
+    },
+    {
+      "do": "Type 'Jev tester' into the 'Enter your name' field if it is shown",
+      "expect": "The name field shows 'Jev tester' or the audience is already joined",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    },
+    {
+      "do": "Click 'Join now' or 'Join the game!' if the name was asked",
+      "expect": "The audience is joined to the presentation",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the button that starts the quiz if the quiz has not started yet",
+      "expect": "The quiz is running"
+    },
+    {
+      "do": "Type 'Paris' into the answer field",
+      "expect": "The answer field shows 'Paris'",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the submit button",
+      "expect": "The answer is submitted",
+      "tab": "audience"
+    },
+    {
+      "do": "Click 'End now' if the quiz is still running",
+      "expect": "The quiz has ended"
+    },
+    {
+      "do": "Click 'Show answers'",
+      "expect": "The presenter screen shows the answers on the finished quiz slide"
+    },
+    {
+      "expect": "The presenter screen lists the answers 'Hanoi' and 'Paris' on the finished quiz slide"
+    }
+  ],
+  "assert": "const w=document.querySelector('.wait-get-answer'); if(!w) return false; const r=w.getBoundingClientRect(); if(!r.width||!r.height) return false; const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2); return !!h && !w.contains(h);",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "end box click through",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7896,
+    "sha": "da52fc28f4a5c300c767c427a07641203c9e27c8",
+    "case_id": "MC-1",
+    "mark": "JEVT-7896-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 Short Answer accept-more-answer circles",
+    "title": "Gen 4 Short Answer: accept an answer in the second row after time is up",
+    "purpose": "Guards against the leftover time box swallowing clicks meant for the accept-answer circles on a Gen 4 Short Answer slide.",
+    "expected": "A click at the centre of the leftover time box passes through it. Clicking an accept circle, the attributes request and the score update are not checked",
+    "history": [
+      {
+        "pr": 7896,
+        "sha": "da52fc28f4a5c300c767c427a07641203c9e27c8",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

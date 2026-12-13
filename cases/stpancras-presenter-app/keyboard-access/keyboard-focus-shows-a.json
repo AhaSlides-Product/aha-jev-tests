@@ -1,0 +1,83 @@
+{
+  "name": "keyboard-focus-shows-a",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-850-import-editable-intro-video:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "The start URL forces RPRT-850-import-editable-intro-video on. On Home, move keyboard focus to the Import button with Tab. Then check that a text-only card with no video is shown and the intro is not marked as seen. Nothing is created (mark 'JEVT-7619-MC4').",
+  "meta": {
+    "area": "keyboard access",
+    "short_name": "keyboard focus shows a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7619,
+    "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+    "case_id": "MC-4",
+    "mark": "JEVT-7619-MC4",
+    "priority": "normal",
+    "feature": "Keyboard access",
+    "title": "Keyboard focus shows a text-only card",
+    "purpose": "Guards that keyboard users get the editable import intro as a text card without using up the one-time video that a mouse hover shows.",
+    "expected": "Keyboard focus shows a card with no video and does not mark the intro as seen",
+    "history": [
+      {
+        "pr": 7619,
+        "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "normal",
+      "feature": "Keyboard access",
+      "title": "Keyboard focus shows a text-only card",
+      "preconditions": "Signed-in account that can use editable PowerPoint import, has never run an editable import and has never seen the intro (account setting hasSeenEditableImportIntro not set). Flag RPRT-850-import-editable-intro-video on (it is on for staging; force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on)",
+      "guards": "ImportEditableIntroAnchor.vue: focusin with :focus-visible opens text mode",
+      "risk_kind": "logic",
+      "flag": "RPRT-850-import-editable-intro-video",
+      "beyond_unit": "real :focus-visible behaviour in a browser",
+      "steps": [
+        {
+          "action": "Open Home and press Tab until the Import button has focus",
+          "data": null,
+          "expected": "Text-only card opens with no video"
+        },
+        {
+          "action": "Delete the ahaEditableImportIntroSession cookie if present, reload Home and hover Import for 300 ms",
+          "data": null,
+          "expected": "The video card opens, so keyboard focus did not mark the intro as seen"
+        }
+      ],
+      "expected": "Keyboard focus shows a card with no video and does not mark the intro as seen",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "likely product bug in stpancras-presenter-app#7619: keyboard focus on Import opens no card (focusin target is the aha-button shadow host, which does not match :focus-visible, while the inner button does); enable once fixed"
+  },
+  "steps": [
+    {
+      "do": "Click the 'Create a new presentation with AI' text box",
+      "expect": "The text box under the Import button is active"
+    },
+    {
+      "key": "Shift+Tab",
+      "expect": "The 'Import' button has keyboard focus"
+    },
+    {
+      "expect": "A card titled 'New: Import as editable slides' with no video is open next to the Import button",
+      "assert": "return !!document.querySelector('[data-testid=\"import-editable-intro-card\"]') && !document.querySelector('[data-testid=\"import-editable-intro-video\"]');"
+    }
+  ],
+  "assert": "const r=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean); return !!r && !!document.querySelector('[data-testid=\"import-editable-intro-card\"]') && !document.querySelector('[data-testid=\"import-editable-intro-video\"]') && !(r.$store.state.currentUser.rememberSettings||{}).hasSeenEditableImportIntro;"
+}

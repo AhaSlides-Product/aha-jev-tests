@@ -1,0 +1,39 @@
+{
+  "name": "sign-up-page-opens.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A desktop Chrome with French (France) moved to the top of Settings > Languages. No presenter account for the email used. Open https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7875/ with ?unleashOverride=RPRT-941-signup-browser-language:on appended to force the treatment arm of RPRT-941-signup-browser-language. Start every presentation title you create with 'JEVT-7875-MC1'. Steps: 1. In Chrome, open the sandbox sign-up page (the Sign up link on the login page) with the override appended (?unleashOverride=RPRT-941-signup-browser-language:on). 2. Fill Full name, Email and Password, then click the sign-up button (a new email, password of 8 or more characters). 3. Open the Home page and look at the language trigger. 4. In devtools Network, open the profile update request sent at sign-up. Then check that TODO: write an expectation that contradicts \"The sign-up page header shows fr on load, and the profile update sent at sign-up carries presenterLanguage fr\".",
+  "meta": {
+    "area": "sign up",
+    "short_name": "sign up page opens",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7875,
+    "sha": "d4eb79aedea1f7e12968750b96379d13ec51df72",
+    "case_id": "MC-1",
+    "mark": "JEVT-7875-MC1",
+    "priority": "critical",
+    "feature": "Sign-up language",
+    "title": "Sign-up page opens in French and the new account is saved with French when the browser language is French (treatment arm)",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The sign-up page header shows fr on load, and the profile update sent at sign-up carries presenterLanguage fr\"",
+    "expected": "The sign-up page header shows fr on load, and the profile update sent at sign-up carries presenterLanguage fr",
+    "history": [
+      {
+        "pr": 7875,
+        "sha": "d4eb79aedea1f7e12968750b96379d13ec51df72",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a new unregistered email and a PR sandbox that is gone after merge"
+  }
+}

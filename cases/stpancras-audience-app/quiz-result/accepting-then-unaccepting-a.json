@@ -1,0 +1,92 @@
+{
+  "name": "accepting-then-unaccepting-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging with a new presentation holding one Short Answer slide, correct answer \"Paris\". Flag AUAP-34-ds-result-banner-colours on in Unleash (development environment, 100%). Present the slide and have one audience, \"Alice\", join in a second browser with the access code. Start every presentation title you create with 'JEVT-1388-MC1'. Steps: 1. On the presenter screen, start the quiz on the Short Answer slide. 2. As Alice, type the answer in the audience input and submit (Pari). 3. On the presenter screen, end the question so answers are revealed. 4. On the presenter slide, tick the box on the Pari card (tooltip Accept this answer). 5. Click the same box on the Pari card again (tooltip Unaccept this answer). Then check that alice's open banner reads Correct after accepting and Incorrect after unaccepting, with no reload.",
+  "meta": {
+    "area": "quiz result",
+    "short_name": "accepting then unaccepting a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1388,
+    "sha": "e13646457f96650cdba052a23f4ee7c9f6204244",
+    "case_id": "MC-1",
+    "mark": "JEVT-1388-MC1",
+    "priority": "critical",
+    "feature": "Quiz result banner",
+    "title": "Accepting then unaccepting a wrong Short Answer changes the open audience banner both ways",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's open banner reads Correct after accepting and Incorrect after unaccepting, with no reload\"",
+    "expected": "Alice's open banner reads Correct after accepting and Incorrect after unaccepting, with no reload",
+    "history": [
+      {
+        "pr": 1388,
+        "sha": "e13646457f96650cdba052a23f4ee7c9f6204244",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz result banner",
+      "title": "Accepting then unaccepting a wrong Short Answer changes the open audience banner both ways",
+      "preconditions": "A presenter account on staging with a new presentation holding one Short Answer slide, correct answer \"Paris\". Flag AUAP-34-ds-result-banner-colours on in Unleash (development environment, 100%). Present the slide and have one audience, \"Alice\", join in a second browser with the access code.",
+      "guards": "src/components/quiz/QuizResult.vue: result watcher calls getStreakNote when useDsResultColours",
+      "risk_kind": "state",
+      "flag": "AUAP-34-ds-result-banner-colours",
+      "beyond_unit": "a real presenter accept reaching the audience banner over the live realtime path",
+      "steps": [
+        {
+          "action": "On the presenter screen, start the quiz on the Short Answer slide",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "As Alice, type the answer in the audience input and submit",
+          "data": "Pari",
+          "expected": null
+        },
+        {
+          "action": "On the presenter screen, end the question so answers are revealed",
+          "data": null,
+          "expected": "Alice's banner reads Incorrect"
+        },
+        {
+          "action": "On the presenter slide, tick the box on the Pari card (tooltip Accept this answer)",
+          "data": null,
+          "expected": "without reloading, Alice's banner reads Correct"
+        },
+        {
+          "action": "Click the same box on the Pari card again (tooltip Unaccept this answer)",
+          "data": null,
+          "expected": "without reloading, Alice's banner reads Incorrect"
+        }
+      ],
+      "expected": "Alice's open banner reads Correct after accepting and Incorrect after unaccepting, with no reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second browser as the audience while the presenter accepts an answer"
+  }
+}

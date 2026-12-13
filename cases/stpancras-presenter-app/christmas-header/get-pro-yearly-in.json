@@ -1,0 +1,73 @@
+{
+  "name": "get-pro-yearly-in",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Before 25 Dec 2026. A newly signed-up Free presenter account on staging (or the PR sandbox), browser window at least 1280px wide, Stripe in test mode. Open the presenter Home URL with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-essential-decoy appended. Start every presentation title you create with 'JEVT-7822-MC1'. Steps: 1. On presenter Home, click the Upgrade button in the top header. 2. On the Pro Yearly card, note the amount in the line ending 'billed yearly'. 3. Click Get Pro Yearly on that card. Then check that stripe checkout shows Pro billed yearly at the same amount and currency as the Pro Yearly card.",
+  "meta": {
+    "area": "christmas header",
+    "short_name": "get pro yearly in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7822,
+    "sha": "70cceda5f6e8ef2763f394682f47a7728a381ed9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7822-MC1",
+    "priority": "critical",
+    "feature": "Christmas header pop-up, new decoy arm",
+    "title": "Get Pro Yearly in the decoy pop-up opens Stripe checkout for Pro yearly at the price on the card",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Stripe checkout shows Pro billed yearly at the same amount and currency as the Pro Yearly card\"",
+    "expected": "Stripe checkout shows Pro billed yearly at the same amount and currency as the Pro Yearly card",
+    "history": [
+      {
+        "pr": 7822,
+        "sha": "70cceda5f6e8ef2763f394682f47a7728a381ed9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Christmas header pop-up, new decoy arm",
+      "title": "Get Pro Yearly in the decoy pop-up opens Stripe checkout for Pro yearly at the price on the card",
+      "preconditions": "Before 25 Dec 2026. A newly signed-up Free presenter account on staging (or the PR sandbox), browser window at least 1280px wide, Stripe in test mode. Open the presenter Home URL with ?unleashOverride=experiment-BOO-1548-header-christmas-package:christmas-essential-decoy appended.",
+      "guards": "src/features/header-christmas-package/ui/HeaderChristmasEssentialDecoyModal.vue: buy() and asPlan() price and purchase pro with the yearly cycle, not Essential",
+      "risk_kind": "logic",
+      "flag": "experiment-BOO-1548-header-christmas-package",
+      "beyond_unit": "the real lineup price matching what Stripe checkout charges, with the flag resolved in a browser session",
+      "steps": [
+        {
+          "action": "On presenter Home, click the Upgrade button in the top header",
+          "data": null,
+          "expected": "a dialog titled Pick your Christmas plan opens with a Pro Yearly card and an Essential Yearly card"
+        },
+        {
+          "action": "On the Pro Yearly card, note the amount in the line ending 'billed yearly'",
+          "data": null,
+          "expected": "the Pro Yearly card shows a currency amount followed by 'billed yearly'"
+        },
+        {
+          "action": "Click Get Pro Yearly on that card",
+          "data": null,
+          "expected": "the browser lands on checkout.stripe.com showing the Pro plan billed per year with the same amount and currency as noted"
+        }
+      ],
+      "expected": "Stripe checkout shows Pro billed yearly at the same amount and currency as the Pro Yearly card",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account and a Stripe checkout; the QA manual account is Pro yearly"
+  }
+}

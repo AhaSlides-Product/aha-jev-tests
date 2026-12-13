@@ -1,0 +1,127 @@
+{
+  "name": "dismissing-the-new-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-7966-MC1 dismiss' into the name box and press Enter. The new deck starts with one empty slide showing a 'Choose a slide' card: click 'Choose a slide' to open the full-screen slide type picker with a 'Search slide types' field. Search 'Heading' and click that slide type so slide 1 is a Heading slide. Click 'New slide' in the slide list so the new-slide picker opens, then press Escape without choosing a type: the right panel shows 'Select slide type' with its type list open. In that right-panel type list click 'Poll'. Reload the page and click the second slide in the slide list. Then check that the slide list holds a Heading slide followed by a Poll slide and the right panel of the second slide is a Poll panel.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click 'My new presentation' in the editor header",
+      "expect": "The presentation name box is editable"
+    },
+    {
+      "do": "Type 'JEVT-7966-MC1 dismiss' into the name box and press Enter",
+      "expect": "The editor header shows the name 'JEVT-7966-MC1 dismiss'"
+    },
+    {
+      "do": "Click 'Choose a slide'",
+      "expect": "The full-screen slide type picker opens with a 'Search slide types' field"
+    },
+    {
+      "do": "Type 'Heading' into the 'Search slide types' field",
+      "expect": "The picker shows the 'Heading' slide type"
+    },
+    {
+      "do": "Click 'Heading'",
+      "expect": "Slide 1 is a Heading slide"
+    },
+    {
+      "do": "Click 'New slide' in the slide list",
+      "expect": "The new-slide picker opens"
+    },
+    {
+      "do": "Press Escape",
+      "expect": "The right panel shows 'Select slide type' with its type list open",
+      "key": "Escape"
+    },
+    {
+      "do": "Click 'Poll' in the right-panel type list",
+      "expect": "The second slide becomes a Poll slide"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor reloads showing the slide list"
+    },
+    {
+      "do": "Click the second slide in the slide list",
+      "expect": "The second slide is selected"
+    },
+    {
+      "expect": "The slide list holds a Heading slide followed by a Poll slide and the right panel of the second slide is a Poll panel"
+    }
+  ],
+  "meta": {
+    "area": "right panel",
+    "short_name": "dismissing the new slide",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7966,
+    "sha": "ab5d4f1ca0e6cb65070d3b83f528012fa6464279",
+    "case_id": "MC-1",
+    "mark": "JEVT-7966-MC1",
+    "priority": "critical",
+    "feature": "Right-panel slide type picker",
+    "title": "Dismissing the new-slide picker opens the right-panel type list, and picking Poll there creates a Poll slide",
+    "purpose": "Guards the right-panel type list opening after the new-slide picker is dismissed, so a slide can still be created from it.",
+    "expected": "After Escape the right panel shows the open type list under Select slide type; after picking Poll the deck holds a Heading slide followed by a Poll slide, also after reload",
+    "history": [
+      {
+        "pr": 7966,
+        "sha": "ab5d4f1ca0e6cb65070d3b83f528012fa6464279",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Right-panel slide type picker",
+      "title": "Dismissing the new-slide picker opens the right-panel type list, and picking Poll there creates a Poll slide",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com), or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7966/ before merge. Create a new presentation, add one Heading slide through the New slide button, and keep it open in the editor.",
+      "guards": "src/components-v2/presentation-editor/right-panel-container/ContentPanelTypeDropdown.vue: created and slideActive.id skip auto-open while isShowingSlideSearchPopup, so the popup-close watcher must open the list",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real picker dismiss click or key against the list's click-outside and deferred reopen, and the slide really created from the right-panel list",
+      "steps": [
+        {
+          "action": "In the presenter editor, click New slide in the left slide list",
+          "data": null,
+          "expected": "the new-slide picker opens"
+        },
+        {
+          "action": "Press the Escape key without choosing a type",
+          "data": null,
+          "expected": "the picker closes; the right panel header reads Select slide type and its type list is open"
+        },
+        {
+          "action": "In the right-panel type list, click Poll",
+          "data": "Poll",
+          "expected": "the right panel header reads Poll, the type list is closed and the slide list shows a Poll slide after the Heading slide"
+        },
+        {
+          "action": "Reload the browser page and select the second slide",
+          "data": null,
+          "expected": "the slide is still a Poll slide"
+        }
+      ],
+      "expected": "After Escape the right panel shows the open type list under Select slide type; after picking Poll the deck holds a Heading slide followed by a Poll slide, also after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

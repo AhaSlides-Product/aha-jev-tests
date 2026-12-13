@@ -1,0 +1,48 @@
+{
+  "name": "reload-after-the-stored.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging with a presentation that has one Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide. AHA-49277-live-participant-token on in Unleash (staging), which is its current state. The presenter is presenting the quiz slide. One audience browser (Chrome, DevTools available) is not signed in. The presentation id is the number in the presenter editor URL. Start every presentation title you create with 'JEVT-1458-MC1'. Steps: 1. Open the audience app at https://audience.staging.ahaslide.com/<access code>, type the name Alice and tap the join button (Alice). 2. On the presenter, press Start on the quiz slide; on the audience tap option 4 (4). 3. After the quiz time ends, note the points shown on the audience screen. 4. In the audience tab DevTools, Application > Local Storage, delete the key aha-live-token-<presentation id> (aha-live-token-<presentation id>). 5. Reload the audience tab. 6. On the presenter, press Next to reach the Leaderboard slide. Then check that TODO: write an expectation that contradicts \"the leaderboard lists Alice exactly once, with the points noted before the reload\".",
+  "meta": {
+    "area": "audience join",
+    "short_name": "reload after the stored",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1458,
+    "sha": "84a645c5ac40fc8bbb85251c8108a3cc4846aaf0",
+    "case_id": "MC-1",
+    "mark": "JEVT-1458-MC1",
+    "priority": "critical",
+    "feature": "Audience join and participant identity",
+    "title": "Reload after the stored participant token is gone keeps the same participant and score",
+    "purpose": "Guards against a participant losing their score or appearing twice after the stored token is gone.",
+    "expected": "the leaderboard lists Alice exactly once, with the points noted before the reload",
+    "history": [
+      {
+        "pr": 1458,
+        "sha": "84a645c5ac40fc8bbb85251c8108a3cc4846aaf0",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the stored participant token deleted from localStorage in DevTools; the driver cannot edit browser storage."
+  }
+}

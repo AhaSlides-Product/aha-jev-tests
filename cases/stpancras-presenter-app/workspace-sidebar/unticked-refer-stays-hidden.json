@@ -1,0 +1,73 @@
+{
+  "name": "unticked-refer-stays-hidden",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1649-referral-in-sidebar:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'BOO-1649-referral-in-sidebar' on). The case creates nothing; its mark is JEVT-7824-MC2. Click 'Edit sidebar' at the bottom of the sidebar, make sure the 'Refer and earn' box is unticked (if it is ticked, untick it), and save the panel. Reload the page keeping the same address. Then check that 'Refer and earn' is not shown in the sidebar and its box is still unticked in Edit sidebar after the reload.",
+  "meta": {
+    "area": "workspace sidebar",
+    "short_name": "unticked refer stays hidden",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7824,
+    "sha": "38c45d6a9604ec26678196a48797ec95791aa982",
+    "case_id": "MC-2",
+    "mark": "JEVT-7824-MC2",
+    "priority": "normal",
+    "feature": "Workspace sidebar default rows",
+    "title": "Unticking Refer and earn in Edit sidebar keeps it hidden after reload while the flag is on",
+    "purpose": "Guards a user who unticks Refer and earn in Edit sidebar keeping it hidden after a reload while the flag is on.",
+    "expected": "Refer and earn stays hidden and unticked after reload",
+    "history": [
+      {
+        "pr": 7824,
+        "sha": "38c45d6a9604ec26678196a48797ec95791aa982",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Workspace sidebar default rows",
+      "title": "Unticking Refer and earn in Edit sidebar keeps it hidden after reload while the flag is on",
+      "preconditions": "A presenter account on the PR sandbox that sees the header gift icon (header-referral-btn) and has never edited the sidebar. Open the sandbox URL https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7824/ with ?unleashOverride=BOO-1649-referral-in-sidebar:on appended.",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": "BOO-1649-referral-in-sidebar",
+      "beyond_unit": null,
+      "steps": [
+        {
+          "action": "Click Edit sidebar at the bottom of the sidebar",
+          "data": null,
+          "expected": "the Edit sidebar panel opens with Refer and earn ticked"
+        },
+        {
+          "action": "Untick Refer and earn and save the panel",
+          "data": "Refer and earn",
+          "expected": "the Refer and earn row disappears from the sidebar"
+        },
+        {
+          "action": "Reload the page keeping the same ?unleashOverride query",
+          "data": null,
+          "expected": "the sidebar still has no Refer and earn row and the Edit sidebar panel shows it unticked"
+        }
+      ],
+      "expected": "Refer and earn stays hidden and unticked after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "first run: the Edit sidebar control was not reached (sidebar scrolled, no Edit sidebar button seen); needs the real label and position"
+  }
+}

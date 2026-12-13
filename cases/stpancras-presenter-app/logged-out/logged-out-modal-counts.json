@@ -1,0 +1,73 @@
+{
+  "name": "logged-out-modal-counts",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, any signed-in presenter account in Chrome. This PR's sandbox build (/sandbox/presenter/pr-7809/). No feature flag is involved. Start every presentation title you create with 'JEVT-7809-MC1'. Steps: 1. Open /apps/home signed in, then in DevTools > Network use request blocking or a 4 s delay on the InvalidToken JavaScript chunk. 2. In a second browser profile sign in as the same account, open Profile and click Log out from all other devices. 3. In the first tab reload /apps/home. Then check that within 7 s of the modal appearing the text You will be directed to the Login screen in N seconds counts down from 7 and the browser lands on /pages/login?from=logout without clicking Login again.",
+  "meta": {
+    "area": "logged out",
+    "short_name": "logged out modal counts",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7809,
+    "sha": "265553ee98d3c80b837b0fd8ff882e0cdec5b8ff",
+    "case_id": "MC-1",
+    "mark": "JEVT-7809-MC1",
+    "priority": "critical",
+    "feature": "Logged-out modal countdown and auto-logout",
+    "title": "Logged-out modal counts down and logs out when its code loads after the 401",
+    "purpose": "Guards: within 7 s of the modal appearing the text You will be directed to the Login screen in N seconds counts down from 7 and the browser lands on /pages/login?from=logout without clicking Login again.",
+    "expected": "Within 7 s of the modal appearing the text You will be directed to the Login screen in N seconds counts down from 7 and the browser lands on /pages/login?from=logout without clicking Login again",
+    "history": [
+      {
+        "pr": 7809,
+        "sha": "265553ee98d3c80b837b0fd8ff882e0cdec5b8ff",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Logged-out modal countdown and auto-logout",
+      "title": "Logged-out modal counts down and logs out when its code loads after the 401",
+      "preconditions": "Staging, any signed-in presenter account in Chrome. This PR's sandbox build (/sandbox/presenter/pr-7809/). No feature flag is involved.",
+      "guards": "src/components-v2/modals/InvalidToken.vue: isTokenValid watcher with immediate true starts the 7 s countdown for a value already false at mount",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "The real lazy chunk loading after the boot 401 in a browser; the unit test mounts the component directly",
+      "steps": [
+        {
+          "action": "Open /apps/home signed in, then in DevTools > Network use request blocking or a 4 s delay on the InvalidToken JavaScript chunk",
+          "data": null,
+          "expected": "The chunk is delayed by about 4 s"
+        },
+        {
+          "action": "In a second browser profile sign in as the same account, open Profile and click Log out from all other devices",
+          "data": null,
+          "expected": "A success toast shows"
+        },
+        {
+          "action": "In the first tab reload /apps/home",
+          "data": null,
+          "expected": "After the chunk loads the modal It looks like you have been logged out appears"
+        }
+      ],
+      "expected": "Within 7 s of the modal appearing the text You will be directed to the Login screen in N seconds counts down from 7 and the browser lands on /pages/login?from=logout without clicking Login again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the session to return 401 mid-flow; the Jev browser cannot force an expired session"
+  }
+}

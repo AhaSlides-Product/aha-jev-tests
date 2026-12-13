@@ -1,0 +1,100 @@
+{
+  "name": "sort-shows-more-results",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/template-library?unleashOverride=TMPL-371-sort-and-free-labels:true",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter template library; the address forces the flag 'TMPL-371-sort-and-free-labels' on. Nothing is created, so no title needs the mark JEVT-7931-MC1. Type bingo into the search box and press Enter (a term with only a few matches). Open the 'Sort by' dropdown and choose 'Newest'. Then check that a full-width heading reading 'More results' (or the line 'Nothing to sort. Showing other results.') appears in the grid after the sorted matching cards.",
+  "assert": "return /Sort by/.test(document.body.innerText) && !!(document.querySelector('[data-testid=\"template-library-related-heading\"]') || document.querySelector('[data-testid=\"template-library-no-sorted-matches\"]'));",
+  "steps": [
+    {
+      "do": "Click the search box and type 'bingo'",
+      "expect": "The search box shows 'bingo'"
+    },
+    {
+      "key": "Enter",
+      "expect": "Search results for 'bingo' are shown with a 'Sort by' dropdown"
+    },
+    {
+      "do": "Click the 'Sort by' dropdown",
+      "expect": "The 'Sort by' dropdown is still shown on the page"
+    },
+    {
+      "do": "Click 'Newest'",
+      "expect": "The 'Sort by' dropdown shows 'Newest'"
+    },
+    {
+      "expect": "A full-width heading reading 'More results' (or the line 'Nothing to sort. Showing other results.') appears in the grid after the sorted matching cards"
+    }
+  ],
+  "meta": {
+    "area": "template sort",
+    "short_name": "sort shows more results",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7931,
+    "sha": "cebb3443ad8e8ee75a1586762133951eced8601d",
+    "case_id": "MC-1",
+    "mark": "JEVT-7931-MC1",
+    "priority": "critical",
+    "feature": "Template sort control",
+    "title": "Sorting search results by Newest shows a More results heading where the sorted matches end",
+    "purpose": "Guards that a sorted search shows where the sorted matches end, so a sort never looks like it did nothing.",
+    "expected": "The grid lists the matching cards first, then a full-width heading reading More results, then further cards; a sort with no matches shows the line Nothing to sort. Showing other results. instead.",
+    "history": [
+      {
+        "pr": 7931,
+        "sha": "cebb3443ad8e8ee75a1586762133951eced8601d",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Template sort control",
+      "title": "Sorting search results by Newest shows a More results heading where the sorted matches end",
+      "preconditions": "A Pro presenter account on staging with general-api#4090 (matchCount) deployed. Open the template library at https://app.staging.ahaslides.com/templates?unleashOverride=TMPL-371-sort-and-free-labels:true to turn on the TMPL-371-sort-and-free-labels flag.",
+      "guards": "src/components-v2/template-library/v2/template-container/SearchResultSection.vue: the index === matchCount branch that renders TemplateMatchBreak",
+      "risk_kind": "logic",
+      "flag": "TMPL-371-sort-and-free-labels",
+      "beyond_unit": "the real matchCount from the search API rendered in the grid with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "On the template library page, click the search box",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Type the query and press Enter",
+          "data": "quiz",
+          "expected": "result cards appear and a Sort by dropdown sits on one row above them"
+        },
+        {
+          "action": "Open the Sort by dropdown and choose Newest",
+          "data": "Newest",
+          "expected": "the grid reloads with the matching cards first"
+        },
+        {
+          "action": "Scroll down the grid to the end of the matching cards",
+          "data": null,
+          "expected": "a full-width heading reading More results sits between the matching cards and the further cards"
+        }
+      ],
+      "expected": "The grid lists the matching cards first, then a full-width heading reading More results, then further cards; a sort with no matches shows the line Nothing to sort. Showing other results. instead.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

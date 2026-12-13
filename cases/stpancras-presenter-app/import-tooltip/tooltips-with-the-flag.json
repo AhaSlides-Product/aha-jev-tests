@@ -1,0 +1,68 @@
+{
+  "name": "tooltips-with-the-flag",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-in account that has already run an editable PowerPoint import, in an editor that shows the icon-only Import button in the left panel. Flag RPRT-850-import-editable-intro-video on (force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on). Start every presentation title you create with 'JEVT-7619-MC7'. Steps: 1. Open a presentation in the editor and hover the left-panel Import icon button. 2. Open My presentations and hover the Import button. Then check that the editor icon button keeps its tooltip; the labelled My presentations button shows neither tooltip nor card.",
+  "meta": {
+    "area": "import tooltip",
+    "short_name": "tooltips with the flag",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7619,
+    "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+    "case_id": "MC-7",
+    "mark": "JEVT-7619-MC7",
+    "priority": "normal",
+    "feature": "Import tooltip",
+    "title": "Tooltips with the flag on when the card will not show",
+    "purpose": "Guards that people past the intro still get the plain Import tooltip.",
+    "expected": "The editor icon button keeps its tooltip; the labelled My presentations button shows neither tooltip nor card",
+    "history": [
+      {
+        "pr": 7619,
+        "sha": "4a2fd5eb345d2a74abe8bb925e21df16f9453997",
+        "case_id": "MC-7"
+      }
+    ],
+    "source_case": {
+      "id": "MC-7",
+      "priority": "normal",
+      "feature": "Import tooltip",
+      "title": "Tooltips with the flag on when the card will not show",
+      "preconditions": "Signed-in account that has already run an editable PowerPoint import, in an editor that shows the icon-only Import button in the left panel. Flag RPRT-850-import-editable-intro-video on (force it with ?unleashOverride=RPRT-850-import-editable-intro-video:on)",
+      "guards": "src/pages/presentation-editor/ui/side-left/LeftNavUpperV2.vue: hide-tooltip bound to introEligible; WelcomeSection.vue and ToolBox.vue always hide it inside the anchor",
+      "risk_kind": "logic",
+      "flag": "RPRT-850-import-editable-intro-video",
+      "beyond_unit": "real tooltip render on hover",
+      "steps": [
+        {
+          "action": "Open a presentation in the editor and hover the left-panel Import icon button",
+          "data": null,
+          "expected": "The button's Import tooltip shows and no card opens"
+        },
+        {
+          "action": "Open My presentations and hover the Import button",
+          "data": null,
+          "expected": "No tooltip and no card show; the button label reads Import"
+        }
+      ],
+      "expected": "The editor icon button keeps its tooltip; the labelled My presentations button shows neither tooltip nor card",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs an account that has already run an editable import; the shared QA login has not, and running one would hide the intro card for the other import intro cases"
+  }
+}

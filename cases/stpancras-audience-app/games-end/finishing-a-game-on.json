@@ -1,0 +1,92 @@
+{
+  "name": "finishing-a-game-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A self-paced quiz deck on staging with a final leaderboard slide and its audience join link, the GAWE-93-games-end-screen flag on in Unleash for staging, a new browser tab. Start every presentation title you create with 'JEVT-1424-MC2'. Steps: 1. In a new browser tab, open the staging audience join link with ?source=games added (?source=games). 2. Type Bob in the name field and join (Bob). 3. Answer every question and submit the last one. 4. Read the Leaderboard on the end screen. 5. Look at the buttons on the end screen. Then check that the end screen shows a cheer line and the Leaderboard with Bob's row and points; there is no Play again button; the native final leaderboard slide never shows.",
+  "meta": {
+    "area": "games end",
+    "short_name": "finishing a game on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1424,
+    "sha": "0a94d258264f4c5ee6377bb863d83b083804624b",
+    "case_id": "MC-2",
+    "mark": "JEVT-1424-MC2",
+    "priority": "critical",
+    "feature": "Games end screen",
+    "title": "Finishing a game on a direct visit shows the audience end screen with the player on the leaderboard",
+    "purpose": "Guards: the end screen shows a cheer line and the Leaderboard with Bob's row and points; there is no Play again button; the native final leaderboard slide never shows.",
+    "expected": "The end screen shows a cheer line and the Leaderboard with Bob's row and points; there is no Play again button; the native final leaderboard slide never shows",
+    "history": [
+      {
+        "pr": 1424,
+        "sha": "0a94d258264f4c5ee6377bb863d83b083804624b",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Games end screen",
+      "title": "Finishing a game on a direct visit shows the audience end screen with the player on the leaderboard",
+      "preconditions": "A self-paced quiz deck on staging with a final leaderboard slide and its audience join link, the GAWE-93-games-end-screen flag on in Unleash for staging, a new browser tab",
+      "guards": "src/widgets/games-end-screen/model/gamesEndScreen.js: gamesEndScreenMode returns view when the page is not framed by a games origin",
+      "risk_kind": "main-path",
+      "flag": "GAWE-93-games-end-screen",
+      "beyond_unit": "source=games surviving the real join redirect, the design system leaderboard rendering in a browser and the live leaderboard read",
+      "steps": [
+        {
+          "action": "In a new browser tab, open the staging audience join link with ?source=games added",
+          "data": "?source=games",
+          "expected": "the join screen shows"
+        },
+        {
+          "action": "Type Bob in the name field and join",
+          "data": "Bob",
+          "expected": "the first question shows"
+        },
+        {
+          "action": "Answer every question and submit the last one",
+          "data": null,
+          "expected": "about 2.5 seconds later a full-screen end screen opens"
+        },
+        {
+          "action": "Read the Leaderboard on the end screen",
+          "data": null,
+          "expected": "a row for Bob is marked as you"
+        },
+        {
+          "action": "Look at the buttons on the end screen",
+          "data": null,
+          "expected": "there is no Play again button"
+        }
+      ],
+      "expected": "The end screen shows a cheer line and the Leaderboard with Bob's row and points; there is no Play again button; the native final leaderboard slide never shows",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a library game played to its end on a direct visit; too long for the 25 action cap"
+  }
+}

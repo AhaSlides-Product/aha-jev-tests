@@ -1,0 +1,77 @@
+{
+  "name": "approving-a-request-in",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: On staging, account A is the owner of a paid Team plan, signs up with a company email domain (not a free-mail or education domain) and the plan has at least 1 free licence. Account B has a verified email on the same domain and belongs to no team. Create the pending request: sign in as B at presenter.staging.ahaslide.com, on the Home banner Join the rest of your team click Request to join, pick A's team if a list is shown and click Send request, then sign out. LAEX-16-team-join-domain-match is on (it is at 100% on staging). Sign in as A and open presenter.staging.ahaslide.com/apps/team/members?tab=requests&unleashOverride=RPRT-905-team-join-requests-on-members:on. Start every presentation title you create with 'JEVT-7810-MC2'. Steps: 1. In the Requests tab click Approve on B's request (B's request). 2. Open the Members tab of the embedded team app without reloading the page. Then check that B appears in the member table as Editor without a page reload.",
+  "meta": {
+    "area": "team members",
+    "short_name": "approving a request in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7810,
+    "sha": "1ec1a23bdb21daebde6de1f046c74398e36dec0f",
+    "case_id": "MC-2",
+    "mark": "JEVT-7810-MC2",
+    "priority": "critical",
+    "feature": "Team Members join requests",
+    "title": "Approving a request in the Requests tab adds the new Editor to the member table without a page reload",
+    "purpose": "Guards: b appears in the member table as Editor without a page reload.",
+    "expected": "B appears in the member table as Editor without a page reload",
+    "history": [
+      {
+        "pr": 7810,
+        "sha": "1ec1a23bdb21daebde6de1f046c74398e36dec0f",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Team Members join requests",
+      "title": "Approving a request in the Requests tab adds the new Editor to the member table without a page reload",
+      "preconditions": "On staging, account A is the owner of a paid Team plan, signs up with a company email domain (not a free-mail or education domain) and the plan has at least 1 free licence. Account B has a verified email on the same domain and belongs to no team. Create the pending request: sign in as B at presenter.staging.ahaslide.com, on the Home banner Join the rest of your team click Request to join, pick A's team if a list is shown and click Send request, then sign out. LAEX-16-team-join-domain-match is on (it is at 100% on staging). Sign in as A and open presenter.staging.ahaslide.com/apps/team/members?tab=requests&unleashOverride=RPRT-905-team-join-requests-on-members:on.",
+      "guards": "src/components-v2/my-team/TeamManagementEmbedIframe.vue: the embed now owns request review, the host no longer reloads the team",
+      "risk_kind": "state",
+      "flag": "RPRT-905-team-join-requests-on-members",
+      "beyond_unit": "the real embedded team app honouring the new prop across the iframe boundary",
+      "steps": [
+        {
+          "action": "In the Requests tab click Approve on B's request",
+          "data": "B's request",
+          "expected": "a toast reads Request approved and B leaves the pending list"
+        },
+        {
+          "action": "Open the Members tab of the embedded team app without reloading the page",
+          "data": "",
+          "expected": "a row for B with the Editor role is listed"
+        }
+      ],
+      "expected": "B appears in the member table as Editor without a page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a pending join request from a second account on a team"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "name": "switching-decks-inside-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7962/). Create presentation \"Switch A\" with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) and then a Leaderboard slide. Present it once: one audience browser joins with its access code as \"Alice\", answers 4, and you show the Leaderboard slide, then stop presenting. Create presentation \"Switch B\" with a Pick Answer slide \"3+3?\" (options 5 and 6, 6 correct) and then a Leaderboard slide; never present it. Note the numbers in both editor URLs (/presentation/<A id> and /presentation/<B id>). Start every presentation title you create with 'JEVT-7962-MC1'. Steps: 1. In the browser address bar, open A's editor URL (/presentation/<A id>). 2. In the left slide list, click the Leaderboard slide (Switch A). 3. Open devtools, tab Network, and filter by \"leaderboard\"; keep it open. 4. In devtools Console, enter document.querySelector('#app').__vue__.$router.push('/presentation/<B id>') and press Enter (B's presentation id). 5. Inspect the leaderboard requests sent after the switch in the Network tab. 6. In the left slide list, click the Leaderboard slide (Switch B). 7. Click the browser Back button once. 8. In the left slide list, click the Leaderboard slide (Switch A). Then check that after A to B to A, each editor lists only its own slides, Alice appears only on A's leaderboard, and no leaderboard request returns 409.",
+  "meta": {
+    "area": "switching presentations",
+    "short_name": "switching decks inside the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7962,
+    "sha": "0c6b47ee40722a314d0aea4b9b75b66171d57396",
+    "case_id": "MC-1",
+    "mark": "JEVT-7962-MC1",
+    "priority": "critical",
+    "feature": "Switching presentations in the editor",
+    "title": "Switching decks inside the editor shows only the new deck's slides and leaderboard",
+    "purpose": "Guards the editor tearing down the old deck before the next mounts, so a leaderboard never shows another deck's players.",
+    "expected": "After A to B to A, each editor lists only its own slides, Alice appears only on A's leaderboard, and no leaderboard request returns 409",
+    "history": [
+      {
+        "pr": 7962,
+        "sha": "0c6b47ee40722a314d0aea4b9b75b66171d57396",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Switching presentations in the editor",
+      "title": "Switching decks inside the editor shows only the new deck's slides and leaderboard",
+      "preconditions": "A presenter account on staging or the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-7962/). Create presentation \"Switch A\" with a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) and then a Leaderboard slide. Present it once: one audience browser joins with its access code as \"Alice\", answers 4, and you show the Leaderboard slide, then stop presenting. Create presentation \"Switch B\" with a Pick Answer slide \"3+3?\" (options 5 and 6, 6 correct) and then a Leaderboard slide; never present it. Note the numbers in both editor URLs (/presentation/<A id> and /presentation/<B id>).",
+      "guards": "src/components-v2/presentation-editor/PresentationEditorMultiSessionWrapper.vue: v-if editorPrezId === currentPrezId (old editor torn down and store reset before the next one mounts)",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "real deck, KV and leaderboard requests against the backend while one editor replaces another",
+      "steps": [
+        {
+          "action": "In the browser address bar, open A's editor URL (/presentation/<A id>)",
+          "data": null,
+          "expected": "the editor lists the \"2+2?\" slide and a Leaderboard slide"
+        },
+        {
+          "action": "In the left slide list, click the Leaderboard slide",
+          "data": "Switch A",
+          "expected": "the canvas leaderboard lists Alice"
+        },
+        {
+          "action": "Open devtools, tab Network, and filter by \"leaderboard\"; keep it open",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In devtools Console, enter document.querySelector('#app').__vue__.$router.push('/presentation/<B id>') and press Enter",
+          "data": "B's presentation id",
+          "expected": "the URL ends in /presentation/<B id> and the slide list shows \"3+3?\" and no \"2+2?\""
+        },
+        {
+          "action": "Inspect the leaderboard requests sent after the switch in the Network tab",
+          "data": null,
+          "expected": "every request names B's presentation id, none carries A's Leaderboard slide id, and none returns 409"
+        },
+        {
+          "action": "In the left slide list, click the Leaderboard slide",
+          "data": "Switch B",
+          "expected": "the canvas leaderboard does not list Alice"
+        },
+        {
+          "action": "Click the browser Back button once",
+          "data": null,
+          "expected": "the URL is A's editor and the slide list shows \"2+2?\" and no \"3+3?\""
+        },
+        {
+          "action": "In the left slide list, click the Leaderboard slide",
+          "data": "Switch A",
+          "expected": "the canvas leaderboard lists Alice"
+        }
+      ],
+      "expected": "After A to B to A, each editor lists only its own slides, Alice appears only on A's leaderboard, and no leaderboard request returns 409",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a second audience browser to join and answer so the first deck has a leaderboard entry, plus devtools network inspection the driver cannot do"
+  }
+}
