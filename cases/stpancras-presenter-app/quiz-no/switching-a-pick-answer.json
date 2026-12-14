@@ -1,0 +1,83 @@
+{
+  "name": "switching-a-pick-answer",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'Pick Answer' with the question 'JEVT-7820-MC1 Capital of France?' and the options 'Paris' and 'Rome', and mark no option as correct. Rename the presentation by clicking its name in the editor header, typing 'JEVT-7820-MC1 quiz' and pressing Enter. In the Content panel header open the slide type dropdown and choose 'Guess the Number', then type 42 as the correct number. Reload the browser tab and select the slide. Then check that the slide in the slide list shows no red '!' warning.",
+  "meta": {
+    "area": "quiz no",
+    "short_name": "switching a pick answer",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7820,
+    "sha": "9cddda4c17d8c53f8dba41c4afcaead2aab09a91",
+    "case_id": "MC-1",
+    "mark": "JEVT-7820-MC1",
+    "priority": "critical",
+    "feature": "Quiz no-correct-answer warning",
+    "title": "Switching a Pick Answer slide with no correct answer to Guess the Number clears the \"!\" warning and the Present prompt",
+    "purpose": "Guards against a stale \"no correct answer\" warning staying on a slide after its type is switched.",
+    "expected": "After the switch the slide shows no red ! warning, still none after reload, and Present opens without the \"Quiz slide having no correct answers?\" prompt",
+    "history": [
+      {
+        "pr": 7820,
+        "sha": "9cddda4c17d8c53f8dba41c4afcaead2aab09a91",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz no-correct-answer warning",
+      "title": "Switching a Pick Answer slide with no correct answer to Guess the Number clears the \"!\" warning and the Present prompt",
+      "preconditions": "A Pro presenter account on staging. Open the editor at presenter.staging.ahaslide.com with ?unleashOverride=CUST-5335-clear-stale-quiz-marker:on appended to the presentation URL. In a new presentation add a Pick Answer slide titled \"Capital of France?\" with options Paris and Rome and no option marked correct.",
+      "guards": "src/mixins/slide/SelectSlideTypeMixin.js: clearQuizNoCorrectAnswerOnTypeSwitch at the end of _handleUpdateSlide when the type changed and quizNoCorrectAnswer is true, under CUST-5335-clear-stale-quiz-marker",
+      "risk_kind": "state",
+      "flag": "CUST-5335-clear-stale-quiz-marker",
+      "beyond_unit": "the real type dropdown wiring, the server write surviving a reload, and the Present-time prompt",
+      "steps": [
+        {
+          "action": "In the editor, select the \"Capital of France?\" slide",
+          "data": null,
+          "expected": "the slide shows the red ! no-correct-answer warning"
+        },
+        {
+          "action": "Open the Content panel header slide type dropdown and choose Guess the Number",
+          "data": "Guess the Number",
+          "expected": "the Content panel header reads Guess the Number"
+        },
+        {
+          "action": "In the Content panel set the correct number",
+          "data": "42",
+          "expected": "the red ! warning is gone from the slide"
+        },
+        {
+          "action": "Reload the browser page",
+          "data": null,
+          "expected": "the slide still shows no red ! warning"
+        },
+        {
+          "action": "Click Present in the editor top bar",
+          "data": null,
+          "expected": "the presenting screen opens with no \"Quiz slide having no correct answers?\" prompt"
+        }
+      ],
+      "expected": "After the switch the slide shows no red ! warning, still none after reload, and Present opens without the \"Quiz slide having no correct answers?\" prompt",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not stable: passed once in 3 runs (the case pass and must-fail fail once); the other runs got stuck re-selecting the Guess the Number slide after the reload (and a saved-steps run failed at the type picker). Needs a steadier path to the slide after reload."
+  }
+}

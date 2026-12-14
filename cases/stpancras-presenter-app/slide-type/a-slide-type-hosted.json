@@ -1,0 +1,98 @@
+{
+  "name": "a-slide-type-hosted",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. BAY-84-slide-type-usage-banner-per-deck=on comes from Unleash (development environment, 100% rollout, no override needed); general-api PR #4147 must be live on staging. In the presenter app create a presentation \"Deck A\" with one Poll slide \"Favourite colour\" (options Red, Blue). Have four private browser windows ready to join as audience at audience.staging.ahaslide.com (names Ann, Ben, Cat, Dan); four are needed because a hosted session only counts above 3 participants. Start every presentation title you create with 'JEVT-7999-MC1'. Steps: 1. In the presenter editor of Deck A, click Present. 2. Join from all four audience windows with the access code (Ann, Ben, Cat, Dan). 3. Keep presenting for 10 seconds, then press Esc to return to the Deck A editor. 4. Reload the browser on the Deck A editor and select the Poll slide (F5). 5. Go to My presentations, create a new presentation and add one Poll slide (Deck B). 6. Go back to My presentations, open Deck A and select the Poll slide. Then check that deck A shows \"How did Poll go with your audience?\" in the Content panel; Deck B, never hosted, shows no such banner.",
+  "meta": {
+    "area": "slide type",
+    "short_name": "a slide type hosted",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7999,
+    "sha": "ad3a32e95c5dbbc9b4a36b4aeb68af3838e4f391",
+    "case_id": "MC-1",
+    "mark": "JEVT-7999-MC1",
+    "priority": "critical",
+    "feature": "Slide type usage banner",
+    "title": "A slide type hosted in one deck shows its usage banner there, and not in a freshly created deck",
+    "purpose": "Guards against the slide-type usage banner showing in a deck that did not host the sessions.",
+    "expected": "Deck A shows \"How did Poll go with your audience?\" in the Content panel; Deck B, never hosted, shows no such banner",
+    "history": [
+      {
+        "pr": 7999,
+        "sha": "ad3a32e95c5dbbc9b4a36b4aeb68af3838e4f391",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide type usage banner",
+      "title": "A slide type hosted in one deck shows its usage banner there, and not in a freshly created deck",
+      "preconditions": "A Pro presenter account on staging. BAY-84-slide-type-usage-banner-per-deck=on comes from Unleash (development environment, 100% rollout, no override needed); general-api PR #4147 must be live on staging. In the presenter app create a presentation \"Deck A\" with one Poll slide \"Favourite colour\" (options Red, Blue). Have four private browser windows ready to join as audience at audience.staging.ahaslide.com (names Ann, Ben, Cat, Dan); four are needed because a hosted session only counts above 3 participants.",
+      "guards": "src/vuex/modules/slideTypeCsat.module.js: deck-scoped branch of shouldShowUsageBanner and fetchHostedSessions (deckScopeOf not null)",
+      "risk_kind": "main-path",
+      "flag": "BAY-84-slide-type-usage-banner-per-deck",
+      "beyond_unit": "the real per-deck count from general-api after a real hosted session, and the deck id being loaded when the panel first fetches",
+      "steps": [
+        {
+          "action": "In the presenter editor of Deck A, click Present",
+          "data": null,
+          "expected": "the presenting view shows the Poll slide and the access code"
+        },
+        {
+          "action": "Join from all four audience windows with the access code",
+          "data": "Ann, Ben, Cat, Dan",
+          "expected": "the presenting view counts 4 participants"
+        },
+        {
+          "action": "Keep presenting for 10 seconds, then press Esc to return to the Deck A editor",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload the browser on the Deck A editor and select the Poll slide",
+          "data": "F5",
+          "expected": "a banner reading \"How did Poll go with your audience?\" shows at the top of the right Content panel"
+        },
+        {
+          "action": "Go to My presentations, create a new presentation and add one Poll slide",
+          "data": "Deck B",
+          "expected": "the Deck B Content panel shows no \"How did Poll go with your audience?\" banner"
+        },
+        {
+          "action": "Go back to My presentations, open Deck A and select the Poll slide",
+          "data": null,
+          "expected": "the \"How did Poll go with your audience?\" banner shows again"
+        }
+      ],
+      "expected": "Deck A shows \"How did Poll go with your audience?\" in the Content panel; Deck B, never hosted, shows no such banner",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs four audience windows joining a hosted session and general-api#4147 live on staging; over the 25-action cap."
+  }
+}

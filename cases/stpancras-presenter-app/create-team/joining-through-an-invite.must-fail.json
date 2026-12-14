@@ -1,0 +1,39 @@
+{
+  "name": "joining-through-an-invite.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, non-EU. Flag RPRT-981-team-consolidation on (it is on at 100% on staging in Unleash; on the PR sandbox add ?unleashOverride=RPRT-981-team-consolidation:on to each presenter URL, including the invite link). Owner: a presenter account on a gmail.com address that is in no team, with one presentation holding one slide. Second user: another gmail.com presenter account in no team, signed in on a separate browser. The second user has never opened this presentation. Start every presentation title you create with 'JEVT-7995-MC1'. Steps: 1. As the owner, open the presentation in the presenter editor, click Share, open Add collaborators, turn on Invite editors via link and copy the link. 2. As the second user, open the copied link in the signed-in second browser. 3. Click Create team in the banner. 4. Replace the team name and click Create team (QA popup team). 5. Check the owner account's email inbox. 6. As the second user, reload the editor. Then check that TODO: write an expectation that contradicts \"The team is created from the banner, the owner receives the invitation, and the prompt does not return\".",
+  "meta": {
+    "area": "create team",
+    "short_name": "joining through an invite",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7995,
+    "sha": "2839f87657e7b5164fd25258d399570a6f987a0f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7995-MC1",
+    "priority": "critical",
+    "feature": "Create team popup after gaining edit access",
+    "title": "Joining through an invite-to-edit link shows the banner, and Create team from it creates the team and invites the deck owner",
+    "purpose": "Guards against the Create team popup missing after an invite-link join.",
+    "expected": "The team is created from the banner, the owner receives the invitation, and the prompt does not return",
+    "history": [
+      {
+        "pr": 7995,
+        "sha": "2839f87657e7b5164fd25258d399570a6f987a0f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs two gmail.com presenter accounts in no team on separate browsers; one login only."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "name": "joining-through-an-invite",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging, non-EU. Flag RPRT-981-team-consolidation on (it is on at 100% on staging in Unleash; on the PR sandbox add ?unleashOverride=RPRT-981-team-consolidation:on to each presenter URL, including the invite link). Owner: a presenter account on a gmail.com address that is in no team, with one presentation holding one slide. Second user: another gmail.com presenter account in no team, signed in on a separate browser. The second user has never opened this presentation. Start every presentation title you create with 'JEVT-7995-MC1'. Steps: 1. As the owner, open the presentation in the presenter editor, click Share, open Add collaborators, turn on Invite editors via link and copy the link. 2. As the second user, open the copied link in the signed-in second browser. 3. Click Create team in the banner. 4. Replace the team name and click Create team (QA popup team). 5. Check the owner account's email inbox. 6. As the second user, reload the editor. Then check that the team is created from the banner, the owner receives the invitation, and the prompt does not return.",
+  "meta": {
+    "area": "create team",
+    "short_name": "joining through an invite",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7995,
+    "sha": "2839f87657e7b5164fd25258d399570a6f987a0f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7995-MC1",
+    "priority": "critical",
+    "feature": "Create team popup after gaining edit access",
+    "title": "Joining through an invite-to-edit link shows the banner, and Create team from it creates the team and invites the deck owner",
+    "purpose": "Guards against the Create team popup missing after an invite-link join.",
+    "expected": "The team is created from the banner, the owner receives the invitation, and the prompt does not return",
+    "history": [
+      {
+        "pr": 7995,
+        "sha": "2839f87657e7b5164fd25258d399570a6f987a0f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Create team popup after gaining edit access",
+      "title": "Joining through an invite-to-edit link shows the banner, and Create team from it creates the team and invites the deck owner",
+      "preconditions": "Staging, non-EU. Flag RPRT-981-team-consolidation on (it is on at 100% on staging in Unleash; on the PR sandbox add ?unleashOverride=RPRT-981-team-consolidation:on to each presenter URL, including the invite link). Owner: a presenter account on a gmail.com address that is in no team, with one presentation holding one slide. Second user: another gmail.com presenter account in no team, signed in on a separate browser. The second user has never opened this presentation.",
+      "guards": "src/features/team-popup-after-access/index.js: resolveTeamPopupAfterAccess returns a prompt when the invite_link marker exists and the owner has no team",
+      "risk_kind": "main-path",
+      "flag": "RPRT-981-team-consolidation",
+      "beyond_unit": "real join redirect, real shared-users 400 for a teamless owner, real team creation and invitation email",
+      "steps": [
+        {
+          "action": "As the owner, open the presentation in the presenter editor, click Share, open Add collaborators, turn on Invite editors via link and copy the link",
+          "data": null,
+          "expected": "a link containing inviteEditCode is copied"
+        },
+        {
+          "action": "As the second user, open the copied link in the signed-in second browser",
+          "data": null,
+          "expected": "the editor opens with a banner reading You now edit this deck with the owner's name, with a Create team button; no popup opens by itself"
+        },
+        {
+          "action": "Click Create team in the banner",
+          "data": null,
+          "expected": "a popup titled Create a team with the owner's name shows the team benefit lines, a prefilled Team name field, the owner as deck owner under Invite, a Don't ask again for this deck checkbox, Not now and Create team"
+        },
+        {
+          "action": "Replace the team name and click Create team",
+          "data": "QA popup team",
+          "expected": "the popup and banner close and a message says the team was created and the owner got an invite"
+        },
+        {
+          "action": "Check the owner account's email inbox",
+          "data": null,
+          "expected": "a team invitation from the second user has arrived"
+        },
+        {
+          "action": "As the second user, reload the editor",
+          "data": null,
+          "expected": "neither the banner nor the popup appears"
+        }
+      ],
+      "expected": "The team is created from the banner, the owner receives the invitation, and the prompt does not return",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two gmail.com presenter accounts in no team on separate browsers; one login only."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "custom-join-text-typed",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'QR Code'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-7793-MC1 qr' and pressing Enter. Open the Content panel of the QR Code slide, click the box 'Text next to the QR code' and type 'Welcome to Demo Day'. Wait for the editor to save, then reload the browser tab and select the QR Code slide again. Then check that after the reload the box 'Text next to the QR code' still shows 'Welcome to Demo Day'.",
+  "meta": {
+    "area": "qr code",
+    "short_name": "custom join text typed",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7793,
+    "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7793-MC1",
+    "priority": "critical",
+    "feature": "QR Code slide custom join text",
+    "title": "Custom join text typed in the Content panel is still on the QR slide after a reload and while presenting",
+    "purpose": "Guards against custom QR join text being lost when the editor reloads.",
+    "expected": "After reload and in presenting view the QR slide shows Welcome to Demo Day",
+    "history": [
+      {
+        "pr": 7793,
+        "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "QR Code slide custom join text",
+      "title": "Custom join text typed in the Content panel is still on the QR slide after a reload and while presenting",
+      "preconditions": "A presenter account on staging. In the editor create a presentation in English with one QR Code slide. Open the editor URL with ?unleashOverride=CURE-116-qr-slide-custom-join-text:on appended.",
+      "guards": "src/features/qr-slide-join-text/ui/QrJoinTextSetting.vue: save() sends metadata.qrCodeJoinText for the typed slide",
+      "risk_kind": "main-path",
+      "flag": "CURE-116-qr-slide-custom-join-text",
+      "beyond_unit": "the real slide API storing the metadata key and the presenting view reading it back",
+      "steps": [
+        {
+          "action": "In the editor, select the QR Code slide and open the Content panel",
+          "data": null,
+          "expected": "a box labelled Text next to the QR code is shown with placeholder Scan this QR code to join"
+        },
+        {
+          "action": "Type in the Text next to the QR code box",
+          "data": "Welcome to Demo Day",
+          "expected": "the canvas shows Welcome to Demo Day beside the QR code"
+        },
+        {
+          "action": "Wait 3 seconds, then reload the browser tab",
+          "data": null,
+          "expected": "the box and the canvas both show Welcome to Demo Day"
+        },
+        {
+          "action": "Click Present",
+          "data": null,
+          "expected": "the presented QR slide shows Welcome to Demo Day beside the QR code"
+        }
+      ],
+      "expected": "After reload and in presenting view the QR slide shows Welcome to Demo Day",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

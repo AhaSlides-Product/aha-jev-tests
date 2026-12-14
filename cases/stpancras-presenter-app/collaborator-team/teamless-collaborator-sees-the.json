@@ -1,0 +1,88 @@
+{
+  "name": "teamless-collaborator-sees-the",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Needs the backend PR stpancras-general-api#4140 live on staging (Deploy-After). Two accounts on staging: (A) an owner on an active Team plan with a team named in the Team page, with a presentation 'Join card deck' containing one Poll slide, shared to account B as Editor via Share > Add collaborators; (B) a signed-in account with no team, not the owner. In B's browser open https://staging.ahaslides.com/ (editor URL of 'Join card deck') with ?unleashOverride=RPRT-981-team-consolidation:on appended, viewport at least 1280px wide. Start every presentation title you create with 'JEVT-7994-MC1'. Steps: 1. In account B's browser, open the editor of 'Join card deck' on staging with ?unleashOverride=RPRT-981-team-consolidation:on. 2. Look at the super-promo row under the editor header. 3. Open browser devtools Network, filter 'collaborator', then reload the editor page. 4. Click Request to join. Then check that the card names the owner's team, one eligibility GET returns 200, and after Request to join a POST returns 201 and the card shows Request sent to the team with no request button.",
+  "meta": {
+    "area": "collaborator team",
+    "short_name": "teamless collaborator sees the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7994,
+    "sha": "45184cbb3374cbb353fc3676a6c3b1a5f58d996f",
+    "case_id": "MC-1",
+    "mark": "JEVT-7994-MC1",
+    "priority": "critical",
+    "feature": "Collaborator team join card",
+    "title": "Teamless collaborator sees the team join card in the editor and Request to join turns it into Request sent",
+    "purpose": "Guards against a teamless collaborator not being offered the owner's team in the editor.",
+    "expected": "The card names the owner's team, one eligibility GET returns 200, and after Request to join a POST returns 201 and the card shows Request sent to the team with no request button",
+    "history": [
+      {
+        "pr": 7994,
+        "sha": "45184cbb3374cbb353fc3676a6c3b1a5f58d996f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Collaborator team join card",
+      "title": "Teamless collaborator sees the team join card in the editor and Request to join turns it into Request sent",
+      "preconditions": "Needs the backend PR stpancras-general-api#4140 live on staging (Deploy-After). Two accounts on staging: (A) an owner on an active Team plan with a team named in the Team page, with a presentation 'Join card deck' containing one Poll slide, shared to account B as Editor via Share > Add collaborators; (B) a signed-in account with no team, not the owner. In B's browser open https://staging.ahaslides.com/ (editor URL of 'Join card deck') with ?unleashOverride=RPRT-981-team-consolidation:on appended, viewport at least 1280px wide.",
+      "guards": "src/components-v2/presentation-editor/PresentationEditorWrapper.vue: canShowCollaboratorTeamJoin gate that fills the CollaboratorTeamJoin slot for a non-owner signed-in viewer",
+      "risk_kind": "main-path",
+      "flag": "RPRT-981-team-consolidation",
+      "beyond_unit": "the real eligibility and request calls against general-api on staging, with the flag resolved in a live session",
+      "steps": [
+        {
+          "action": "In account B's browser, open the editor of 'Join card deck' on staging with ?unleashOverride=RPRT-981-team-consolidation:on",
+          "data": null,
+          "expected": "the editor loads with the slide list and canvas"
+        },
+        {
+          "action": "Look at the super-promo row under the editor header",
+          "data": null,
+          "expected": "a card headed 'Join {team name}.' appears, reading '{owner} works on this team’s plan. Join at no extra cost to edit together.' (or '{owner} and N others work...' when the team has more members), with a Request to join button and a close button, and no editor super promo beside it"
+        },
+        {
+          "action": "Open browser devtools Network, filter 'collaborator', then reload the editor page",
+          "data": null,
+          "expected": "one GET to /api/team-join/collaborator/eligibility?presentationId=<id> returns 200"
+        },
+        {
+          "action": "Click Request to join",
+          "data": null,
+          "expected": "a POST to /api/team-join/collaborator/requests returns 201 and the card changes to 'Request sent to {team name}.' with no Request to join button"
+        }
+      ],
+      "expected": "The card names the owner's team, one eligibility GET returns 200, and after Request to join a POST returns 201 and the card shows Request sent to the team with no request button",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two accounts (a Team owner and a teamless collaborator) and general-api#4140 live on staging; one login only."
+  }
+}

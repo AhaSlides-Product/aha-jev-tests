@@ -1,0 +1,39 @@
+{
+  "name": "clearing-the-custom-join.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'QR Code'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-7793-MC2 qr' and pressing Enter. Open the Content panel of the QR Code slide, click the box 'Text next to the QR code', type 'Old text', then delete every character in it. Wait for the editor to save, then reload the browser tab and select the QR Code slide again. Then check that after the reload the box 'Text next to the QR code' still shows 'Old text'.",
+  "meta": {
+    "area": "qr code",
+    "short_name": "clearing the custom join",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7793,
+    "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+    "case_id": "MC-2",
+    "mark": "JEVT-7793-MC2",
+    "priority": "critical",
+    "feature": "QR Code slide custom join text",
+    "title": "Clearing the custom join text stays cleared after a reload and the default line returns",
+    "purpose": "Guards against cleared custom QR join text coming back after a reload.",
+    "expected": "The box is empty and the canvas reads Scan this QR code to join after the reload",
+    "history": [
+      {
+        "pr": 7793,
+        "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Not proven: the driver got stuck at the step that deletes every character in the box (two runs, case and must-fail), so the cleared state was never reached. Needs a key-press step (Control+A, Backspace) written by hand."
+  }
+}

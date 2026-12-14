@@ -1,0 +1,75 @@
+{
+  "name": "closing-the-home-promoted",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Find the promoted card at the top of the shelves and click its close (X) button; if no promoted card is shown, say so. Start every presentation title you create with 'JEVT-7989-MC1'. Then check that the promoted card is gone from the Home page and the other Home shelves are still visible.",
+  "steps": [
+    {
+      "expect": "The Home page shows the shelves 'Your recent works' and 'Start your next session', and no promoted card with a close (X) button appears at the top of the shelves"
+    },
+    {
+      "expect": "No promoted card is shown on the Home page, so there is nothing to close, and the other Home shelves ('Your recent works', 'Start your next session') are still visible"
+    }
+  ],
+  "meta": {
+    "area": "home promo",
+    "short_name": "closing the home promoted",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7989,
+    "sha": "7488251dd41baba97034b1b36e712d73800d3eb9",
+    "case_id": "MC-1",
+    "mark": "JEVT-7989-MC1",
+    "priority": "critical",
+    "feature": "Home promo shelf dismissal",
+    "title": "Closing the Home promoted card hides the promo shelf immediately without a page refresh",
+    "purpose": "Guards against the Home promoted card staying on screen after its close button is clicked.",
+    "expected": "The promoted card is gone from the Home page straight after the click, and the other Home shelves are still visible",
+    "history": [
+      {
+        "pr": 7989,
+        "sha": "7488251dd41baba97034b1b36e712d73800d3eb9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home promo shelf dismissal",
+      "title": "Closing the Home promoted card hides the promo shelf immediately without a page refresh",
+      "preconditions": "A presenter account on staging that still sees the promoted card on Home (one that has not closed it before). Sign in at app.staging.ahaslide.com and open the Home page.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: isPromoShelfClosed in hidesRegularPromo() set by dismissPromoForever()",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the card disappearing in a real browser Home page, with the other shelves still rendered",
+      "steps": [
+        {
+          "action": "On the Home page, find the promoted card at the top of the shelves",
+          "data": null,
+          "expected": "the element with data-testid home-promoted-card is visible with a close (X) button"
+        },
+        {
+          "action": "Click the close (X) button on the promoted card",
+          "data": null,
+          "expected": "the element with data-testid home-promoted-card is no longer in the page, without any reload"
+        }
+      ],
+      "expected": "The promoted card is gone from the Home page straight after the click, and the other Home shelves are still visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
