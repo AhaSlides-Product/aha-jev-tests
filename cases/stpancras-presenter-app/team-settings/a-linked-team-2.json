@@ -1,0 +1,57 @@
+{
+  "name": "a-linked-team-2",
+  "meta": {
+    "area": "team settings",
+    "short_name": "a linked team 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8026,
+    "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+    "case_id": "MC-2",
+    "mark": "JEVT-8026-MC2",
+    "priority": "critical",
+    "feature": "Team settings SSO card",
+    "title": "A linked team's admin sees only the organisation notice and receives no SSO settings",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The admin sees the notice alone and the response body holds only managedByOrganisation.\"",
+    "expected": "The admin sees the notice alone and the response body holds only managedByOrganisation.",
+    "history": [
+      {
+        "pr": 8026,
+        "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+    "source_case": {
+      "id": "MC-2",
+      "title": "A linked team's admin sees only the organisation notice and receives no SSO settings",
+      "preconditions": "general-api#4172 is deployed to staging and LAEX-555-organisation-sso is on in the Unleash development environment. In the staging back office, a Business team is linked to an organisation that has a SAML connection. Sign in as a member of that team with the Admin role (not the owner), then open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-555-organisation-sso:on.",
+      "guards": "src/pages/team/ui/sso-config/TeamSsoOrganisationSection.vue: hasSettings is false for a non-owner response, so only the notice renders",
+      "risk_kind": "permission",
+      "steps": [
+        {
+          "action": "Open browser devtools Network, filter sso-config, and reload Team settings",
+          "data": null,
+          "expected": "GET /api/accounts/sso-config returns 200 with only the managedByOrganisation key"
+        },
+        {
+          "action": "Scroll to the Single sign-on (SSO) card",
+          "data": null,
+          "expected": "The card shows the organisation notice and no domains, provider name, radios, fields, switch or Save button"
+        }
+      ],
+      "expected": "The admin sees the notice alone and the response body holds only managedByOrganisation.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "priority": "critical",
+      "feature": "Team settings SSO card",
+      "flag": "LAEX-555-organisation-sso",
+      "needs_human": true,
+      "needs_human_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+      "beyond_unit": "What the real API returns for a non-owner role; the unit specs feed a mocked response."
+    }
+  }
+}

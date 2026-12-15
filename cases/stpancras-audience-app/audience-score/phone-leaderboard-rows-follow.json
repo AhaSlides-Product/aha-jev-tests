@@ -1,0 +1,73 @@
+{
+  "name": "phone-leaderboard-rows-follow",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with a quiz plus Leaderboard deck; presenter-paced; flag PROD-2-leaderboard-audience-refresh off (default); two audience phones PhoneA and PhoneB joined and have answered. Start every presentation title you create with 'JEVT-1495-MC1'. Steps: 1. Presenter: start the presentation and move to the Leaderboard slide. 2. Presenter: on the leaderboard, add 700 points to PhoneA through manual points (700). Then check that the phone's rows (not only the header rank) show PhoneA first with the increased score without leaving the slide.",
+  "meta": {
+    "area": "audience score",
+    "short_name": "phone leaderboard rows follow",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1495,
+    "sha": "21f6c2b32648da4c8caf74ba11c9b6c0b90f7892",
+    "case_id": "MC-1",
+    "mark": "JEVT-1495-MC1",
+    "priority": "normal",
+    "feature": "Audience score leaderboard rows",
+    "title": "Phone leaderboard rows follow a second snapshot while the reload push is blocked",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The phone's rows (not only the header rank) show PhoneA first with the increased score without leaving the slide\"",
+    "expected": "The phone's rows (not only the header rank) show PhoneA first with the increased score without leaving the slide",
+    "history": [
+      {
+        "pr": 1495,
+        "sha": "21f6c2b32648da4c8caf74ba11c9b6c0b90f7892",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Audience score leaderboard rows",
+      "title": "Phone leaderboard rows follow a second snapshot while the reload push is blocked",
+      "preconditions": "Presenter account with a quiz plus Leaderboard deck; presenter-paced; flag PROD-2-leaderboard-audience-refresh off (default); two audience phones PhoneA and PhoneB joined and have answered",
+      "steps": [
+        {
+          "action": "Presenter: start the presentation and move to the Leaderboard slide",
+          "data": null,
+          "expected": "Both phones show the board"
+        },
+        {
+          "action": "Presenter: on the leaderboard, add 700 points to PhoneA through manual points",
+          "data": "700",
+          "expected": "PhoneA's phone shows PhoneA ranked first with the new total"
+        }
+      ],
+      "expected": "The phone's rows (not only the header rank) show PhoneA first with the increased score without leaving the slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two joined phones and manual points on the leaderboard with a flag-off session arm; too many actions for one run"
+  }
+}

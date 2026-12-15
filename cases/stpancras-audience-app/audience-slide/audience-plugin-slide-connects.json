@@ -1,0 +1,56 @@
+{
+  "name": "audience-plugin-slide-connects",
+  "meta": {
+    "area": "audience slide",
+    "short_name": "audience plugin slide connects",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1449,
+    "sha": "d4dfbd8b90b7cd49b2eace8c44b40bfb8ec3ee38",
+    "case_id": "MC-1",
+    "mark": "JEVT-1449-MC1",
+    "priority": "critical",
+    "feature": "Audience slide-plugin frame (penpal bridge)",
+    "title": "Audience plugin slide connects on a browser without Promise.withResolvers",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Content v2 card renders on the audience screen with no 'Promise.withResolvers is not a function' error in the console\"",
+    "expected": "The Content v2 card renders on the audience screen with no 'Promise.withResolvers is not a function' error in the console",
+    "history": [
+      {
+        "pr": 1449,
+        "sha": "d4dfbd8b90b7cd49b2eace8c44b40bfb8ec3ee38",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real device or browser without Promise.withResolvers",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience slide-plugin frame (penpal bridge)",
+      "title": "Audience plugin slide connects on a browser without Promise.withResolvers",
+      "preconditions": "Presentation with a Content v2 slide, live. PLST-59-penpal-bridge on in Unleash. Android WebView or browser lacking Promise.withResolvers (HeyTap Browser 45 or a real older device)",
+      "guards": "src/plugins/penpal/penpalSlideFrame.js: core-js polyfill is loaded before import('penpal')",
+      "risk_kind": "logic",
+      "flag": "PLST-59-penpal-bridge",
+      "beyond_unit": "A real old browser rendering the slide inside the live audience view; Jest only fakes the missing method",
+      "steps": [
+        {
+          "action": "Open the audience join page on the old browser and join the live presentation",
+          "data": null,
+          "expected": "The audience view loads"
+        },
+        {
+          "action": "Move the presenter to the Content v2 slide",
+          "data": null,
+          "expected": "The slide renders inside its frame"
+        }
+      ],
+      "expected": "The Content v2 card renders on the audience screen with no 'Promise.withResolvers is not a function' error in the console",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real device or browser without Promise.withResolvers"
+    }
+  }
+}

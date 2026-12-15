@@ -1,0 +1,73 @@
+{
+  "name": "starterslidetype-sign-up",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Flag GRON-360-intent-signups-skip-onboarding on: add ?unleashOverride=GRON-360-intent-signups-skip-onboarding to the page URL. Use a brand-new email. Start every presentation title you create with 'JEVT-8010-MC2'. Steps: 1. Open /pages/register with the starter slide type query parameter and the flag override (starterSlideType=word-cloud). 2. Fill Email, Password and Full name, then click the Sign up button (new email, 12345678, Test Automation). 3. Read the page URL and the first slide in the editor. Then check that A new presentation with a Word Cloud slide opens straight away and no onboarding screen appears.",
+  "meta": {
+    "area": "starter slide",
+    "short_name": "starterslidetype sign up",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8010,
+    "sha": "fb9e8a21f7a944bc4c1ff847d8f691b2d4bdacf2",
+    "case_id": "MC-2",
+    "mark": "JEVT-8010-MC2",
+    "priority": "critical",
+    "feature": "Starter slide type sign-up",
+    "title": "starterSlideType sign-up creates the presentation with that slide",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A new presentation with a Word Cloud slide opens straight away and no onboarding screen appears\"",
+    "expected": "A new presentation with a Word Cloud slide opens straight away and no onboarding screen appears",
+    "history": [
+      {
+        "pr": 8010,
+        "sha": "fb9e8a21f7a944bc4c1ff847d8f691b2d4bdacf2",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Starter slide type sign-up",
+      "title": "starterSlideType sign-up creates the presentation with that slide",
+      "preconditions": "Flag GRON-360-intent-signups-skip-onboarding on: add ?unleashOverride=GRON-360-intent-signups-skip-onboarding to the page URL. Use a brand-new email.",
+      "guards": "src/components-v2/auth/RegisterV3.vue: a starterSlideType intent creates the presentation and skips onboarding",
+      "risk_kind": "logic",
+      "flag": "GRON-360-intent-signups-skip-onboarding",
+      "beyond_unit": "A real presentation is created in the new account and the editor opens with the chosen slide, which unit mocks cannot show",
+      "steps": [
+        {
+          "action": "Open /pages/register with the starter slide type query parameter and the flag override",
+          "data": "starterSlideType=word-cloud",
+          "expected": "The Sign up form is shown"
+        },
+        {
+          "action": "Fill Email, Password and Full name, then click the Sign up button",
+          "data": "new email, 12345678, Test Automation",
+          "expected": "The page leaves /pages/register"
+        },
+        {
+          "action": "Read the page URL and the first slide in the editor",
+          "data": null,
+          "expected": "The editor of a new presentation opens with a Word Cloud slide; the URL never contains /apps/onboarding"
+        }
+      ],
+      "expected": "A new presentation with a Word Cloud slide opens straight away and no onboarding screen appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a brand-new email to sign up and the Jev login cannot create accounts"
+  }
+}

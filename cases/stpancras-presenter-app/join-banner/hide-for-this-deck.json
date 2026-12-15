@@ -1,0 +1,84 @@
+{
+  "name": "hide-for-this-deck",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Two accounts on presenter.staging.ahaslide.com. Account A (owner) is on a team plan and a member of a team named 'Acme QA'; A owns a presentation 'Join banner deck' and has invited account B as an editor collaborator. Account B is a signed-in, non-guest user who belongs to no team. Sign in as B in a browser window at least 1200px wide, then open 'Join banner deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended to the editor URL (hard reload after adding it). B has already clicked 'Request to join' once on this deck so the banner reads 'Your request to join Acme QA is waiting.'; A owns a second presentation 'Other deck' with B invited as editor. Start every presentation title you create with 'JEVT-8043-MC2'. Steps: 1. In the editor of 'Join banner deck' signed in as B, read the banner. 2. Click the banner close button labelled 'Hide for this deck'. 3. Reload the page with the same URL. 4. Open 'Other deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended. Then check that after hiding, 'Join banner deck' shows no join banner on reload while 'Other deck' still shows 'Your request to join Acme QA is waiting.'.",
+  "meta": {
+    "area": "join banner",
+    "short_name": "hide for this deck",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8043,
+    "sha": "f3c764eeee992c0d0b1d2d51c17cd7ac19723552",
+    "case_id": "MC-2",
+    "mark": "JEVT-8043-MC2",
+    "priority": "normal",
+    "feature": "Join banner for a collaborator on a team deck",
+    "title": "Hide for this deck on the waiting banner stays hidden after reload on that deck only",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After hiding, 'Join banner deck' shows no join banner on reload while 'Other deck' still shows 'Your request to join Acme QA is waiting.'\"",
+    "expected": "After hiding, 'Join banner deck' shows no join banner on reload while 'Other deck' still shows 'Your request to join Acme QA is waiting.'",
+    "history": [
+      {
+        "pr": 8043,
+        "sha": "f3c764eeee992c0d0b1d2d51c17cd7ac19723552",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Join banner for a collaborator on a team deck",
+      "title": "Hide for this deck on the waiting banner stays hidden after reload on that deck only",
+      "preconditions": "Two accounts on presenter.staging.ahaslide.com. Account A (owner) is on a team plan and a member of a team named 'Acme QA'; A owns a presentation 'Join banner deck' and has invited account B as an editor collaborator. Account B is a signed-in, non-guest user who belongs to no team. Sign in as B in a browser window at least 1200px wide, then open 'Join banner deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended to the editor URL (hard reload after adding it). B has already clicked 'Request to join' once on this deck so the banner reads 'Your request to join Acme QA is waiting.'; A owns a second presentation 'Other deck' with B invited as editor.",
+      "flag": "RPRT-981-team-consolidation",
+      "steps": [
+        {
+          "action": "In the editor of 'Join banner deck' signed in as B, read the banner",
+          "data": null,
+          "expected": "The banner reads 'Your request to join Acme QA is waiting.'"
+        },
+        {
+          "action": "Click the banner close button labelled 'Hide for this deck'",
+          "data": null,
+          "expected": "The banner disappears"
+        },
+        {
+          "action": "Reload the page with the same URL",
+          "data": null,
+          "expected": "No banner with data-testid collaborator-team-join is in the page"
+        },
+        {
+          "action": "Open 'Other deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended",
+          "data": null,
+          "expected": "The banner 'Your request to join Acme QA is waiting.' shows on this deck"
+        }
+      ],
+      "expected": "After hiding, 'Join banner deck' shows no join banner on reload while 'Other deck' still shows 'Your request to join Acme QA is waiting.'",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner account plus a second signed-in account with no team; the driver has one login"
+  }
+}

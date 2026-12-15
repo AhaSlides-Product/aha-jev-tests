@@ -1,0 +1,66 @@
+{
+  "name": "with-the-cdn-read",
+  "meta": {
+    "area": "slide strings",
+    "short_name": "with the cdn read",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8022,
+    "sha": "71d42c9d783a47fead38d80c65fc2578d35df7c3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8022-MC1",
+    "priority": "normal",
+    "feature": "Slide strings loading (CDN with API fallback)",
+    "title": "With the CDN read stalled past 3 seconds, slide text still loads from the API and Sentry shows no AbortError",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Slide strings are shown and no CDN request is cancelled\"",
+    "expected": "Slide strings are shown and no CDN request is cancelled",
+    "history": [
+      {
+        "pr": 8022,
+        "sha": "71d42c9d783a47fead38d80c65fc2578d35df7c3",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs network throttling in a real browser and a read of the Network tab",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide strings loading (CDN with API fallback)",
+      "title": "With the CDN read stalled past 3 seconds, slide text still loads from the API and Sentry shows no AbortError",
+      "preconditions": "Pro presenter account on staging with a presentation holding a Quiz slide; open the editor at https://staging.ahaslide.com/ with ?unleashOverride=SLPL-2786-slide-strings-cdn:true appended to the URL; Chrome DevTools open on the Network tab",
+      "guards": "src/features/slide-strings/api/slideStrings.js: firstOfCdnAndApi no longer aborts a slow CDN read",
+      "risk_kind": "logic",
+      "flag": "SLPL-2786-slide-strings-cdn",
+      "beyond_unit": "A unit test fakes fetch and timers; only a throttled real browser shows the busy main thread and a real CDN answer arriving after the 3 second mark.",
+      "steps": [
+        {
+          "action": "In DevTools Network set Throttling to Slow 3G, then reload the editor URL with the unleashOverride parameter",
+          "data": null,
+          "expected": "The editor starts loading"
+        },
+        {
+          "action": "Wait 10 seconds on the editor",
+          "data": null,
+          "expected": "Quiz slide frames show translated text, no blank labels"
+        },
+        {
+          "action": "Read the Network tab filtered on slide-strings",
+          "data": null,
+          "expected": "One API request is present and no CDN request shows (canceled)"
+        },
+        {
+          "action": "Read the Console tab",
+          "data": null,
+          "expected": "No AbortError: signal is aborted without reason"
+        }
+      ],
+      "expected": "Slide strings are shown and no CDN request is cancelled",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs network throttling in a real browser and a read of the Network tab"
+    }
+  }
+}

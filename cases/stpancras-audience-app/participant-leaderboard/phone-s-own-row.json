@@ -1,0 +1,93 @@
+{
+  "name": "phone-s-own-row",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging. In the editor create a presentation with 2 Pick Answer slides (Q1 \"2+2?\" options 3 and 4, 4 correct; Q2 \"3+3?\" options 5 and 6, 6 correct) followed by a Leaderboard slide. Present it; one audience browser joins at the audience site with the access code as \"Alice\". The ahasync build carries backend-live-session #819. Start every presentation title you create with 'JEVT-1498-MC1'. Steps: 1. On the presenter, start Q1; on Alice's phone tap option 4 and click Submit (option 4). 2. On the presenter, reveal Q1 and start Q2; on Alice's phone tap option 6 and click Submit (option 6). 3. On Alice's phone open browser devtools Network and filter by stats (filter: stats). 4. On the presenter, press Next to reach the Leaderboard slide. 5. On Alice's phone read the own-stats card under the leaderboard. Then check that alice's phone shows streak 2 and 2 correct answers and sent no answers/subject/slide/stats request.",
+  "meta": {
+    "area": "participant leaderboard",
+    "short_name": "phone s own row",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1498,
+    "sha": "2a76518b9e57ef493ba18812a707619357a610a1",
+    "case_id": "MC-1",
+    "mark": "JEVT-1498-MC1",
+    "priority": "critical",
+    "feature": "Participant Leaderboard on the phone (live reveal)",
+    "title": "Phone's own row shows its streak and correct count after a participant leaderboard reveal without a stats request",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's phone shows streak 2 and 2 correct answers and sent no answers/subject/slide/stats request\"",
+    "expected": "Alice's phone shows streak 2 and 2 correct answers and sent no answers/subject/slide/stats request",
+    "history": [
+      {
+        "pr": 1498,
+        "sha": "2a76518b9e57ef493ba18812a707619357a610a1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant Leaderboard on the phone (live reveal)",
+      "title": "Phone's own row shows its streak and correct count after a participant leaderboard reveal without a stats request",
+      "preconditions": "Presenter account on staging. In the editor create a presentation with 2 Pick Answer slides (Q1 \"2+2?\" options 3 and 4, 4 correct; Q2 \"3+3?\" options 5 and 6, 6 correct) followed by a Leaderboard slide. Present it; one audience browser joins at the audience site with the access code as \"Alice\". The ahasync build carries backend-live-session #819.",
+      "guards": "src/components/types/LeaderboardContent.vue: renderLeaderboardSnapshot passes the phone's own snapshot row to renderLeaderboard instead of fetching stats",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real snapshot written by ahasync carrying the stats fields, and the network trace of a real phone",
+      "steps": [
+        {
+          "action": "On the presenter, start Q1; on Alice's phone tap option 4 and click Submit",
+          "data": "option 4",
+          "expected": "Alice's phone shows she answered correctly"
+        },
+        {
+          "action": "On the presenter, reveal Q1 and start Q2; on Alice's phone tap option 6 and click Submit",
+          "data": "option 6",
+          "expected": "Alice's phone shows she answered correctly"
+        },
+        {
+          "action": "On Alice's phone open browser devtools Network and filter by stats",
+          "data": "filter: stats",
+          "expected": null
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "Alice's phone shows the leaderboard and the Network list holds no request to answers/subject/slide/stats"
+        },
+        {
+          "action": "On Alice's phone read the own-stats card under the leaderboard",
+          "data": null,
+          "expected": "the card shows streak 2 and 2 correct answers"
+        }
+      ],
+      "expected": "Alice's phone shows streak 2 and 2 correct answers and sent no answers/subject/slide/stats request",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two quiz answers on a phone and a read of network requests, which Jev cannot do"
+  }
+}
