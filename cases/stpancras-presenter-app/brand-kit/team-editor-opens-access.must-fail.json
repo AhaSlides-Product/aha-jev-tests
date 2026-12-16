@@ -1,0 +1,39 @@
+{
+  "name": "team-editor-opens-access.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Team-plan account on staging that is a team editor (not owner or admin) with a Brand kit licence, in a team where the Team tab is available; open the presenter at https://presenter.staging.ahaslide.com/?unleashOverride=THEM-186-brand-kit-access-tabs:treatment. Start every presentation title you create with 'JEVT-7796-MC1'. Steps: 1. Open the Brand kit page from the left menu. 2. Click Access control. 3. Look at the top of the Access control page. 4. Click the Members tab. 5. Click the Team settings tab. Then check that TODO: write an expectation that contradicts \"Header and both tabs sit above the Brand kit access card and each tab works. With the flag off, the old breadcrumb shows\".",
+  "meta": {
+    "area": "brand kit",
+    "short_name": "team editor opens access",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7796,
+    "sha": "ed17c9f431bafb453b7f5652d5c33d61bedc2753",
+    "case_id": "MC-1",
+    "mark": "JEVT-7796-MC1",
+    "priority": "critical",
+    "feature": "Brand kit access (editor view)",
+    "title": "Team editor opens Access control and sees the Team header and tabs above the Brand kit access card",
+    "purpose": "Guards against the Brand kit access page losing its Team tabs for team editors.",
+    "expected": "Header and both tabs sit above the Brand kit access card and each tab works. With the flag off, the old breadcrumb shows",
+    "history": [
+      {
+        "pr": 7796,
+        "sha": "ed17c9f431bafb453b7f5652d5c33d61bedc2753",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a Team-plan account that is a team editor (not owner or admin) with a Brand kit licence; the QA manual login is a Pro owner."
+  }
+}

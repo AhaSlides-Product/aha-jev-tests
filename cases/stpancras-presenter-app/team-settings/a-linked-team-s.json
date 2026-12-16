@@ -1,0 +1,67 @@
+{
+  "name": "a-linked-team-s",
+  "meta": {
+    "area": "team settings",
+    "short_name": "a linked team s",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8026,
+    "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+    "case_id": "MC-1",
+    "mark": "JEVT-8026-MC1",
+    "priority": "critical",
+    "feature": "Team settings SSO card",
+    "title": "A linked team's owner sees the organisation's SSO settings read-only",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The card shows the organisation's SAML values with every control disabled and no Save button.\"",
+    "expected": "The card shows the organisation's SAML values with every control disabled and no Save button.",
+    "history": [
+      {
+        "pr": 8026,
+        "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+    "source_case": {
+      "id": "MC-1",
+      "title": "A linked team's owner sees the organisation's SSO settings read-only",
+      "preconditions": "general-api#4172 is deployed to staging and LAEX-555-organisation-sso is on in the Unleash development environment. In the staging back office, a Business team is linked to an organisation that has a SAML connection with domain qa-org.example, provider name qaorg and SSO-only sign-in on. Sign in as that team's owner, then open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-555-organisation-sso:on.",
+      "guards": "src/components-v2/my-team/TeamSettings.vue: v-if=\"ssoOrganisationConfig\" renders TeamSsoOrganisationSection instead of the editable card",
+      "risk_kind": "main-path",
+      "steps": [
+        {
+          "action": "On Team settings, scroll to the Single sign-on (SSO) card",
+          "data": null,
+          "expected": "An info notice reads: Your organisation, <organisation name>, manages these SSO settings. Contact AhaSlides support to change them."
+        },
+        {
+          "action": "Read the SSO domains and Provider name fields",
+          "data": null,
+          "expected": "SSO domains shows qa-org.example, Provider name shows qaorg, both disabled"
+        },
+        {
+          "action": "Read the Sign-in method radios and the SAML fields",
+          "data": null,
+          "expected": "SAML 2.0 is selected, both radios and every SAML field are disabled, and the sign-in URL, issuer and certificate match the organisation's connection"
+        },
+        {
+          "action": "Read the SSO-only sign-in switch and the foot of the card",
+          "data": null,
+          "expected": "The switch is on and disabled, and the card has no Save button"
+        }
+      ],
+      "expected": "The card shows the organisation's SAML values with every control disabled and no Save button.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "priority": "critical",
+      "feature": "Team settings SSO card",
+      "flag": "LAEX-555-organisation-sso",
+      "needs_human": true,
+      "needs_human_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+      "beyond_unit": "The real GET /api/accounts/sso-config response rendered end to end; the unit specs mock the contract."
+    }
+  }
+}

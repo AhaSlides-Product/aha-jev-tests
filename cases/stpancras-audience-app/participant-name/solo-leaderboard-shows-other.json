@@ -1,0 +1,71 @@
+{
+  "name": "solo-leaderboard-shows-other",
+  "meta": {
+    "area": "participant name",
+    "short_name": "solo leaderboard shows other",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1493,
+    "sha": "7f6f1512aff0e8675fa8d3dac2dfc589370ed660",
+    "case_id": "MC-1",
+    "mark": "JEVT-1493-MC1",
+    "priority": "critical",
+    "feature": "Participant name privacy on leaderboards",
+    "title": "Solo leaderboard shows other participants as 'Participant' and keeps own name when host-only names is on",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Each participant sees only their own name on the leaderboard; the presenter still sees both names.\"",
+    "expected": "Each participant sees only their own name on the leaderboard; the presenter still sees both names.",
+    "history": [
+      {
+        "pr": 1493,
+        "sha": "7f6f1512aff0e8675fa8d3dac2dfc589370ed660",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "general-api does not serve hostOnlyParticipantNames yet, so the setting cannot be turned on for a deck",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant name privacy on leaderboards",
+      "title": "Solo leaderboard shows other participants as 'Participant' and keeps own name when host-only names is on",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com). The Unleash flag PLCO-109-host-only-participant-names is on for that account and the deck's attribute hostOnlyParticipantNames is true (general-api must serve it; it does not yet, so this case cannot be reached today). In the editor create a Quiz slide '2+2?' with options 3 and 4 (4 correct) followed by a Leaderboard slide, then start presenting. Two audience browsers join at audience.staging.ahaslide.com with the access code, as 'Alice' and 'Bob'.",
+      "guards": "src/components/types/ScoreLeaderboardContent.vue: shownScores replaces other participants' names when isHostOnlyParticipantNames is true",
+      "risk_kind": "permission",
+      "flag": "PLCO-109-host-only-participant-names",
+      "beyond_unit": "the real backend serving the attribute and the real leaderboard payload reaching two live audience screens",
+      "steps": [
+        {
+          "action": "On the Alice audience browser, tap option 4 and press Submit",
+          "data": null,
+          "expected": "Answer is accepted"
+        },
+        {
+          "action": "On the Bob audience browser, tap option 3 and press Submit",
+          "data": null,
+          "expected": "Answer is accepted"
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "Presenter canvas lists Alice and Bob by name"
+        },
+        {
+          "action": "On the Alice audience browser, read the leaderboard rows",
+          "data": null,
+          "expected": "Alice's own row reads 'Alice'; Bob's row reads 'Participant' with no emoji avatar"
+        },
+        {
+          "action": "On the Bob audience browser, read the leaderboard rows",
+          "data": null,
+          "expected": "Bob's own row reads 'Bob'; Alice's row reads 'Participant' with no emoji avatar"
+        }
+      ],
+      "expected": "Each participant sees only their own name on the leaderboard; the presenter still sees both names.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "general-api does not serve hostOnlyParticipantNames yet, so the setting cannot be turned on for a deck"
+    }
+  }
+}

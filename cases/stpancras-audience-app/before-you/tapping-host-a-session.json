@@ -1,0 +1,98 @@
+{
+  "name": "tapping-host-a-session",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. A Pro presenter account at presenter.staging.ahaslide.com with a presentation containing one Poll slide whose AhaSlides label is on. Flag AHA-50067-before-you-go-polish is on in staging; to force it open the audience URL with ?unleashOverride=AHA-50067-before-you-go-polish:enabled. Audience joins in a second browser at audience.staging.ahaslide.com using the presentation's access code. Start every presentation title you create with 'JEVT-1486-MC1'. Steps: 1. On the presenter editor at presenter.staging.ahaslide.com, click Present for the Poll presentation. 2. In a second browser open audience.staging.ahaslide.com and enter the access code, then click Join (the access code shown on the presenter). 3. On the presenter, press Next to move past the last slide. 4. On the audience screen, tap Wrap up to open Before you go. 5. On the audience browser open devtools Network and filter by track. 6. Tap Host a session like this. Then check that the new tab URL contains source=presentation_<presentation id>, medium=audience_app and campaign=before_you_go_host_link, and the audience tab stays on the Before you go drawer.",
+  "meta": {
+    "area": "before you",
+    "short_name": "tapping host a session",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1486,
+    "sha": "55fe2399078c14ed6f39f105ecffc6c4e31b221a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1486-MC1",
+    "priority": "critical",
+    "feature": "Before you go drawer (end actions)",
+    "title": "Tapping Host a session like this in Before you go opens AhaSlides sign-up in a new tab with campaign before_you_go_host_link",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The new tab URL contains source=presentation_<presentation id>, medium=audience_app and campaign=before_you_go_host_link, and the audience tab stays on the Before you go drawer\"",
+    "expected": "The new tab URL contains source=presentation_<presentation id>, medium=audience_app and campaign=before_you_go_host_link, and the audience tab stays on the Before you go drawer",
+    "history": [
+      {
+        "pr": 1486,
+        "sha": "55fe2399078c14ed6f39f105ecffc6c4e31b221a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Before you go drawer (end actions)",
+      "title": "Tapping Host a session like this in Before you go opens AhaSlides sign-up in a new tab with campaign before_you_go_host_link",
+      "preconditions": "Staging. A Pro presenter account at presenter.staging.ahaslide.com with a presentation containing one Poll slide whose AhaSlides label is on. Flag AHA-50067-before-you-go-polish is on in staging; to force it open the audience URL with ?unleashOverride=AHA-50067-before-you-go-polish:enabled. Audience joins in a second browser at audience.staging.ahaslide.com using the presentation's access code.",
+      "guards": "src/components/end-actions/EndActionsDrawer.vue: hostLinkUrl() and onHostLinkClick() on the host-link row",
+      "risk_kind": "main-path",
+      "flag": "AHA-50067-before-you-go-polish",
+      "beyond_unit": "real new-tab navigation and the GA4 network call in a browser session",
+      "steps": [
+        {
+          "action": "On the presenter editor at presenter.staging.ahaslide.com, click Present for the Poll presentation",
+          "data": null,
+          "expected": "the presenter view opens and shows the access code"
+        },
+        {
+          "action": "In a second browser open audience.staging.ahaslide.com and enter the access code, then click Join",
+          "data": "the access code shown on the presenter",
+          "expected": "the audience screen shows the Poll slide"
+        },
+        {
+          "action": "On the presenter, press Next to move past the last slide",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "On the audience screen, tap Wrap up to open Before you go",
+          "data": null,
+          "expected": "the drawer lists Replay and Review slides, and a Host a session like this link is the last row"
+        },
+        {
+          "action": "On the audience browser open devtools Network and filter by track",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Tap Host a session like this",
+          "data": null,
+          "expected": "a new tab opens on presenter.staging.ahaslide.com/pages/register and a track request carries click_audience_sign_up_invitation with eventLabel before_you_go_host_link"
+        }
+      ],
+      "expected": "The new tab URL contains source=presentation_<presentation id>, medium=audience_app and campaign=before_you_go_host_link, and the audience tab stays on the Before you go drawer",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the new tab URL and a GA4 track request read, which Jev cannot do"
+  }
+}

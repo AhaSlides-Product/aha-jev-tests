@@ -1,0 +1,59 @@
+{
+  "name": "slide-limit-banner-upgrade",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A newly signed-up Free presenter account on staging. In the editor create a presentation and add quiz slides until the banner You have reached the free slide limit. appears. Start every presentation title you create with 'JEVT-7997-MC2'. Steps: 1. In the presenter editor banner, click upgrade. Then check that stripe checkout shows Billed monthly.",
+  "meta": {
+    "area": "slide limit",
+    "short_name": "slide limit banner upgrade",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7997,
+    "sha": "da041c4f70c965641fea5c63519745b4ecb33a52",
+    "case_id": "MC-2",
+    "mark": "JEVT-7997-MC2",
+    "priority": "normal",
+    "feature": "Slide-limit link",
+    "title": "Slide-limit banner upgrade link opens monthly Stripe checkout for a Free user",
+    "purpose": "Guards against the slide-limit banner upgrade link sending Free users to the Yearly checkout.",
+    "expected": "Stripe checkout shows Billed monthly",
+    "history": [
+      {
+        "pr": 7997,
+        "sha": "da041c4f70c965641fea5c63519745b4ecb33a52",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Slide-limit link",
+      "title": "Slide-limit banner upgrade link opens monthly Stripe checkout for a Free user",
+      "preconditions": "A newly signed-up Free presenter account on staging. In the editor create a presentation and add quiz slides until the banner You have reached the free slide limit. appears.",
+      "steps": [
+        {
+          "action": "In the presenter editor banner, click upgrade",
+          "data": null,
+          "expected": "the browser lands on checkout.stripe.com and the line item reads Billed monthly"
+        }
+      ],
+      "expected": "Stripe checkout shows Billed monthly",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a newly signed-up Free account at the free slide limit; the QA manual login is Pro yearly, and the upgrade ends at Stripe checkout."
+  }
+}

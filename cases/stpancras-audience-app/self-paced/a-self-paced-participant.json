@@ -1,0 +1,88 @@
+{
+  "name": "a-self-paced-participant",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with two Pick Answer slides (\"2+2?\" options 3 and 4, 4 correct; \"3+3?\" options 5 and 6, 6 correct) followed by a Leaderboard slide. In the settings panel set Who takes the lead to Audience (self-paced). Do not present it. Start every presentation title you create with 'JEVT-1479-MC1'. Steps: 1. In a new browser window, join at https://audience.staging.ahaslide.com with the presentation's access code and enter the name (Alice). 2. Tap option 4 and submit (4). 3. Tap the next-slide button, then tap option 6 and submit (6). 4. Tap the next-slide button to reach the Leaderboard slide. Then check that the Leaderboard slide lists Alice with the sum of the points from both questions.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "a self paced participant",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1479,
+    "sha": "d6df8ace88757f07829cf81bb200e2aef398baf2",
+    "case_id": "MC-1",
+    "mark": "JEVT-1479-MC1",
+    "priority": "critical",
+    "feature": "Self-paced leaderboard",
+    "title": "A self-paced participant sees their own total on the Leaderboard slide after two quiz slides",
+    "purpose": "Guards against a self-paced participant seeing no total on the Leaderboard slide after two quiz slides.",
+    "expected": "the Leaderboard slide lists Alice with the sum of the points from both questions",
+    "history": [
+      {
+        "pr": 1479,
+        "sha": "d6df8ace88757f07829cf81bb200e2aef398baf2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Self-paced leaderboard",
+      "title": "A self-paced participant sees their own total on the Leaderboard slide after two quiz slides",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with two Pick Answer slides (\"2+2?\" options 3 and 4, 4 correct; \"3+3?\" options 5 and 6, 6 correct) followed by a Leaderboard slide. In the settings panel set Who takes the lead to Audience (self-paced). Do not present it.",
+      "guards": "src/store/modules/leaderboard.module.js: fetchLeaderboardSlideLiveAction sends leaderboardSlideId unless rank-by narrows the board",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the real ahasync read for a self-paced board on the phone",
+      "steps": [
+        {
+          "action": "In a new browser window, join at https://audience.staging.ahaslide.com with the presentation's access code and enter the name",
+          "data": "Alice",
+          "expected": "the first question 2+2? appears"
+        },
+        {
+          "action": "Tap option 4 and submit",
+          "data": "4",
+          "expected": "the result screen shows a correct answer with points above 0"
+        },
+        {
+          "action": "Tap the next-slide button, then tap option 6 and submit",
+          "data": "6",
+          "expected": "the result screen shows a correct answer with points above 0"
+        },
+        {
+          "action": "Tap the next-slide button to reach the Leaderboard slide",
+          "data": null,
+          "expected": "one row named Alice whose points equal the sum of the two result screens"
+        }
+      ],
+      "expected": "the Leaderboard slide lists Alice with the sum of the points from both questions",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs a self-paced deck of two quiz slides plus a Leaderboard slide and two audience answers (over the 25-action cap); the sibling self-paced leaderboard cases are skipped too."
+  }
+}

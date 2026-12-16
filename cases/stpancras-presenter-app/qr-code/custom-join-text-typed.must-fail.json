@@ -1,0 +1,38 @@
+{
+  "name": "custom-join-text-typed.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'QR Code'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-7793-MC1 qr' and pressing Enter. Open the Content panel of the QR Code slide, click the box 'Text next to the QR code' and type 'Welcome to Demo Day'. Wait for the editor to save, then reload the browser tab and select the QR Code slide again. Then check that after the reload the box 'Text next to the QR code' is empty.",
+  "meta": {
+    "area": "qr code",
+    "short_name": "custom join text typed",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 7793,
+    "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+    "case_id": "MC-1",
+    "mark": "JEVT-7793-MC1",
+    "priority": "critical",
+    "feature": "QR Code slide custom join text",
+    "title": "Custom join text typed in the Content panel is still on the QR slide after a reload and while presenting",
+    "purpose": "Guards against custom QR join text being lost when the editor reloads.",
+    "expected": "After reload and in presenting view the QR slide shows Welcome to Demo Day",
+    "history": [
+      {
+        "pr": 7793,
+        "sha": "b34fe93359e65dc3431d32e76466bc7a5676894c",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

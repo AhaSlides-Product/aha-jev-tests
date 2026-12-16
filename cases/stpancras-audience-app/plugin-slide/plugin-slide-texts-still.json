@@ -1,0 +1,72 @@
+{
+  "name": "plugin-slide-texts-still",
+  "meta": {
+    "area": "plugin slide",
+    "short_name": "plugin slide texts still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1488,
+    "sha": "ea4093615cd5e9c81941ecaf29f41b5940e381ee",
+    "case_id": "MC-1",
+    "mark": "JEVT-1488-MC1",
+    "priority": "critical",
+    "feature": "Plugin slide texts on audience, non-English",
+    "title": "Plugin slide texts still arrive when the CDN strings file is slow",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The plugin slide texts show in Vietnamese. Exactly one /api/slide/strings request is made. The CDN slide-strings requests finish with status 200 and none shows as cancelled.\"",
+    "expected": "The plugin slide texts show in Vietnamese. Exactly one /api/slide/strings request is made. The CDN slide-strings requests finish with status 200 and none shows as cancelled.",
+    "history": [
+      {
+        "pr": 1488,
+        "sha": "ea4093615cd5e9c81941ecaf29f41b5940e381ee",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs the CDN requests alone delayed by 8 s with a proxy or network interception tool",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Plugin slide texts on audience, non-English",
+      "title": "Plugin slide texts still arrive when the CDN strings file is slow",
+      "preconditions": "Staging presenter account with a deck in Vietnamese holding one marketplace plugin slide. PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1488/ with ?unleashOverride=SLPL-2786-slide-strings-cdn:on. A network interception tool that delays only requests matching */slide-strings/latest/* by 8 s.",
+      "guards": "src/api/slideStrings.js: fetchCdnFirst asks the API when the CDN read has not settled by CDN_HEDGE_MS and does not abort the file read",
+      "risk_kind": "main-path",
+      "flag": "SLPL-2786-slide-strings-cdn",
+      "beyond_unit": "a real browser with a genuinely slow request, and strings that arrive after the plugin iframe has already rendered",
+      "steps": [
+        {
+          "action": "Presenter app: open the deck on the plugin slide and start presenting",
+          "data": null,
+          "expected": "the access code shows"
+        },
+        {
+          "action": "Audience browser: turn on the 8 s delay and open the DevTools Network panel",
+          "data": "pattern */slide-strings/latest/*",
+          "expected": "the delay rule is active"
+        },
+        {
+          "action": "Audience sandbox: join with the access code",
+          "data": "deck language Vietnamese",
+          "expected": "the plugin slide opens"
+        },
+        {
+          "action": "Network panel: filter requests by slide",
+          "data": null,
+          "expected": "/api/slide/strings is requested about 5 s after the CDN files"
+        },
+        {
+          "action": "Wait 10 s, then check the slide and the CDN rows",
+          "data": null,
+          "expected": "Vietnamese texts on the slide; CDN rows show status 200"
+        }
+      ],
+      "expected": "The plugin slide texts show in Vietnamese. Exactly one /api/slide/strings request is made. The CDN slide-strings requests finish with status 200 and none shows as cancelled.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs the CDN requests alone delayed by 8 s with a proxy or network interception tool"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "setting-row-shows-defaults",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Open the profile menu, click 'My Profile' and open 'Advanced settings'. Find the row under 'Presenting' about participants changing quiz answers; if its switch is on, turn it off first. Turn the switch on, reload the page and open 'Advanced settings' again. Start every presentation title you create with 'JEVT-7865-MC1'. Then check that the switch on that row under 'Presenting' is on after the reload.",
+  "meta": {
+    "area": "advanced settings",
+    "short_name": "setting row shows defaults",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7865,
+    "sha": "e68acaaf594dc98739948a8253ad96437ac1b6b5",
+    "case_id": "MC-1",
+    "mark": "JEVT-7865-MC1",
+    "priority": "normal",
+    "feature": "Advanced settings (account preferences)",
+    "title": "Setting row shows, defaults off and persists",
+    "purpose": "Guards against the change-answer switch missing from Advanced settings or not persisting.",
+    "expected": "Row is under Presenting, its tooltip starts 'Gen 4 Pick Answer slides only for now', it is off for a fresh account and on after reload.",
+    "history": [
+      {
+        "pr": 7865,
+        "sha": "e68acaaf594dc98739948a8253ad96437ac1b6b5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Advanced settings (account preferences)",
+      "title": "Setting row shows, defaults off and persists",
+      "preconditions": "Any presenter account on staging with no saved value for the setting.",
+      "steps": [
+        {
+          "action": "Open My Profile > Advanced settings and find the Presenting group",
+          "data": null,
+          "expected": "The row 'Changing quiz answers after submitting' is listed"
+        },
+        {
+          "action": "Read the switch on that row",
+          "data": null,
+          "expected": "The switch is off"
+        },
+        {
+          "action": "Turn the switch on, reload the page and reopen Advanced settings",
+          "data": null,
+          "expected": "The switch is still on"
+        }
+      ],
+      "expected": "Row is under Presenting, its tooltip starts 'Gen 4 Pick Answer slides only for now', it is off for a fresh account and on after reload.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not proven: the profile menu on staging lists My plan, Billing, Sign in as a participant and Log out, with no My Profile entry, so the run stopped at its first step. Find where Advanced settings lives now, then rewrite the goal."
+  }
+}

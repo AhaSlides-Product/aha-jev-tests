@@ -1,0 +1,68 @@
+{
+  "name": "empty-team-name-stops",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan presenter account with no team. Open a presentation in the editor with the flag on: add ?unleashOverride=LAEX-549-invite-after-team-create:on to the editor URL (flag LAEX-549-invite-after-team-create). The LAEX-250 control arm leaves the team name empty by default. Start every presentation title you create with 'JEVT-7990-MC1'. Steps: 1. In the editor, click Share, enter a second email in the invite-to-edit field and send it, to open the Forming Team modal (teammate email on the test domain). 2. Leave the team name empty and click the Create button of the modal. Then check that the modal stays open, the name error stays visible, no invite request is sent (no 400 'Missing team name' in the network tab) and the modal does not close.",
+  "meta": {
+    "area": "invite to",
+    "short_name": "empty team name stops",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7990,
+    "sha": "dbfdd8dff4fd8920188406b2e2dcaec44ad9eefa",
+    "case_id": "MC-1",
+    "mark": "JEVT-7990-MC1",
+    "priority": "critical",
+    "feature": "Invite to Edit > Forming Team modal",
+    "title": "Empty team name stops the invite and keeps the modal open",
+    "purpose": "Guards against the Forming Team modal creating a team with an empty name.",
+    "expected": "The modal stays open, the name error stays visible, no invite request is sent (no 400 'Missing team name' in the network tab) and the modal does not close.",
+    "history": [
+      {
+        "pr": 7990,
+        "sha": "dbfdd8dff4fd8920188406b2e2dcaec44ad9eefa",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Invite to Edit > Forming Team modal",
+      "title": "Empty team name stops the invite and keeps the modal open",
+      "preconditions": "Free-plan presenter account with no team. Open a presentation in the editor with the flag on: add ?unleashOverride=LAEX-549-invite-after-team-create:on to the editor URL (flag LAEX-549-invite-after-team-create). The LAEX-250 control arm leaves the team name empty by default.",
+      "guards": "src/pages/presentation-editor/ui/InviteToTeamModal.vue: createTeamAndInvitePeople returns before inviteMembersToTeam when canUseInviteAfterTeamCreate is on and the team was not created",
+      "risk_kind": "logic",
+      "flag": "LAEX-549-invite-after-team-create",
+      "beyond_unit": "The unit tests mock the team create call; only the real modal shows the modal staying open with the name error and no invite request on the network.",
+      "steps": [
+        {
+          "action": "In the editor, click Share, enter a second email in the invite-to-edit field and send it, to open the Forming Team modal",
+          "data": "teammate email on the test domain",
+          "expected": "The modal opens with an empty 'Enter team name' input"
+        },
+        {
+          "action": "Leave the team name empty and click the Create button of the modal",
+          "data": null,
+          "expected": "The name error shows under the input, the modal stays open and no invite request is sent"
+        }
+      ],
+      "expected": "The modal stays open, the name error stays visible, no invite request is sent (no 400 'Missing team name' in the network tab) and the modal does not close.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free account with no team and a teammate email on the test domain; the QA manual login is Pro and already in a team."
+  }
+}

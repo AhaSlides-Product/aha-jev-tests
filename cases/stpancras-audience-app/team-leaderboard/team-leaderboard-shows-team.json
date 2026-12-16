@@ -1,0 +1,92 @@
+{
+  "name": "team-leaderboard-shows-team",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on any plan with a Quiz deck that has Team mode on (teams named Red and Blue) followed by a Leaderboard slide. Two audience browsers join, one into Red and one into Blue. Use the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1501/ for the audience side. Start every presentation title you create with 'JEVT-1501-MC1'. Steps: 1. Presenter: present the deck and start the quiz. 2. Red audience answers correctly, Blue audience answers wrongly, then the presenter ends the quiz. 3. Presenter: go to the Leaderboard slide. 4. Red audience: read the team leaderboard on the audience screen. 5. Red audience: tap the individual tab, then tap the team tab again. Then check that team names, team scores and member lists render on the audience screen, in both tab directions.",
+  "meta": {
+    "area": "team leaderboard",
+    "short_name": "team leaderboard shows team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1501,
+    "sha": "a71faeb6c1be71d4a9b616f424a9f8b3f94e14c7",
+    "case_id": "MC-1",
+    "mark": "JEVT-1501-MC1",
+    "priority": "critical",
+    "feature": "Team leaderboard on audience",
+    "title": "Team leaderboard shows team names, scores and members after the row-shape change",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Team names, team scores and member lists render on the audience screen, in both tab directions.\"",
+    "expected": "Team names, team scores and member lists render on the audience screen, in both tab directions.",
+    "history": [
+      {
+        "pr": 1501,
+        "sha": "a71faeb6c1be71d4a9b616f424a9f8b3f94e14c7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team leaderboard on audience",
+      "title": "Team leaderboard shows team names, scores and members after the row-shape change",
+      "preconditions": "Presenter account on any plan with a Quiz deck that has Team mode on (teams named Red and Blue) followed by a Leaderboard slide. Two audience browsers join, one into Red and one into Blue. Use the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1501/ for the audience side.",
+      "guards": "src/components/types/LeaderboardTeamContent.vue: team rows now keyed by id with members read from the row's members field",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Real ahasync scoreboard payload rendered by the audience app; unit specs use mocked rows.",
+      "steps": [
+        {
+          "action": "Presenter: present the deck and start the quiz",
+          "data": null,
+          "expected": "Both audiences see the question"
+        },
+        {
+          "action": "Red audience answers correctly, Blue audience answers wrongly, then the presenter ends the quiz",
+          "data": null,
+          "expected": "Each audience sees their points earned"
+        },
+        {
+          "action": "Presenter: go to the Leaderboard slide",
+          "data": null,
+          "expected": "Presenter screen ranks Red above Blue"
+        },
+        {
+          "action": "Red audience: read the team leaderboard on the audience screen",
+          "data": null,
+          "expected": "Red is rank 1 with a non-zero score, Blue is rank 2 with 0, and each team name is shown, not blank"
+        },
+        {
+          "action": "Red audience: tap the individual tab, then tap the team tab again",
+          "data": null,
+          "expected": "Red still lists its own member name under the team row and the scores are unchanged"
+        }
+      ],
+      "expected": "Team names, team scores and member lists render on the audience screen, in both tab directions.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two phones joined to two teams and the PR sandbox audience URL, which is gone after merge"
+  }
+}

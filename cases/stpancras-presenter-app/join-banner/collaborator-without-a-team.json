@@ -1,0 +1,82 @@
+{
+  "name": "collaborator-without-a-team",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Two accounts on presenter.staging.ahaslide.com. Account A (owner) is on a team plan and a member of a team named 'Acme QA'; A owns a presentation 'Join banner deck' and has invited account B as an editor collaborator. Account B is a signed-in, non-guest user who belongs to no team. Sign in as B in a browser window at least 1200px wide, then open 'Join banner deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended to the editor URL (hard reload after adding it). B has no earlier join request for Acme QA. Start every presentation title you create with 'JEVT-8043-MC1'. Steps: 1. In the editor of 'Join banner deck' (signed in as B), look at the banner row above the slide canvas. 2. Hover the banner close button. 3. Click the text link 'Request to join'. Then check that the offer banner reads 'Work with <A display name> in their team, Acme QA.' with a 'Request to join' link, and after the click it reads 'Request sent to Acme QA.' with no action link.",
+  "meta": {
+    "area": "join banner",
+    "short_name": "collaborator without a team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8043,
+    "sha": "f3c764eeee992c0d0b1d2d51c17cd7ac19723552",
+    "case_id": "MC-1",
+    "mark": "JEVT-8043-MC1",
+    "priority": "critical",
+    "feature": "Join banner for a collaborator on a team deck",
+    "title": "Collaborator without a team sees the one-line team offer and Request to join turns it into a Request sent banner",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The offer banner reads 'Work with <A display name> in their team, Acme QA.' with a 'Request to join' link, and after the click it reads 'Request sent to Acme QA.' with no action link\"",
+    "expected": "The offer banner reads 'Work with <A display name> in their team, Acme QA.' with a 'Request to join' link, and after the click it reads 'Request sent to Acme QA.' with no action link",
+    "history": [
+      {
+        "pr": 8043,
+        "sha": "f3c764eeee992c0d0b1d2d51c17cd7ac19723552",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Join banner for a collaborator on a team deck",
+      "title": "Collaborator without a team sees the one-line team offer and Request to join turns it into a Request sent banner",
+      "preconditions": "Two accounts on presenter.staging.ahaslide.com. Account A (owner) is on a team plan and a member of a team named 'Acme QA'; A owns a presentation 'Join banner deck' and has invited account B as an editor collaborator. Account B is a signed-in, non-guest user who belongs to no team. Sign in as B in a browser window at least 1200px wide, then open 'Join banner deck' in the editor with ?unleashOverride=RPRT-981-team-consolidation:on appended to the editor URL (hard reload after adding it). B has no earlier join request for Acme QA.",
+      "guards": "src/features/join-collaborator-team/ui/CollaboratorTeamJoinCard.vue: offerHeading / canRequest branch when view is offer",
+      "risk_kind": "main-path",
+      "flag": "RPRT-981-team-consolidation",
+      "beyond_unit": "Real eligibility and create-request calls, and the banner rendering inside the editor header row",
+      "steps": [
+        {
+          "action": "In the editor of 'Join banner deck' (signed in as B), look at the banner row above the slide canvas",
+          "data": null,
+          "expected": "One banner shows the team icon and the single line 'Work with <A display name> in their team, Acme QA.' with a text link 'Request to join' and no body text"
+        },
+        {
+          "action": "Hover the banner close button",
+          "data": null,
+          "expected": "Its label reads 'Hide for this deck'"
+        },
+        {
+          "action": "Click the text link 'Request to join'",
+          "data": null,
+          "expected": "The link shows a loading state, then the banner heading reads 'Request sent to Acme QA.' with the text 'We've asked its admins to add you. We'll email you when they reply.' and no 'Request to join' link"
+        }
+      ],
+      "expected": "The offer banner reads 'Work with <A display name> in their team, Acme QA.' with a 'Request to join' link, and after the click it reads 'Request sent to Acme QA.' with no action link",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a team owner account plus a second signed-in account with no team; the driver has one login"
+  }
+}

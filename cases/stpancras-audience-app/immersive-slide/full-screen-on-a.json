@@ -1,0 +1,82 @@
+{
+  "name": "full-screen-on-a",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Desktop Chrome, window 1440x900. A presenter account on staging with a presentation containing one marketplace slide plugin slide whose catalogue entry has uiStyle immersive. Click Present, then join as audience at audience.staging.ahaslide.com with the access code, appending ?unleashOverride=AHA-47835-immersive-fullscreen:treatment to the audience URL. Start every presentation title you create with 'JEVT-1321-MC3'. Steps: 1. On the audience view, click Full screen at the slide top-right. 2. Look at the slide below the top bar. 3. Press the Esc key (Esc). Then check that in full screen the slide fills the whole screen below the Exit full screen bar; after Esc it fills the area from under the header to the bottom edge.",
+  "meta": {
+    "area": "immersive slide",
+    "short_name": "full screen on a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1321,
+    "sha": "ecb0144cb681aa9822185d884ecc15d891ed93fd",
+    "case_id": "MC-3",
+    "mark": "JEVT-1321-MC3",
+    "priority": "normal",
+    "feature": "Immersive slide frame height",
+    "title": "Full screen on a live immersive slide still covers the whole screen",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"In full screen the slide fills the whole screen below the Exit full screen bar; after Esc it fills the area from under the header to the bottom edge\"",
+    "expected": "In full screen the slide fills the whole screen below the Exit full screen bar; after Esc it fills the area from under the header to the bottom edge",
+    "history": [
+      {
+        "pr": 1321,
+        "sha": "ecb0144cb681aa9822185d884ecc15d891ed93fd",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Immersive slide frame height",
+      "title": "Full screen on a live immersive slide still covers the whole screen",
+      "preconditions": "Desktop Chrome, window 1440x900. A presenter account on staging with a presentation containing one marketplace slide plugin slide whose catalogue entry has uiStyle immersive. Click Present, then join as audience at audience.staging.ahaslide.com with the access code, appending ?unleashOverride=AHA-47835-immersive-fullscreen:treatment to the audience URL.",
+      "guards": "src/widgets/slide/ui/SlidePluginContent.vue: containerStyle drops minHeight when isImmersiveFullscreenActive",
+      "risk_kind": "state",
+      "flag": "AHA-47835-immersive-fullscreen",
+      "beyond_unit": "the overlay's !important height competing with the inline style in a real browser",
+      "steps": [
+        {
+          "action": "On the audience view, click Full screen at the slide top-right",
+          "data": null,
+          "expected": "the Exit full screen top bar appears"
+        },
+        {
+          "action": "Look at the slide below the top bar",
+          "data": null,
+          "expected": "the slide fills the screen down to the bottom edge"
+        },
+        {
+          "action": "Press the Esc key",
+          "data": "Esc",
+          "expected": "full screen closes and the slide frame sits under the AppHeader reaching the bottom edge"
+        }
+      ],
+      "expected": "In full screen the slide fills the whole screen below the Exit full screen bar; after Esc it fills the area from under the header to the bottom edge",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a marketplace slide plugin whose catalogue entry has the immersive style; none is on the QA account"
+  }
+}

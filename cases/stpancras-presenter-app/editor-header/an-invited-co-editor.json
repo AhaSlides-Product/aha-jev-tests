@@ -1,0 +1,74 @@
+{
+  "name": "an-invited-co-editor",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Account A (owner) on staging with no team, and a presentation with one Poll slide titled \"Smoke\". Account B is a separate Free account that is not in a team. In A's editor, open Share > Add Collaborators, choose role Editor, copy the invite link. Start every presentation title you create with 'JEVT-8042-MC1'. Steps: 1. In a private browser window on https://presenter.staging.ahaslide.com, log in as account B and paste the invite link (invite link copied from account A). 2. Look under the top bar above the slide canvas. 3. Wait 10 seconds, then reload the page. Then check that the Smoke editor loads for account B with no Create team banner or popup, and the browser console shows no error.",
+  "meta": {
+    "area": "editor header",
+    "short_name": "an invited co editor",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8042,
+    "sha": "318bb2b92a62599d11ea46020284da8f55df12ad",
+    "case_id": "MC-1",
+    "mark": "JEVT-8042-MC1",
+    "priority": "normal",
+    "feature": "Editor header (collaborator session)",
+    "title": "An invited co-editor sees no Create team banner or popup in the editor after joining by invite link",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Smoke editor loads for account B with no Create team banner or popup, and the browser console shows no error\"",
+    "expected": "The Smoke editor loads for account B with no Create team banner or popup, and the browser console shows no error",
+    "history": [
+      {
+        "pr": 8042,
+        "sha": "318bb2b92a62599d11ea46020284da8f55df12ad",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Editor header (collaborator session)",
+      "title": "An invited co-editor sees no Create team banner or popup in the editor after joining by invite link",
+      "preconditions": "Account A (owner) on staging with no team, and a presentation with one Poll slide titled \"Smoke\". Account B is a separate Free account that is not in a team. In A's editor, open Share > Add Collaborators, choose role Editor, copy the invite link.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: mounted hook no longer resolves a Create team prompt",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real invite-link join in a browser session for a second account",
+      "steps": [
+        {
+          "action": "In a private browser window on https://presenter.staging.ahaslide.com, log in as account B and paste the invite link",
+          "data": "invite link copied from account A",
+          "expected": "the editor for the Smoke presentation opens"
+        },
+        {
+          "action": "Look under the top bar above the slide canvas",
+          "data": null,
+          "expected": "no banner mentioning Create team is shown"
+        },
+        {
+          "action": "Wait 10 seconds, then reload the page",
+          "data": null,
+          "expected": "no popup mentioning Create team opens"
+        }
+      ],
+      "expected": "The Smoke editor loads for account B with no Create team banner or popup, and the browser console shows no error",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a second Free account outside any team to open the invite link; the driver has one login"
+  }
+}

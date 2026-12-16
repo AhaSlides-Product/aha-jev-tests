@@ -1,0 +1,67 @@
+{
+  "name": "saving-from-a-stale",
+  "meta": {
+    "area": "team settings",
+    "short_name": "saving from a stale",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8026,
+    "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+    "case_id": "MC-3",
+    "mark": "JEVT-8026-MC3",
+    "priority": "critical",
+    "feature": "Team settings SSO card",
+    "title": "Saving from a stale tab after the team is linked is refused and the card turns read-only",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The save is refused with the organisation toast and the card switches to the read-only view without a reload.\"",
+    "expected": "The save is refused with the organisation toast and the card switches to the read-only view without a reload.",
+    "history": [
+      {
+        "pr": 8026,
+        "sha": "2628226ce45dedb57dde693202ecb3c715f03c37",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+    "source_case": {
+      "id": "MC-3",
+      "title": "Saving from a stale tab after the team is linked is refused and the card turns read-only",
+      "preconditions": "general-api#4172 is deployed to staging and LAEX-555-organisation-sso is on in the Unleash development environment. A Business team that is not yet linked has its own SAML settings saved, and an organisation with a SAML connection exists in the staging back office. Sign in as the team owner, then open https://presenter.staging.ahaslide.com/apps/team/settings?unleashOverride=LAEX-555-organisation-sso:on.",
+      "guards": "src/components-v2/my-team/sso-config/TeamSsoConfigSection.vue: a 409 managed_by_organisation from Save emits managed-by-organisation",
+      "risk_kind": "state",
+      "steps": [
+        {
+          "action": "On Team settings, in the Single sign-on (SSO) card, check the form is editable",
+          "data": null,
+          "expected": "A Save button is shown under the SAML fields"
+        },
+        {
+          "action": "In a second tab, link this team to the organisation in the staging back office",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Return to the first tab without reloading, change Provider name and click Save",
+          "data": "qastale",
+          "expected": "PATCH /api/accounts/sso-config returns 409 managed_by_organisation and a toast reads: Your organisation manages these SSO settings. Contact AhaSlides support to change them."
+        },
+        {
+          "action": "Look at the Single sign-on (SSO) card again",
+          "data": null,
+          "expected": "The card shows the named organisation notice, its fields are disabled and there is no Save button"
+        }
+      ],
+      "expected": "The save is refused with the organisation toast and the card switches to the read-only view without a reload.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "priority": "critical",
+      "feature": "Team settings SSO card",
+      "flag": "LAEX-555-organisation-sso",
+      "needs_human": true,
+      "needs_human_reason": "Needs staff back office access to link a team to an organisation, the server flag on in Unleash, and general-api#4172 deployed.",
+      "beyond_unit": "The real 409 body from the API and the re-read that swaps the card; unit specs mock both halves separately."
+    }
+  }
+}

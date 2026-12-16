@@ -1,0 +1,88 @@
+{
+  "name": "publishing-the-public-page",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A newly signed-up presenter account on staging (non-EU) with first and last name set and no public profile. Open https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true (NAWO-76-presenter-profile is on for staging). The /p/me/ checklist button must read Publish; if it reads Send for review, a staff member approves the request in Back office before step 5. Start every presentation title you create with 'JEVT-8025-MC1'. Steps: 1. On https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true, find the Public profile card. 2. Click Create public profile page. 3. On /p/me/, create the profile and fill Headline and Short intro (Headline \"QA tester\", Short intro \"I test profile pages.\"). 4. Switch to the My Profile tab without reloading it. 5. Switch to the /p/me/ tab and click Publish. 6. Switch back to the My Profile tab without reloading it. Then check that the Public profile card status badge reads Live after returning to the tab, with no page reload.",
+  "meta": {
+    "area": "public profile",
+    "short_name": "publishing the public page",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8025,
+    "sha": "cf449a5aa65f9f570e4703c1108f01fe578acc17",
+    "case_id": "MC-1",
+    "mark": "JEVT-8025-MC1",
+    "priority": "critical",
+    "feature": "Public profile card in My Profile",
+    "title": "Publishing the public page in another tab turns the My Profile card from Draft to Live without a reload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the Public profile card status badge reads Live after returning to the tab, with no page reload\"",
+    "expected": "the Public profile card status badge reads Live after returning to the tab, with no page reload",
+    "history": [
+      {
+        "pr": 8025,
+        "sha": "cf449a5aa65f9f570e4703c1108f01fe578acc17",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Public profile card in My Profile",
+      "title": "Publishing the public page in another tab turns the My Profile card from Draft to Live without a reload",
+      "preconditions": "A newly signed-up presenter account on staging (non-EU) with first and last name set and no public profile. Open https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true (NAWO-76-presenter-profile is on for staging). The /p/me/ checklist button must read Publish; if it reads Send for review, a staff member approves the request in Back office before step 5.",
+      "flag": "NAWO-133-profile-owner-page",
+      "steps": [
+        {
+          "action": "On https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true, find the Public profile card",
+          "data": null,
+          "expected": "the card shows the Create public profile page button"
+        },
+        {
+          "action": "Click Create public profile page",
+          "data": null,
+          "expected": "the library owner page /p/me/ opens in a new tab"
+        },
+        {
+          "action": "On /p/me/, create the profile and fill Headline and Short intro",
+          "data": "Headline \"QA tester\", Short intro \"I test profile pages.\"",
+          "expected": "the Publish button is enabled"
+        },
+        {
+          "action": "Switch to the My Profile tab without reloading it",
+          "data": null,
+          "expected": "the Public profile card status badge reads Draft"
+        },
+        {
+          "action": "Switch to the /p/me/ tab and click Publish",
+          "data": null,
+          "expected": "the page is reported as published"
+        },
+        {
+          "action": "Switch back to the My Profile tab without reloading it",
+          "data": null,
+          "expected": "the Public profile card status badge reads Live and Page address holds the published /p/<handle>/ address"
+        }
+      ],
+      "expected": "the Public profile card status badge reads Live after returning to the tab, with no page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null,
+      "guards": "src/features/presenter-public-profile/ui/ProfileOwnerPageLink.vue: refreshOnReturn() refetches the profile when visibilityState is visible",
+      "risk_kind": "main-path",
+      "beyond_unit": "a real publish on /p/me/, the real publisher returning page_url and a real browser tab switch"
+    },
+    "skip_reason": "Needs a newly signed-up account with no public profile; the QA account already has one"
+  }
+}

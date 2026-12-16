@@ -1,0 +1,83 @@
+{
+  "name": "pressing-ctrl-z-while",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PERF-presenting-jank-fixes:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Heading' with the heading 'JEVT-8037-MC1 A', then add a second 'Heading' slide with the heading 'JEVT-8037-MC1 B' and a third 'Heading' slide with the heading 'JEVT-8037-MC1 C'. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-8037-MC1 undo' and pressing Enter. Click 'Present' in the editor header: the page fills the screen and opens on the slide that was selected last, the slide 'JEVT-8037-MC1 C' (the counter in the bottom toolbar reads 3); do not click inside the slide. Press the key combination Control+Z once on the presenting screen . Then check that the presenting screen still shows the slide 'JEVT-8037-MC1 C'.",
+  "meta": {
+    "area": "presenting navigation",
+    "short_name": "pressing ctrl z while",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8037,
+    "sha": "99065bff806afbef82d1ef35c6e534dc0cd88438",
+    "case_id": "MC-1",
+    "mark": "JEVT-8037-MC1",
+    "priority": "critical",
+    "feature": "Presenting navigation and audience answers",
+    "title": "Pressing Ctrl+Z while presenting leaves the shown slide unchanged and editor undo still reverts a title edit",
+    "purpose": "Guards against Ctrl+Z while presenting rewinding the shown slide now that the undo hotkeys are off in presenting mode.",
+    "expected": "Slide C stays shown after Ctrl+Z while presenting, and in the editor Ctrl+Z restores the slide A title to A",
+    "history": [
+      {
+        "pr": 8037,
+        "sha": "99065bff806afbef82d1ef35c6e534dc0cd88438",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenting navigation and audience answers",
+      "title": "Pressing Ctrl+Z while presenting leaves the shown slide unchanged and editor undo still reverts a title edit",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with three Content slides titled \"A\", \"B\" and \"C\". Open the editor URL with ?unleashOverride=PERF-presenting-jank-fixes:on appended.",
+      "guards": "src/vuex/modules/history/history.module.js: undoSlidesAction returns early while presenting when canUsePresentingJankFixes and not presenterOnly",
+      "risk_kind": "state",
+      "flag": "PERF-presenting-jank-fixes",
+      "beyond_unit": "the real keyboard hotkey in a browser session with the flag resolved from the URL override",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present in the top bar",
+          "data": null,
+          "expected": "presenting opens and slide A is shown"
+        },
+        {
+          "action": "Press the Next button in the presenter toolbar twice",
+          "data": null,
+          "expected": "slide C is shown"
+        },
+        {
+          "action": "Press Ctrl+Z (Cmd+Z on Mac) on the presenting screen",
+          "data": null,
+          "expected": "slide C is still shown"
+        },
+        {
+          "action": "Exit presenting, click slide A in the editor and change its title",
+          "data": "Title A edited",
+          "expected": "the slide A title reads Title A edited"
+        },
+        {
+          "action": "Press Ctrl+Z (Cmd+Z on Mac) in the editor",
+          "data": null,
+          "expected": "the slide A title reads A again"
+        }
+      ],
+      "expected": "Slide C stays shown after Ctrl+Z while presenting, and in the editor Ctrl+Z restores the slide A title to A",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "Unstable on staging: 1 of 6 pair runs passed; the others failed or had no verdict at the Control+Z key step or the rename step. Goal is refined; rerun after the driver key press is reliable"
+  },
+  "max_actions": 40
+}

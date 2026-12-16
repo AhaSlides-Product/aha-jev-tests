@@ -1,0 +1,56 @@
+{
+  "name": "a-page-published-through",
+  "meta": {
+    "area": "public profile",
+    "short_name": "a page published through",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8025,
+    "sha": "cf449a5aa65f9f570e4703c1108f01fe578acc17",
+    "case_id": "MC-2",
+    "mark": "JEVT-8025-MC2",
+    "priority": "normal",
+    "feature": "Public profile card in My Profile",
+    "title": "A page published through the author role shows Live on the My Profile card",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the Public profile card status badge reads Live\"",
+    "expected": "the Public profile card status badge reads Live",
+    "history": [
+      {
+        "pr": 8025,
+        "sha": "cf449a5aa65f9f570e4703c1108f01fe578acc17",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a staff-granted library author role",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Public profile card in My Profile",
+      "title": "A page published through the author role shows Live on the My Profile card",
+      "preconditions": "A presenter account on staging (non-EU) whose public page was published through the library author role only (author role granted by staff in Back office, no presenter role requested). Open https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true (NAWO-76-presenter-profile is on for staging).",
+      "flag": "NAWO-133-profile-owner-page",
+      "steps": [
+        {
+          "action": "Open https://presenter.staging.ahaslide.com/apps/user-profile?unleashOverride=NAWO-133-profile-owner-page:true and find the Public profile card",
+          "data": null,
+          "expected": "the status badge reads Live"
+        },
+        {
+          "action": "Click Open page",
+          "data": null,
+          "expected": "the /p/me/ owner page opens in a new tab"
+        }
+      ],
+      "expected": "the Public profile card status badge reads Live",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a staff-granted library author role",
+      "guards": "src/features/presenter-public-profile/model/ownerPage.js: ownerPageCard() shows Live whenever profile.page_url is set",
+      "risk_kind": "logic",
+      "beyond_unit": "the real publisher returning page_url for an author-only profile"
+    }
+  }
+}
