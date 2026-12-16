@@ -1,0 +1,73 @@
+{
+  "name": "pass-card-price-matches",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging or the PR sandbox. A Free account. One presentation with a paid feature (e.g. more slides than the Free limit). Open its editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment&mabIdea=present-check-pass-first added to the URL. Start every presentation title you create with 'JEVT-8085-MC1'. Steps: 1. In the editor header, click Present. 2. Note the price on the card, then click 'Get a one-time pass'. 3. Read the total on the checkout page. Then check that checkout charges the same pass at the same list price shown on the card.",
+  "meta": {
+    "area": "present check",
+    "short_name": "pass card price matches",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8085,
+    "sha": "75e402da73cac5cb6b1291f5f49ace8b05141ced",
+    "case_id": "MC-1",
+    "mark": "JEVT-8085-MC1",
+    "priority": "critical",
+    "feature": "Present check popup: one-time pass card",
+    "title": "Pass card price matches the pass checkout it opens",
+    "purpose": "Guards that the price on the Present pass card equals the list price of the one-time pass checkout it opens.",
+    "expected": "Checkout charges the same pass at the same list price shown on the card",
+    "history": [
+      {
+        "pr": 8085,
+        "sha": "75e402da73cac5cb6b1291f5f49ace8b05141ced",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Present check popup: one-time pass card",
+      "title": "Pass card price matches the pass checkout it opens",
+      "preconditions": "Staging or the PR sandbox. A Free account. One presentation with a paid feature (e.g. more slides than the Free limit). Open its editor with ?unleashOverride=experiment-BOO-1602-present-check-popup:treatment&mabIdea=present-check-pass-first added to the URL.",
+      "guards": "src/features/present-check/ui/PresentCheckModal.vue: passOffer is set only on the idea arm; buyPass opens checkout with the pass lookupKey and withOffer false",
+      "risk_kind": "main-path",
+      "flag": "experiment-BOO-1602-present-check-popup",
+      "beyond_unit": "The real pricing lineup from the backend and the amount the real checkout page shows",
+      "steps": [
+        {
+          "action": "In the editor header, click Present",
+          "data": null,
+          "expected": "The Present check popup shows two cards: a 'One-time pass' card with a price and a 'Get a one-time pass' button, and a 'Subscription' card with a 'See subscription plans' button"
+        },
+        {
+          "action": "Note the price on the card, then click 'Get a one-time pass'",
+          "data": null,
+          "expected": "The popup closes and the one-time pass checkout opens, with pricingSurface=present_check in the URL"
+        },
+        {
+          "action": "Read the total on the checkout page",
+          "data": null,
+          "expected": "The pass named matches the tier the popup asked for and the amount equals the price on the card, with no discount (before any tax line)"
+        }
+      ],
+      "expected": "Checkout charges the same pass at the same list price shown on the card",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account; the QA login is Pro yearly"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "the-trial-page-sentence",
+  "meta": {
+    "area": "date in",
+    "short_name": "the trial page sentence",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8077,
+    "sha": "d3a71a69f3a1b32af3c662ed26e66311826c3ae6",
+    "case_id": "MC-2",
+    "mark": "JEVT-8077-MC2",
+    "priority": "normal",
+    "feature": "Date in the app language",
+    "title": "The trial page sentence and end date switch from Vietnamese to French with the app language",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"the sentence and the date both read in the chosen language and end with a single full stop\"",
+    "expected": "the sentence and the date both read in the chosen language and end with a single full stop",
+    "history": [
+      {
+        "pr": 8077,
+        "sha": "d3a71a69f3a1b32af3c662ed26e66311826c3ae6",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a trial link from the dev back office, which needs a staff sign-in",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Date in the app language",
+      "title": "The trial page sentence and end date switch from Vietnamese to French with the app language",
+      "preconditions": "A Free presenter account with no team on dev01-staging, app language set to Vietnamese under Settings > Language. A trial link from the dev back office, opened with ?unleashOverride=LAEX-489-sales-trial-link:treatment appended to its URL.",
+      "guards": "src/shared/lib/intlLocale.js: formatLongDate uses the app language",
+      "risk_kind": "logic",
+      "flag": "LAEX-489-sales-trial-link",
+      "beyond_unit": "Chromium date names for the real app language",
+      "steps": [
+        {
+          "action": "On the trial link page, click the button that starts the trial",
+          "data": null,
+          "expected": "the subtitle and its end date are written in Vietnamese"
+        },
+        {
+          "action": "In Settings > Language, choose French, then reopen the same trial link",
+          "data": "French",
+          "expected": "the subtitle and end date are written in French with one full stop at the end"
+        }
+      ],
+      "expected": "the sentence and the date both read in the chosen language and end with a single full stop",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a trial link from the dev back office, which needs a staff sign-in"
+    }
+  }
+}

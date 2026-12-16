@@ -1,0 +1,66 @@
+{
+  "name": "navigation-blocked-by-a",
+  "meta": {
+    "area": "presenter copy",
+    "short_name": "navigation blocked by a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8086,
+    "sha": "e8a6e101e93c445b0ada89a73cb916f38df33def",
+    "case_id": "MC-2",
+    "mark": "JEVT-8086-MC2",
+    "priority": "critical",
+    "feature": "Presenter copy presenting",
+    "title": "Navigation blocked by a system-account hold is taken over silently and the new slide reaches the audience",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The audience shows Two and no take-over dialog appears\"",
+    "expected": "The audience shows Two and no take-over dialog appears",
+    "history": [
+      {
+        "pr": 8086,
+        "sha": "e8a6e101e93c445b0ada89a73cb916f38df33def",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Getting the system account to hold the copy mid-session is not confirmed to be reachable from the UI; Reset results is the likely route",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Presenter copy presenting",
+      "title": "Navigation blocked by a system-account hold is taken over silently and the new slide reaches the audience",
+      "preconditions": "On presenter staging (open it with ?unleashOverride=PRE-399-presenter-copy-start-and-report:on; the flag is also on in Unleash development). Account A (Pro) has a folder holding one presentation with two content slides titled \"One\" and \"Two\". Account A shares that folder with account B using the role Presenter. A second browser is free to join as audience.",
+      "guards": "src/components-v2/presentation-editor/PresentationEditor.vue: _handleNavigationWithoutTakeOver publishes the slide after a successful silent take over",
+      "risk_kind": "state",
+      "flag": "PRE-399-presenter-copy-start-and-report",
+      "beyond_unit": "the real hold change over the socket and the publish to a live audience",
+      "steps": [
+        {
+          "action": "In account B's browser, open Workspace, open the shared folder and click Present on the presentation row",
+          "data": null,
+          "expected": "B's own copy opens"
+        },
+        {
+          "action": "Click Present in the editor header and join the audience in the second browser",
+          "data": null,
+          "expected": "both show \"One\""
+        },
+        {
+          "action": "While presenting, put the copy back under the system account (Reset results on the copy from a second tab of account B)",
+          "data": null,
+          "expected": "the reset succeeds"
+        },
+        {
+          "action": "Back on the presenting screen press the right arrow key",
+          "data": null,
+          "expected": "no dialog naming master-presentation appears and the audience shows \"Two\""
+        }
+      ],
+      "expected": "The audience shows Two and no take-over dialog appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Getting the system account to hold the copy mid-session is not confirmed to be reachable from the UI; Reset results is the likely route"
+    }
+  }
+}

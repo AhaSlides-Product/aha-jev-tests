@@ -1,0 +1,56 @@
+{
+  "name": "a-server-notification-still",
+  "meta": {
+    "area": "in app",
+    "short_name": "a server notification still",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8053,
+    "sha": "72441f890a5eaa5ee041d1520508cd61cc1c711c",
+    "case_id": "MC-2",
+    "mark": "JEVT-8053-MC2",
+    "priority": "critical",
+    "feature": "In-app notifications after leaving a presentation list page",
+    "title": "A server notification still appears after moving from Home to the editor and back",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The unread notification count rises by 1 with no page reload\"",
+    "expected": "The unread notification count rises by 1 with no page reload",
+    "history": [
+      {
+        "pr": 8053,
+        "sha": "72441f890a5eaa5ee041d1520508cd61cc1c711c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "which user action raises a server-pushed notification on staging is not confirmed",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "In-app notifications after leaving a presentation list page",
+      "title": "A server notification still appears after moving from Home to the editor and back",
+      "preconditions": "A presenter account on staging, signed in on https://presenter.dev.ahaslide.com/apps/home, and a way to have the server push a new in-app notification to that account.",
+      "guards": "src/components-v2/home/Home.vue: destroyed() no longer removes every user-<id> listener, including App's notification one",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real server push reaching App's listener after page navigation",
+      "steps": [
+        {
+          "action": "On Home, open any presentation so the editor loads, then click the Back arrow to return",
+          "data": null,
+          "expected": "the presentation list page is shown"
+        },
+        {
+          "action": "Trigger a new in-app notification for this account from the server side, without reloading",
+          "data": null,
+          "expected": "the unread notification count rises by 1"
+        }
+      ],
+      "expected": "The unread notification count rises by 1 with no page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "which user action raises a server-pushed notification on staging is not confirmed"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "after-join-your-team",
+  "meta": {
+    "area": "home banners",
+    "short_name": "after join your team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8084,
+    "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+    "case_id": "MC-2",
+    "mark": "JEVT-8084-MC2",
+    "priority": "critical",
+    "feature": "Home banners",
+    "title": "After Join your team is dismissed, reloading Home brings the year recap banner",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After the reload Home shows the year recap banner only\"",
+    "expected": "After the reload Home shows the year recap banner only",
+    "history": [
+      {
+        "pr": 8084,
+        "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Home banners",
+      "title": "After Join your team is dismissed, reloading Home brings the year recap banner",
+      "preconditions": "Staging presenter account (presenter.staging.ahaslide.com) created before 20 November 2026, with a built 2026 recap (opening /recap/2026 shows the recap slides), a verified email at a company domain, and no team of its own. Another staging team on a paid plan, whose owner has a verified email at the same domain, is open to join requests, and this account has never dismissed the Home Join your team banner. Open Home with ?unleashOverride=PRE-400-home-one-top-banner:on,AHA-48191-release-recap-2026:on,LAEX-517-new-home-join-team-banner:on in a fresh browser tab, with the recap banner never closed in that browser.",
+      "guards": "src/features/join-team/ui/JoinTeamBanner.vue: isVisible published for place=home",
+      "risk_kind": "state",
+      "flag": "PRE-400-home-one-top-banner",
+      "beyond_unit": "the server-side dismissal carried across a real page reload",
+      "steps": [
+        {
+          "action": "Open presenter staging Home with the override in the precondition",
+          "data": null,
+          "expected": "only the Join your team banner is shown"
+        },
+        {
+          "action": "Click the close button on the Join your team banner",
+          "data": null,
+          "expected": "the banner closes"
+        },
+        {
+          "action": "Reload the Home page",
+          "data": null,
+          "expected": "the 'Your 2026 on AhaSlides is ready' banner is shown and the Join your team banner is not"
+        }
+      ],
+      "expected": "After the reload Home shows the year recap banner only",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup"
+    }
+  }
+}

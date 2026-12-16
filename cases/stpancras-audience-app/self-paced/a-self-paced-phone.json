@@ -1,0 +1,93 @@
+{
+  "name": "a-self-paced-phone",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. Create a new presentation with a Pick Answer slide (question 2+2?, options 3 and 4, 4 marked correct) followed by a Leaderboard slide. In Settings, under Who takes the lead?, choose Audience (self-paced). The flag CONO-125-self-paced-leaderboard-live-refresh is on for everyone on staging (Unleash development, 100% rollout, no targeting). Start every presentation title you create with 'JEVT-1508-MC2'. Steps: 1. On phone 1, Join at audience.staging.ahaslide.com with the presentation's access code (name Alice). 2. On phone 1, tap option 3, submit, then tap Next slide (3). 3. On phone 2, Join at audience.staging.ahaslide.com with the presentation's access code (name Bob). 4. On phone 2, tap option 4 and submit (4). 5. Keep phone 1 on the Leaderboard slide for 20 seconds without touching it. Then check that phone 1 lists Bob first and Alice second without a reload.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "a self paced phone",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1508,
+    "sha": "fc53cb0b121379880388e8e7df354bff53818255",
+    "case_id": "MC-2",
+    "mark": "JEVT-1508-MC2",
+    "priority": "critical",
+    "feature": "Self-paced leaderboard live refresh",
+    "title": "A self-paced phone resting on the leaderboard picks up another player's new score without a reload",
+    "purpose": "Guards against a self-paced phone resting on the leaderboard missing another player's new score until it is reloaded.",
+    "expected": "Phone 1 lists Bob first and Alice second without a reload",
+    "history": [
+      {
+        "pr": 1508,
+        "sha": "fc53cb0b121379880388e8e7df354bff53818255",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Self-paced leaderboard live refresh",
+      "title": "A self-paced phone resting on the leaderboard picks up another player's new score without a reload",
+      "preconditions": "A Pro presenter account on staging. Create a new presentation with a Pick Answer slide (question 2+2?, options 3 and 4, 4 marked correct) followed by a Leaderboard slide. In Settings, under Who takes the lead?, choose Audience (self-paced). The flag CONO-125-self-paced-leaderboard-live-refresh is on for everyone on staging (Unleash development, 100% rollout, no targeting).",
+      "guards": "src/widgets/slide/model/LeaderboardRefreshMixin.js: startLiveRefresh refresh calling renderLeaderboardSelfPaced, and the isSelfPacedLiveRefreshEnabled watcher",
+      "risk_kind": "state",
+      "flag": "CONO-125-self-paced-leaderboard-live-refresh",
+      "beyond_unit": "the real poller timers and backend reads in a mounted component on a phone",
+      "steps": [
+        {
+          "action": "On phone 1, Join at audience.staging.ahaslide.com with the presentation's access code",
+          "data": "name Alice",
+          "expected": null
+        },
+        {
+          "action": "On phone 1, tap option 3, submit, then tap Next slide",
+          "data": "3",
+          "expected": "the leaderboard lists Alice with 0 points"
+        },
+        {
+          "action": "On phone 2, Join at audience.staging.ahaslide.com with the presentation's access code",
+          "data": "name Bob",
+          "expected": null
+        },
+        {
+          "action": "On phone 2, tap option 4 and submit",
+          "data": "4",
+          "expected": "phone 2 shows Bob's answer as correct"
+        },
+        {
+          "action": "Keep phone 1 on the Leaderboard slide for 20 seconds without touching it",
+          "data": null,
+          "expected": "phone 1 now lists Bob above Alice with a score above 0"
+        }
+      ],
+      "expected": "Phone 1 lists Bob first and Alice second without a reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: it needs a second participant on a separate phone (a second tab shares the first one's identity) and a 20 second wait without touching the page, which the driver cannot do (a no-click wait crashes it)."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "an-account-that-can",
+  "meta": {
+    "area": "home banners",
+    "short_name": "an account that can",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8084,
+    "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+    "case_id": "MC-1",
+    "mark": "JEVT-8084-MC1",
+    "priority": "critical",
+    "feature": "Home banners",
+    "title": "An account that can join a company team sees only Join your team on Home, not the year recap banner",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Only the Join your team banner appears on load; after closing it, neither banner is on Home in that visit\"",
+    "expected": "Only the Join your team banner appears on load; after closing it, neither banner is on Home in that visit",
+    "history": [
+      {
+        "pr": 8084,
+        "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home banners",
+      "title": "An account that can join a company team sees only Join your team on Home, not the year recap banner",
+      "preconditions": "Staging presenter account (presenter.staging.ahaslide.com) created before 20 November 2026, with a built 2026 recap (opening /recap/2026 shows the recap slides), a verified email at a company domain, and no team of its own. Another staging team on a paid plan, whose owner has a verified email at the same domain, is open to join requests, and this account has never dismissed the Home Join your team banner. Open Home with ?unleashOverride=PRE-400-home-one-top-banner:on,AHA-48191-release-recap-2026:on,LAEX-517-new-home-join-team-banner:on in a fresh browser tab, with the recap banner never closed in that browser.",
+      "guards": "src/components-v2/year-recap/YearRecapHomeBanner.vue: hasYieldedToJoinTeam && ONE_HOME_BANNER_FLAG hides the recap",
+      "risk_kind": "logic",
+      "flag": "PRE-400-home-one-top-banner",
+      "beyond_unit": "real eligibility and recap APIs with both lazy-loaded banners in the real Home",
+      "steps": [
+        {
+          "action": "Open presenter staging Home with the override in the precondition",
+          "data": null,
+          "expected": "the Join your team banner is shown and no 'Your 2026 on AhaSlides is ready' banner appears, including while the page loads"
+        },
+        {
+          "action": "On the Join your team banner, click its close button",
+          "data": null,
+          "expected": "the Join your team banner closes and the year recap banner stays hidden"
+        }
+      ],
+      "expected": "Only the Join your team banner appears on load; after closing it, neither banner is on Home in that visit",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "changing-the-team-scoring",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on staging. In the editor create a presentation with two Pick Answer quiz slides (Q1 '2+2?' options 3 and 4, 4 correct; Q2 '3+3?' options 6 and 7, 6 correct). Open Settings menu > Quiz settings > Team set up, turn on Play as teams, keep two teams named 'Team 1' and 'Team 2', and under Team scoring rules select 'Total score of all members'. Present from Q1. Two separate audience browsers (Alice, Bob) join with the access code and both pick Team 1. Start every presentation title you create with 'JEVT-1506-MC1'. Steps: 1. On the presenter, click Start on the quiz lobby of Q1. 2. Alice taps the correct option and Bob the wrong one, then wait for the result (Alice: 4, Bob: 3). 3. In a second presenter tab, open the same presentation's editor, then Settings menu > Quiz settings > Team set up, and under Team scoring rules select 'Average score of all members'. 4. On the presenting tab, press Next to Q2 and click Start. 5. Alice taps the correct option and Bob the wrong one, then wait for the result (Alice: 6, Bob: 7). Then check that after the live switch from Total to Average, Team 1's Q2 points on both audiences are half of Alice's Q2 points, with no reload.",
+  "meta": {
+    "area": "team quiz",
+    "short_name": "changing the team scoring",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1506,
+    "sha": "ed1c85bba67f4bb6040ea0ed453aa31792a1cd0f",
+    "case_id": "MC-1",
+    "mark": "JEVT-1506-MC1",
+    "priority": "critical",
+    "feature": "Team quiz scoring",
+    "title": "Changing the team scoring rule while audiences are connected changes their team points without a reload",
+    "purpose": "Guards against a live change of the team scoring rule not reaching connected audiences until they reload.",
+    "expected": "After the live switch from Total to Average, Team 1's Q2 points on both audiences are half of Alice's Q2 points, with no reload",
+    "history": [
+      {
+        "pr": 1506,
+        "sha": "ed1c85bba67f4bb6040ea0ed453aa31792a1cd0f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team quiz scoring",
+      "title": "Changing the team scoring rule while audiences are connected changes their team points without a reload",
+      "preconditions": "Pro presenter account on staging. In the editor create a presentation with two Pick Answer quiz slides (Q1 '2+2?' options 3 and 4, 4 correct; Q2 '3+3?' options 6 and 7, 6 correct). Open Settings menu > Quiz settings > Team set up, turn on Play as teams, keep two teams named 'Team 1' and 'Team 2', and under Team scoring rules select 'Total score of all members'. Present from Q1. Two separate audience browsers (Alice, Bob) join with the access code and both pick Team 1.",
+      "steps": [
+        {
+          "action": "On the presenter, click Start on the quiz lobby of Q1",
+          "data": null,
+          "expected": "Alice and Bob see the '2+2?' options"
+        },
+        {
+          "action": "Alice taps the correct option and Bob the wrong one, then wait for the result",
+          "data": "Alice: 4, Bob: 3",
+          "expected": "Both audiences show Team 1 points equal to Alice's Q1 points"
+        },
+        {
+          "action": "In a second presenter tab, open the same presentation's editor, then Settings menu > Quiz settings > Team set up, and under Team scoring rules select 'Average score of all members'",
+          "data": null,
+          "expected": "The radio stays selected after the panel is reopened; do not reload either audience"
+        },
+        {
+          "action": "On the presenting tab, press Next to Q2 and click Start",
+          "data": null,
+          "expected": "Alice and Bob see the '3+3?' options"
+        },
+        {
+          "action": "Alice taps the correct option and Bob the wrong one, then wait for the result",
+          "data": "Alice: 6, Bob: 7",
+          "expected": "Both audiences show Team 1 Q2 points equal to half of Alice's Q2 points, and are never asked to pick a team again"
+        }
+      ],
+      "expected": "After the live switch from Total to Average, Team 1's Q2 points on both audiences are half of Alice's Q2 points, with no reload",
+      "guards": "src/websocket/subscribers/legacy/presentation.websocket.subscriber.js: presentationUpdateHandler, doc.data.teamScoringRule !== undefined writes presentation.teamScoringRule",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "The unit test only checks the store field; this checks that the real socket message arrives and the next score read on the audience uses the new rule",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: it needs two separate audience participants (Alice and Bob) and a second presenter tab changing the setting mid-quiz, which is a second account the driver cannot hold, and over the 25-action cap."
+  }
+}

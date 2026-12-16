@@ -1,0 +1,74 @@
+{
+  "name": "japanese-follow-up-message",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Open ended' with the question 'JEVT-1514-MC1 colour'. In that slide's settings panel make sure the option that lets each participant send more than one answer is on (if it is already on, leave it on). Open 'Settings', find 'Presentation language', click the Language select and click '日本語' in the list (scroll the list if it is not visible); 'Presentation language' then shows 日本語. Close the settings. Then rename the presentation by clicking its name in the editor header, typing 'JEVT-1514-MC1 jp' and pressing Enter. Click 'Present'; a 'Who leads this presentation?' dialog may open with 'Presenter' selected: then click 'Start presenting'. Wait for the join code. In the audience tab join the presentation (the join page is in Japanese and sometimes asks for a name: then type 'Jev tester' in the name field and click the join button; once joined do not repeat the step). In the audience tab type 'テスト' in the answer field and click the submit button (テスト). Then check that the message under the form reads ご意見ありがとうございました！ご希望の場合、別の答えも提出できます。",
+  "assert": "const t=document.body.innerText; return location.host==='audience.dev.ahaslide.com' && t.includes('ご意見ありがとうございました！ご希望の場合、別の答えも提出できます。');",
+  "meta": {
+    "area": "audience open",
+    "short_name": "japanese follow up message",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1514,
+    "sha": "67b9dff7f38b0d9fb6cfcc9844f4cf7d6f31a479",
+    "case_id": "MC-1",
+    "mark": "JEVT-1514-MC1",
+    "priority": "normal",
+    "feature": "Audience Open Ended, multiple submissions",
+    "title": "Japanese follow-up message reads correctly",
+    "purpose": "Guards against the Japanese Open Ended follow-up message regressing to the typo that read 尾 (tail) instead of の.",
+    "expected": "The message under the form reads ご意見ありがとうございました！ご希望の場合、別の答えも提出できます。",
+    "history": [
+      {
+        "pr": 1514,
+        "sha": "67b9dff7f38b0d9fb6cfcc9844f4cf7d6f31a479",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Audience Open Ended, multiple submissions",
+      "title": "Japanese follow-up message reads correctly",
+      "preconditions": "A presentation in Japanese (日本語) with a native Open Ended slide that allows more than one submission, open on the PR sandbox audience link",
+      "steps": [
+        {
+          "action": "Audience: join with the access code",
+          "data": null,
+          "expected": "The Open Ended answer form shows in Japanese"
+        },
+        {
+          "action": "Audience: type the answer in the answer field and press the submit button",
+          "data": "テスト",
+          "expected": "The message under the form appears"
+        }
+      ],
+      "expected": "The message reads ご意見ありがとうございました！ご希望の場合、別の答えも提出できます。",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the Presentation language select in the Settings dialog set to Japanese; the Jev driver cannot operate that select (run stalled at the language step as stuck) and it would also change the shared QA account's language. Needs a human or a Japanese-locale account."
+  }
+}

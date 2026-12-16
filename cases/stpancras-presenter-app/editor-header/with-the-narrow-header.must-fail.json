@@ -1,0 +1,44 @@
+{
+  "name": "with-the-narrow-header.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A paid presenter account on staging that owns a presentation with at least one slide. Flag BOO-1210-new-design-system-2026 is on for the account (the new header). Open the editor with ?unleashOverride=AHA-49985-ds-header-narrow:off so the older hide rule is inactive. Start every presentation title you create with 'JEVT-8075-MC1'. Steps: 1. In a browser window sized 390 x 844, open the presentation in the presenter editor with ?unleashOverride=AHA-49985-ds-header-narrow:off appended to the URL (390 x 844). 2. Tap the More menu button (three dots) at the right of the header. 3. In the open More menu, tap Results. Then check that TODO: write an expectation that contradicts \"at 390 px the header has no Results button, the More menu opens on screen and Results in it opens the report\".",
+  "meta": {
+    "area": "editor header",
+    "short_name": "with the narrow header",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8075,
+    "sha": "262038e1b2ccfe5b5df7157662d4a2012c5a53ba",
+    "case_id": "MC-1",
+    "mark": "JEVT-8075-MC1",
+    "priority": "critical",
+    "feature": "Editor header on phones",
+    "title": "With the narrow-header flag off, a phone user sees no Results button and reaches Results from the More menu",
+    "purpose": "Guards that on a phone-width editor header the Results button is hidden and the More menu stays on screen and reaches Results.",
+    "expected": "at 390 px the header has no Results button, the More menu opens on screen and Results in it opens the report",
+    "history": [
+      {
+        "pr": 8075,
+        "sha": "262038e1b2ccfe5b5df7157662d4a2012c5a53ba",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 7732,
+        "sha": "894c05258bb582e69da6df15c585ff4d7f3800ed",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a 390px phone window; the case schema has no viewport field and the main tab runs at 1280x800"
+  }
+}

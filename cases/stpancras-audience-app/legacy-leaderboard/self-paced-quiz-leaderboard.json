@@ -1,0 +1,82 @@
+{
+  "name": "self-paced-quiz-leaderboard",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with a self-paced Quiz deck that includes a Leaderboard slide (audience-paced mode on). One audience browser opens the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1501/ and joins with the name LB-Check. The leaderboard goes through the legacy createLeaderboard route when the Unleash flag AHA-42758-new-leaderboard is off for the session, so use an EU or flag-off session; confirm the session's arm before the run. Start every presentation title you create with 'JEVT-1501-MC2'. Steps: 1. Audience: join the self-paced quiz as LB-Check and answer every question, getting the first one right (name: LB-Check). 2. Audience: open the Leaderboard slide. 3. Audience: reload the page and reopen the Leaderboard slide. Then check that the own row shows the correct name, rank and score from the legacy board, before and after a reload.",
+  "meta": {
+    "area": "legacy leaderboard",
+    "short_name": "self paced quiz leaderboard",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1501,
+    "sha": "a71faeb6c1be71d4a9b616f424a9f8b3f94e14c7",
+    "case_id": "MC-2",
+    "mark": "JEVT-1501-MC2",
+    "priority": "critical",
+    "feature": "Legacy leaderboard adapter",
+    "title": "Self-paced quiz leaderboard still renders from the legacy abbreviated board",
+    "purpose": "Guards against the self-paced quiz leaderboard losing the own row's name, rank or score when it is read from the legacy abbreviated board.",
+    "expected": "The own row shows the correct name, rank and score from the legacy board, before and after a reload.",
+    "history": [
+      {
+        "pr": 1501,
+        "sha": "a71faeb6c1be71d4a9b616f424a9f8b3f94e14c7",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Legacy leaderboard adapter",
+      "title": "Self-paced quiz leaderboard still renders from the legacy abbreviated board",
+      "preconditions": "Presenter account with a self-paced Quiz deck that includes a Leaderboard slide (audience-paced mode on). One audience browser opens the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1501/ and joins with the name LB-Check. The leaderboard goes through the legacy createLeaderboard route when the Unleash flag AHA-42758-new-leaderboard is off for the session, so use an EU or flag-off session; confirm the session's arm before the run.",
+      "guards": "src/entities/leaderboard/lib/leaderboard.js: fromLegacyLeaderboard maps the legacy fields i, t, a, aN, aE, cAc, cR, s, ls to the scoreboard row shape",
+      "risk_kind": "logic",
+      "flag": "AHA-42758-new-leaderboard",
+      "beyond_unit": "Real createLeaderboard response and cached leaderboard file from the live backend; the unit specs feed hand-built legacy docs.",
+      "steps": [
+        {
+          "action": "Audience: join the self-paced quiz as LB-Check and answer every question, getting the first one right",
+          "data": "name: LB-Check",
+          "expected": "Points earned are shown after the first answer"
+        },
+        {
+          "action": "Audience: open the Leaderboard slide",
+          "data": null,
+          "expected": "LB-Check appears in the list with the same total points as shown after answering, and an avatar or emoji"
+        },
+        {
+          "action": "Audience: reload the page and reopen the Leaderboard slide",
+          "data": null,
+          "expected": "LB-Check is still listed with the same points and rank"
+        }
+      ],
+      "expected": "The own row shows the correct name, rank and score from the legacy board, before and after a reload.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: it needs the session on the flag-off arm of AHA-42758-new-leaderboard, which cannot be confirmed from the driver, plus a self-paced quiz with a Leaderboard slide answered end to end and reloaded (over the 25-action cap; the sibling self-paced leaderboard cases are skipped too)."
+  }
+}

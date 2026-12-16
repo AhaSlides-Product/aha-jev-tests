@@ -1,0 +1,89 @@
+{
+  "name": "opening-the-read-only",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on https://presenter.dev.ahaslide.com. Create a presentation with one Idea Board slide titled 'Lunch ideas'. Present it, join as 'Alice' at https://audience.dev.ahaslide.com with the access code and submit the idea 'Pho'. Get the share link from the presentation's Share option and keep the part after /share/ as <shareLinkUri>. For <slideId>, open the editor with browser DevTools Network open, click the Idea Board slide and read the number in the /api/slide/<slideId> request. Start every presentation title you create with 'JEVT-8070-MC1'. Steps: 1. Open a private browser window at https://presenter.dev.ahaslide.com/slide/<shareLinkUri>/<slideId> with DevTools Network and Console open. 2. Read the Idea Board area of the page. 3. Check the request to /api/submissions?slideId=<slideId> in DevTools Network. 4. Check the DevTools Console. Then check that the read-only Idea Board shows a card with the text Pho, and the 'No responses yet' empty state is not shown.",
+  "meta": {
+    "area": "read only",
+    "short_name": "opening the read only",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8070,
+    "sha": "a217523613390f4b6a7e8492c771eca32961d190",
+    "case_id": "MC-1",
+    "mark": "JEVT-8070-MC1",
+    "priority": "critical",
+    "feature": "Read-only slide view",
+    "title": "Opening the read-only view of an Idea Board with one idea shows that idea's card",
+    "purpose": "Guards that the read-only share view of an Idea Board renders the submitted idea card instead of the empty state.",
+    "expected": "The read-only Idea Board shows a card with the text Pho, and the 'No responses yet' empty state is not shown.",
+    "history": [
+      {
+        "pr": 8070,
+        "sha": "a217523613390f4b6a7e8492c771eca32961d190",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Read-only slide view",
+      "title": "Opening the read-only view of an Idea Board with one idea shows that idea's card",
+      "preconditions": "Pro presenter account on https://presenter.dev.ahaslide.com. Create a presentation with one Idea Board slide titled 'Lunch ideas'. Present it, join as 'Alice' at https://audience.dev.ahaslide.com with the access code and submit the idea 'Pho'. Get the share link from the presentation's Share option and keep the part after /share/ as <shareLinkUri>. For <slideId>, open the editor with browser DevTools Network open, click the Idea Board slide and read the number in the /api/slide/<slideId> request.",
+      "guards": "src/stubs/mixins/slidePluginIframeMixin.js: submissionsFetch serves a GET of the frame's own slide (isFrameSlide true) through getSubmissions",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The real plugin iframe, the read-only bundle's module swap and the real general-api auth are not exercised by the stub's unit spec.",
+      "steps": [
+        {
+          "action": "Open a private browser window at https://presenter.dev.ahaslide.com/slide/<shareLinkUri>/<slideId> with DevTools Network and Console open",
+          "data": null,
+          "expected": "The slide title Lunch ideas is visible"
+        },
+        {
+          "action": "Read the Idea Board area of the page",
+          "data": null,
+          "expected": "A response card with the text Pho is visible"
+        },
+        {
+          "action": "Check the request to /api/submissions?slideId=<slideId> in DevTools Network",
+          "data": null,
+          "expected": "The request returns status 200"
+        },
+        {
+          "action": "Check the DevTools Console",
+          "data": null,
+          "expected": "No message containing 'The host has no submissionsFetch'"
+        }
+      ],
+      "expected": "The read-only Idea Board shows a card with the text Pho, and the 'No responses yet' empty state is not shown.",
+      "evidence": [
+        "screenshot",
+        "network",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs browser DevTools (the slide id comes from the Network panel, and the request and console are checked there) and a private window"
+  }
+}

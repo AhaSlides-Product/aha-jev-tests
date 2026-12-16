@@ -1,0 +1,73 @@
+{
+  "name": "crown-popover-shows-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging or the PR sandbox. A Free account. Open any presentation's editor with ?unleashOverride=release-BOO-1627-yearly-only-paywall:on&mabIdea=crown-tooltip-preview added to the URL. Start every presentation title you create with 'JEVT-8085-MC2'. Steps: 1. Click 'New slide' to open the slide type picker, then click the crown on a locked slide type (e.g. Escape Room). 2. Click the upgrade button in the popover. 3. Compare the per-month amount in the popover with the yearly amount on checkout divided by 12. Then check that the popover's monthly figure and currency agree with the yearly checkout it opens.",
+  "meta": {
+    "area": "crown paywall",
+    "short_name": "crown popover shows the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8085,
+    "sha": "75e402da73cac5cb6b1291f5f49ace8b05141ced",
+    "case_id": "MC-2",
+    "mark": "JEVT-8085-MC2",
+    "priority": "critical",
+    "feature": "Crown paywall preview in the slide type picker",
+    "title": "Crown popover shows the lineup's yearly price and still opens checkout",
+    "purpose": "Guards that the crown popover's monthly figure and currency agree with the yearly checkout it opens.",
+    "expected": "The popover's monthly figure and currency agree with the yearly checkout it opens",
+    "history": [
+      {
+        "pr": 8085,
+        "sha": "75e402da73cac5cb6b1291f5f49ace8b05141ced",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Crown paywall preview in the slide type picker",
+      "title": "Crown popover shows the lineup's yearly price and still opens checkout",
+      "preconditions": "Staging or the PR sandbox. A Free account. Open any presentation's editor with ?unleashOverride=release-BOO-1627-yearly-only-paywall:on&mabIdea=crown-tooltip-preview added to the URL.",
+      "guards": "src/features/slide-type-upgrade-lock/ui/YearlyOnlyPaywallDS.vue: preview replaces the aha-paywall body slot when mabArm is the idea",
+      "risk_kind": "main-path",
+      "flag": "release-BOO-1627-yearly-only-paywall",
+      "beyond_unit": "The real aha-paywall body slot rendering, the real slide catalogue and pricing lineup, and the popover position",
+      "steps": [
+        {
+          "action": "Click 'New slide' to open the slide type picker, then click the crown on a locked slide type",
+          "data": "e.g. Escape Room",
+          "expected": "The popover body shows that slide type's preview image or looping video, its description and 'From {amount} a month, billed yearly', fully inside the window"
+        },
+        {
+          "action": "Click the upgrade button in the popover",
+          "data": null,
+          "expected": "Yearly checkout for the plan the popover names opens"
+        },
+        {
+          "action": "Compare the per-month amount in the popover with the yearly amount on checkout divided by 12",
+          "data": null,
+          "expected": "They agree (allowing for rounding), in the same currency"
+        }
+      ],
+      "expected": "The popover's monthly figure and currency agree with the yearly checkout it opens",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a Free account; the QA login is Pro yearly"
+  }
+}

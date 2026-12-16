@@ -1,0 +1,48 @@
+{
+  "name": "after-two-resets-each.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a new presentation with one Pick Answer quiz slide \"2+2?\" (4 correct) followed by a Leaderboard slide. Present it with one audience browser joined as \"Alice\" answering 4, open the Leaderboard slide, stop, click Reset results and confirm. Present it again with one audience browser joined as \"Bob\" answering 4, open the Leaderboard slide, stop, click Reset results and confirm. Start every presentation title you create with 'JEVT-8097-MC2'. Steps: 1. Open Reports, open the report of Alice's session and choose Share Slides from the share dropdown. 2. Open that link in a private window and go to the Leaderboard slide. 3. Open Reports, open the report of Bob's session and choose Share Slides from the share dropdown. 4. Open that link in a private window and go to the Leaderboard slide. Then check that TODO: write an expectation that contradicts \"Alice's share link lists only Alice and Bob's share link lists only Bob\".",
+  "meta": {
+    "area": "shared slides",
+    "short_name": "after two resets each",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8097,
+    "sha": "f2b021acfbd85852117d7a1db1e125684e01585c",
+    "case_id": "MC-2",
+    "mark": "JEVT-8097-MC2",
+    "priority": "critical",
+    "feature": "Shared slides leaderboard",
+    "title": "After two resets, each session's shared slides show only that session's players",
+    "purpose": "Guards that after two resets each session's shared slides list only that session's players, not the other session's or none.",
+    "expected": "Alice's share link lists only Alice and Bob's share link lists only Bob",
+    "history": [
+      {
+        "pr": 8097,
+        "sha": "f2b021acfbd85852117d7a1db1e125684e01585c",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs two presenting sessions, two resets and two share links in one run, beyond a reliable action budget; also needs the Share Slides link opened in a new tab"
+  }
+}
