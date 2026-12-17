@@ -11,7 +11,7 @@
       "url": "/apps/home"
     }
   ],
-  "goal": "Starting point: the presenter home page; the address forces the flag 'AHA-49373-presentation-drawer' on. Create a new presentation, rename it to 'JEVT-8092-MC1 assign' and wait until the name is saved. On the empty editor click 'Choose a slide' and pick 'Heading', so the deck has one slide with a type. In the editor header click the three-line menu button in the editor header, directly left of the presentation name,, then click 'Assign to learners'. Then check that nothing opened and the page shows only the plain editor with no assign window or panel.",
+  "goal": "Starting point: the presenter home page; the address forces the flag 'AHA-49373-presentation-drawer' on. Create a new presentation, rename it to 'JEVT-8092-MC1 assign' and wait until the name is saved. On the empty editor click 'Choose a slide' and pick 'Heading', so the deck has one slide with a type. In the editor header click the three-line menu button in the editor header, directly left of the presentation name,, then click 'Assign to learners'. Then check that an 'Assign learners' window is open for a presentation named 'JEVT-8092-MC1-WRONG'.",
   "meta": {
     "area": "file hamburger",
     "short_name": "owner opens assign",
@@ -35,7 +35,7 @@
       }
     ]
   },
-  "assert": "return ![...document.querySelectorAll(\"body *\")].some(e=>e.children.length===0 && /Assign learners:\\s*JEVT-8092-MC1/.test(e.textContent));",
+  "assert": "return [...document.querySelectorAll(\"body *\")].some(e=>e.children.length===0 && /Assign learners:\\s*JEVT-8092-MC1-WRONG/.test(e.textContent));",
   "steps": [
     {
       "do": "Click 'New presentation'",
@@ -66,7 +66,7 @@
       "expect": "A window for assigning the presentation to learners opens"
     },
     {
-      "expect": "No 'Assign learners' window is open and only the plain editor is shown"
+      "expect": "The 'Assign learners' window is open for a presentation named 'JEVT-8092-MC1-WRONG'"
     }
   ]
 }

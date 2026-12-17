@@ -20,7 +20,7 @@
       "open": "https://audience.dev.ahaslide.com/{join}"
     }
   },
-  "goal": "Starting point: the presenter home page; the address forces the flag 'RPRT-1027-1-notification-inbox-bell' on. Create a new presentation and rename it to 'JEVT-8149-MC3 bell'. In the editor header click the bell (Notifications) button. Then check that the editor header has no bell button at all.",
+  "goal": "Starting point: the presenter home page; the address forces the flag 'RPRT-1027-1-notification-inbox-bell' on. Create a new presentation and rename it to 'JEVT-8149-MC3 bell'. In the editor header click the bell (Notifications) button. Then check that the bell is in the editor header and its notifications panel is still closed after the click.",
   "steps": [
     {
       "do": "Click 'New presentation'",
@@ -39,7 +39,7 @@
       "expect": "A notifications panel opens over the editor"
     },
     {
-      "expect": "The editor header has no bell button at all"
+      "expect": "The bell is in the editor header and its notifications panel is closed"
     }
   ],
   "meta": {
@@ -65,5 +65,5 @@
       }
     ]
   },
-  "assert": "return /presentation\\//.test(location.pathname) && !document.querySelector('[data-testid=\"notification-inbox-bell-button\"]');"
+  "assert": "const b=document.querySelector('[data-testid=\"notification-inbox-bell-button\"]'); return !!b && b.getAttribute('aria-expanded')==='false' && /presentation\\//.test(location.pathname);"
 }
