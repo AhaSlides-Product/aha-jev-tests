@@ -1,0 +1,73 @@
+{
+  "name": "editor-openimport-event-opens",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with an empty presentation; `release-ai-chatbot-import-ui-ux` on (default US); second pass with ?unleashOverride=release-ai-chatbot-import-ui-ux:off. Start every presentation title you create with 'JEVT-7785-MC1'. Steps: 1. Open the editor, then pick the 'document' entry in the slide-type picker. 2. Upload a 2-slide pptx and continue (2-slide pptx). 3. Reload the page with ?unleashOverride=release-ai-chatbot-import-ui-ux:off added to the URL and open the same import entry again. Then check that flag on: document-system modal. Flag off: old Import modal.",
+  "meta": {
+    "area": "editor import",
+    "short_name": "editor openimport event opens",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7785,
+    "sha": "e83c0b586c88d2403c4b682712cb1d3b98d8be9a",
+    "case_id": "MC-1",
+    "mark": "JEVT-7785-MC1",
+    "priority": "critical",
+    "feature": "Editor import opener",
+    "title": "Editor openImport event opens the document-system modal when the flag is on",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: Flag on: document-system modal. Flag off: old Import modal.",
+    "expected": "Flag on: document-system modal. Flag off: old Import modal.",
+    "history": [
+      {
+        "pr": 7785,
+        "sha": "e83c0b586c88d2403c4b682712cb1d3b98d8be9a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor import opener",
+      "title": "Editor openImport event opens the document-system modal when the flag is on",
+      "preconditions": "Presenter account with an empty presentation; `release-ai-chatbot-import-ui-ux` on (default US); second pass with ?unleashOverride=release-ai-chatbot-import-ui-ux:off",
+      "guards": "src/pages/presentation-editor/ui/side-left/LeftNavUpper.vue and LeftNavUpperV2.vue: openImport handler branches on canUseAIChatbotImportUIUX",
+      "risk_kind": "logic",
+      "flag": "release-ai-chatbot-import-ui-ux",
+      "beyond_unit": "Real EventBus emit from the hidden document slide type and Kickstart, and the real modal that renders",
+      "steps": [
+        {
+          "action": "Open the editor, then pick the 'document' entry in the slide-type picker",
+          "data": null,
+          "expected": "Document-system upload modal (UploadModalV2) opens, not the old Import modal"
+        },
+        {
+          "action": "Upload a 2-slide pptx and continue",
+          "data": "2-slide pptx",
+          "expected": "Import runs to completion, 2 slides added, no request to /api/upload/file-document/v2/"
+        },
+        {
+          "action": "Reload the page with ?unleashOverride=release-ai-chatbot-import-ui-ux:off added to the URL and open the same import entry again",
+          "data": null,
+          "expected": "Old Import modal opens"
+        }
+      ],
+      "expected": "Flag on: document-system modal. Flag off: old Import modal.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs a two-slide pptx fixture with hand-written upload steps and a second pass on the flag-off arm"
+  }
+}

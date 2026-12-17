@@ -1,0 +1,77 @@
+{
+  "name": "typed-trial-survey-answers",
+  "meta": {
+    "area": "trial feedback",
+    "short_name": "typed trial survey answers",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8106,
+    "sha": "7695cc26dbd3838e24f41c1673874ba163d96972",
+    "case_id": "MC-1",
+    "mark": "JEVT-8106-MC1",
+    "priority": "critical",
+    "feature": "Trial feedback survey",
+    "title": "Typed trial survey answers stay in their fields and are sent with Send feedback",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The request body holds q_impact \"Saved us an hour\", q_manager_quote \"Worth keeping\" and q_blockers \"\", and the page shows Thanks for your feedback\"",
+    "expected": "The request body holds q_impact \"Saved us an hour\", q_manager_quote \"Worth keeping\" and q_blockers \"\", and the page shows Thanks for your feedback",
+    "history": [
+      {
+        "pr": 8106,
+        "sha": "7695cc26dbd3838e24f41c1673874ba163d96972",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a sales trial link created in the dev back office with a staff sign-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Trial feedback survey",
+      "title": "Typed trial survey answers stay in their fields and are sent with Send feedback",
+      "preconditions": "A new presenter account on presenter.staging.ahaslide.com that is on a sales trial and has not answered the survey: a staff member creates an individual trial link in the dev back office (staff sign-in), then the tester opens https://presenter.staging.ahaslide.com/trial/<token> and signs up with a new email. Open the survey with ?unleashOverride=LAEX-489-sales-trial-link:on so the route guard lets /trial-feedback load.",
+      "guards": "src/features/sales-trial/ui/TrialSurveyForm.vue: onTextInput sets the answer only when event.detail.value is a string",
+      "risk_kind": "logic",
+      "flag": "LAEX-489-sales-trial-link",
+      "beyond_unit": "the input events the real aha-counted-textarea web component fires in a browser; the unit test simulates the native one",
+      "steps": [
+        {
+          "action": "Open https://presenter.staging.ahaslide.com/trial-feedback?unleashOverride=LAEX-489-sales-trial-link:on signed in as the trial account",
+          "data": null,
+          "expected": "the heading Tell us how the trial is going and the survey form are shown"
+        },
+        {
+          "action": "Under How likely are you to recommend AhaSlides to a colleague?, click 9",
+          "data": "9",
+          "expected": null
+        },
+        {
+          "action": "Type into the field under What changed in your sessions?, one key at a time",
+          "data": "Saved us an hour",
+          "expected": "the field reads Saved us an hour"
+        },
+        {
+          "action": "Type into the field under In a sentence or two, what would you tell your manager about AhaSlides?",
+          "data": "Worth keeping",
+          "expected": "the field reads Worth keeping"
+        },
+        {
+          "action": "Type into the field under What, if anything, would stop your team from buying?, then delete every character with Backspace",
+          "data": "Price",
+          "expected": "the field is empty after the last Backspace"
+        },
+        {
+          "action": "Open browser devtools Network, then click Send feedback",
+          "data": null,
+          "expected": "the POST to /api/trial-survey carries answers.q_impact \"Saved us an hour\", answers.q_manager_quote \"Worth keeping\" and answers.q_blockers \"\", and Thanks for your feedback is shown"
+        }
+      ],
+      "expected": "The request body holds q_impact \"Saved us an hour\", q_manager_quote \"Worth keeping\" and q_blockers \"\", and the page shows Thanks for your feedback",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a sales trial link created in the dev back office with a staff sign-in"
+    }
+  }
+}

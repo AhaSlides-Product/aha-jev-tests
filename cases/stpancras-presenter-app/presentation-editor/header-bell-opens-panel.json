@@ -1,0 +1,108 @@
+{
+  "name": "header-bell-opens-panel",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-1027-1-notification-inbox-bell:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the presenter home page; the address forces the flag 'RPRT-1027-1-notification-inbox-bell' on. Create a new presentation and rename it to 'JEVT-8149-MC3 bell'. In the editor header click the bell (Notifications) button. Then check that the notifications panel is open over the editor.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a new untitled presentation"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The presentation title becomes editable"
+    },
+    {
+      "do": "Fill the presentation title with 'JEVT-8149-MC3 bell' and press Enter",
+      "expect": "The editor header shows the presentation title 'JEVT-8149-MC3 bell'"
+    },
+    {
+      "do": "Click the bell (Notifications) button in the editor header",
+      "expect": "A notifications panel opens over the editor"
+    },
+    {
+      "expect": "The notifications panel is open over the editor"
+    }
+  ],
+  "meta": {
+    "area": "presentation editor",
+    "short_name": "header bell opens panel",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8149,
+    "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+    "case_id": "MC-3",
+    "mark": "JEVT-8149-MC3",
+    "priority": "critical",
+    "feature": "Presentation editor notification bell",
+    "title": "The editor header bell opens its own panel, clears the badge, and the panel does not follow to My Files",
+    "purpose": "Guards that the notification bell is available inside the presentation editor and opens the notifications panel there.",
+    "expected": "The panel opens in the editor, the badge clears, and My Files loads with the panel closed",
+    "history": [
+      {
+        "pr": 8149,
+        "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Presentation editor notification bell",
+      "title": "The editor header bell opens its own panel, clears the badge, and the panel does not follow to My Files",
+      "preconditions": "A signed-in Free presenter account on staging (not guest, not white-label, not EU), browser window at least 1280 px wide. In My Files create a presentation named \"Bell check\"; in the editor open Settings and turn on \"Allow audience feedback\"; note its access code. A second browser (incognito) is used as the audience at audience.staging.ahaslide.com. Open the presenter app with ?unleashOverride=RPRT-1027-1-notification-inbox-bell:on appended to the URL. Click the bell once and close the panel so the count starts cleared.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: isNotificationInboxBellShown mounts NotificationInboxBell with-panel",
+      "risk_kind": "main-path",
+      "flag": "RPRT-1027-1-notification-inbox-bell",
+      "beyond_unit": "the panel position over the real editor layout and the shared open state across a route change",
+      "steps": [
+        {
+          "action": "In the audience browser, join with the access code, open the \"Feedback\" tab, type the text into \"Leave feedback...\" and click \"Send\"",
+          "data": "editor note",
+          "expected": "the toast \"Feedback sent!\" appears"
+        },
+        {
+          "action": "In the presenter browser, open \"Bell check\" from My Files into the editor",
+          "data": null,
+          "expected": "a bell with a badge reading 1 sits in the editor header, left of the header buttons"
+        },
+        {
+          "action": "Click the editor header bell",
+          "data": null,
+          "expected": "the notification panel opens over the editor below the header, lists You've got feedback on \"Bell check\", and the badge is gone"
+        },
+        {
+          "action": "With the panel still open, click the Back button in the editor header",
+          "data": null,
+          "expected": "My Files loads with no notification panel open and no badge on the bell"
+        }
+      ],
+      "expected": "The panel opens in the editor, the badge clears, and My Files loads with the panel closed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const b=document.querySelector('[data-testid=\"notification-inbox-bell-button\"]'); return !!b && b.getAttribute('aria-expanded')==='true' && /presentation\\//.test(location.pathname);"
+}

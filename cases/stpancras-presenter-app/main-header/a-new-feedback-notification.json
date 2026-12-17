@@ -1,0 +1,87 @@
+{
+  "name": "a-new-feedback-notification",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A signed-in Free presenter account on staging (not guest, not white-label, not EU), browser window at least 1280 px wide. In My Files create a presentation named \"Bell check\"; in the editor open Settings and turn on \"Allow audience feedback\"; note its access code. A second browser (incognito) is used as the audience at audience.staging.ahaslide.com. Open the presenter app with ?unleashOverride=RPRT-1027-1-notification-inbox-bell:on appended to the URL. Click the bell once and close the panel so the count starts cleared. Start every presentation title you create with 'JEVT-8149-MC1'. Steps: 1. In the audience browser, join with the access code, open the \"Feedback\" tab, type the text into \"Leave feedback...\" and click \"Send\" (first note). 2. In the presenter browser, reload My Files (keep the flag override in the URL). 3. Click the bell. 4. Reload My Files. Then check that the badge reads 1 before the panel is opened and no badge shows after opening it and reloading.",
+  "meta": {
+    "area": "main header",
+    "short_name": "a new feedback notification",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8149,
+    "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+    "case_id": "MC-1",
+    "mark": "JEVT-8149-MC1",
+    "priority": "critical",
+    "feature": "Main header notification bell",
+    "title": "A new feedback notification shows a badge of 1, and opening the panel clears it for good",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The badge reads 1 before the panel is opened and no badge shows after opening it and reloading.",
+    "expected": "The badge reads 1 before the panel is opened and no badge shows after opening it and reloading",
+    "history": [
+      {
+        "pr": 8149,
+        "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Main header notification bell",
+      "title": "A new feedback notification shows a badge of 1, and opening the panel clears it for good",
+      "preconditions": "A signed-in Free presenter account on staging (not guest, not white-label, not EU), browser window at least 1280 px wide. In My Files create a presentation named \"Bell check\"; in the editor open Settings and turn on \"Allow audience feedback\"; note its access code. A second browser (incognito) is used as the audience at audience.staging.ahaslide.com. Open the presenter app with ?unleashOverride=RPRT-1027-1-notification-inbox-bell:on appended to the URL. Click the bell once and close the panel so the count starts cleared.",
+      "guards": "src/features/notification-inbox-bell/ui/NotificationInboxBell.vue: togglePanel calls markInboxRead when the panel opens",
+      "risk_kind": "state",
+      "flag": "RPRT-1027-1-notification-inbox-bell",
+      "beyond_unit": "the real badge, the real panel and the read time saved by the backend across a reload",
+      "steps": [
+        {
+          "action": "In the audience browser, join with the access code, open the \"Feedback\" tab, type the text into \"Leave feedback...\" and click \"Send\"",
+          "data": "first note",
+          "expected": "the toast \"Feedback sent!\" appears"
+        },
+        {
+          "action": "In the presenter browser, reload My Files (keep the flag override in the URL)",
+          "data": null,
+          "expected": "the bell in the top header shows a badge reading 1"
+        },
+        {
+          "action": "Click the bell",
+          "data": null,
+          "expected": "the notification panel opens, its first item reads You've got feedback on \"Bell check\", and the badge is gone"
+        },
+        {
+          "action": "Reload My Files",
+          "data": null,
+          "expected": "the bell shows no badge"
+        }
+      ],
+      "expected": "The badge reads 1 before the panel is opened and no badge shows after opening it and reloading",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs audience feedback sent from a second tab and an unread count that starts at zero, but the shared QA account's inbox is not under the case's control"
+  }
+}

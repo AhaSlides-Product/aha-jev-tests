@@ -1,0 +1,84 @@
+{
+  "name": "asking-the-owner-2",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging. Owner A has a paid Team plan. Member B is in A's team as their current team, has no licence, no personal paid plan, no pending or declined licence request, and is not eligible for the LAEX-13 licence request. Member buy is off for the team. Sign in to the presenter app as B and add ?unleashOverride=RPRT-1006-my-plan-source:on to the URL. Start every presentation title you create with 'JEVT-8114-MC1'. Steps: 1. In the presenter app signed in as B, open /apps/user-plan. 2. Open DevTools Network and filter by ask-owner (ask-owner). 3. Click the Ask A for a licence button on the team row. 4. Reload /apps/user-plan. 5. Sign in as owner A and open the notifications list in the presenter app. Then check that the POST returns 2xx, B sees Request sent. before and after the reload, and A has a licence request notice from B.",
+  "meta": {
+    "area": "my plan",
+    "short_name": "asking the owner 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8114,
+    "sha": "f7a72487711cbf81725b28f69ecea490c8b694dc",
+    "case_id": "MC-1",
+    "mark": "JEVT-8114-MC1",
+    "priority": "critical",
+    "feature": "My plan licence action",
+    "title": "Asking the owner from My plan sends the licence request and the row stays sent after a reload",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: the POST returns 2xx, B sees Request sent. before and after the reload, and A has a licence request notice from B.",
+    "expected": "the POST returns 2xx, B sees Request sent. before and after the reload, and A has a licence request notice from B",
+    "history": [
+      {
+        "pr": 8114,
+        "sha": "f7a72487711cbf81725b28f69ecea490c8b694dc",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My plan licence action",
+      "title": "Asking the owner from My plan sends the licence request and the row stays sent after a reload",
+      "preconditions": "Staging. Owner A has a paid Team plan. Member B is in A's team as their current team, has no licence, no personal paid plan, no pending or declined licence request, and is not eligible for the LAEX-13 licence request. Member buy is off for the team. Sign in to the presenter app as B and add ?unleashOverride=RPRT-1006-my-plan-source:on to the URL.",
+      "guards": "src/pages/billing/ui/plan-source/PlanSourceCurrentPlanSection.vue: the 'ask' branch of licenceAction and submitAskOwner for the current team",
+      "risk_kind": "main-path",
+      "flag": "RPRT-1006-my-plan-source",
+      "beyond_unit": "the real ask-owner endpoint, persistence across reload in a browser and the owner receiving the notice",
+      "steps": [
+        {
+          "action": "In the presenter app signed in as B, open /apps/user-plan",
+          "data": null,
+          "expected": "Other plans lists A's team with the button Ask A for a licence (A is the owner's short name)"
+        },
+        {
+          "action": "Open DevTools Network and filter by ask-owner",
+          "data": "ask-owner",
+          "expected": null
+        },
+        {
+          "action": "Click the Ask A for a licence button on the team row",
+          "data": null,
+          "expected": "one POST /api/license-requests/ask-owner returns 2xx and the row reads Request sent."
+        },
+        {
+          "action": "Reload /apps/user-plan",
+          "data": null,
+          "expected": "the team row reads Request sent. and has no ask button"
+        },
+        {
+          "action": "Sign in as owner A and open the notifications list in the presenter app",
+          "data": null,
+          "expected": "a licence request notice from member B is listed"
+        }
+      ],
+      "expected": "the POST returns 2xx, B sees Request sent. before and after the reload, and A has a licence request notice from B",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs two accounts: a paid Team owner and an unlicensed member of that team"
+  }
+}

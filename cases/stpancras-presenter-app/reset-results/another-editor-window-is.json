@@ -1,0 +1,82 @@
+{
+  "name": "another-editor-window-is",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, non-EU. Unleash flag AHA-48877-reset-live-presenter-guard is on (or served on by the released alias). One presentation with at least one audience response, open in the editor in two browser windows A and B signed in as its owner. Start every presentation title you create with 'JEVT-8133-MC1'. Steps: 1. Click the Reset results control in window B. 2. Click the red reset confirmation button in window B. 3. Leave window A untouched for 6 seconds. Then check that window A displays the toast \"Results were reset by a collaborator. This page will reload in a few seconds.\" and reloads within 6 seconds with a response count of 0.",
+  "meta": {
+    "area": "reset results",
+    "short_name": "another editor window is",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8133,
+    "sha": "484d052465b33290144859d6c4a64c862fe0667c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8133-MC1",
+    "priority": "critical",
+    "feature": "Reset results across presenter clients",
+    "title": "Another editor window is warned before it reloads on a reset",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: Window A displays the toast \"Results were reset by a collaborator. This page will reload in a few seconds.\" and reloads within 6 seconds with a response count of 0.",
+    "expected": "Window A displays the toast \"Results were reset by a collaborator. This page will reload in a few seconds.\" and reloads within 6 seconds with a response count of 0",
+    "history": [
+      {
+        "pr": 8133,
+        "sha": "484d052465b33290144859d6c4a64c862fe0667c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Reset results across presenter clients",
+      "title": "Another editor window is warned before it reloads on a reset",
+      "preconditions": "Staging, non-EU. Unleash flag AHA-48877-reset-live-presenter-guard is on (or served on by the released alias). One presentation with at least one audience response, open in the editor in two browser windows A and B signed in as its owner.",
+      "guards": "src/websocket/subscribers/presentation.websocket.subscriber.js: store getter isFeatureEnabled(RESET_LIVE_PRESENTER_GUARD_FLAG) is true and the event socketId differs from this window's socket",
+      "risk_kind": "state",
+      "flag": "AHA-48877-reset-live-presenter-guard",
+      "beyond_unit": "Needs two real clients on a live websocket; unit tests mock both the socket event and the reload.",
+      "steps": [
+        {
+          "action": "Click the Reset results control in window B",
+          "data": "",
+          "expected": "The Reset results modal opens in window B"
+        },
+        {
+          "action": "Click the red reset confirmation button in window B",
+          "data": "",
+          "expected": "Window A displays a warning toast reading \"Results were reset by a collaborator. This page will reload in a few seconds.\" with a \"Reload now\" action"
+        },
+        {
+          "action": "Leave window A untouched for 6 seconds",
+          "data": "",
+          "expected": "Window A reloads and the response count of the presentation is 0"
+        }
+      ],
+      "expected": "Window A displays the toast \"Results were reset by a collaborator. This page will reload in a few seconds.\" and reloads within 6 seconds with a response count of 0",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": ""
+    },
+    "skip_reason": "Not run: needs a deck with a live response, two editor windows of one owner and a toast that is gone within 6 seconds"
+  }
+}

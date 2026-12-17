@@ -1,0 +1,61 @@
+{
+  "name": "shared-reset-session-with",
+  "meta": {
+    "area": "shared reset",
+    "short_name": "shared reset session with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8107,
+    "sha": "011b807e0c29f77c18c91dc9270205ed8e4627b9",
+    "case_id": "MC-1",
+    "mark": "JEVT-8107-MC1",
+    "priority": "critical",
+    "feature": "Shared reset session leaderboard",
+    "title": "Shared reset session with unknown played version reads the legacy leaderboard",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The board is read from latest-leaderboard/<snapshotId> and shows no participant from the later session\"",
+    "expected": "The board is read from latest-leaderboard/<snapshotId> and shows no participant from the later session",
+    "history": [
+      {
+        "pr": 8107,
+        "sha": "011b807e0c29f77c18c91dc9270205ed8e4627b9",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a historical refresh-from-root snapshot created before general-api #4253, which a test run cannot create",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Shared reset session leaderboard",
+      "title": "Shared reset session with unknown played version reads the legacy leaderboard",
+      "preconditions": "general-api #4254 deployed to staging; AHA-42758-new-leaderboard on in Unleash for the test account; a share link to a refresh-from-root reset snapshot at stored version 1, created before general-api #4253 and after 2026-11-11 07:00 UTC, with a scored quiz slide, a Leaderboard slide and known participant points; a later session on the same deck with different participants",
+      "guards": "src/vuex/modules/leaderboard.module.js: presentingSessionSource.version === null makes isBeforeTurnOn true",
+      "risk_kind": "data",
+      "flag": "AHA-42758-new-leaderboard",
+      "beyond_unit": "whether the real share payload carries a null version and the rendered board requests latest-leaderboard for the snapshot id; the unit test hand-builds the state and asserts only the getter",
+      "steps": [
+        {
+          "action": "In a browser with DevTools Network open, open the snapshot's share link",
+          "data": null,
+          "expected": "the share payload has presentingSessionSource.version = null"
+        },
+        {
+          "action": "In the share view slide list, click the Leaderboard slide",
+          "data": null,
+          "expected": "a request to /api/presentation/v2/latest-leaderboard/<snapshotId> is sent"
+        },
+        {
+          "action": "On the Leaderboard slide, read the names and points",
+          "data": null,
+          "expected": "they are the snapshot session's participants and points"
+        }
+      ],
+      "expected": "The board is read from latest-leaderboard/<snapshotId> and shows no participant from the later session",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a historical refresh-from-root snapshot created before general-api #4253, which a test run cannot create"
+    }
+  }
+}

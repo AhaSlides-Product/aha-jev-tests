@@ -1,0 +1,73 @@
+{
+  "name": "renewal-banner-writes-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging that belongs to a team, with one presentation whose Presentation language (presentation settings) is Français. In Chrome DevTools, Network tab, right-click the GET /api/team-renewal/status request, choose Override content, and save the body {\"eligible\":true,\"holdout\":false,\"role\":\"owner\",\"stage\":\"upcoming\",\"daysLeft\":14,\"planEndAt\":\"2027-01-15T12:00:00.000Z\",\"graceEndsAt\":null,\"renewalMode\":\"manual\"}. Keep DevTools open. In Application > Local Storage delete teamRenewalSnoozes if present. Start every presentation title you create with 'JEVT-8083-MC1'. Steps: 1. On Presenter Home, click the globe Language button in the top bar and choose Tiếng Việt (Tiếng Việt). 2. Reload Presenter Home. 3. Open the French presentation in the editor. Then check that the banner on Home and in the editor shows 15 tháng 1, 2027 and no {endDate} placeholder.",
+  "meta": {
+    "area": "team renewal",
+    "short_name": "renewal banner writes the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8083,
+    "sha": "8e6779b9913fd03087928bef4afd9dfa62a053cb",
+    "case_id": "MC-1",
+    "mark": "JEVT-8083-MC1",
+    "priority": "critical",
+    "feature": "Team renewal banner",
+    "title": "Renewal banner writes the plan end date in Vietnamese while a French presentation is open",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The banner on Home and in the editor shows 15 tháng 1, 2027 and no {endDate} placeholder.",
+    "expected": "The banner on Home and in the editor shows 15 tháng 1, 2027 and no {endDate} placeholder",
+    "history": [
+      {
+        "pr": 8083,
+        "sha": "8e6779b9913fd03087928bef4afd9dfa62a053cb",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team renewal banner",
+      "title": "Renewal banner writes the plan end date in Vietnamese while a French presentation is open",
+      "preconditions": "A presenter account on staging that belongs to a team, with one presentation whose Presentation language (presentation settings) is Français. In Chrome DevTools, Network tab, right-click the GET /api/team-renewal/status request, choose Override content, and save the body {\"eligible\":true,\"holdout\":false,\"role\":\"owner\",\"stage\":\"upcoming\",\"daysLeft\":14,\"planEndAt\":\"2027-01-15T12:00:00.000Z\",\"graceEndsAt\":null,\"renewalMode\":\"manual\"}. Keep DevTools open. In Application > Local Storage delete teamRenewalSnoozes if present.",
+      "guards": "src/entities/team/lib/renewalBanner.js: formatDate calls formatLongDate with the app locale instead of moment's global locale",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the moment locale a real French presentation leaves behind, and the banner wired to the store in a real browser",
+      "steps": [
+        {
+          "action": "On Presenter Home, click the globe Language button in the top bar and choose Tiếng Việt",
+          "data": "Tiếng Việt",
+          "expected": "the interface is shown in Vietnamese"
+        },
+        {
+          "action": "Reload Presenter Home",
+          "data": null,
+          "expected": "the yellow renewal banner shows with the date 15 tháng 1, 2027"
+        },
+        {
+          "action": "Open the French presentation in the editor",
+          "data": null,
+          "expected": "the banner date reads 15 tháng 1, 2027 and not 15 janvier 2027"
+        }
+      ],
+      "expected": "The banner on Home and in the editor shows 15 tháng 1, 2027 and no {endDate} placeholder",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a DevTools response override for the team renewal status request"
+  }
+}

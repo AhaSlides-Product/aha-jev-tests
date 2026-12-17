@@ -1,0 +1,74 @@
+{
+  "name": "ticking-two-decks-and",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with two decks named \"Deck A\" and \"Deck B\" in My Presentations, with the server PR stpancras-general-api#4246 deployed on staging. Open the presenter app at /presentations?unleashOverride=DU0C-10-batch-presentation-download:true. Start every presentation title you create with 'JEVT-8127-MC2'. Steps: 1. On the My Presentations list, tick the checkbox of Deck A and of Deck B. 2. Click Download PDF in the selection bar. 3. Wait for the job to finish. Then check that the button reads Download PDF, one .zip downloads once and the toast reads \"All 2 presentations downloaded\".",
+  "meta": {
+    "area": "batch download",
+    "short_name": "ticking two decks and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8127,
+    "sha": "70448872f2fd41cdf51ede912f8dd33c75477112",
+    "case_id": "MC-2",
+    "mark": "JEVT-8127-MC2",
+    "priority": "normal",
+    "feature": "Batch download of selected presentations",
+    "title": "Ticking two decks and clicking Download PDF prepares and downloads one ZIP",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The button reads Download PDF, one .zip downloads once and the toast reads \"All 2 presentations downloaded\".",
+    "expected": "The button reads Download PDF, one .zip downloads once and the toast reads \"All 2 presentations downloaded\"",
+    "history": [
+      {
+        "pr": 8127,
+        "sha": "70448872f2fd41cdf51ede912f8dd33c75477112",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Batch download of selected presentations",
+      "title": "Ticking two decks and clicking Download PDF prepares and downloads one ZIP",
+      "preconditions": "A Pro presenter account on staging with two decks named \"Deck A\" and \"Deck B\" in My Presentations, with the server PR stpancras-general-api#4246 deployed on staging. Open the presenter app at /presentations?unleashOverride=DU0C-10-batch-presentation-download:true",
+      "guards": "src/features/batch-presentation-download/ui/BatchDownloadButton.vue: the button renders the Download PDF label and starts the job on click",
+      "risk_kind": "main-path",
+      "flag": "DU0C-10-batch-presentation-download",
+      "beyond_unit": "the real batch export job on the server and the browser ZIP download",
+      "steps": [
+        {
+          "action": "On the My Presentations list, tick the checkbox of Deck A and of Deck B",
+          "data": null,
+          "expected": "the selection bar shows a button labelled Download PDF"
+        },
+        {
+          "action": "Click Download PDF in the selection bar",
+          "data": null,
+          "expected": "a toast reads \"Preparing 2 presentations for download. This can take a few minutes.\""
+        },
+        {
+          "action": "Wait for the job to finish",
+          "data": null,
+          "expected": "a .zip file appears in the browser download list and a toast reads \"All 2 presentations downloaded\""
+        }
+      ],
+      "expected": "The button reads Download PDF, one .zip downloads once and the toast reads \"All 2 presentations downloaded\"",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a check on the downloaded ZIP file, which the driver cannot see"
+  }
+}

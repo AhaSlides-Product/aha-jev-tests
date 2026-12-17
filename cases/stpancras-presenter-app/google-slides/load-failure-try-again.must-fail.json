@@ -1,0 +1,47 @@
+{
+  "name": "load-failure-try-again.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/presentation-google-slide-error?unleashOverride=CUST-4167-google-slides-auth-recovery:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the address opens the Google Slides add-on's load-failure page with the flag 'CUST-4167-google-slides-auth-recovery' forced on. Nothing is created, so no title needs the mark JEVT-8030-MC1. Do not click any button. Then check that the page shows the guide button only, with no 'Try again' button.",
+  "steps": [
+    {
+      "expect": "The page shows 'We couldn't load this presentation. Please try again.'"
+    },
+    {
+      "expect": "The page shows the guide button only, with no 'Try again' button."
+    }
+  ],
+  "meta": {
+    "area": "google slides",
+    "short_name": "load failure try again",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8030,
+    "sha": "bad9a05081c8c1bf2362b51f2109fe500af6cb9c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8030-MC1",
+    "priority": "normal",
+    "feature": "Google Slides add-on load-failure page",
+    "title": "Load-failure page shows Try again as the main button beside Read full guide when the flag is on",
+    "purpose": "Guards that the Google Slides add-on's load-failure page offers Try again beside the guide link, so a presenter is not left on a dead end.",
+    "expected": "The page shows the message with Try again as the primary button and Read full guide as the secondary button, both fully visible at 320 px wide",
+    "history": [
+      {
+        "pr": 8030,
+        "sha": "bad9a05081c8c1bf2362b51f2109fe500af6cb9c",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return !document.querySelector('[data-testid=\"google-slide-error-page-try-again-button\"]') && !!document.querySelector('[data-testid=\"editor-state-google-slide-addon-guide-button\"]');"
+}

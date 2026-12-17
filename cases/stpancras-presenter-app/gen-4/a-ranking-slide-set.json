@@ -1,0 +1,92 @@
+{
+  "name": "a-ranking-slide-set",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. A new presentation with an Open Ended slide titled \"Ideas\" first and a Ranking slide after it. One audience browser joined at audience.staging.ahaslide.com with the presentation's access code. Start every presentation title you create with 'JEVT-7684-MC1'. Steps: 1. In the presenter editor on staging, present the Ideas slide. 2. In the audience browser, submit three separate answers (Apple, Banana, Cherry). 3. Back in the editor, open the Ranking slide's settings and turn on Items from a slide. 4. In Source slide, choose the Ideas slide (Ideas). 5. Present the Ranking slide. Then check that the Ranking slide lists Apple, Banana and Cherry as its items.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "a ranking slide set",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7684,
+    "sha": "8f3ff82f62161e3b45d92724abb1250f5d388439",
+    "case_id": "MC-1",
+    "mark": "JEVT-7684-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 plugin frames",
+    "title": "A Ranking slide set to take items from an Open Ended slide lists that slide's answers",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The Ranking slide lists Apple, Banana and Cherry as its items.",
+    "expected": "The Ranking slide lists Apple, Banana and Cherry as its items",
+    "history": [
+      {
+        "pr": 7684,
+        "sha": "8f3ff82f62161e3b45d92724abb1250f5d388439",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 4 plugin frames",
+      "title": "A Ranking slide set to take items from an Open Ended slide lists that slide's answers",
+      "preconditions": "A presenter account on staging. A new presentation with an Open Ended slide titled \"Ideas\" first and a Ranking slide after it. One audience browser joined at audience.staging.ahaslide.com with the presentation's access code.",
+      "guards": "src/mixins/slidePluginItemSource.mixin.js: getSourceItems for a slide whose stored itemsFromSlideId names an Open Ended slide",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the published Ranking page calling the host read against the real answers API",
+      "steps": [
+        {
+          "action": "In the presenter editor on staging, present the Ideas slide",
+          "data": null,
+          "expected": "the Ideas slide is open for answers"
+        },
+        {
+          "action": "In the audience browser, submit three separate answers",
+          "data": "Apple, Banana, Cherry",
+          "expected": "the presenter screen shows Apple, Banana and Cherry"
+        },
+        {
+          "action": "Back in the editor, open the Ranking slide's settings and turn on Items from a slide",
+          "data": null,
+          "expected": "a Source slide list appears"
+        },
+        {
+          "action": "In Source slide, choose the Ideas slide",
+          "data": "Ideas",
+          "expected": "Ideas is selected"
+        },
+        {
+          "action": "Present the Ranking slide",
+          "data": null,
+          "expected": "the items to rank are Apple, Banana and Cherry on the presenter screen and in the audience browser"
+        }
+      ],
+      "expected": "The Ranking slide lists Apple, Banana and Cherry as its items",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs three audience answers on one slide, then a Gen 4 Ranking slide's source setting inside its plugin frame and a second presented slide, beyond a reliable action budget"
+  }
+}

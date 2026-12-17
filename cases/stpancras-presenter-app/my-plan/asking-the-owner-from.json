@@ -1,0 +1,67 @@
+{
+  "name": "asking-the-owner-from",
+  "meta": {
+    "area": "my plan",
+    "short_name": "asking the owner from",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8124,
+    "sha": "daa1bebaaa8894eb32cf5e3e5384d3b43dc9a8bd",
+    "case_id": "MC-1",
+    "mark": "JEVT-8124-MC1",
+    "priority": "critical",
+    "feature": "My plan other plans",
+    "title": "Asking the owner from an unlicensed current-team row sends the request and the sent state survives a reload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A receives B's request, and B's row reads We asked Minh to give you a licence. after the reload, with no Ask button\"",
+    "expected": "A receives B's request, and B's row reads We asked Minh to give you a licence. after the reload, with no Ask button",
+    "history": [
+      {
+        "pr": 8124,
+        "sha": "daa1bebaaa8894eb32cf5e3e5384d3b43dc9a8bd",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs two accounts, one of them an unlicensed member of the other's paid team",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My plan other plans",
+      "title": "Asking the owner from an unlicensed current-team row sends the request and the sent state survives a reload",
+      "preconditions": "Staging. Account A owns a paid team and has first name Minh. Account B has no personal paid plan, has accepted an invite to that team, has been given no licence, and has not asked for one in the last 24 hours; member licence buying is not available to B. Sign in as B at the staging presenter app, switch to that team, and open /apps/user-plan?unleashOverride=RPRT-1006-my-plan-source:on,LAEX-13-request-licence:off",
+      "guards": "src/pages/billing/ui/plan-source/PlanSourceCurrentPlanSection.vue: askOwnerAction(plan) returns ask for a current-team row with an owner when no plan is in use, then asked while askOwner.until is in the future",
+      "risk_kind": "main-path",
+      "flag": "RPRT-1006-my-plan-source",
+      "beyond_unit": "the real plan sources payload for an unlicensed member, delivery through the real ask-owner endpoint, and the sent state after a browser reload",
+      "steps": [
+        {
+          "action": "On B's My plan page, look at the team's row under Other plans",
+          "data": null,
+          "expected": "a button Ask Minh for a licence is shown"
+        },
+        {
+          "action": "Click Ask Minh for a licence",
+          "data": null,
+          "expected": "the button is replaced by We asked Minh to give you a licence. and Minh gets a notification and an email. You can ask again in 24 hours."
+        },
+        {
+          "action": "Sign in as A in a second browser and open the notifications list",
+          "data": null,
+          "expected": "a licence request from B is listed"
+        },
+        {
+          "action": "In B's browser, reload /apps/user-plan",
+          "data": null,
+          "expected": "the row reads We asked Minh to give you a licence. and there is no Ask Minh for a licence button"
+        }
+      ],
+      "expected": "A receives B's request, and B's row reads We asked Minh to give you a licence. after the reload, with no Ask button",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs two accounts, one of them an unlicensed member of the other's paid team"
+    }
+  }
+}
