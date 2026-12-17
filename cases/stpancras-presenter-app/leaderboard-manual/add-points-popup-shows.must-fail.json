@@ -1,0 +1,50 @@
+{
+  "name": "add-points-popup-shows.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-8089-MC1 name' and press Enter. If the slide-type picker is not open, click 'New slide'. Add a 'Pick answer' quiz slide (if it is not in the list, click 'See all' first) with the question 'JEVT-8089-MC1 2+2?' and options '3' and '4'. A 'Leaderboard' slide is added automatically after it, so do not add another one. Select the quiz slide in the left slide list and click 'Present'; the presentation opens waiting for players, with a 'Start' button. In the audience tab the join page sometimes asks for a name: type 'Tom <b>Bold</b>' exactly (angle brackets included) and click 'Join now'; the phone then shows 'Get ready to play!'. On the presenter tab click 'Start'. In the audience tab tap option '4' and click 'Submit'. On the presenter tab click 'Show answers' only if that button is shown, then press the Right arrow key to reach the Leaderboard slide. On the Leaderboard slide move the mouse over the participant row: the row then shows the buttons 'POINTS', 'NAME' and 'Call'. Click 'POINTS', then type '50' in the points field of the popup and click 'Submit'. Then check that the confirmation message in the popup shows the name Tom in bold type and the text <b> is not visible anywhere in it.",
+  "meta": {
+    "area": "leaderboard manual",
+    "short_name": "add points popup shows",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8089,
+    "sha": "0e44395864ffc50cf48f0bf5e38055d4833e2040",
+    "case_id": "MC-1",
+    "mark": "JEVT-8089-MC1",
+    "priority": "normal",
+    "feature": "Leaderboard manual points popup",
+    "title": "Add-points popup shows a participant name containing a bold tag as literal text",
+    "purpose": "Guards that a participant name containing HTML is shown as literal text in the host's add-points popup instead of being rendered as markup.",
+    "expected": "Both the heading and the confirmation show Tom <b>Bold</b> with the tags visible and no bold styling on Bold",
+    "history": [
+      {
+        "pr": 8089,
+        "sha": "0e44395864ffc50cf48f0bf5e38055d4833e2040",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a second tab: the audience tab opens blank when a hand-written step switches to it, and the planner-driven Start click is flaky (7 runs, none reached the add-points popup)"
+  },
+  "max_actions": 60,
+  "assert": "return [...document.querySelectorAll('b')].some(b=>b.textContent==='Bold');"
+}

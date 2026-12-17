@@ -1,0 +1,54 @@
+{
+  "name": "reset-session-players.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-8097-MC1 share' and press Enter. If the slide-type picker is not open, click 'New slide'. Add a 'Pick answer' quiz slide (if it is not in the list, click 'See all' first) with the question 'JEVT-8097-MC1 2+2?' and options '3' and '4'. A 'Leaderboard' slide is added automatically after it, so do not add another one. Select the quiz slide in the left slide list and click 'Present'. In the audience tab the join page sometimes asks for a name: type 'Alice' and click 'Join now'. On the presenter tab click 'Start'. In the audience tab tap option '4' and click 'Submit'. On the presenter tab click 'Show answers' only if that button is shown, then press the Right arrow key to reach the Leaderboard slide, which lists Alice with points. Leave present mode: press the Escape key twice. In the editor left panel click 'Reset results' and confirm. Click 'Results' in the editor header and open the report of the session just run. In the report's share dropdown choose 'Share Slides', open the shared link, and go to the Leaderboard slide in the shared view. Then check that the shared Leaderboard slide shows '0 players' and no names.",
+  "meta": {
+    "area": "shared slides",
+    "short_name": "reset session players",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8097,
+    "sha": "f2b021acfbd85852117d7a1db1e125684e01585c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8097-MC1",
+    "priority": "critical",
+    "feature": "Shared slides leaderboard",
+    "title": "Shared slides of a reset session show that session's players on the Leaderboard slide",
+    "purpose": "Guards that the shared slides of a reset session show that session's players and points on the Leaderboard slide instead of 0 players.",
+    "expected": "The shared Leaderboard slide lists 2 players, Alice above Bob, with the points they earned in the session",
+    "history": [
+      {
+        "pr": 8097,
+        "sha": "f2b021acfbd85852117d7a1db1e125684e01585c",
+        "case_id": "MC-1"
+      },
+      {
+        "pr": 8100,
+        "sha": "b6487aecc316855e8f785608cb4d29d7672e3766",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs the Share Slides link opened in a new tab; the scenario tabs can only capture a value from page text and the share URL is not shown as text"
+  },
+  "max_actions": 100
+}

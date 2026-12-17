@@ -1,0 +1,62 @@
+{
+  "name": "with-reditus-blocked-the",
+  "meta": {
+    "area": "referral widget",
+    "short_name": "with reditus blocked the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8059,
+    "sha": "208c61817083d91eb8d5c0768407f52e5166f964",
+    "case_id": "MC-2",
+    "mark": "JEVT-8059-MC2",
+    "priority": "critical",
+    "feature": "Referral widget open (header gift icon and other entry points)",
+    "title": "With Reditus blocked the click shows the ad-blocker message, and the next click after unblocking opens the popup without a reload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The first click shows the ad-blocker toast; the second click opens the Reditus popup in the same page session\"",
+    "expected": "The first click shows the ad-blocker toast; the second click opens the Reditus popup in the same page session",
+    "history": [
+      {
+        "pr": 8059,
+        "sha": "208c61817083d91eb8d5c0768407f52e5166f964",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "requires changing DevTools request blocking between two clicks on the same page",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Referral widget open (header gift icon and other entry points)",
+      "title": "With Reditus blocked the click shows the ad-blocker message, and the next click after unblocking opens the popup without a reload",
+      "preconditions": "Staging presenter account that was not referred by anyone (so the header gift icon shows), with a working staging Reditus token. Chrome DevTools > Network request blocking: add *googletagmanager.com* and *script.getreditus.com*. Open the presenter home page with ?unleashOverride=CUST-6102-reditus-direct-load:on",
+      "guards": "src/shared/lib/reditus/reditus.loader.js: injectReditusScript error branch that deletes the stub and resets directLoad so the next click retries",
+      "risk_kind": "state",
+      "flag": "CUST-6102-reditus-direct-load",
+      "beyond_unit": "a real blocked script request followed by a real retry in the same browser page",
+      "steps": [
+        {
+          "action": "On the presenter home page click the gift icon in the top header",
+          "data": null,
+          "expected": "a toast reads: Something in your browser (such as an ad blocker) is blocking the referral programme. Please allow ahaslides.com, then refresh the page."
+        },
+        {
+          "action": "In DevTools Network request blocking, untick the Reditus pattern and leave the page open without reloading",
+          "data": "*script.getreditus.com*",
+          "expected": null
+        },
+        {
+          "action": "Click the gift icon in the top header again",
+          "data": null,
+          "expected": "v2.js is requested again with status 200 and the Reditus referral popup is visible"
+        }
+      ],
+      "expected": "The first click shows the ad-blocker toast; the second click opens the Reditus popup in the same page session",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires changing DevTools request blocking between two clicks on the same page"
+    }
+  }
+}

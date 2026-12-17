@@ -1,0 +1,62 @@
+{
+  "name": "clicking-invite-your-team",
+  "meta": {
+    "area": "sales trial",
+    "short_name": "clicking invite your team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8077,
+    "sha": "d3a71a69f3a1b32af3c662ed26e66311826c3ae6",
+    "case_id": "MC-1",
+    "mark": "JEVT-8077-MC1",
+    "priority": "critical",
+    "feature": "Sales trial landing and My team hand-off",
+    "title": "Clicking Invite your team after a team trial starts opens My team with the invite window showing the team's seats",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"My team stays open after the trial starts and the invite window shows the trial team's seats instead of Create team\"",
+    "expected": "My team stays open after the trial starts and the invite window shows the trial team's seats instead of Create team",
+    "history": [
+      {
+        "pr": 8077,
+        "sha": "d3a71a69f3a1b32af3c662ed26e66311826c3ae6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a team trial link from the dev back office, which needs a staff sign-in",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Sales trial landing and My team hand-off",
+      "title": "Clicking Invite your team after a team trial starts opens My team with the invite window showing the team's seats",
+      "preconditions": "A Free presenter account with no team on dev01-staging. A team trial link created in the dev back office (staff sign-in). Open the trial link with ?unleashOverride=LAEX-489-sales-trial-link:treatment appended to its URL.",
+      "guards": "src/pages/sales-trial/ui/SalesTrialLandingPage.vue: nextRoute opens TEAM_MEMBER with from and newTeam after accountReady",
+      "risk_kind": "main-path",
+      "flag": "LAEX-489-sales-trial-link",
+      "beyond_unit": "the real get-profile cache (max-age=2) and the My team redirect in a browser",
+      "steps": [
+        {
+          "action": "On the trial link page, click the button that starts the trial",
+          "data": null,
+          "expected": "the page shows the title Your trial has started"
+        },
+        {
+          "action": "Click Invite your team",
+          "data": null,
+          "expected": "the browser URL path is the My team page, not /apps/presentations"
+        },
+        {
+          "action": "On My team, look at the invite window",
+          "data": null,
+          "expected": "the window lists the trial team's seat count and has no Create team button"
+        }
+      ],
+      "expected": "My team stays open after the trial starts and the invite window shows the trial team's seats instead of Create team",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a team trial link from the dev back office, which needs a staff sign-in"
+    }
+  }
+}

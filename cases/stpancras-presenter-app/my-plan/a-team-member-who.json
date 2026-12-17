@@ -1,0 +1,66 @@
+{
+  "name": "a-team-member-who",
+  "meta": {
+    "area": "my plan",
+    "short_name": "a team member who",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8057,
+    "sha": "21b4408bc9aaf2c3ea7dc5ad3e66cefb2a3074e3",
+    "case_id": "MC-2",
+    "mark": "JEVT-8057-MC2",
+    "priority": "critical",
+    "feature": "My plan - Current plan card",
+    "title": "A team member who still pays for a personal plan keeps the Cancel subscription button",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Cancel subscription is visible and opens the cancel flow, and no Managed by Team notice is shown\"",
+    "expected": "Cancel subscription is visible and opens the cancel flow, and no Managed by Team notice is shown",
+    "history": [
+      {
+        "pr": 8057,
+        "sha": "21b4408bc9aaf2c3ea7dc5ad3e66cefb2a3074e3",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a personal subscription, a Team subscription and an emailed invite on staging",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "My plan - Current plan card",
+      "title": "A team member who still pays for a personal plan keeps the Cancel subscription button",
+      "preconditions": "Staging with general-api PR 4233 deployed. Account C bought an auto-renewing personal Essential plan with Stripe test card 4242 4242 4242 4242. Account A owns the paid Team \"QA Source Team\", invited C from Team Members, C accepted the emailed invite and A assigned C a licence, so the Team plan is C's active plan. Sign in as C on presenter.dev.ahaslide.com with ?unleashOverride=RPRT-1006-my-plan-source:on appended to the URL.",
+      "guards": "src/pages/billing/lib/planSources.js: isManagedByTeam stays false when otherPlans contains a personal plan, so the footer with Cancel is kept",
+      "risk_kind": "logic",
+      "flag": "RPRT-1006-my-plan-source",
+      "beyond_unit": "a real account holding both a live personal subscription and a team licence, and the footer actions it gets",
+      "steps": [
+        {
+          "action": "As C, open presenter.dev.ahaslide.com/apps/user-plan?unleashOverride=RPRT-1006-my-plan-source:on",
+          "data": null,
+          "expected": "the Current plan card shows Plan from: Team QA Source Team"
+        },
+        {
+          "action": "Read the Other plans list on the card",
+          "data": null,
+          "expected": "one row for Your personal plan with the badge Not in use"
+        },
+        {
+          "action": "Read the card footer",
+          "data": null,
+          "expected": "a Cancel subscription button is present and no Managed by Team notice is shown"
+        },
+        {
+          "action": "Click Cancel subscription",
+          "data": null,
+          "expected": "the cancel subscription flow opens"
+        }
+      ],
+      "expected": "Cancel subscription is visible and opens the cancel flow, and no Managed by Team notice is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a personal subscription, a Team subscription and an emailed invite on staging"
+    }
+  }
+}

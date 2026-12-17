@@ -1,0 +1,56 @@
+{
+  "name": "with-the-one-banner",
+  "meta": {
+    "area": "home banners",
+    "short_name": "with the one banner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8084,
+    "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+    "case_id": "MC-3",
+    "mark": "JEVT-8084-MC3",
+    "priority": "critical",
+    "feature": "Home banners",
+    "title": "With the one-banner flag on, an account with no team to join still sees the year recap banner",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The year recap banner is shown on Home and opens /recap/2026\"",
+    "expected": "The year recap banner is shown on Home and opens /recap/2026",
+    "history": [
+      {
+        "pr": 8084,
+        "sha": "e538c7b67e477735eac513919cf3e2460ff8df7a",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Home banners",
+      "title": "With the one-banner flag on, an account with no team to join still sees the year recap banner",
+      "preconditions": "Staging presenter account (presenter.staging.ahaslide.com) created before 20 November 2026, with a built 2026 recap (opening /recap/2026 shows the recap slides), a verified email at a company domain, and no team of its own. No staging team uses this account's email domain. Open Home with ?unleashOverride=PRE-400-home-one-top-banner:on,AHA-48191-release-recap-2026:on,LAEX-517-new-home-join-team-banner:on in a fresh browser tab, with the recap banner never closed in that browser.",
+      "guards": "src/components-v2/year-recap/YearRecapHomeBanner.vue: yield only when the home Join your team banner is shown",
+      "risk_kind": "main-path",
+      "flag": "PRE-400-home-one-top-banner",
+      "beyond_unit": "flag-on rendering with a real not-eligible response; the PR unit test for this path runs with the flag off",
+      "steps": [
+        {
+          "action": "Open presenter staging Home with the override in the precondition",
+          "data": null,
+          "expected": "the 'Your 2026 on AhaSlides is ready' banner is shown and no Join your team banner"
+        },
+        {
+          "action": "Click the button on the recap banner",
+          "data": null,
+          "expected": "the browser lands on /recap/2026"
+        }
+      ],
+      "expected": "The year recap banner is shown on Home and opens /recap/2026",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs an older account with a built 2026 recap and a specific company-domain team setup"
+    }
+  }
+}

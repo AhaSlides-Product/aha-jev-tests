@@ -1,0 +1,61 @@
+{
+  "name": "shared-slides-of-a",
+  "meta": {
+    "area": "shared slides",
+    "short_name": "shared slides of a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8100,
+    "sha": "b6487aecc316855e8f785608cb4d29d7672e3766",
+    "case_id": "MC-1",
+    "mark": "JEVT-8100-MC1",
+    "priority": "critical",
+    "feature": "Shared slides leaderboard",
+    "title": "Shared slides of a session reset before 11 Nov 2026 show its legacy players instead of 0 players",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The shared Leaderboard slide lists the session's players with their native quiz points and does not show 0 players\"",
+    "expected": "The shared Leaderboard slide lists the session's players with their native quiz points and does not show 0 players",
+    "history": [
+      {
+        "pr": 8100,
+        "sha": "b6487aecc316855e8f785608cb4d29d7672e3766",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a staging session that was reset before 11 Nov 2026 07:00 UTC, which cannot be created now",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Shared slides leaderboard",
+      "title": "Shared slides of a session reset before 11 Nov 2026 show its legacy players instead of 0 players",
+      "preconditions": "A presenter account on staging with AHA-42758-new-leaderboard on in Unleash, owning a presentation with a Pick Answer quiz slide and a Leaderboard slide whose session had at least one scored player and was reset between 25 Jun 2026 and 11 Nov 2026 07:00 UTC. Note the player names and points from that session's report. Such data cannot be created today, so it has to be found or seeded.",
+      "guards": "src/vuex/modules/leaderboard.module.js: presentingSessionSource set and createdAt before SNAPSHOT_SCOREBOARD_FROM takes the legacy read",
+      "risk_kind": "data",
+      "flag": "AHA-42758-new-leaderboard",
+      "beyond_unit": "the legacy answers of a real pre-seed snapshot loading and rendering in the share view",
+      "steps": [
+        {
+          "action": "In the presenter app, open Reports and open the report of the old reset session",
+          "data": null,
+          "expected": "the Participants table lists the noted players"
+        },
+        {
+          "action": "In the report's share dropdown, choose Share Slides and copy the link",
+          "data": null,
+          "expected": "the copied URL contains /share/"
+        },
+        {
+          "action": "Open the copied URL in a private window and go to the Leaderboard slide",
+          "data": null,
+          "expected": "the noted players are listed with their native quiz points"
+        }
+      ],
+      "expected": "The shared Leaderboard slide lists the session's players with their native quiz points and does not show 0 players",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a staging session that was reset before 11 Nov 2026 07:00 UTC, which cannot be created now"
+    }
+  }
+}

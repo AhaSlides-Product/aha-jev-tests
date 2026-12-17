@@ -1,0 +1,77 @@
+{
+  "name": "final-team-leaderboard-shows",
+  "meta": {
+    "area": "audience team",
+    "short_name": "final team leaderboard shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1505,
+    "sha": "b034a710dc3f944926cb0ac022e502288ae2bb5b",
+    "case_id": "MC-1",
+    "mark": "JEVT-1505-MC1",
+    "priority": "critical",
+    "feature": "Audience team leaderboard header",
+    "title": "Final team leaderboard shows the team's count, rank and View answers when the live push beats the stored read",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's header shows 2 / 2 correct, Rank 1 / 2 and the View answers button; the text Your team hasn't answered any quiz is not on the page\"",
+    "expected": "Alice's header shows 2 / 2 correct, Rank 1 / 2 and the View answers button; the text Your team hasn't answered any quiz is not on the page",
+    "history": [
+      {
+        "pr": 1505,
+        "sha": "b034a710dc3f944926cb0ac022e502288ae2bb5b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs timed request delays in DevTools so the live push wins a race against the stored read",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience team leaderboard header",
+      "title": "Final team leaderboard shows the team's count, rank and View answers when the live push beats the stored read",
+      "preconditions": "Pro presenter account on staging with this PR deployed. Create a host-paced presentation with two Pick Answer quiz slides (one correct option each) and a Leaderboard slide last; in Settings turn on Play as teams with teams Lions and Tigers. Present it. Alice joins from desktop Chrome on the staging audience app with the access code and picks Lions; Bob joins from a second browser and picks Tigers. Able to delay individual requests in Chrome DevTools.",
+      "guards": "src/components/types/LeaderboardTeamContent.vue: keys declared in data() so LeaderBoardHead re-renders when handleDataSuccess sets data.index after loading is already false",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real race between the MQTT push of the snapshot and the stored KV read in a live session",
+      "steps": [
+        {
+          "action": "On quiz slide 1, Alice taps the correct option and Bob taps a wrong option",
+          "data": null,
+          "expected": "the presenter shows 2 answers for quiz 1"
+        },
+        {
+          "action": "On the presenter, press Next to quiz slide 2; Alice taps the correct option and Bob taps a wrong option",
+          "data": null,
+          "expected": "the presenter shows 2 answers for quiz 2"
+        },
+        {
+          "action": "In Alice's Chrome DevTools, add a delay rule for the stored leaderboard read",
+          "data": "kv?key=leaderboard/.../team, 5 s",
+          "expected": "the rule is listed as active"
+        },
+        {
+          "action": "In Alice's Chrome DevTools, add a delay rule for the leaderboard snapshot request",
+          "data": "9 s",
+          "expected": "the rule is listed as active"
+        },
+        {
+          "action": "On the presenter, press Next to the Leaderboard slide",
+          "data": null,
+          "expected": "Alice's Network tab shows one snapshot request, started by the live push before the stored read returns"
+        },
+        {
+          "action": "Wait on Alice's leaderboard screen",
+          "data": "15 s",
+          "expected": "the header reads Your team has got 2 / 2 correct (100%) and Rank: 1 / 2"
+        }
+      ],
+      "expected": "Alice's header shows 2 / 2 correct, Rank 1 / 2 and the View answers button; the text Your team hasn't answered any quiz is not on the page",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs timed request delays in DevTools so the live push wins a race against the stored read"
+    }
+  }
+}

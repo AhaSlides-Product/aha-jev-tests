@@ -1,0 +1,62 @@
+{
+  "name": "a-team-member-with",
+  "meta": {
+    "area": "my plan",
+    "short_name": "a team member with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8057,
+    "sha": "21b4408bc9aaf2c3ea7dc5ad3e66cefb2a3074e3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8057-MC1",
+    "priority": "critical",
+    "feature": "My plan - Current plan card",
+    "title": "A team member with no personal paid plan sees who manages the plan and gets no Upgrade or Cancel subscription button",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The card shows the Managed by Team QA Source Team notice with an Email button, and neither Upgrade nor Cancel subscription\"",
+    "expected": "The card shows the Managed by Team QA Source Team notice with an Email button, and neither Upgrade nor Cancel subscription",
+    "history": [
+      {
+        "pr": 8057,
+        "sha": "21b4408bc9aaf2c3ea7dc5ad3e66cefb2a3074e3",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a staging Team subscription and a member who accepts an emailed invite",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My plan - Current plan card",
+      "title": "A team member with no personal paid plan sees who manages the plan and gets no Upgrade or Cancel subscription button",
+      "preconditions": "Staging with general-api PR 4233 deployed. Account A owns a Team named \"QA Source Team\" on a paid Team plan with 2 licences (buy with Stripe test card 4242 4242 4242 4242). Account B is a Free account invited from A's Team Members page, has accepted the emailed invite and has been assigned a licence by A. Sign in as B on presenter.dev.ahaslide.com and append ?unleashOverride=RPRT-1006-my-plan-source:on to the URL.",
+      "guards": "src/pages/billing/lib/planSources.js: isManagedByTeam is true for a non-owner whose active plan is the team's and who holds no personal plan",
+      "risk_kind": "permission",
+      "flag": "RPRT-1006-my-plan-source",
+      "beyond_unit": "the real /api/pricing/my-plan/sources body for a licensed member, rendered into the card footer",
+      "steps": [
+        {
+          "action": "As B, open presenter.dev.ahaslide.com/apps/user-plan?unleashOverride=RPRT-1006-my-plan-source:on",
+          "data": null,
+          "expected": "the Current plan card shows the badge Active plan and the row Plan from: Team QA Source Team"
+        },
+        {
+          "action": "Read the Owner: row on the card",
+          "data": null,
+          "expected": "it shows A's name followed by team owner, with A's email below"
+        },
+        {
+          "action": "Read the bottom of the card",
+          "data": null,
+          "expected": "it shows Managed by Team QA Source Team. Contact A's name to change it. and an Email button; no Upgrade or Cancel subscription button is present"
+        }
+      ],
+      "expected": "The card shows the Managed by Team QA Source Team notice with an Email button, and neither Upgrade nor Cancel subscription",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a staging Team subscription and a member who accepts an emailed invite"
+    }
+  }
+}

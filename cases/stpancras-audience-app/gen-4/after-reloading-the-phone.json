@@ -1,0 +1,97 @@
+{
+  "name": "after-reloading-the-phone",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with two Gen 4 Pick Answer slides (Pick Answer slide type, Gen 4 / slide plugin): slide 1 \"2+2?\" with options 3 and 4 (4 correct), slide 2 \"3+3?\" with options 5 and 6 (6 correct). One audience browser joins at audience.staging.ahaslide.com with the access code, name \"Alice\", opened with ?unleashOverride=CURE-107-keep-quiz-results:treatment appended to the audience URL (the flag must exist in Unleash first, it is not created yet). Start every presentation title you create with 'JEVT-1503-MC1'. Steps: 1. On the presenter, start the presentation and show slide 1. 2. On Alice's phone tap option 4 and tap Submit (4). 3. On the presenter, reveal the results of slide 1. 4. On the presenter, press Next to show slide 2, then on Alice's phone tap option 6 and Submit, then reveal the results on the presenter (6). 5. On Alice's phone reload the page, keeping the same URL with the unleashOverride parameter. 6. On the presenter go back to slide 1 and reveal its results without pressing Reset. Then check that after the reload, slide 1 on Alice's phone shows Correct and never Time's up!",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "after reloading the phone",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1503,
+    "sha": "597c551206fcabaf0d066af52b57a1ad911dcea2",
+    "case_id": "MC-1",
+    "mark": "JEVT-1503-MC1",
+    "priority": "critical",
+    "feature": "Gen 4 quiz result after a reload",
+    "title": "After reloading the phone and replaying slide 1 without a reset, the participant sees their own result, not Time's up!",
+    "purpose": "Guards against a Gen 4 quiz participant seeing Time's up! instead of their own result after reloading the phone and replaying an earlier slide.",
+    "expected": "after the reload, slide 1 on Alice's phone shows Correct and never Time's up!",
+    "history": [
+      {
+        "pr": 1503,
+        "sha": "597c551206fcabaf0d066af52b57a1ad911dcea2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 4 quiz result after a reload",
+      "title": "After reloading the phone and replaying slide 1 without a reset, the participant sees their own result, not Time's up!",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with two Gen 4 Pick Answer slides (Pick Answer slide type, Gen 4 / slide plugin): slide 1 \"2+2?\" with options 3 and 4 (4 correct), slide 2 \"3+3?\" with options 5 and 6 (6 correct). One audience browser joins at audience.staging.ahaslide.com with the access code, name \"Alice\", opened with ?unleashOverride=CURE-107-keep-quiz-results:treatment appended to the audience URL (the flag must exist in Unleash first, it is not created yet).",
+      "guards": "src/store/modules/quiz.module.js: quizResultBySlide falls back to keptResultOf when there is no live result",
+      "risk_kind": "state",
+      "flag": "CURE-107-keep-quiz-results",
+      "beyond_unit": "a real phone reload with the per-presentation localStorage record and the server ANSWER_RESULTS key",
+      "steps": [
+        {
+          "action": "On the presenter, start the presentation and show slide 1",
+          "data": null,
+          "expected": "the audience phone shows the question 2+2? with options 3 and 4"
+        },
+        {
+          "action": "On Alice's phone tap option 4 and tap Submit",
+          "data": "4",
+          "expected": "the phone shows the waiting state"
+        },
+        {
+          "action": "On the presenter, reveal the results of slide 1",
+          "data": null,
+          "expected": "Alice's phone shows Correct"
+        },
+        {
+          "action": "On the presenter, press Next to show slide 2, then on Alice's phone tap option 6 and Submit, then reveal the results on the presenter",
+          "data": "6",
+          "expected": "Alice's phone shows Correct for slide 2"
+        },
+        {
+          "action": "On Alice's phone reload the page, keeping the same URL with the unleashOverride parameter",
+          "data": null,
+          "expected": "the phone rejoins as Alice"
+        },
+        {
+          "action": "On the presenter go back to slide 1 and reveal its results without pressing Reset",
+          "data": null,
+          "expected": "Alice's phone shows Correct for slide 1 and does not show Time's up!"
+        }
+      ],
+      "expected": "after the reload, slide 1 on Alice's phone shows Correct and never Time's up!",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: the flag CURE-107-keep-quiz-results needs an audience URL override and a Gen 4 Pick Answer deck, and the flow (two reveals, a phone reload, going back to slide 1 and revealing it again) is over the 25-action cap."
+  }
+}
