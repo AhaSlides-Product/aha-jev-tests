@@ -1,0 +1,69 @@
+{
+  "name": "header-bell-opens-panel.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-1027-1-notification-inbox-bell:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: the presenter home page; the address forces the flag 'RPRT-1027-1-notification-inbox-bell' on. Create a new presentation and rename it to 'JEVT-8149-MC3 bell'. In the editor header click the bell (Notifications) button. Then check that the bell is in the editor header and its notifications panel is still closed after the click.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a new untitled presentation"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The presentation title becomes editable"
+    },
+    {
+      "do": "Fill the presentation title with 'JEVT-8149-MC3 bell' and press Enter",
+      "expect": "The editor header shows the presentation title 'JEVT-8149-MC3 bell'"
+    },
+    {
+      "do": "Click the bell (Notifications) button in the editor header",
+      "expect": "A notifications panel opens over the editor"
+    },
+    {
+      "expect": "The bell is in the editor header and its notifications panel is closed"
+    }
+  ],
+  "meta": {
+    "area": "presentation editor",
+    "short_name": "header bell opens panel",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8149,
+    "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+    "case_id": "MC-3",
+    "mark": "JEVT-8149-MC3",
+    "priority": "critical",
+    "feature": "Presentation editor notification bell",
+    "title": "The editor header bell opens its own panel, clears the badge, and the panel does not follow to My Files",
+    "purpose": "Guards that the notification bell is available inside the presentation editor and opens the notifications panel there.",
+    "expected": "The panel opens in the editor, the badge clears, and My Files loads with the panel closed",
+    "history": [
+      {
+        "pr": 8149,
+        "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+        "case_id": "MC-3"
+      }
+    ]
+  },
+  "assert": "const b=document.querySelector('[data-testid=\"notification-inbox-bell-button\"]'); return !!b && b.getAttribute('aria-expanded')==='false' && /presentation\\//.test(location.pathname);"
+}

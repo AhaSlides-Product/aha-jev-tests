@@ -1,0 +1,69 @@
+{
+  "name": "a-shared-idea-board",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with a presentation whose first slide is a heading slide and second slide is an Idea Board slide. Copy its view-only share link (/share/...). Open it in a private window with ?unleashOverride=DESY-663-slide-type-own-loading:on,SLPV-281-share-plugin-preload:treatment appended. Start every presentation title you create with 'JEVT-8121-MC1'. Steps: 1. In a private window, open the share link with the unleashOverride parameter appended. 2. In browser devtools, open Network and choose the Slow 4G throttling preset (Slow 4G). 3. Click the next slide arrow to reach the Idea Board slide. Then check that the Idea Board content is displayed and no AhaSlides loader appeared over it at any point.",
+  "meta": {
+    "area": "share view",
+    "short_name": "a shared idea board",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8121,
+    "sha": "78115d77e8b1dbf8f8923137a4adefd07ad5c41a",
+    "case_id": "MC-1",
+    "mark": "JEVT-8121-MC1",
+    "priority": "normal",
+    "feature": "Share view: Gen 4 slide loading",
+    "title": "A shared Idea Board slide shows its own loading screen and no AhaSlides loader when the flag is on",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: the Idea Board content is displayed and no AhaSlides loader appeared over it at any point.",
+    "expected": "the Idea Board content is displayed and no AhaSlides loader appeared over it at any point",
+    "history": [
+      {
+        "pr": 8121,
+        "sha": "78115d77e8b1dbf8f8923137a4adefd07ad5c41a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Share view: Gen 4 slide loading",
+      "title": "A shared Idea Board slide shows its own loading screen and no AhaSlides loader when the flag is on",
+      "preconditions": "A presenter account on staging with a presentation whose first slide is a heading slide and second slide is an Idea Board slide. Copy its view-only share link (/share/...). Open it in a private window with ?unleashOverride=DESY-663-slide-type-own-loading:on,SLPV-281-share-plugin-preload:treatment appended.",
+      "steps": [
+        {
+          "action": "In a private window, open the share link with the unleashOverride parameter appended",
+          "data": null,
+          "expected": "the first slide of the presentation is displayed"
+        },
+        {
+          "action": "In browser devtools, open Network and choose the Slow 4G throttling preset",
+          "data": "Slow 4G",
+          "expected": null
+        },
+        {
+          "action": "Click the next slide arrow to reach the Idea Board slide",
+          "data": null,
+          "expected": "no AhaSlides logo loader or spinner is drawn over the slide area; the slide background shows, then the Idea Board content"
+        }
+      ],
+      "expected": "the Idea Board content is displayed and no AhaSlides loader appeared over it at any point",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs DevTools network throttling and a check that a loader never appeared at any moment"
+  }
+}

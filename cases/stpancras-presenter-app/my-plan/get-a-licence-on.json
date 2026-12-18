@@ -1,0 +1,56 @@
+{
+  "name": "get-a-licence-on",
+  "meta": {
+    "area": "my plan",
+    "short_name": "get a licence on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8114,
+    "sha": "f7a72487711cbf81725b28f69ecea490c8b694dc",
+    "case_id": "MC-2",
+    "mark": "JEVT-8114-MC2",
+    "priority": "critical",
+    "feature": "My plan licence action",
+    "title": "Get a licence on My plan lands a member of a member-buy team on the team page Buy banner",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"B lands on /apps/team/members with the member Buy banner visible\"",
+    "expected": "B lands on /apps/team/members with the member Buy banner visible",
+    "history": [
+      {
+        "pr": 8114,
+        "sha": "f7a72487711cbf81725b28f69ecea490c8b694dc",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs a paid Team subscription with every seat in use",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "My plan licence action",
+      "title": "Get a licence on My plan lands a member of a member-buy team on the team page Buy banner",
+      "preconditions": "Staging. Owner A has a paid Team subscription with every seat in use and Licence purchases switched on for the team. LAEX-301-member-buy and AHA-41755-embed-team-app are on in Unleash. Member B is in that team as their current team, has no licence and no personal paid plan. Sign in to the presenter app as B with ?unleashOverride=RPRT-1006-my-plan-source:on,LAEX-301-member-buy:on in the URL.",
+      "guards": "src/pages/billing/ui/plan-source/PlanSourceCurrentPlanSection.vue: the 'buy' branch when canUseEmbedTeamApp and purchaseRights.memberCanBuy is true",
+      "risk_kind": "main-path",
+      "flag": "RPRT-1006-my-plan-source",
+      "beyond_unit": "real purchase-rights response and the hand-off into the embedded team app's Buy banner",
+      "steps": [
+        {
+          "action": "In the presenter app signed in as B, open /apps/user-plan",
+          "data": null,
+          "expected": "the team row under Other plans has the button Get a licence and no Ask for a licence button"
+        },
+        {
+          "action": "Click Get a licence",
+          "data": null,
+          "expected": "the browser is on /apps/team/members and the member Buy banner is visible"
+        }
+      ],
+      "expected": "B lands on /apps/team/members with the member Buy banner visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a paid Team subscription with every seat in use"
+    }
+  }
+}

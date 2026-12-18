@@ -1,0 +1,67 @@
+{
+  "name": "a-user-in-a",
+  "meta": {
+    "area": "home survey",
+    "short_name": "a user in a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8002,
+    "sha": "105fd5c5e720f35e67cf97b0dada04491c87dd82",
+    "case_id": "MC-1",
+    "mark": "JEVT-8002-MC1",
+    "priority": "critical",
+    "feature": "Home survey block",
+    "title": "A user in a booked cohort sees that cohort's survey from the Home layout file on Home",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"With homeSurveys present the block titled Cohort survey check loads /s/<survey code>; with the key deleted that title is not on Home\"",
+    "expected": "With homeSurveys present the block titled Cohort survey check loads /s/<survey code>; with the key deleted that title is not on Home",
+    "history": [
+      {
+        "pr": 8002,
+        "sha": "105fd5c5e720f35e67cf97b0dada04491c87dd82",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs DevTools response overrides (or a booked cohort account and a published layout entry) for the cohort and layout data",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home survey block",
+      "title": "A user in a booked cohort sees that cohort's survey from the Home layout file on Home",
+      "preconditions": "Presenter staging or the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8002/ in Chrome, outside the EU. A presenter account that sees the new launchpad Home (DABM-117-new-home-and-screening on in Unleash), has answered the Home screening questions and is not in the Home holdout. A published survey owned by any test account: copy the code at the end of its /s/ link. Open Home with ?unleashOverride=PRHO-35-home-survey-block:on appended. In DevTools use Network > Override content twice: (1) on the /api/user-track response set \"surveyCohorts\": [\"hs-20261201-ab12\"]; (2) on the home-layout.json response add the top-level key \"homeSurveys\": {\"hs-20261201-ab12\": {\"shortCode\": \"<survey code>\", \"endsAt\": \"2027-12-31\", \"context\": \"none\", \"title\": \"Cohort survey check\"}}.",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomeLaunchpadShelves.vue: :cohort-surveys passes layout.homeSurveys to HomeSurveyBlock",
+      "risk_kind": "main-path",
+      "flag": "PRHO-35-home-survey-block",
+      "beyond_unit": "the fetched layout file and /api/user-track cohort reaching the block through the real Home page; unit tests inject both as props",
+      "steps": [
+        {
+          "action": "On presenter Home, with both DevTools response overrides saved and ?unleashOverride=PRHO-35-home-survey-block:on in the URL, reload the page",
+          "data": null,
+          "expected": "a survey block with the title Cohort survey check appears on Home"
+        },
+        {
+          "action": "In DevTools Elements, inspect the iframe inside the survey block",
+          "data": null,
+          "expected": "the iframe src path is /s/<survey code> taken from the overridden layout file"
+        },
+        {
+          "action": "In the DevTools override of home-layout.json, delete the homeSurveys key and save",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Reload presenter Home",
+          "data": null,
+          "expected": "no block with the title Cohort survey check is on the page"
+        }
+      ],
+      "expected": "With homeSurveys present the block titled Cohort survey check loads /s/<survey code>; with the key deleted that title is not on Home",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs DevTools response overrides (or a booked cohort account and a published layout entry) for the cohort and layout data"
+    }
+  }
+}

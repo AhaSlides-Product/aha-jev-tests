@@ -1,0 +1,73 @@
+{
+  "name": "cancelling-the-import-options",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the embedded home screen; `release-ai-chatbot-import-ui-ux` on (default US, or ?unleashOverride=release-ai-chatbot-import-ui-ux:on). Start every presentation title you create with 'JEVT-7785-MC3'. Steps: 1. On the embedded home click Import and upload a file (small pptx). 2. Cancel the import options. 3. Click Import again. Then check that import is usable again after a cancel.",
+  "meta": {
+    "area": "embedded home",
+    "short_name": "cancelling the import options",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7785,
+    "sha": "e83c0b586c88d2403c4b682712cb1d3b98d8be9a",
+    "case_id": "MC-3",
+    "mark": "JEVT-7785-MC3",
+    "priority": "normal",
+    "feature": "Embedded home import",
+    "title": "Cancelling the import options on the embedded home lets Import reopen",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: Import is usable again after a cancel.",
+    "expected": "Import is usable again after a cancel.",
+    "history": [
+      {
+        "pr": 7785,
+        "sha": "e83c0b586c88d2403c4b682712cb1d3b98d8be9a",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Embedded home import",
+      "title": "Cancelling the import options on the embedded home lets Import reopen",
+      "preconditions": "Presenter account on the embedded home screen; `release-ai-chatbot-import-ui-ux` on (default US, or ?unleashOverride=release-ai-chatbot-import-ui-ux:on)",
+      "guards": "src/components-v2/home/EmbeddedHomeScreenIframe.vue: UploadModalV2 closes its overlay on import-options-cancel",
+      "risk_kind": "logic",
+      "flag": "release-ai-chatbot-import-ui-ux",
+      "beyond_unit": "Overlay lifecycle across the iframe boundary",
+      "steps": [
+        {
+          "action": "On the embedded home click Import and upload a file",
+          "data": "small pptx",
+          "expected": "Import options appear"
+        },
+        {
+          "action": "Cancel the import options",
+          "data": null,
+          "expected": "Overlay closes"
+        },
+        {
+          "action": "Click Import again",
+          "data": null,
+          "expected": "The upload modal opens again"
+        }
+      ],
+      "expected": "Import is usable again after a cancel.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs the embedded home screen and a file picked in its import flow before the cancel, which the driver cannot reach from the presenter home"
+  }
+}

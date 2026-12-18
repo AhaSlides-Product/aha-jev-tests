@@ -1,0 +1,100 @@
+{
+  "name": "owner-opens-assign",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49373-presentation-drawer:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address forces the flag 'AHA-49373-presentation-drawer' on. Create a new presentation, rename it to 'JEVT-8092-MC2 assign' and wait until the name is saved. On the empty editor click 'Choose a slide' and pick 'Heading', so the deck has one slide with a type. In the editor header click 'Share', then click 'Assign to learners'. Then check that a window for assigning the presentation to learners has opened.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with an empty presentation"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-8092-MC2 assign' into the presentation name field and press Enter",
+      "expect": "The presentation name shows 'JEVT-8092-MC2 assign' and is saved"
+    },
+    {
+      "do": "Click 'Choose a slide'",
+      "expect": "A list of slide types is shown, including 'Heading'"
+    },
+    {
+      "do": "Click 'Heading'",
+      "expect": "The deck has one Heading slide"
+    },
+    {
+      "do": "Click 'Share' in the editor header",
+      "expect": "A share menu or dialog opens showing 'Assign to learners'"
+    },
+    {
+      "do": "Click 'Assign to learners'",
+      "expect": "A window for assigning the presentation to learners opens"
+    },
+    {
+      "expect": "A window for assigning the presentation to learners has opened"
+    }
+  ],
+  "meta": {
+    "area": "share menu",
+    "short_name": "owner opens assign",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8092,
+    "sha": "dd3d90499944989aecb5900716520e3d0ac17392",
+    "case_id": "MC-2",
+    "mark": "JEVT-8092-MC2",
+    "priority": "critical",
+    "feature": "Share menu",
+    "title": "Owner opens the Assign window for this presentation from the Share menu",
+    "purpose": "Guards that a deck's owner can also reach Assign to learners from the editor's Share menu.",
+    "expected": "The Assign window loads for \"Assign check\" from the Share menu",
+    "history": [
+      {
+        "pr": 8092,
+        "sha": "dd3d90499944989aecb5900716520e3d0ac17392",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "feature": "Share menu",
+      "title": "Owner opens the Assign window for this presentation from the Share menu",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com) that owns a saved presentation named \"Assign check\" with one Poll slide, created by that account. Open its editor from My Files (if a bottom sheet opens first, click Edit). Flag AHA-49373-presentation-drawer is on for 100% of users on staging (Unleash targeting used: one 100% rollout strategy), so no override is needed.",
+      "guards": "src/components-v2/presentation-editor/editor-header/ds/EditorHeaderShareMenuDS.vue: the 'assign-to-learners' action in onShareMenuSelect",
+      "risk_kind": "main-path",
+      "beyond_unit": "the real Share dropdown and the real embedded Assign window",
+      "steps": [
+        {
+          "action": "On presenter.staging.ahaslide.com, in the editor of \"Assign check\", click Share in the header",
+          "data": null,
+          "expected": "the menu lists Assign to learners directly below Get audience link"
+        },
+        {
+          "action": "Click Assign to learners",
+          "data": null,
+          "expected": "the Assign window opens, loads its form and names the presentation \"Assign check\""
+        }
+      ],
+      "expected": "The Assign window loads for \"Assign check\" from the Share menu",
+      "priority": "critical",
+      "flag": "AHA-49373-presentation-drawer",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

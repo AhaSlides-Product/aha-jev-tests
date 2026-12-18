@@ -1,0 +1,61 @@
+{
+  "name": "verifying-an-email-with",
+  "meta": {
+    "area": "join your",
+    "short_name": "verifying an email with",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8108,
+    "sha": "355da136330af9b7403197ec1030b483037de114",
+    "case_id": "MC-1",
+    "mark": "JEVT-8108-MC1",
+    "priority": "normal",
+    "feature": "Join-your-team banner, verify-email page",
+    "title": "Verifying an email with two open company teams says no request was sent and lists both teams",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The banner says no request has been sent, counts 2 teams, and See teams lists both\"",
+    "expected": "The banner says no request has been sent, counts 2 teams, and See teams lists both",
+    "history": [
+      {
+        "pr": 8108,
+        "sha": "355da136330af9b7403197ec1030b483037de114",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a real mailbox to click the verification link",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Join-your-team banner, verify-email page",
+      "title": "Verifying an email with two open company teams says no request was sent and lists both teams",
+      "preconditions": "On staging, two teams on a Team plan whose admins share one company email domain (not a free or academic domain), both open to join requests. A new email and password account on that domain, in no team, email not yet verified, with access to its mailbox. LAEX-524-team-join-request-before-verify=on (already on for everyone in Unleash development, no override needed).",
+      "guards": "src/features/join-team/ui/JoinTeamBanner.vue: bannerText when place is verify_email and more than one team matches",
+      "risk_kind": "main-path",
+      "flag": "LAEX-524-team-join-request-before-verify",
+      "beyond_unit": "the real server response on the verify-email page after a real verification link",
+      "steps": [
+        {
+          "action": "Open the verification email for the new account and click its link, in the browser signed in as that account",
+          "data": null,
+          "expected": "the email-verified page opens with a join-team banner"
+        },
+        {
+          "action": "Read the banner text",
+          "data": null,
+          "expected": "No request has been sent yet. 2 teams at your company use AhaSlides. Choose the one you want to join."
+        },
+        {
+          "action": "Click See teams",
+          "data": null,
+          "expected": "both teams are listed"
+        }
+      ],
+      "expected": "The banner says no request has been sent, counts 2 teams, and See teams lists both",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a real mailbox to click the verification link"
+    }
+  }
+}

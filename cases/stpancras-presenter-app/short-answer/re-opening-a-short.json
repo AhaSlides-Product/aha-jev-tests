@@ -1,0 +1,73 @@
+{
+  "name": "re-opening-a-short",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging (presenter.staging.ahaslide.com) running this PR's code. Create a presentation named \"SA reopen\" with one Short Answer slide: correct answer \"cat\", and under Other accepted answers add \"kitty\". Wait for it to save, then go to My presentations and wait 10 seconds. Start every presentation title you create with 'JEVT-8111-MC1'. Steps: 1. On My presentations, click the presentation SA reopen (SA reopen). 2. Within 6 seconds, press the browser Back button. 3. Press the browser Forward button, still within 6 seconds of the first click. Then check that after the quick re-open the slide lists kitty under Other accepted answers, without a page reload.",
+  "meta": {
+    "area": "short answer",
+    "short_name": "re opening a short",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8111,
+    "sha": "7cbb9c08066f6d0407ebdadfc6a3c591c98c1b46",
+    "case_id": "MC-1",
+    "mark": "JEVT-8111-MC1",
+    "priority": "critical",
+    "feature": "Short Answer accepted answers",
+    "title": "Re-opening a Short Answer deck within 6 seconds keeps its accepted answers in the editor",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: After the quick re-open the slide lists kitty under Other accepted answers, without a page reload.",
+    "expected": "After the quick re-open the slide lists kitty under Other accepted answers, without a page reload",
+    "history": [
+      {
+        "pr": 8111,
+        "sha": "7cbb9c08066f6d0407ebdadfc6a3c591c98c1b46",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Short Answer accepted answers",
+      "title": "Re-opening a Short Answer deck within 6 seconds keeps its accepted answers in the editor",
+      "preconditions": "A presenter account on staging (presenter.staging.ahaslide.com) running this PR's code. Create a presentation named \"SA reopen\" with one Short Answer slide: correct answer \"cat\", and under Other accepted answers add \"kitty\". Wait for it to save, then go to My presentations and wait 10 seconds.",
+      "guards": "src/utils/PresentationDetailUtils.js: typeof item.otherCorrectQuiz === 'string' guard before JSON.parse, with already-parsed arrays kept",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real 6 s detail cache sharing slide objects across router navigations, and the editor rendering the kept value",
+      "steps": [
+        {
+          "action": "On My presentations, click the presentation SA reopen",
+          "data": "SA reopen",
+          "expected": "the editor lists kitty under Other accepted answers"
+        },
+        {
+          "action": "Within 6 seconds, press the browser Back button",
+          "data": null,
+          "expected": "My presentations is displayed"
+        },
+        {
+          "action": "Press the browser Forward button, still within 6 seconds of the first click",
+          "data": null,
+          "expected": "the editor lists kitty under Other accepted answers"
+        }
+      ],
+      "expected": "After the quick re-open the slide lists kitty under Other accepted answers, without a page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs browser Back and Forward pressed inside a 6 second cache window, which the driver cannot time"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "opening-the-read-2",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on https://presenter.dev.ahaslide.com, with this PR deployed to staging. Create a presentation with one Idea Board slide titled 'Lunch ideas'. Present it, join as 'Alice' at https://audience.dev.ahaslide.com with the access code and submit the idea 'Pho'. Get the share link from the presentation's Share option and keep the part after /share/ as <shareCode>. For <slideId>, open the editor with browser DevTools Network open, click the Idea Board slide and read the number in the /api/slide/<slideId> request. Start every presentation title you create with 'JEVT-8072-MC1'. Steps: 1. Open a private browser window, not signed in, at https://presenter.dev.ahaslide.com/slide/<shareCode>/<slideId> with DevTools Network open. 2. Read the Idea Board area of the page. 3. In DevTools Network, check the GET request to /api/submissions?slideId=<slideId>. Then check that the signed-out viewer sees the Pho card, and the submissions request carries X-Presentation-Share-Code equal to <shareCode> with status 200.",
+  "meta": {
+    "area": "read only",
+    "short_name": "opening the read 2",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8072,
+    "sha": "4beb3be2d340587f05c58e6e03d19f1dc8a0ebee",
+    "case_id": "MC-1",
+    "mark": "JEVT-8072-MC1",
+    "priority": "critical",
+    "feature": "Read-only slide view",
+    "title": "Opening the read-only view of an Idea Board signed out sends the share code and shows the idea card",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The signed-out viewer sees the Pho card, and the submissions request carries X-Presentation-Share-Code equal to <shareCode> with status 200.",
+    "expected": "The signed-out viewer sees the Pho card, and the submissions request carries X-Presentation-Share-Code equal to <shareCode> with status 200.",
+    "history": [
+      {
+        "pr": 8072,
+        "sha": "4beb3be2d340587f05c58e6e03d19f1dc8a0ebee",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Read-only slide view",
+      "title": "Opening the read-only view of an Idea Board signed out sends the share code and shows the idea card",
+      "preconditions": "Pro presenter account on https://presenter.dev.ahaslide.com, with this PR deployed to staging. Create a presentation with one Idea Board slide titled 'Lunch ideas'. Present it, join as 'Alice' at https://audience.dev.ahaslide.com with the access code and submit the idea 'Pho'. Get the share link from the presentation's Share option and keep the part after /share/ as <shareCode>. For <slideId>, open the editor with browser DevTools Network open, click the Idea Board slide and read the number in the /api/slide/<slideId> request.",
+      "guards": "src/stubs/mixins/slidePluginIframeMixin.js: submissionsFetch passes the route's sharePresentationCode to getSubmissions",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real cross-origin preflight for the new header from the deployed read-only bundle",
+      "steps": [
+        {
+          "action": "Open a private browser window, not signed in, at https://presenter.dev.ahaslide.com/slide/<shareCode>/<slideId> with DevTools Network open",
+          "data": null,
+          "expected": "The slide title Lunch ideas is visible"
+        },
+        {
+          "action": "Read the Idea Board area of the page",
+          "data": null,
+          "expected": "A response card with the text Pho is visible"
+        },
+        {
+          "action": "In DevTools Network, check the GET request to /api/submissions?slideId=<slideId>",
+          "data": null,
+          "expected": "The request returns status 200 and its request header X-Presentation-Share-Code equals <shareCode>"
+        }
+      ],
+      "expected": "The signed-out viewer sees the Pho card, and the submissions request carries X-Presentation-Share-Code equal to <shareCode> with status 200.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs DevTools (slide id and a request header read from the Network panel) and a signed-out private window"
+  }
+}

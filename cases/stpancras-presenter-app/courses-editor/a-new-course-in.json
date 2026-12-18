@@ -1,0 +1,68 @@
+{
+  "name": "a-new-course-in",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging with no courses. A presenter-app sandbox build of this PR at 78488ea3 (the Courses and assistant halves are already merged). In the Courses frame set localStorage aha_elearning_ff_overrides to {\"ELRN-1019-new-course-templates-first\":\"ai_first\"} and reload. Force ?unleashOverride=MSTR-assistant-full-screen:treatment, AHA-47691-master-agent-editor at treatment, release-ai-chatbot on and release-PRO7-presenter-sandbox-tool-bridge on. The assistant panel starts closed. Start every presentation title you create with 'JEVT-8038-MC1'. Steps: 1. On the presenter home page open Courses and click New course. 2. Look at the screen once the assistant appears. Then check that the assistant opens in full screen and the top bar is never covered.",
+  "meta": {
+    "area": "courses editor",
+    "short_name": "a new course in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8038,
+    "sha": "78488ea3e6a2fec3000f3241ff98045daaeae87c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8038-MC1",
+    "priority": "critical",
+    "feature": "Courses editor opens the AI assistant in full screen",
+    "title": "A new course in the AI-first arm opens the assistant in full screen without covering the editor top bar",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The assistant opens in full screen and the top bar is never covered.",
+    "expected": "The assistant opens in full screen and the top bar is never covered",
+    "history": [
+      {
+        "pr": 8038,
+        "sha": "78488ea3e6a2fec3000f3241ff98045daaeae87c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Courses editor opens the AI assistant in full screen",
+      "title": "A new course in the AI-first arm opens the assistant in full screen without covering the editor top bar",
+      "preconditions": "Pro presenter account on staging with no courses. A presenter-app sandbox build of this PR at 78488ea3 (the Courses and assistant halves are already merged). In the Courses frame set localStorage aha_elearning_ff_overrides to {\"ELRN-1019-new-course-templates-first\":\"ai_first\"} and reload. Force ?unleashOverride=MSTR-assistant-full-screen:treatment, AHA-47691-master-agent-editor at treatment, release-ai-chatbot on and release-PRO7-presenter-sandbox-tool-bridge on. The assistant panel starts closed.",
+      "guards": "src/features/ask-assistant/model/embedPanelMode.js: the panel opens only after the handshake and the reported top bar",
+      "risk_kind": "main-path",
+      "flag": "MSTR-assistant-full-screen",
+      "beyond_unit": "the real iframe handshake, the real top bar and the real layout together",
+      "steps": [
+        {
+          "action": "On the presenter home page open Courses and click New course",
+          "data": null,
+          "expected": "the course opens and its address changes to /course/<id>"
+        },
+        {
+          "action": "Look at the screen once the assistant appears",
+          "data": null,
+          "expected": "the assistant fills the work area and the editor top bar (Back, Start from scratch, Start from template) stays visible and is never covered, even for a first frame"
+        }
+      ],
+      "expected": "The assistant opens in full screen and the top bar is never covered",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs a localStorage override set inside the Courses frame and an account with no courses"
+  }
+}

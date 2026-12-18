@@ -1,0 +1,102 @@
+{
+  "name": "stopping-a-retake-enabled",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with one Pick Answer quiz slide \"2+2?\" with options 3 and 4 (4 correct). Open presentation Settings, the \"Review and retake\" tab, and turn on \"Let participants review the slides\" and the retake switch under it (labelled \"Allow retakes after the session\" or \"Let participants retake the presentation\"). The audience joins in a second browser at the staging audience app with the presentation's access code, name \"Alice\". No URL override is needed. Start every presentation title you create with 'JEVT-1523-MC1'. Steps: 1. In the presenter app, open the presentation and click Present. 2. In the audience browser, enter the access code, type the name and join (Alice). 3. On the presenter, start the quiz. 4. In the audience browser, tap option 4 and submit (4). 5. On the presenter, stop presenting. 6. On Alice's Session finished screen, tap the primary retake button under the heading. 7. In the retake, tap option 3 and submit (3). Then check that after presenting stops, Alice can start a retake from the Session finished screen and answering 3 shows Incorrect.",
+  "meta": {
+    "area": "retake",
+    "short_name": "stopping a retake enabled",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1523,
+    "sha": "59e47085009d9b40b7431ed8550f46733f4efe8a",
+    "case_id": "MC-1",
+    "mark": "JEVT-1523-MC1",
+    "priority": "critical",
+    "feature": "Retake",
+    "title": "Stopping a retake-enabled quiz offers Retake, and the retake shows its own result",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: After presenting stops, Alice can start a retake from the Session finished screen and answering 3 shows Incorrect.",
+    "expected": "After presenting stops, Alice can start a retake from the Session finished screen and answering 3 shows Incorrect",
+    "history": [
+      {
+        "pr": 1523,
+        "sha": "59e47085009d9b40b7431ed8550f46733f4efe8a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake",
+      "title": "Stopping a retake-enabled quiz offers Retake, and the retake shows its own result",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Pick Answer quiz slide \"2+2?\" with options 3 and 4 (4 correct). Open presentation Settings, the \"Review and retake\" tab, and turn on \"Let participants review the slides\" and the retake switch under it (labelled \"Allow retakes after the session\" or \"Let participants retake the presentation\"). The audience joins in a second browser at the staging audience app with the presentation's access code, name \"Alice\". No URL override is needed.",
+      "guards": "src/store/modules/replay.module.js: isEnabled reads the released AHA-49118-replay entry instead of the treatment variant",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real Retake ticket, sign-in and replay attempt against general-api with live flag loading",
+      "steps": [
+        {
+          "action": "In the presenter app, open the presentation and click Present",
+          "data": null,
+          "expected": "the quiz slide is on screen and shows the access code"
+        },
+        {
+          "action": "In the audience browser, enter the access code, type the name and join",
+          "data": "Alice",
+          "expected": "Alice's lobby or the quiz question is shown"
+        },
+        {
+          "action": "On the presenter, start the quiz",
+          "data": null,
+          "expected": "Alice sees the question 2+2? with options 3 and 4"
+        },
+        {
+          "action": "In the audience browser, tap option 4 and submit",
+          "data": "4",
+          "expected": "Alice sees Correct with a points value above 0 once the timer ends"
+        },
+        {
+          "action": "On the presenter, stop presenting",
+          "data": null,
+          "expected": "Alice sees the Session finished screen with a retake button and a review slides button"
+        },
+        {
+          "action": "On Alice's Session finished screen, tap the primary retake button under the heading",
+          "data": null,
+          "expected": "if a sign-in dialog appears, sign in; a retake opens showing the question 2+2? with no earlier answer selected"
+        },
+        {
+          "action": "In the retake, tap option 3 and submit",
+          "data": "3",
+          "expected": "the retake shows Incorrect for this attempt, not the earlier Correct"
+        }
+      ],
+      "expected": "After presenting stops, Alice can start a retake from the Session finished screen and answering 3 shows Incorrect",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: needs a live Pick Answer quiz with a joined audience tab, stopping the session and then a full retake in that same tab, beyond a reliable action budget"
+  }
+}

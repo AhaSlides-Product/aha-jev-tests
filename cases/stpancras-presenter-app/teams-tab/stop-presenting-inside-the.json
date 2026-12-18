@@ -1,0 +1,68 @@
+{
+  "name": "stop-presenting-inside-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Teams sandbox tab hosting the PR sandbox with aha-ms-teams#46 live; flag THRE-314-teams-stop-returns-to-list on via ?unleashOverride=THRE-314-teams-stop-returns-to-list:on; any account with a saved presentation. Start every presentation title you create with 'JEVT-8136-MC1'. Steps: 1. In the Teams tab, open the presentation and press Present. 2. Click Stop presenting in the context menu. Then check that the tab returns to its landing page and the presentation is no longer marked presenting.",
+  "meta": {
+    "area": "teams tab",
+    "short_name": "stop presenting inside the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8136,
+    "sha": "650da2060c7f8aaaed59a382121e196c0a0c86cf",
+    "case_id": "MC-1",
+    "mark": "JEVT-8136-MC1",
+    "priority": "critical",
+    "feature": "Teams tab embed",
+    "title": "Stop presenting inside the Teams tab returns to the tab's landing page",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The tab returns to its landing page and the presentation is no longer marked presenting.",
+    "expected": "The tab returns to its landing page and the presentation is no longer marked presenting",
+    "history": [
+      {
+        "pr": 8136,
+        "sha": "650da2060c7f8aaaed59a382121e196c0a0c86cf",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Teams tab embed",
+      "title": "Stop presenting inside the Teams tab returns to the tab's landing page",
+      "preconditions": "Teams sandbox tab hosting the PR sandbox with aha-ms-teams#46 live; flag THRE-314-teams-stop-returns-to-list on via ?unleashOverride=THRE-314-teams-stop-returns-to-list:on; any account with a saved presentation",
+      "guards": "src/features/teams-tab-stop/model/teams-tab-stop-guard.js: leaving the backstage route inside a Teams parent frame is cancelled and a stop-presenting message is sent",
+      "risk_kind": "logic",
+      "flag": "THRE-314-teams-stop-returns-to-list",
+      "beyond_unit": "the real Teams host removing the frame; unit tests only see the message sent",
+      "steps": [
+        {
+          "action": "In the Teams tab, open the presentation and press Present",
+          "data": null,
+          "expected": "The backstage page loads inside the frame"
+        },
+        {
+          "action": "Click Stop presenting in the context menu",
+          "data": null,
+          "expected": "The frame is removed and the tab shows its own landing page; the editor never opens"
+        }
+      ],
+      "expected": "The tab returns to its landing page and the presentation is no longer marked presenting",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs the Microsoft Teams tab host"
+  }
+}

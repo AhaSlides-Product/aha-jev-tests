@@ -1,0 +1,49 @@
+{
+  "name": "a-team-member-sees",
+  "meta": {
+    "area": "team owner",
+    "short_name": "a team member sees",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8124,
+    "sha": "daa1bebaaa8894eb32cf5e3e5384d3b43dc9a8bd",
+    "case_id": "MC-2",
+    "mark": "JEVT-8124-MC2",
+    "priority": "normal",
+    "feature": "Team owner email badge",
+    "title": "A team member sees whether the team owner's email is verified, as information only",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Owner row shows A's email with a verified badge; its tooltip reads Email verified and offers no verify action\"",
+    "expected": "The Owner row shows A's email with a verified badge; its tooltip reads Email verified and offers no verify action",
+    "history": [
+      {
+        "pr": 8124,
+        "sha": "daa1bebaaa8894eb32cf5e3e5384d3b43dc9a8bd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "needs two accounts, one of them a member of the other's paid team",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Team owner email badge",
+      "title": "A team member sees whether the team owner's email is verified, as information only",
+      "preconditions": "Staging with general-api#4274 deployed. Account A owns a paid team and has a verified email. Account B has no personal paid plan and is a member of that team. The AHA-39565-release-email-verification-component flag is on for B. Sign in as B, switch to that team, and open /apps/user-plan?unleashOverride=RPRT-1006-my-plan-source:on",
+      "steps": [
+        {
+          "action": "On B's My plan page, look at the Owner row",
+          "data": null,
+          "expected": "A's email has a verified badge"
+        },
+        {
+          "action": "Hover the badge",
+          "data": null,
+          "expected": "a tooltip reads Email verified with no verify action"
+        }
+      ],
+      "expected": "The Owner row shows A's email with a verified badge; its tooltip reads Email verified and offers no verify action",
+      "needs_human": true,
+      "needs_human_reason": "needs two accounts, one of them a member of the other's paid team"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "a-failed-catalogue-shows",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with a presentation that already has one Draw Answer slide (New slide, then Draw Answer in the marketplace). Use a new private browser window, desktop Chrome. The flag is reached with ?unleashOverride=SLPL-5045-catalogue-load-failed-state:on on the editor URL. Start every presentation title you create with 'JEVT-8101-MC1'. Steps: 1. Sign in at presenter.staging.ahaslide.com, open DevTools > Network and block the request URL pattern *api/slide/catalogue* (*api/slide/catalogue*). 2. Open the presentation in the editor with ?unleashOverride=SLPL-5045-catalogue-load-failed-state:on appended and select the Draw Answer slide. 3. Untick the blocked pattern in DevTools. 4. Click Try again. Then check that the dropdown reads \"Draw Answer\", no alert is shown, and the slide's settings are listed in the right panel.",
+  "meta": {
+    "area": "catalogue load",
+    "short_name": "a failed catalogue shows",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8101,
+    "sha": "c7889559e511961e9eff7507fd50cd797277a055",
+    "case_id": "MC-1",
+    "mark": "JEVT-8101-MC1",
+    "priority": "critical",
+    "feature": "Catalogue load failed alert",
+    "title": "A failed catalogue shows the alert and Try again restores the slide",
+    "purpose": "Guards the behaviour the origin PR's analysis flagged: The dropdown reads \"Draw Answer\", no alert is shown, and the slide's settings are listed in the right panel.",
+    "expected": "The dropdown reads \"Draw Answer\", no alert is shown, and the slide's settings are listed in the right panel",
+    "history": [
+      {
+        "pr": 8101,
+        "sha": "c7889559e511961e9eff7507fd50cd797277a055",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Catalogue load failed alert",
+      "title": "A failed catalogue shows the alert and Try again restores the slide",
+      "preconditions": "A presenter account on staging with a presentation that already has one Draw Answer slide (New slide, then Draw Answer in the marketplace). Use a new private browser window, desktop Chrome. The flag is reached with ?unleashOverride=SLPL-5045-catalogue-load-failed-state:on on the editor URL.",
+      "guards": "src/pages/presentation-editor/ui/side-right/right-nav/RightPanelContainer.vue: CatalogueLoadFailedAlert shown when canUseCatalogueLoadFailedState",
+      "risk_kind": "state",
+      "flag": "SLPL-5045-catalogue-load-failed-state",
+      "beyond_unit": "the alert mounted in the real right panel and a real retry restoring the plugin slide",
+      "steps": [
+        {
+          "action": "Sign in at presenter.staging.ahaslide.com, open DevTools > Network and block the request URL pattern *api/slide/catalogue*",
+          "data": "*api/slide/catalogue*",
+          "expected": "the pattern is listed as blocked"
+        },
+        {
+          "action": "Open the presentation in the editor with ?unleashOverride=SLPL-5045-catalogue-load-failed-state:on appended and select the Draw Answer slide",
+          "data": null,
+          "expected": "the right panel shows \"Slide types didn't load, so this slide can't be edited yet.\" with Try again, and the type dropdown reads \"Slide type not loaded\""
+        },
+        {
+          "action": "Untick the blocked pattern in DevTools",
+          "data": null,
+          "expected": "the alert is still shown"
+        },
+        {
+          "action": "Click Try again",
+          "data": null,
+          "expected": "the alert disappears and the dropdown reads \"Draw Answer\""
+        }
+      ],
+      "expected": "The dropdown reads \"Draw Answer\", no alert is shown, and the slide's settings are listed in the right panel",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs DevTools request blocking switched on and off between steps"
+  }
+}
