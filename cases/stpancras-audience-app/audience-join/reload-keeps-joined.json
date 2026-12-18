@@ -1,0 +1,87 @@
+{
+  "name": "reload-keeps-joined",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens straight away, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header and typing 'JEVT-1473-MC1 reload' then Enter, and give its first slide the type 'Pick Answer' with the question 'JEVT-1473-MC1 Pick one' and the options 'Yes' and 'No'. Click 'Present' and wait for the join code. In the audience tab (the join page sometimes asks for a name: then type 'Alice' in the 'Enter your name' field and click 'Join the game!'; once joined do not repeat the step) wait for the question to show, click 'Yes' and then the submit button. Then reload the audience tab. Then check that after the reload the audience page shows the question 'JEVT-1473-MC1 Pick one' and no join-failed message.",
+  "meta": {
+    "area": "audience join",
+    "short_name": "reload keeps joined",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1473,
+    "sha": "ad0605f4995ccbf5d5f8649b57f4bcc14c89cbac",
+    "case_id": "MC-1",
+    "mark": "JEVT-1473-MC1",
+    "priority": "critical",
+    "feature": "Audience join and participant token",
+    "title": "Reloading the audience page after answering a quiz keeps the same participant and shows one leaderboard entry",
+    "purpose": "Guards that an audience member who reloads the page after joining is taken back into the live presentation instead of a join-failed screen.",
+    "expected": "After the reload the leaderboard lists one participant, Alice, with her points for option 4, and no join-failed screen was shown.",
+    "history": [
+      {
+        "pr": 1473,
+        "sha": "ad0605f4995ccbf5d5f8649b57f4bcc14c89cbac",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience join and participant token",
+      "title": "Reloading the audience page after answering a quiz keeps the same participant and shows one leaderboard entry",
+      "preconditions": "Presenter: a Pro account on staging (presenter.staging.ahaslide.com) with a presentation holding a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) then a Leaderboard slide, started with Present. Audience: one desktop browser opened on audience.staging.ahaslide.com with the presentation's access code, name \"Alice\". general-api #4059 must already be deployed on staging.",
+      "guards": "src/views/Presentation.vue: awaited join at page load that yields the participant id and token",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The real join response, the stored token and the leaderboard across a real reload cannot be seen in a unit test.",
+      "steps": [
+        {
+          "action": "On audience.staging.ahaslide.com enter the access code and press Join",
+          "data": "Alice",
+          "expected": "The Pick Answer slide \"2+2?\" loads with no error screen"
+        },
+        {
+          "action": "Tap option 4 and press Submit",
+          "data": null,
+          "expected": "The audience shows the submitted state"
+        },
+        {
+          "action": "Reload the audience browser tab (F5)",
+          "data": null,
+          "expected": "The page rejoins and shows the presentation without the join-failed screen"
+        },
+        {
+          "action": "On the presenter, press Next to reach the Leaderboard slide",
+          "data": null,
+          "expected": "The leaderboard lists exactly one entry, Alice"
+        }
+      ],
+      "expected": "After the reload the leaderboard lists one participant, Alice, with her points for option 4, and no join-failed screen was shown.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Driver run 1 on staging: could not start presenting (step 'Click Present' failed), so the reload was never reached; needs a hand-written steps flow"
+  }
+}

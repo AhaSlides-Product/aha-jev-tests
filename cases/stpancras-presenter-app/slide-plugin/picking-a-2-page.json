@@ -1,0 +1,72 @@
+{
+  "name": "picking-a-2-page",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "picking a 2 page",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7786,
+    "sha": "9d235296207737f421bb9f6eb968ac4411280972",
+    "case_id": "MC-1",
+    "mark": "JEVT-7786-MC1",
+    "priority": "critical",
+    "feature": "Slide-plugin import slides (PPT/PDF pages)",
+    "title": "Picking a 2-page PDF in the slide-plugin import dialog returns 2 pages at 2560x1440 and adds no slides to the deck",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The job returns 2 pages as signed CloudFront urls at 2560x1440, the slide count of the presentation is unchanged, and no socket.io import frame or request to /api/upload/file-document is made\"",
+    "expected": "The job returns 2 pages as signed CloudFront urls at 2560x1440, the slide count of the presentation is unchanged, and no socket.io import frame or request to /api/upload/file-document is made",
+    "history": [
+      {
+        "pr": 7786,
+        "sha": "9d235296207737f421bb9f6eb968ac4411280972",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the diff does not name the slide type that exposes the import button, so a tester must supply an account with it",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide-plugin import slides (PPT/PDF pages)",
+      "title": "Picking a 2-page PDF in the slide-plugin import dialog returns 2 pages at 2560x1440 and adds no slides to the deck",
+      "preconditions": "Presenter account on staging with a presentation open in the editor and a slide type whose settings panel offers a PPT/PDF import button (cc loi2192, the slide type the PR names). Open the editor URL with ?unleashOverride=PLST-60-slide-plugin-import-slides:treatment and make sure canUseDocumentSystemForImport is on in non-EU staging. Have a 2-page PDF ready.",
+      "guards": "src/features/slide-plugin-import-slides/api/importChannel.js: the page_images import job replaces the Convertio upload and socket path",
+      "risk_kind": "main-path",
+      "flag": "PLST-60-slide-plugin-import-slides",
+      "beyond_unit": "the real document-system job, signed CloudFront urls and the iframe slide type receiving the pages",
+      "steps": [
+        {
+          "action": "In the presenter editor, select the slide type's slide and open its settings panel on the right",
+          "data": null,
+          "expected": "the panel shows the PPT/PDF import button"
+        },
+        {
+          "action": "Click the import button in the settings panel",
+          "data": null,
+          "expected": "the upload dialog opens in pages-only mode"
+        },
+        {
+          "action": "Choose the 2-page PDF in the upload dialog",
+          "data": "2-page PDF",
+          "expected": "a converting indicator shows"
+        },
+        {
+          "action": "Open browser devtools Network and filter import-job",
+          "data": null,
+          "expected": "file:import-async was sent with mode page_images and polling ends with the job completed"
+        },
+        {
+          "action": "Wait for the dialog to close",
+          "data": null,
+          "expected": "the slide type shows 2 imported pages and the presentation slide count is unchanged"
+        }
+      ],
+      "expected": "The job returns 2 pages as signed CloudFront urls at 2560x1440, the slide count of the presentation is unchanged, and no socket.io import frame or request to /api/upload/file-document is made",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the diff does not name the slide type that exposes the import button, so a tester must supply an account with it"
+    }
+  }
+}

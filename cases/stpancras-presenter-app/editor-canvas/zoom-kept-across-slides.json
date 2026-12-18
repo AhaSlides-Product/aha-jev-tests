@@ -1,0 +1,69 @@
+{
+  "name": "zoom-kept-across-slides",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-BOO-1729-editor-zoom-slider:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address forces the flag 'release-BOO-1729-editor-zoom-slider' on. Create a new presentation and rename it to 'JEVT-8142-MC3 zoom'. On the empty editor click 'Choose a slide' and pick 'Heading', then add a second slide of type 'Heading' with the plus button under the slide list. Click the first slide in the left slide list, click the plus 'Zoom in' button in the editor's zoom control twice, then click the second slide in the left slide list. Then check that the zoom percentage next to the slider is still above 100%.",
+  "meta": {
+    "area": "editor canvas",
+    "short_name": "zoom kept across slides",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8142,
+    "sha": "5c1d4a55fc5168a92399efaad859f3213b5bde49",
+    "case_id": "MC-3",
+    "mark": "JEVT-8142-MC3",
+    "priority": "normal",
+    "feature": "Editor canvas zoom",
+    "title": "Zoom is kept across slides and reset on reload",
+    "purpose": "Guards that the editor zoom stays the same when a presenter moves to another slide, so they do not have to zoom again on every slide.",
+    "expected": "Zoom persists between slides and is not saved with the deck",
+    "history": [
+      {
+        "pr": 8142,
+        "sha": "5c1d4a55fc5168a92399efaad859f3213b5bde49",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Editor canvas zoom",
+      "title": "Zoom is kept across slides and reset on reload",
+      "preconditions": "Deck with 2 or more slides, zoom at 200%. Flag release-BOO-1729-editor-zoom-slider on: ?unleashOverride=release-BOO-1729-editor-zoom-slider:on",
+      "guards": "src/features/editor-canvas-zoom/ui/EditorCanvasZoomControl.vue: zoom state is module level and never saved",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1729-editor-zoom-slider",
+      "beyond_unit": "Real layout, scrolling and toolbar behaviour in a browser, which unit tests cannot see",
+      "steps": [
+        {
+          "action": "Click the second slide in the left rail",
+          "data": null,
+          "expected": "Label still reads 200%"
+        },
+        {
+          "action": "Reload the page",
+          "data": null,
+          "expected": "Label reads 100%"
+        }
+      ],
+      "expected": "Zoom persists between slides and is not saved with the deck",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Driver run 1 on staging: slide-list clicks on the second Heading slide failed (step 11 second opinion points at the slide body, not its thumbnail); needs hand-written steps"
+  },
+  "assert": "const v=document.querySelector('[data-testid=\"editor-canvas-zoom-value\"]'); return !!v && parseInt(v.textContent,10)>100;"
+}

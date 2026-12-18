@@ -1,0 +1,57 @@
+{
+  "name": "spinners-spin-at-the",
+  "meta": {
+    "area": "shared loading",
+    "short_name": "spinners spin at the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8137,
+    "sha": "4d90a8a8bb80ed513683c7e603494131004f197b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8137-MC1",
+    "priority": "normal",
+    "feature": "Shared loading spinners (kit aha-spinner, kit button spinner, antd Spin, Font Awesome fa-spin)",
+    "title": "Spinners spin at the new speed",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Rings complete a turn in about half the previous time; shape, size and colour are unchanged\"",
+    "expected": "Rings complete a turn in about half the previous time; shape, size and colour are unchanged",
+    "history": [
+      {
+        "pr": 8137,
+        "sha": "4d90a8a8bb80ed513683c7e603494131004f197b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Animation speed is judged by eye",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Shared loading spinners (kit aha-spinner, kit button spinner, antd Spin, Font Awesome fa-spin)",
+      "title": "Spinners spin at the new speed",
+      "preconditions": "Staging account on any plan, signed in to the Presenter app; no flag, the change is unflagged",
+      "steps": [
+        {
+          "action": "Open DevTools, Network tab, set throttling to Slow 3G",
+          "data": null,
+          "expected": "Throttling is active"
+        },
+        {
+          "action": "Reload the Presenter home page and watch the loading ring",
+          "data": null,
+          "expected": "A ring spins and completes a turn in about 0.5s"
+        },
+        {
+          "action": "Open the Upgrade modal and click its main button",
+          "data": null,
+          "expected": "The button spinner completes a turn in about 0.375s"
+        }
+      ],
+      "expected": "Rings complete a turn in about half the previous time; shape, size and colour are unchanged",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Animation speed is judged by eye"
+    }
+  }
+}
