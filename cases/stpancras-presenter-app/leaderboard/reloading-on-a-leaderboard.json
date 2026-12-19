@@ -24,7 +24,7 @@
   "meta": {
     "area": "leaderboard",
     "short_name": "reloading on a leaderboard",
-    "status": "ready",
+    "status": "skipped",
     "kind": "case",
     "repo": "stpancras-presenter-app",
     "pr": 8177,
@@ -35,7 +35,7 @@
     "feature": "Leaderboard",
     "title": "Reloading on a Leaderboard slide while presenting keeps the new scoreboard and the same totals",
     "purpose": "Guards that reloading the presenter while on a leaderboard keeps the standings now the new leaderboard is released in code.",
-    "expected": "After the reload the board shows Alice with the total noted before it, and the presenter sends no /api/presentation/v2/latest-leaderboard/<id> request",
+    "expected": "After the reload the board shows Jev tester with the total noted before it, and the presenter sends no /api/presentation/v2/latest-leaderboard/<id> request",
     "history": [
       {
         "pr": 8177,
@@ -86,7 +86,8 @@
       ],
       "needs_human": false,
       "needs_human_reason": null
-    }
+    },
+    "skip_reason": "Rerun 19 Dec with the endpoint assert (no latest-leaderboard request, new leaderboard request, 'Jev tester' listed): the case failed and its must-fail copy failed too; the screenshot shows 'No result yet', 0 players after the reload, so it proves nothing about presenter-app#8177 yet. Needs a check that the score exists before the reload"
   },
   "max_actions": 40,
   "steps": [
@@ -190,5 +191,6 @@
     {
       "expect": "After the reload the leaderboard lists the participant 'Jev tester' with a score above 0"
     }
-  ]
+  ],
+  "assert": "var r=performance.getEntriesByType('resource').map(function(e){return e.name}); return !r.some(function(n){return n.indexOf('/api/presentation/v2/latest-leaderboard/')>-1}) && r.some(function(n){return n.indexOf('/api/aha-sync/answers/leaderboard/slide/')>-1}) && document.body.innerText.indexOf('Jev tester')>-1;"
 }
