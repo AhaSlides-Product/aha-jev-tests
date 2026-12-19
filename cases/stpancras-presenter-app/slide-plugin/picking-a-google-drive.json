@@ -1,0 +1,72 @@
+{
+  "name": "picking-a-google-drive",
+  "meta": {
+    "area": "slide plugin",
+    "short_name": "picking a google drive",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 7786,
+    "sha": "9d235296207737f421bb9f6eb968ac4411280972",
+    "case_id": "MC-2",
+    "mark": "JEVT-7786-MC2",
+    "priority": "critical",
+    "feature": "Slide-plugin import slides (PPT/PDF pages)",
+    "title": "Picking a Google Drive PDF in the slide-plugin import dialog imports its pages through the cloud import and not the legacy cloud upload",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"2 pages come back, no request to /api/upload/file-document/cloud/ is made, and the presentation slide count is unchanged\"",
+    "expected": "2 pages come back, no request to /api/upload/file-document/cloud/ is made, and the presentation slide count is unchanged",
+    "history": [
+      {
+        "pr": 7786,
+        "sha": "9d235296207737f421bb9f6eb968ac4411280972",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "requires authorising a real Google Drive account in the picker",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide-plugin import slides (PPT/PDF pages)",
+      "title": "Picking a Google Drive PDF in the slide-plugin import dialog imports its pages through the cloud import and not the legacy cloud upload",
+      "preconditions": "Presenter account on staging with a presentation open in the editor and a slide type whose settings panel offers a PPT/PDF import button (cc loi2192). Open the editor URL with ?unleashOverride=PLST-60-slide-plugin-import-slides:treatment and make sure canUseDocumentSystemForImport is on in non-EU staging. Have a Google Drive account holding a 2-page PDF that the tester can authorise in the picker.",
+      "guards": "src/features/slide-plugin-import-slides/api/importChannel.js: cloud picks go through DocumentSystemApi.cloudImport and waitForCloudImportReady",
+      "risk_kind": "main-path",
+      "flag": "PLST-60-slide-plugin-import-slides",
+      "beyond_unit": "the real Google Drive OAuth picker and the document-system cloud download",
+      "steps": [
+        {
+          "action": "In the presenter editor, open the slide type's settings panel and click the import button",
+          "data": null,
+          "expected": "the upload dialog opens"
+        },
+        {
+          "action": "In the upload dialog choose Google Drive and authorise the account",
+          "data": null,
+          "expected": "the file picker lists the Drive files"
+        },
+        {
+          "action": "Pick the 2-page PDF in the Drive picker",
+          "data": "2-page PDF",
+          "expected": "a converting indicator shows"
+        },
+        {
+          "action": "Open browser devtools Network and filter cloud",
+          "data": null,
+          "expected": "a document-system cloud import request is sent and no request goes to /api/upload/file-document/cloud/"
+        },
+        {
+          "action": "Wait for the dialog to close",
+          "data": null,
+          "expected": "the slide type shows 2 imported pages"
+        }
+      ],
+      "expected": "2 pages come back, no request to /api/upload/file-document/cloud/ is made, and the presentation slide count is unchanged",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires authorising a real Google Drive account in the picker"
+    }
+  }
+}

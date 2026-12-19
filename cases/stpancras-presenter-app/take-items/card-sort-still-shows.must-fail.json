@@ -1,0 +1,49 @@
+{
+  "name": "card-sort-still-shows.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name in the editor header, type 'JEVT-8179-MC1 items' and press Enter. Add an 'Open Ended' slide (if the picker is not open click 'New slide'; if the type is not listed click 'See all') with the question 'Ideas'. Then add a 'Card Sort' slide: click 'New slide', type 'Card Sort' into the 'Search slide types' box and click 'Card Sort' in the results. Select the 'Ideas' slide in the left slide list and click 'Present'. In the audience tab join the presentation (the join page sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click 'Join now' or 'Join the game!'; once joined do not repeat the step). In the audience tab submit the answer 'Apple', then submit a second answer 'Banana'. In the presenter tab leave presentation mode and return to the editor. Select the Card Sort slide and, in the right settings panel, set 'Take items from' to the 'Ideas' slide. Reload the browser page, then select the Card Sort slide again. Then check that after the reload the Card Sort slide shows an item 'Cherry'.",
+  "meta": {
+    "area": "take items",
+    "short_name": "card sort still shows",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8179,
+    "sha": "5013fb48e19e4af32e246238b261118ef998813f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8179-MC1",
+    "priority": "critical",
+    "feature": "Take items from",
+    "title": "Card Sort still shows Open Ended answers as its items after the presenter reloads",
+    "purpose": "Guards that a Card Sort slide taking its items from an Open Ended slide still shows those answers after the presenter reloads.",
+    "expected": "After the reload the Card Sort slide items are Apple and Banana",
+    "history": [
+      {
+        "pr": 8179,
+        "sha": "5013fb48e19e4af32e246238b261118ef998813f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Card Sort is not offered in the staging slide picker for the QA manual account: searching 'Card Sort' returns 'No results found' (19 Dec 2026)."
+  },
+  "max_actions": 40
+}
