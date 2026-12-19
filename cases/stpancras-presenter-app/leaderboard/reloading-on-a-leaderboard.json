@@ -87,7 +87,7 @@
       "needs_human": false,
       "needs_human_reason": null
     },
-    "skip_reason": "Rerun 19 Dec with the endpoint assert (no latest-leaderboard request, new leaderboard request, 'Jev tester' listed): the case failed and its must-fail copy failed too; the screenshot shows 'No result yet', 0 players after the reload, so it proves nothing about presenter-app#8177 yet. Needs a check that the score exists before the reload"
+    "skip_reason": "Rerun 19 Dec with the endpoint assert (no latest-leaderboard request, new leaderboard request, 'Jev tester' listed): the case failed and its must-fail copy failed too; the screenshot shows 'No result yet', 0 players after the reload, so it proves nothing about presenter-app#8177 yet. Needs a check that the score exists before the reload. The assert also checks no score and replaces the model check on the last step, so add a score check to it before marking ready"
   },
   "max_actions": 40,
   "steps": [
