@@ -1,0 +1,85 @@
+{
+  "name": "word-cloud-link",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/create-from-slide-type?slideType=wordCloud",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the create-from-slide-type link for Word Cloud; it creates a presentation and opens the editor. Wait until the editor is open. The product names the deck itself, so the case cannot add its mark JEVT-8192-MC1 to the title. Then check that the presentation title in the editor header reads 'Word Cloud' and slide 1 is a Word Cloud slide with the slide picker closed.",
+  "steps": [
+    {
+      "expect": "The editor is open, showing 'All changes saved' in the header and slide 1 'Word Cloud' in the slide list"
+    },
+    {
+      "expect": "The presentation title in the editor header reads 'Word Cloud' and slide 1 is a Word Cloud slide with the slide picker closed"
+    }
+  ],
+  "meta": {
+    "area": "slide link",
+    "short_name": "word cloud link",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8192,
+    "sha": "10e9c3d41e1ef52e615f296d1578efdcb539aada",
+    "case_id": "MC-1",
+    "mark": "JEVT-8192-MC1",
+    "priority": "critical",
+    "feature": "Create a presentation from a slide type page",
+    "title": "Opening the Word Cloud slide type link creates a presentation named \"Word Cloud\" with its first slide a Word Cloud",
+    "purpose": "Guards against a slide type link opening a deck with the wrong name or a blank first slide instead of the chosen slide type.",
+    "expected": "The editor shows a presentation titled \"Word Cloud\" whose first slide is a Word Cloud, with the slide picker closed",
+    "history": [
+      {
+        "pr": 8192,
+        "sha": "10e9c3d41e1ef52e615f296d1578efdcb539aada",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Create a presentation from a slide type page",
+      "title": "Opening the Word Cloud slide type link creates a presentation named \"Word Cloud\" with its first slide a Word Cloud",
+      "preconditions": "Pro presenter account signed in on the staging presenter app, no open editor tab",
+      "guards": "src/pages/create-from-slide-type/ui/CreateFromSlideTypeView.vue: the catalogue name becomes the new presentation name and openSlideType is passed to the editor",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real createNewPresentation API call, the real slide type catalogue and the editor filling slide 1 in a browser",
+      "steps": [
+        {
+          "action": "In the browser, open /apps/create-from-slide-type?slideType=wordCloud on the staging presenter app",
+          "data": "slideType=wordCloud",
+          "expected": "a loading screen shows, then the editor opens"
+        },
+        {
+          "action": "Look at the presentation title in the editor header",
+          "data": null,
+          "expected": "the title reads Word Cloud"
+        },
+        {
+          "action": "Look at slide 1 in the slide list and on the canvas",
+          "data": null,
+          "expected": "slide 1 is a Word Cloud slide and the slide picker is closed"
+        },
+        {
+          "action": "Click the browser Back button",
+          "data": null,
+          "expected": "the browser leaves the editor and no second presentation appears in My presentations"
+        }
+      ],
+      "expected": "The editor shows a presentation titled \"Word Cloud\" whose first slide is a Word Cloud, with the slide picker closed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
