@@ -1,0 +1,73 @@
+{
+  "name": "requesting-a-data-copy",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "meta": {
+    "area": "self serve",
+    "short_name": "requesting a data copy",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8144,
+    "sha": "ca17e7f5dbe7282c26a034fcc6bfabeb98cb4591",
+    "case_id": "MC-1",
+    "mark": "JEVT-8144-MC1",
+    "priority": "normal",
+    "feature": "Self-serve data export (new)",
+    "title": "Requesting a data copy from the Data and privacy section shows the In progress state",
+    "purpose": "Guards that a presenter can request a copy of their data and sees it in progress.",
+    "expected": "The section shows the In progress badge and the text We're preparing your copy",
+    "history": [
+      {
+        "pr": 8144,
+        "sha": "ca17e7f5dbe7282c26a034fcc6bfabeb98cb4591",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Self-serve data export (new)",
+      "title": "Requesting a data copy from the Data and privacy section shows the In progress state",
+      "preconditions": "Free presenter account on the staging sandbox for PR 8144 with the general-api half (stpancras-general-api#4285) deployed. Open /apps/user-profile?unleashOverride=RPRT-1030-1-self-serve-data-export:on",
+      "guards": "src/features/self-serve-data-export/ui/DataExportSection.vue: request() and the in-progress view",
+      "risk_kind": "state",
+      "flag": "RPRT-1030-1-self-serve-data-export",
+      "beyond_unit": "the real request and status calls against the deployed API",
+      "steps": [
+        {
+          "action": "On My Profile, click Data and privacy in the side nav",
+          "data": null,
+          "expected": "the Data and privacy section scrolls into view"
+        },
+        {
+          "action": "Click Download my data",
+          "data": null,
+          "expected": "a POST to /api/user/data-export returns 202"
+        },
+        {
+          "action": "Read the status badge in the section",
+          "data": null,
+          "expected": "the badge reads In progress"
+        }
+      ],
+      "expected": "The section shows the In progress badge and the text We're preparing your copy",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Requesting the export changes the QA account for 24 hours, so a daily rerun finds no request button; a one-off human check"
+  }
+}

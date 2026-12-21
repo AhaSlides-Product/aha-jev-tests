@@ -1,0 +1,87 @@
+{
+  "name": "feedback-bumps-bell",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-1027-1-notification-inbox-bell:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page, address forces the flag 'RPRT-1027-1-notification-inbox-bell' on. Click 'New presentation' (the editor opens straight away, sometimes with the slide-type picker open). Rename it by clicking its name in the editor header and typing 'JEVT-8149-MC2 bell' then Enter, and give its first slide the type 'Heading'. Open the presentation 'Settings' and switch on 'Allow audience feedback' (if it is already on, leave it on), then close Settings. Click 'Present' and wait for the join code. In the audience tab (the join page sometimes asks for a name: then type 'Alice' in the 'Enter your name' field and click 'Join the game!'; once joined do not repeat the step) open the 'Feedback' tab, type 'JEVT bell check' in 'Leave feedback...' and click 'Send'. Then check that the bell in the presenter header shows a count badge of 1.",
+  "meta": {
+    "area": "live notification",
+    "short_name": "feedback bumps bell",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8149,
+    "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+    "case_id": "MC-2",
+    "mark": "JEVT-8149-MC2",
+    "priority": "critical",
+    "feature": "Live notification count",
+    "title": "A feedback sent while My Files is open raises the badge to 1 without a reload",
+    "purpose": "Guards that live audience feedback raises the presenter's bell count without a reload.",
+    "expected": "The badge changes from hidden to 1 with no reload and the new item is listed once",
+    "history": [
+      {
+        "pr": 8149,
+        "sha": "0760651a6082684e6b43b6e1e3c974627c5b4fbe",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Live notification count",
+      "title": "A feedback sent while My Files is open raises the badge to 1 without a reload",
+      "preconditions": "A signed-in Free presenter account on staging (not guest, not white-label, not EU), browser window at least 1280 px wide. In My Files create a presentation named \"Bell check\"; in the editor open Settings and turn on \"Allow audience feedback\"; note its access code. A second browser (incognito) is used as the audience at audience.staging.ahaslide.com. Open the presenter app with ?unleashOverride=RPRT-1027-1-notification-inbox-bell:on appended to the URL. Click the bell once and close the panel so the count starts cleared.",
+      "guards": "src/App.vue: the canUseNotificationInboxBell branch of the user socket handler calls onInboxUserEvent",
+      "risk_kind": "logic",
+      "flag": "RPRT-1027-1-notification-inbox-bell",
+      "beyond_unit": "the real socket event reaching the header and the count refetched from the backend",
+      "steps": [
+        {
+          "action": "In the presenter browser, stay on My Files with the panel closed",
+          "data": null,
+          "expected": "the bell shows no badge"
+        },
+        {
+          "action": "In the audience browser, join with the access code, open the \"Feedback\" tab, type the text into \"Leave feedback...\" and click \"Send\"",
+          "data": "live note",
+          "expected": "the toast \"Feedback sent!\" appears"
+        },
+        {
+          "action": "Look at the presenter browser without reloading, for up to 10 seconds",
+          "data": null,
+          "expected": "the bell shows a badge reading 1"
+        },
+        {
+          "action": "Click the bell",
+          "data": null,
+          "expected": "the panel lists You've got feedback on \"Bell check\" once, at the top"
+        }
+      ],
+      "expected": "The badge changes from hidden to 1 with no reload and the new item is listed once",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Driver run 1 on staging: the Settings panel did not open (planner picked 'Advanced'), so Allow audience feedback was never reached; needs hand-written steps"
+  }
+}
