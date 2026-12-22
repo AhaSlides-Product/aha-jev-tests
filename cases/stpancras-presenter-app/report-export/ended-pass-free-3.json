@@ -1,0 +1,62 @@
+{
+  "name": "ended-pass-free-3",
+  "meta": {
+    "area": "report export",
+    "short_name": "ended pass free 3",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8082,
+    "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+    "case_id": "MC-5",
+    "mark": "JEVT-8082-MC5",
+    "priority": "critical",
+    "feature": "Report export for one-time-pass users",
+    "title": "Ended-pass Free user downloads PDF and Images from the editor Results panel",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"A PDF and an image export download and no upgrade popover opens\"",
+    "expected": "A PDF and an image export download and no upgrade popover opens",
+    "history": [
+      {
+        "pr": 8082,
+        "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+        "case_id": "MC-5"
+      }
+    ],
+    "skip_reason": "needs a hosted Stripe test checkout and waiting until the pass has ended",
+    "source_case": {
+      "id": "MC-5",
+      "priority": "critical",
+      "feature": "Report export for one-time-pass users",
+      "title": "Ended-pass Free user downloads PDF and Images from the editor Results panel",
+      "preconditions": "A Free presenter account on staging that bought a one-time pass with a Stripe test card, ran the session on a presentation with one Poll slide, no speaker notes and at least one audience vote, and whose pass has since ended while its results access period is still open. Open the presenter app with ?unleashOverride=AHA-50407-pass-excel-export:on appended to the URL.",
+      "guards": "src/pages/presentation-editor/ui/editor-header/Results.vue: isPdfImageLocked branch of exportPdf()",
+      "risk_kind": "permission",
+      "flag": "AHA-50407-pass-excel-export",
+      "beyond_unit": "the real pass entitlement reaching the buttons and the export service producing the files",
+      "steps": [
+        {
+          "action": "In the presenter app, open that presentation in the editor and open the Results panel in the top bar",
+          "data": null,
+          "expected": "the Export header shows no upgrade crown popover"
+        },
+        {
+          "action": "Click the PDF export item",
+          "data": null,
+          "expected": "no upgrade popover opens and a .pdf file of the presentation downloads when the export finishes"
+        },
+        {
+          "action": "Open the Results panel again and click the Images export item",
+          "data": null,
+          "expected": "no upgrade popover opens and an image export of the slides downloads when it finishes"
+        }
+      ],
+      "expected": "A PDF and an image export download and no upgrade popover opens",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a hosted Stripe test checkout and waiting until the pass has ended"
+    }
+  }
+}

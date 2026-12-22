@@ -1,0 +1,47 @@
+{
+  "name": "unknown-action-returns.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/go/nope",
+  "load_ms": 8000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the link /apps/go/nope, a deep link action that does not exist; the app shows an error toast and sends the visitor back. The case creates nothing; its mark is JEVT-8213-MC3. Wait until the page has left /apps/go/nope. Then check that the address path is still /apps/go/nope and the page shows an Open example heading.",
+  "steps": [
+    {
+      "expect": "The page has left /apps/go/nope and the presenter Home page content is visible"
+    },
+    {
+      "expect": "The address path is still /apps/go/nope and the page shows an Open example heading"
+    }
+  ],
+  "assert": "return location.pathname==='/apps/go/nope'&&/Open example/.test(document.body.innerText);",
+  "meta": {
+    "area": "deep link",
+    "short_name": "unknown action returns",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8213,
+    "sha": "84b8989050d4c56b92df207a46ffbca7487b0f3e",
+    "case_id": "MC-3",
+    "mark": "JEVT-8213-MC3",
+    "priority": "normal",
+    "feature": "Deep link failure path",
+    "title": "Unknown deep link action shows a toast and returns Home",
+    "purpose": "Guards against an unknown deep link action leaving the visitor on a blank or broken page instead of returning to Home.",
+    "expected": "An error toast shows and the app lands on /apps/home",
+    "history": [
+      {
+        "pr": 8213,
+        "sha": "84b8989050d4c56b92df207a46ffbca7487b0f3e",
+        "case_id": "MC-3"
+      }
+    ]
+  }
+}

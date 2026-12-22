@@ -1,0 +1,62 @@
+{
+  "name": "free-co-editor-on",
+  "meta": {
+    "area": "report export",
+    "short_name": "free co editor on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8082,
+    "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+    "case_id": "MC-4",
+    "mark": "JEVT-8082-MC4",
+    "priority": "critical",
+    "feature": "Report export for co-editors of a paid owner's presentation",
+    "title": "Free co-editor on a Pro owner's presentation can export Excel and PDF from the editor",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The co-editor receives the Excel and PDF exports of the owner's session\"",
+    "expected": "The co-editor receives the Excel and PDF exports of the owner's session",
+    "history": [
+      {
+        "pr": 8082,
+        "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+        "case_id": "MC-4"
+      }
+    ],
+    "skip_reason": "confirm with the PR owner that this unlock is intended before judging it",
+    "source_case": {
+      "id": "MC-4",
+      "priority": "critical",
+      "feature": "Report export for co-editors of a paid owner's presentation",
+      "title": "Free co-editor on a Pro owner's presentation can export Excel and PDF from the editor",
+      "preconditions": "On staging, a Pro presenter account owns a presentation with one Poll slide and at least one audience vote, and has invited a Free account (no pass) as co-editor with edit access. Sign in as the Free co-editor and open the presentation with ?unleashOverride=AHA-50407-pass-excel-export:on appended to the editor URL. PRE-152-release-coeditor-owner-plan is on for staging.",
+      "guards": "src/pages/presentation-editor/ui/editor-header/Results.vue: isExcelLocked and isPdfImageLocked read the presentation-scoped planBenefit",
+      "risk_kind": "permission",
+      "flag": "AHA-50407-pass-excel-export",
+      "beyond_unit": "owner-plan entitlements loaded by the editor combined with the co-editor's own Free plan",
+      "steps": [
+        {
+          "action": "In the presenter editor, as the Free co-editor, open the Results panel in the top bar",
+          "data": null,
+          "expected": "the panel lists an Excel export item"
+        },
+        {
+          "action": "Click Excel",
+          "data": null,
+          "expected": "no upgrade popover opens and an .xlsx export of the session starts"
+        },
+        {
+          "action": "Open the Results panel again and click the PDF export item",
+          "data": null,
+          "expected": "no upgrade popover opens and a PDF export starts"
+        }
+      ],
+      "expected": "The co-editor receives the Excel and PDF exports of the owner's session",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "confirm with the PR owner that this unlock is intended before judging it"
+    }
+  }
+}

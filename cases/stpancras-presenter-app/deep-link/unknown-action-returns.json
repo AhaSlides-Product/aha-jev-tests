@@ -1,0 +1,76 @@
+{
+  "name": "unknown-action-returns",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/go/nope",
+  "load_ms": 8000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the link /apps/go/nope, a deep link action that does not exist; the app shows an error toast and sends the visitor back. The case creates nothing; its mark is JEVT-8213-MC3. Wait until the page has left /apps/go/nope. Then check that the address path starts with /apps/home and the Home page content is visible.",
+  "steps": [
+    {
+      "expect": "The page has left /apps/go/nope and the presenter Home page content is visible"
+    },
+    {
+      "expect": "The address path starts with /apps/home and the Home page content is visible"
+    }
+  ],
+  "assert": "return location.pathname.indexOf('/apps/home')===0&&(document.body.innerText||'').trim().length>0;",
+  "meta": {
+    "area": "deep link",
+    "short_name": "unknown action returns",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8213,
+    "sha": "84b8989050d4c56b92df207a46ffbca7487b0f3e",
+    "case_id": "MC-3",
+    "mark": "JEVT-8213-MC3",
+    "priority": "normal",
+    "feature": "Deep link failure path",
+    "title": "Unknown deep link action shows a toast and returns Home",
+    "purpose": "Guards against an unknown deep link action leaving the visitor on a blank or broken page instead of returning to Home.",
+    "expected": "An error toast shows and the app lands on /apps/home",
+    "history": [
+      {
+        "pr": 8213,
+        "sha": "84b8989050d4c56b92df207a46ffbca7487b0f3e",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Deep link failure path",
+      "title": "Unknown deep link action shows a toast and returns Home",
+      "preconditions": "PR sandbox, signed in",
+      "guards": "src/pages/deep-links/ui/DeepLinkView.vue: an unknown action takes the failure path (toast, Sentry, replace to /apps/home)",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "",
+      "steps": [
+        {
+          "action": "Open /apps/go/nope",
+          "data": null,
+          "expected": "An error toast appears"
+        },
+        {
+          "action": "Wait for the redirect",
+          "data": null,
+          "expected": "The address bar becomes /apps/home and the home page shows"
+        }
+      ],
+      "expected": "An error toast shows and the app lands on /apps/home",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}
