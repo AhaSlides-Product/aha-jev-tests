@@ -1,0 +1,87 @@
+{
+  "name": "ended-bar-stays",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with a deck that has a Feedback slide or Review enabled; staging with AHA-50067-before-you-go-drawer and AHA-50067-before-you-go-ended-bar both on in Unleash (the audience app has no unleashOverride); a phone-size audience browser joined to the live session. Start every presentation title you create with 'JEVT-1548-MC1'. Steps: 1. Presenter: click Stop presenting on the live session. 2. Audience: tap the Before you go bar to open the drawer, then close it. 3. Audience: look at the bottom of the screen. 4. Audience: tap the Before you go bar. Then check that after the stop and a drawer close, only the Before you go bar shows and a tap reopens the drawer; with the ended-bar flag off the old end block shows instead.",
+  "meta": {
+    "area": "before you",
+    "short_name": "ended bar stays",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1548,
+    "sha": "2f559a91b02e86449bcb52180fd2b39aa9169ec4",
+    "case_id": "MC-1",
+    "mark": "JEVT-1548-MC1",
+    "priority": "critical",
+    "feature": "Before you go drawer and bar",
+    "title": "Ended bar stays after the drawer is closed",
+    "purpose": "Guards against the ended-session bar and the old ended block both showing, or the bar vanishing, after the audience closes the Before you go drawer.",
+    "expected": "After the stop and a drawer close, only the Before you go bar shows and a tap reopens the drawer; with the ended-bar flag off the old end block shows instead",
+    "history": [
+      {
+        "pr": 1548,
+        "sha": "2f559a91b02e86449bcb52180fd2b39aa9169ec4",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Before you go drawer and bar",
+      "title": "Ended bar stays after the drawer is closed",
+      "preconditions": "Presenter account with a deck that has a Feedback slide or Review enabled; staging with AHA-50067-before-you-go-drawer and AHA-50067-before-you-go-ended-bar both on in Unleash (the audience app has no unleashOverride); a phone-size audience browser joined to the live session",
+      "guards": "src/widgets/end-actions/ui/EndActions.vue: isEndedBarShowing keeps the bar after the session ends and suppresses the legacy ended block when the ended-bar flag is on",
+      "risk_kind": "state",
+      "flag": "AHA-50067-before-you-go-ended-bar",
+      "beyond_unit": "The unit tests mount EndActions with a mocked store; only a real stop of a live session with the real drawer close shows the bar and the old block do not both render",
+      "steps": [
+        {
+          "action": "Presenter: click Stop presenting on the live session",
+          "data": null,
+          "expected": "The session ends"
+        },
+        {
+          "action": "Audience: tap the Before you go bar to open the drawer, then close it",
+          "data": null,
+          "expected": "The drawer closes"
+        },
+        {
+          "action": "Audience: look at the bottom of the screen",
+          "data": null,
+          "expected": "Only the collapsed Before you go bar shows; no Session ended, Replay, Review slides, Give feedback or Get AhaSlides block"
+        },
+        {
+          "action": "Audience: tap the Before you go bar",
+          "data": null,
+          "expected": "The drawer reopens"
+        }
+      ],
+      "expected": "After the stop and a drawer close, only the Before you go bar shows and a tap reopens the drawer; with the ended-bar flag off the old end block shows instead",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run: the audience app has no unleashOverride, so the AHA-50067 ended-bar flag cannot be forced, and the same stop-presenting flow gave no verdict in 3 runs for audience #1228 (german thank you popup)."
+  }
+}

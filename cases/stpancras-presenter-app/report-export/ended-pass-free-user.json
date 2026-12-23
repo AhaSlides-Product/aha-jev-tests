@@ -1,0 +1,67 @@
+{
+  "name": "ended-pass-free-user",
+  "meta": {
+    "area": "report export",
+    "short_name": "ended pass free user",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8082,
+    "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+    "case_id": "MC-1",
+    "mark": "JEVT-8082-MC1",
+    "priority": "critical",
+    "feature": "Report export for one-time-pass users",
+    "title": "Ended-pass Free user downloads Excel from the editor Results panel and the report page",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Both entry points produce an .xlsx file and neither opens an upgrade popover\"",
+    "expected": "Both entry points produce an .xlsx file and neither opens an upgrade popover",
+    "history": [
+      {
+        "pr": 8082,
+        "sha": "42dcc50ef488406b85c419d1f649ea8cea39f879",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "needs a hosted Stripe test checkout and waiting until the pass has ended",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Report export for one-time-pass users",
+      "title": "Ended-pass Free user downloads Excel from the editor Results panel and the report page",
+      "preconditions": "A Free presenter account on staging that bought a one-time pass with a Stripe test card, ran the session on a presentation with one Poll slide and at least one audience vote, and whose pass has since ended while its results access period is still open. Open the presenter app with ?unleashOverride=AHA-50407-pass-excel-export:on appended to the URL.",
+      "guards": "src/pages/presentation-editor/ui/editor-header/Results.vue: isExcelLocked branch of exportExcel()",
+      "risk_kind": "permission",
+      "flag": "AHA-50407-pass-excel-export",
+      "beyond_unit": "real one-time-pass entitlement from GET /api/pricing/entitlements reaching the live buttons",
+      "steps": [
+        {
+          "action": "In the presenter app, open that presentation in the editor and open the Results panel in the top bar",
+          "data": null,
+          "expected": "the panel lists an Excel export item"
+        },
+        {
+          "action": "Click Excel",
+          "data": null,
+          "expected": "no upgrade popover opens and an .xlsx export of the session starts"
+        },
+        {
+          "action": "From the Results panel, click View more to open the session's report page, then open its export section",
+          "data": null,
+          "expected": "the Excel export button is enabled and has no Pro upgrade icon"
+        },
+        {
+          "action": "Click the Excel Export button",
+          "data": null,
+          "expected": "an .xlsx file downloads that contains the Poll slide and its vote"
+        }
+      ],
+      "expected": "Both entry points produce an .xlsx file and neither opens an upgrade popover",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a hosted Stripe test checkout and waiting until the pass has ended"
+    }
+  }
+}

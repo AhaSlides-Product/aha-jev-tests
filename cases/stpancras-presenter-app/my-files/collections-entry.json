@@ -1,0 +1,86 @@
+{
+  "name": "collections-entry",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=RPRT-943-folder-shortcuts:treatment",
+  "load_ms": 8000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'RPRT-943-folder-shortcuts' to treatment. The case creates nothing; its mark is JEVT-8194-MC1. In the left menu expand 'My Files' if it is collapsed, then click 'Collections'. Wait for the collections page. Then check that the page shows the Collections heading and the 'Collections' entry in the left menu is highlighted.",
+  "steps": [
+    {
+      "do": "Click 'Collections' in the left menu under 'My files'",
+      "expect": "The collections page loads"
+    },
+    {
+      "expect": "The page shows the Collections heading and the 'Collections' entry in the left menu is highlighted"
+    }
+  ],
+  "meta": {
+    "area": "my files",
+    "short_name": "collections entry",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8194,
+    "sha": "00f7d8732f2780d4c2cd2bca8bb1f90be4569fe3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8194-MC1",
+    "priority": "normal",
+    "feature": "My Files left menu",
+    "title": "Collections entry opens the collections page and stays highlighted",
+    "purpose": "Guards against the Collections menu entry opening the wrong page or losing its highlight once the folder shortcuts flag is on.",
+    "expected": "Collections highlighted on the list and on an open collection; My Files header highlighted only on its own pages",
+    "history": [
+      {
+        "pr": 8194,
+        "sha": "00f7d8732f2780d4c2cd2bca8bb1f90be4569fe3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "My Files left menu",
+      "title": "Collections entry opens the collections page and stays highlighted",
+      "preconditions": "Pro presenter account on staging (flag RPRT-943-folder-shortcuts is on there; to force it, add ?unleashOverride=RPRT-943-folder-shortcuts:treatment to the presenter URL); open the presenter app and sign in",
+      "guards": "src/shared/routes/myFilesMenu.js: isMyFilesCollectionsActive and the collections exclusion in isMyFilesHeaderActive",
+      "risk_kind": "logic",
+      "flag": "RPRT-943-folder-shortcuts",
+      "beyond_unit": "the real workspace app route and the highlight after drilling into an open collection",
+      "steps": [
+        {
+          "action": "Left menu, expand My Files",
+          "data": null,
+          "expected": "Collections entry shows after Certificates"
+        },
+        {
+          "action": "Click Collections",
+          "data": null,
+          "expected": "The workspace app opens the collections page"
+        },
+        {
+          "action": "Open any collection",
+          "data": null,
+          "expected": "URL becomes collections/<id> and Collections stays highlighted"
+        },
+        {
+          "action": "Click My Files in the left menu header",
+          "data": null,
+          "expected": "The header highlights and Collections does not"
+        }
+      ],
+      "expected": "Collections highlighted on the list and on an open collection; My Files header highlighted only on its own pages",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

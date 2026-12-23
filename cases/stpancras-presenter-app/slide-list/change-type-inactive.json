@@ -1,0 +1,74 @@
+{
+  "name": "change-type-inactive",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1726-change-slide-type:treatment",
+  "load_ms": 8000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter home page; the address forces the flag 'BOO-1726-change-slide-type' to treatment. Click 'New presentation'. In the empty editor click 'Choose a slide', then pick 'Heading' (a Heading slide becomes slide 1). Click 'New slide' and pick 'Word Cloud' (slide 2). Click slide 1 in the slide list so it is active. Right-click slide 2 in the slide list, click 'Change slide type' and pick 'Open Ended'. Naming the deck is optional, its mark is JEVT-8138-MC1. Then check that slide 2 now reads Open Ended in the slide list and slide 1 still reads Heading.",
+  "meta": {
+    "area": "slide list",
+    "short_name": "change type inactive",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8138,
+    "sha": "50c3970aed69ee3b6618c96dcf0c5add7e4b26e8",
+    "case_id": "MC-1",
+    "mark": "JEVT-8138-MC1",
+    "priority": "critical",
+    "feature": "Slide list context menu",
+    "title": "Change type from an inactive slide",
+    "purpose": "Guards against 'Change slide type' in the slide list menu changing the wrong slide or the active one when another slide is right-clicked.",
+    "expected": "Only the clicked slide changes; the picker opened once, with no warning dialog",
+    "history": [
+      {
+        "pr": 8138,
+        "sha": "50c3970aed69ee3b6618c96dcf0c5add7e4b26e8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide list context menu",
+      "title": "Change type from an inactive slide",
+      "preconditions": "Flag BOO-1726-change-slide-type on for the test account; presentation with Word Cloud, Poll and Leaderboard slides; Design tab open on slide 1; reach the arm with ?unleashOverride=BOO-1726-change-slide-type:treatment on the editor URL",
+      "guards": "src/pages/presentation-editor/ui/side-left/ds/SlideContextMenuDS.vue: the new row makes the clicked slide active and requests the picker",
+      "risk_kind": "logic",
+      "flag": "BOO-1726-change-slide-type",
+      "beyond_unit": "A unit test cannot see the real active-slide change, the tab switch and the picker opening in the live editor",
+      "steps": [
+        {
+          "action": "Right-click the Word Cloud slide (not active) in the slide list",
+          "data": null,
+          "expected": "Context menu opens with Change slide type below New slide"
+        },
+        {
+          "action": "Click Change slide type",
+          "data": null,
+          "expected": "Slide becomes active, Content tab opens, type picker is open"
+        },
+        {
+          "action": "Pick Open Ended in the picker",
+          "data": "Open Ended",
+          "expected": "The clicked slide changes type"
+        }
+      ],
+      "expected": "Only the clicked slide changes; the picker opened once, with no warning dialog",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run to a verdict: in 2 runs the driver could not build the two-slide deck (Heading pick after 'Choose a slide' stuck); a flag-on slide list needs a deck with 2 slide types."
+  },
+  "max_actions": 40
+}
