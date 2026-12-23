@@ -42,6 +42,10 @@
       "expect": "The presentation editor opens"
     },
     {
+      "do": "Click the presentation name in the editor header, type 'JEVT-8248-MC2 linked' and press Enter",
+      "expect": "The editor header shows the name 'JEVT-8248-MC2 linked'"
+    },
+    {
       "expect": "The presentation editor is open",
       "assert": "if(window!==top)return false;const seen=(r,re)=>[...r.querySelectorAll('*')].some(e=>(e.shadowRoot&&seen(e.shadowRoot,re))||[...e.childNodes].some(n=>{if(n.nodeType!==3||!re.test(n.textContent))return false;const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().height>0}));const v=[...document.querySelectorAll('body > *')].map(e=>e.__vue__).find(Boolean);if(!v)return false;if(!window.__jg){window.__jg=1;v.$router.push({path:v.$route.path,query:{...v.$route.query,linkedTo:'google-slides'}}).catch(()=>{});}return seen(document,/linked to Google Slides/);"
     },
