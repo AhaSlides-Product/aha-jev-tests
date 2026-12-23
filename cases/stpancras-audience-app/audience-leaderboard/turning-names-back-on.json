@@ -13,7 +13,7 @@
     "priority": "normal",
     "feature": "Audience leaderboard",
     "title": "Turning names back on mid-session shows the other player's name on a phone that loaded with names hidden",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's open leaderboard shows Alice and Bob without a page reload\"",
+    "purpose": "Guards against names staying hidden on an open leaderboard after the host turns them back on.",
     "expected": "Alice's open leaderboard shows Alice and Bob without a page reload",
     "history": [
       {

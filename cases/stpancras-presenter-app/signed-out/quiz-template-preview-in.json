@@ -13,7 +13,7 @@
     "priority": "normal",
     "feature": "Signed-out template preview in the PowerPoint add-in",
     "title": "Quiz template preview in PowerPoint for the web shows the bar, no answer ticks and no join bar",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The preview bar is visible and clickable, the quiz shows no answer ticks or crosses, no join bar appears at any point, and \"Make my own copy\" opens sign-in\"",
+    "purpose": "Guards against the template preview showing answers or a join bar.",
     "expected": "The preview bar is visible and clickable, the quiz shows no answer ticks or crosses, no join bar appears at any point, and \"Make my own copy\" opens sign-in",
     "history": [
       {

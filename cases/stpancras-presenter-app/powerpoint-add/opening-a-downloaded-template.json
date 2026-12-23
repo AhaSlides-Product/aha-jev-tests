@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "PowerPoint add-in template preview",
     "title": "Opening a downloaded template while signed out shows that slide read-only with the Preview bar instead of the Welcome to AhaSlides sign-in",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Each bound AhaSlides frame shows its own slide read-only with the Preview bar and a Make my own copy button, and no sign-in screen appears\"",
+    "purpose": "Guards against downloaded template frames asking PowerPoint users to sign in first.",
     "expected": "Each bound AhaSlides frame shows its own slide read-only with the Preview bar and a Make my own copy button, and no sign-in screen appears",
     "history": [
       {

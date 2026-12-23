@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "PowerPoint add-in template preview",
     "title": "Make my own copy signs in and lands on the No-access copy offer for the same slide",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After sign-in the same frame shows the No-access copy offer for the template deck, and accepting it creates a copy in the account\"",
+    "purpose": "Guards against PowerPoint users losing the template copy offer after signing in.",
     "expected": "After sign-in the same frame shows the No-access copy offer for the template deck, and accepting it creates a copy in the account",
     "history": [
       {

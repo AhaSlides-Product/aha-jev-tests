@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Plugin quiz slide types (Quiz Battle, Gingerbread House Quiz, Scavenger Hunt)",
     "title": "Older Quiz Battle slide with no saved Play for points shows on the leaderboard",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The Quiz Battle slide is in the phone's leaderboard slide list and its points count in the total. With Play for points switched off on that slide the slide is not listed.\"",
+    "purpose": "Guards against older Quiz Battle points being missing from the phone leaderboard total.",
     "expected": "The Quiz Battle slide is in the phone's leaderboard slide list and its points count in the total. With Play for points switched off on that slide the slide is not listed.",
     "history": [
       {

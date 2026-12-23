@@ -25,7 +25,7 @@
     "priority": "normal",
     "feature": "Certificate settings tab",
     "title": "Free user sees plain certificate buttons",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt\"",
+    "purpose": "Guards against Free users seeing Pro crowns or upgrade prompts on the certificate buttons.",
     "expected": "Neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt",
     "history": [
       {

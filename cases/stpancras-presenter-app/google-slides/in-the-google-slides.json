@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "Google Slides add-on AI assistant hand-off",
     "title": "In the Google Slides add-on, Ask AhaSlides AI shows the warning sheet and Open in AhaSlides opens the editor with the assistant panel open",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One new tab opens only after Open in AhaSlides is clicked; Cancel opens nothing; the editor in the new tab shows the assistant panel open\"",
+    "purpose": "Guards against the Google Slides sidebar opening extra tabs or losing the assistant panel.",
     "expected": "One new tab opens only after Open in AhaSlides is clicked; Cancel opens nothing; the editor in the new tab shows the assistant panel open",
     "history": [
       {

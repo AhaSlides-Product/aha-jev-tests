@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "Audience leaderboard",
     "title": "With names hidden, a phone shows its own name on the leaderboard and Participant for the other player",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's leaderboard shows Alice and Participant; Bob is not shown\"",
+    "purpose": "Guards against other players' names showing when the host has hidden them.",
     "expected": "Alice's leaderboard shows Alice and Participant; Bob is not shown",
     "history": [
       {

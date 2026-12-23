@@ -34,7 +34,7 @@
     "priority": "critical",
     "feature": "Play for points on plugin types with the switch",
     "title": "A Quiz Battle slide with no saved Play for points value adds its points to the Leaderboard slide",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Lily's Leaderboard total equals the points of the slide with no saved Play for points value; the slide with Play for points off adds nothing.\"",
+    "purpose": "Guards against the Play for points setting being ignored for Quiz Battle scores.",
     "expected": "Lily's Leaderboard total equals the points of the slide with no saved Play for points value; the slide with Play for points off adds nothing.",
     "history": [
       {

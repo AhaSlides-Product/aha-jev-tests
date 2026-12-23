@@ -13,7 +13,7 @@
     "priority": "critical",
     "feature": "Google Slides add-on AI assistant hand-off",
     "title": "With add-on sync off, Ask AhaSlides AI opens the editor straight away with no warning sheet and the editor shows no link notice",
-    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"The editor opens in one new tab with the assistant panel open, with no warning sheet beforehand and no link notice in the editor\"",
+    "purpose": "Guards against the synced add-on showing a needless warning before opening the editor.",
     "expected": "The editor opens in one new tab with the assistant panel open, with no warning sheet beforehand and no link notice in the editor",
     "history": [
       {
