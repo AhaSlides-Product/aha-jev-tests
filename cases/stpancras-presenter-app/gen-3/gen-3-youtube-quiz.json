@@ -1,0 +1,100 @@
+{
+  "name": "gen-3-youtube-quiz",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'YouTube Quiz' (search the slide-type picker for it). Rename the presentation by clicking its name in the editor header, typing 'JEVT-8246-MC1 youtube' and pressing Enter. Keep the YouTube Quiz slide selected with its settings panel showing. Then check that a visible frame of the YouTube Quiz slide has a sandbox value that includes both 'allow-popups' and 'allow-same-origin'.",
+  "meta": {
+    "area": "gen 3",
+    "short_name": "gen 3 youtube quiz",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8246,
+    "sha": "7c2725cc1ab96c04133119f8db8a7e2e620937e4",
+    "case_id": "MC-1",
+    "mark": "JEVT-8246-MC1",
+    "priority": "critical",
+    "feature": "Gen 3 settings panel and plugin modal",
+    "title": "Gen 3 YouTube Quiz help link opens a new tab on zoid",
+    "purpose": "Guards against Gen 3 slide links and downloads being blocked by the frame sandbox.",
+    "expected": "Exactly one new browser tab opens on the community site. In DevTools the settings iframe sandbox attribute contains allow-popups and allow-same-origin",
+    "history": [
+      {
+        "pr": 8246,
+        "sha": "7c2725cc1ab96c04133119f8db8a7e2e620937e4",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Gen 3 settings panel and plugin modal",
+      "title": "Gen 3 YouTube Quiz help link opens a new tab on zoid",
+      "preconditions": "Presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8246/; PLST-59-penpal-bridge on in Unleash (YouTube Quiz sets allowSameOrigin, so it is framed by zoid); a deck with one YouTube Quiz slide",
+      "guards": "src/plugins/zoid/slidePluginZoid.js: props.isGen3Page selects the Gen 3 sandbox instead of PAGE_CREATOR_SANDBOX",
+      "risk_kind": "permission",
+      "flag": null,
+      "beyond_unit": "Whether the browser really opens the tab from the sandboxed cross-origin iframe; unit specs only assert the sandbox string",
+      "steps": [
+        {
+          "action": "Open the deck in the editor and select the YouTube Quiz slide",
+          "data": null,
+          "expected": "The settings panel shows"
+        },
+        {
+          "action": "In the settings panel click 'Need help? Visit our community'",
+          "data": null,
+          "expected": "A new browser tab opens on the community site"
+        }
+      ],
+      "expected": "Exactly one new browser tab opens on the community site. In DevTools the settings iframe sandbox attribute contains allow-popups and allow-same-origin",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const all=(r,s)=>{const o=[...r.querySelectorAll(s)];r.querySelectorAll('*').forEach(e=>{if(e.shadowRoot)o.push(...all(e.shadowRoot,s))});return o};const vis=e=>!!e&&e.getBoundingClientRect().height>0;return all(document,'iframe[sandbox]').filter(vis).some(f=>{const s=f.getAttribute('sandbox');return s.includes('allow-popups')&&s.includes('allow-same-origin')});",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a first slide, with or without the slide-type picker already open"
+    },
+    {
+      "do": "Open the slide-type picker for the first slide if it is not already open, by clicking the slide type control",
+      "expect": "The slide-type picker is open and shows a search field"
+    },
+    {
+      "do": "Type 'YouTube Quiz' in the search field of the slide-type picker",
+      "expect": "The slide-type picker lists 'YouTube Quiz' as a result"
+    },
+    {
+      "do": "Click the 'YouTube Quiz' slide type in the results",
+      "expect": "The first slide has the type YouTube Quiz and its settings panel is showing"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes an editable text field"
+    },
+    {
+      "do": "Replace the presentation name with 'JEVT-8246-MC1 youtube' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-8246-MC1 youtube'"
+    },
+    {
+      "expect": "The YouTube Quiz slide is selected and its settings panel is showing"
+    },
+    {
+      "expect": "The YouTube Quiz slide and its settings panel are shown"
+    }
+  ]
+}

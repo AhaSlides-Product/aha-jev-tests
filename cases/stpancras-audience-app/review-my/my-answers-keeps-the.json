@@ -1,0 +1,88 @@
+{
+  "name": "my-answers-keeps-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Pick Answer' with the question 'JEVT-1564-MC1 quiz' and the two options 'Alpha' and 'Beta', marking 'Alpha' as the correct answer. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1564-MC1 one' and pressing Enter. Click 'Present' (if a 'Who leads this presentation?' dialog opens, click 'Start presenting'). Wait for the join code. In the audience tab join the presentation (the join page may be in Vietnamese and sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click the join button; once joined do not repeat the step). On the presenter tab start the question. In the audience tab choose 'Alpha', submit, then open the menu or 'Review' button and open 'My Answers'. Then on the presenter tab wait for the timer to end and click 'Show answers', only if that button is shown. Then check that after the answers were shown, the audience's My Answers card marks 'Alpha' as correct.",
+  "meta": {
+    "area": "review my",
+    "short_name": "my answers keeps the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1564,
+    "sha": "4cb91aca58f4a26ec925123384e71365a76955d1",
+    "case_id": "MC-1",
+    "mark": "JEVT-1564-MC1",
+    "priority": "critical",
+    "feature": "Review > My Answers embed",
+    "title": "My Answers keeps the running Pick Answer card neutral until Show answers is pressed, then shows option A as correct",
+    "purpose": "Guards against My Answers not marking the correct option once the host shows it.",
+    "expected": "The card has no correct option marked until Show answers is pressed, then option A is marked correct with no page reload",
+    "history": [
+      {
+        "pr": 1564,
+        "sha": "4cb91aca58f4a26ec925123384e71365a76955d1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Review > My Answers embed",
+      "title": "My Answers keeps the running Pick Answer card neutral until Show answers is pressed, then shows option A as correct",
+      "preconditions": "Presenter account on staging; deck with one Pick Answer slide (2 options, option A correct) and a second slide, Show answers switched on in the editor settings; Unleash flag RPRT-1069-my-answers-reveal-gate on in Unleash for audience-app and aha-report; audience phone joins at the audience URL with the access code",
+      "guards": "src/components/my-quiz-answers/MyAnswersEmbed.vue: quizReveal computed passes hiddenSlideIds for the host's current quiz slide until its result may show",
+      "risk_kind": "main-path",
+      "flag": "RPRT-1069-my-answers-reveal-gate",
+      "beyond_unit": "the real zoid iframe and aha-report rendering with the flag resolved in a live session",
+      "steps": [
+        {
+          "action": "On the presenter, start presenting, advance to the Pick Answer slide and start the question",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "On the audience phone, tap option A and tap Submit, then open Review and tap My Answers",
+          "data": "option A",
+          "expected": "the Pick Answer card is neutral and no option is marked correct"
+        },
+        {
+          "action": "On the presenter, wait for the timer to end",
+          "data": null,
+          "expected": "the audience My Answers card is still neutral"
+        },
+        {
+          "action": "On the presenter, press Show answers",
+          "data": null,
+          "expected": "the audience My Answers card marks option A as correct without a page reload"
+        }
+      ],
+      "expected": "The card has no correct option marked until Show answers is pressed, then option A is marked correct with no page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver could not get through the quiz and My Answers flow reliably on staging. Not verified, and no product fault shown."
+  },
+  "max_actions": 45
+}

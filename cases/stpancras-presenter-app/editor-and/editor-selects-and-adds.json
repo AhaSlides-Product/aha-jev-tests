@@ -1,0 +1,146 @@
+{
+  "name": "editor-selects-and-adds",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-event-bus-emitter:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'Open-ended' with the question 'JEVT-8261-MC1 Q1'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8261-MC1 bus' and pressing Enter. Then click the 'Add slide' button above the slide list, choose 'Open-ended' and type the question 'JEVT-8261-MC1 Q2'. Click the Q1 thumbnail in the slide list, click 'Present' (a 'Who leads this presentation?' dialog may open: then click 'Start presenting'), press the Next arrow once, then leave presenting by pressing the Escape key twice (do not click any Back button). Then check that the editor is shown again and its slide list still holds both the Q1 and the Q2 thumbnails.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click the 'Open-ended' slide type for the first slide, opening the slide-type picker first if it is not already open",
+      "expect": "The first slide is an Open-ended slide and its question field is shown"
+    },
+    {
+      "do": "Type 'JEVT-8261-MC1 Q1' in the question field of the first slide, replacing any text there",
+      "expect": "The first slide shows the question 'JEVT-8261-MC1 Q1'"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-8261-MC1 bus' in the presentation name field, replacing the existing name, and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-8261-MC1 bus'"
+    },
+    {
+      "do": "Click the 'Add slide' button above the slide list",
+      "expect": "The slide-type picker opens"
+    },
+    {
+      "do": "Click 'Open-ended' in the slide-type picker",
+      "expect": "A second slide of type Open-ended is added to the slide list and is selected"
+    },
+    {
+      "do": "Type 'JEVT-8261-MC1 Q2' in the question field of the second slide, replacing any text there",
+      "expect": "The second slide shows the question 'JEVT-8261-MC1 Q2'"
+    },
+    {
+      "do": "Click the 'JEVT-8261-MC1 Q1' thumbnail in the slide list",
+      "expect": "The first slide is selected and the editor shows the question 'JEVT-8261-MC1 Q1'"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "Presenting mode opens on the slide 'JEVT-8261-MC1 Q1', or a 'Who leads this presentation?' dialog opens"
+    },
+    {
+      "do": "Click 'Start presenting' if the 'Who leads this presentation?' dialog is open",
+      "expect": "Presenting mode shows the slide 'JEVT-8261-MC1 Q1'"
+    },
+    {
+      "do": "Click the Next arrow once",
+      "expect": "Presenting mode shows the slide 'JEVT-8261-MC1 Q2'"
+    },
+    {
+      "do": "Press the Escape key twice",
+      "expect": "Presenting mode closes and the editor is shown again"
+    },
+    {
+      "expect": "The editor is shown again and its slide list still holds both the Q1 and the Q2 thumbnails"
+    }
+  ],
+  "meta": {
+    "area": "editor and",
+    "short_name": "editor selects and adds",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8261,
+    "sha": "641dbba3a9796e757144027673675ac16d1eccbe",
+    "case_id": "MC-1",
+    "mark": "JEVT-8261-MC1",
+    "priority": "critical",
+    "feature": "Editor and presenting event wiring",
+    "title": "Editor selects and adds slides, then presents and exits, with the Vue-free event bus switched on",
+    "purpose": "Guards against adding, selecting or presenting slides breaking on the Vue-free event bus.",
+    "expected": "Add, select, present, advance and exit all complete, the Q1 thumbnail is the highlighted slide after exit, and the Console lists 0 uncaught errors",
+    "history": [
+      {
+        "pr": 8261,
+        "sha": "641dbba3a9796e757144027673675ac16d1eccbe",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor and presenting event wiring",
+      "title": "Editor selects and adds slides, then presents and exits, with the Vue-free event bus switched on",
+      "preconditions": "Pro presenter account signed in at presenter.staging.ahaslide.com. Create a presentation named \"Bus check\" with two Open-ended slides (Add slide > Open-ended, titles \"Q1\" and \"Q2\"). Open the editor URL with ?unleashOverride=PRE-413-event-bus-emitter:on appended (the override decides the bus on that same load, no earlier visit needed). Browser devtools Console open, filter set to Errors.",
+      "guards": "src/eventBus.js: the isEventBusEmitterStoredOn() branch that swaps new Vue() for createVueCompatibleBus() for ~324 callers",
+      "risk_kind": "main-path",
+      "flag": "PRE-413-event-bus-emitter",
+      "beyond_unit": "The unit specs prove the emitter's semantics in isolation; only a real session shows the editor and presenting components still hear each other through it",
+      "steps": [
+        {
+          "action": "On the presenter editor opened with ?unleashOverride=PRE-413-event-bus-emitter:on, wait for the left slide bar to finish loading",
+          "data": null,
+          "expected": "The slide bar lists 2 thumbnails (Q1, Q2) and the Console shows no uncaught errors"
+        },
+        {
+          "action": "Click the Q2 thumbnail in the left slide bar",
+          "data": null,
+          "expected": "The canvas shows the slide titled Q2 and the Q2 thumbnail is highlighted as active"
+        },
+        {
+          "action": "Click the Add slide button above the slide bar and choose Open-ended",
+          "data": null,
+          "expected": "A third thumbnail appears after Q2 and becomes the active slide"
+        },
+        {
+          "action": "Click the Q1 thumbnail, then click the Present button in the editor top bar",
+          "data": null,
+          "expected": "The presenting screen opens with the progress bar visible and the access code displayed"
+        },
+        {
+          "action": "On the presenting screen click the Next arrow once",
+          "data": null,
+          "expected": "The progress bar advances by one slide and the slide counter increases by 1"
+        },
+        {
+          "action": "Click the Back button in the presenting top bar",
+          "data": null,
+          "expected": "The editor reappears with the Q1 thumbnail highlighted in the slide bar, and the Console shows no uncaught errors"
+        }
+      ],
+      "expected": "Add, select, present, advance and exit all complete, the Q1 thumbnail is the highlighted slide after exit, and the Console lists 0 uncaught errors",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "if(window!==top)return false;const seen=(r,re)=>[...r.querySelectorAll('*')].some(e=>(e.shadowRoot&&seen(e.shadowRoot,re))||[...e.childNodes].some(n=>{if(n.nodeType!==3||!re.test(n.textContent))return false;const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().height>0}));return location.href.includes('presentation')&&seen(document,/JEVT-8261-MC1 Q1/)&&seen(document,/JEVT-8261-MC1 Q2/);"
+}

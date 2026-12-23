@@ -1,0 +1,66 @@
+{
+  "name": "make-my-own-copy",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "make my own copy",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8265,
+    "sha": "51f45a64988e00741d0aa61a421c2d7e7e9b7020",
+    "case_id": "MC-2",
+    "mark": "JEVT-8265-MC2",
+    "priority": "critical",
+    "feature": "PowerPoint add-in template preview",
+    "title": "Make my own copy signs in and lands on the No-access copy offer for the same slide",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"After sign-in the same frame shows the No-access copy offer for the template deck, and accepting it creates a copy in the account\"",
+    "expected": "After sign-in the same frame shows the No-access copy offer for the template deck, and accepting it creates a copy in the account",
+    "history": [
+      {
+        "pr": 8265,
+        "sha": "51f45a64988e00741d0aa61a421c2d7e7e9b7020",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "requires the real PowerPoint add-in host and a live sign-in inside it",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "PowerPoint add-in template preview",
+      "title": "Make my own copy signs in and lands on the No-access copy offer for the same slide",
+      "preconditions": "PowerPoint desktop (or PowerPoint for the web) on a Microsoft account, with the AhaSlides add-in loaded from the PR sandbox build https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8265/ . Open a .pptx downloaded from a published free AhaSlides template deck (slides already bound to the deck), and make sure the add-in is signed out (no AhaSlides session; use a fresh Office profile or click Sign out in the add-in). Turn the flag on by adding ?unleashOverride=PWRP-78-ppt-template-signed-out-preview:on to the add-in URL in the add-in manifest/sandbox, or by enabling it in Unleash for the target environment. The stpancras-general-api endpoint GET /api/templates/addin-preview/:presentationId must be deployed to the same environment.",
+      "guards": "src/features/ppt-template-preview/ui/PptTemplatePreview.vue: Make my own copy starts the existing sign-in and the cold load restores the frame binding",
+      "risk_kind": "state",
+      "flag": "PWRP-78-ppt-template-signed-out-preview",
+      "beyond_unit": "real Microsoft/AhaSlides sign-in round trip inside the add-in and the cold load that follows",
+      "steps": [
+        {
+          "action": "In PowerPoint, open the downloaded template .pptx and select an AhaSlides slide while signed out",
+          "data": null,
+          "expected": "the frame shows the read-only preview with the Preview bar"
+        },
+        {
+          "action": "In the add-in frame, click Make my own copy",
+          "data": null,
+          "expected": "the AhaSlides sign-in starts"
+        },
+        {
+          "action": "Sign in with an AhaSlides account that does not own the template",
+          "data": "a Free presenter account",
+          "expected": "the frame reloads on the same slide and shows the No-access screen offering to make a copy"
+        },
+        {
+          "action": "Click the copy button on the No-access screen",
+          "data": null,
+          "expected": "a copy of the template deck is created in the signed-in account"
+        }
+      ],
+      "expected": "After sign-in the same frame shows the No-access copy offer for the template deck, and accepting it creates a copy in the account",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires the real PowerPoint add-in host and a live sign-in inside it"
+    }
+  }
+}

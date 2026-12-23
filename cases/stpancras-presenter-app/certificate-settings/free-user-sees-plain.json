@@ -1,0 +1,64 @@
+{
+  "name": "free-user-sees-plain",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free-plan account, a presentation with a quiz slide; flag AHA-49775-certificate-redesign on via unleashOverride. Start every presentation title you create with 'JEVT-8249-MC1'. Steps: 1. Open the presentation settings, Certificate tab. 2. Look at Create new certificate and Customise. Then check that neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt.",
+  "meta": {
+    "area": "certificate settings",
+    "short_name": "free user sees plain",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8249,
+    "sha": "c85848ff7e71da7852e6fd5afc8c50bb9ad9c91e",
+    "case_id": "MC-1",
+    "mark": "JEVT-8249-MC1",
+    "priority": "normal",
+    "feature": "Certificate settings tab",
+    "title": "Free user sees plain certificate buttons",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt\"",
+    "expected": "Neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt",
+    "history": [
+      {
+        "pr": 8249,
+        "sha": "c85848ff7e71da7852e6fd5afc8c50bb9ad9c91e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Certificate settings tab",
+      "title": "Free user sees plain certificate buttons",
+      "preconditions": "Free-plan account, a presentation with a quiz slide; flag AHA-49775-certificate-redesign on via unleashOverride",
+      "steps": [
+        {
+          "action": "Open the presentation settings, Certificate tab",
+          "data": null,
+          "expected": "The certificate redesign tab shows"
+        },
+        {
+          "action": "Look at Create new certificate and Customise",
+          "data": null,
+          "expected": "Both are plain buttons with no Pro crown"
+        }
+      ],
+      "expected": "Neither button shows a Pro crown; clicking either opens its flow with no upgrade prompt",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan account, and the agent has no working Free login."
+  }
+}

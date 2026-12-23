@@ -1,0 +1,71 @@
+{
+  "name": "in-the-google-slides",
+  "meta": {
+    "area": "google slides",
+    "short_name": "in the google slides",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8248,
+    "sha": "cd33a470d79c8ef8cc012771f68863e8cb3a2e0b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8248-MC1",
+    "priority": "critical",
+    "feature": "Google Slides add-on AI assistant hand-off",
+    "title": "In the Google Slides add-on, Ask AhaSlides AI shows the warning sheet and Open in AhaSlides opens the editor with the assistant panel open",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"One new tab opens only after Open in AhaSlides is clicked; Cancel opens nothing; the editor in the new tab shows the assistant panel open\"",
+    "expected": "One new tab opens only after Open in AhaSlides is clicked; Cancel opens nothing; the editor in the new tab shows the assistant panel open",
+    "history": [
+      {
+        "pr": 8248,
+        "sha": "cd33a470d79c8ef8cc012771f68863e8cb3a2e0b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "runs only inside the Google Slides Apps Script sidebar, which needs a Google sign-in the automation cannot drive",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Google Slides add-on AI assistant hand-off",
+      "title": "In the Google Slides add-on, Ask AhaSlides AI shows the warning sheet and Open in AhaSlides opens the editor with the assistant panel open",
+      "preconditions": "A signed-in AhaSlides account on dev. Flag ZOIN-42-google-slides-ai-assistant-handoff on in Unleash development, plus AHA-29230-google-slide-add-on-sync (the sheet warns only when add-on sync is on), the bridge and AIChatbot flags for the test user. Open https://docs.google.com/presentation/d/1I5HF0jMOOr_uBi7XAtxJzxJ7v9Mtd0RodHYgMds5Uaw/edit and open the AhaSlides add-on sidebar.",
+      "guards": "src/components-v2/unified-assistant/assistantTrigger.mixin.js: the GoogleSlide platform branch of toggleAssistantPanel under canUseGoogleSlidesAiAssistantHandoff",
+      "risk_kind": "main-path",
+      "flag": "ZOIN-42-google-slides-ai-assistant-handoff",
+      "beyond_unit": "the real Apps Script sidebar frame, pop-up handling of window.open and the editor opening the assistant from the query",
+      "steps": [
+        {
+          "action": "In the add-on sidebar, click Ask AhaSlides AI",
+          "data": null,
+          "expected": "the sheet titled Open the AI assistant in AhaSlides shows the warning and the buttons Open in AhaSlides and Cancel"
+        },
+        {
+          "action": "Click Cancel",
+          "data": null,
+          "expected": "the sheet closes and no new browser tab opens"
+        },
+        {
+          "action": "In the add-on sidebar, click Ask AhaSlides AI again",
+          "data": null,
+          "expected": "the sheet shows again"
+        },
+        {
+          "action": "Click Open in AhaSlides",
+          "data": null,
+          "expected": "a new tab opens at presenter.dev.ahaslide.com/presentation/<id> with query openAssistant=1 and linkedTo=google-slides"
+        },
+        {
+          "action": "In the new tab, look at the right side of the editor",
+          "data": null,
+          "expected": "the AI assistant panel is open"
+        }
+      ],
+      "expected": "One new tab opens only after Open in AhaSlides is clicked; Cancel opens nothing; the editor in the new tab shows the assistant panel open",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "runs only inside the Google Slides Apps Script sidebar, which needs a Google sign-in the automation cannot drive"
+    }
+  }
+}

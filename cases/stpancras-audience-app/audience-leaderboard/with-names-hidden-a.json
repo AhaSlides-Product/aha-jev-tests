@@ -1,0 +1,76 @@
+{
+  "name": "with-names-hidden-a",
+  "meta": {
+    "area": "audience leaderboard",
+    "short_name": "with names hidden a",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1510,
+    "sha": "f98b6f9dd1fb53afb33e39cccdc43c438baae474",
+    "case_id": "MC-1",
+    "mark": "JEVT-1510-MC1",
+    "priority": "critical",
+    "feature": "Audience leaderboard",
+    "title": "With names hidden, a phone shows its own name on the leaderboard and Participant for the other player",
+    "purpose": "TODO: one sentence on why this case exists (the risk or behaviour it guards), not its steps; the analysis expects: \"Alice's leaderboard shows Alice and Participant; Bob is not shown\"",
+    "expected": "Alice's leaderboard shows Alice and Participant; Bob is not shown",
+    "history": [
+      {
+        "pr": 1510,
+        "sha": "f98b6f9dd1fb53afb33e39cccdc43c438baae474",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the setting cannot be switched on until presenter-app#8032 is deployed to staging",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience leaderboard",
+      "title": "With names hidden, a phone shows its own name on the leaderboard and Participant for the other player",
+      "preconditions": "A presenter account on staging running a build with presenter-app#8032. A presentation with a Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, with Participant names hidden from other participants switched on.",
+      "guards": "ScoreLeaderboardContent.vue withoutOtherName: the own row keeps the payload name, other rows render as Participant",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "whether the real ahasync payload and live session give the phone its own name and mask the other one",
+      "steps": [
+        {
+          "action": "In the presenter, click Present, then join from two audience browsers at audience.staging.ahaslide.com with the access code",
+          "data": "Alice, Bob",
+          "expected": "both browsers reach the waiting screen"
+        },
+        {
+          "action": "On the presenter, start the quiz",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "In Alice's browser tap option 4",
+          "data": "4",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "In Bob's browser tap option 3",
+          "data": "3",
+          "expected": "the answer is accepted"
+        },
+        {
+          "action": "On the presenter, press Next until the Leaderboard slide is shown",
+          "data": null,
+          "expected": "Alice's browser shows the leaderboard"
+        },
+        {
+          "action": "Read the leaderboard in Alice's browser",
+          "data": null,
+          "expected": "one row reads Alice, the other reads Participant, and Bob is not shown"
+        }
+      ],
+      "expected": "Alice's leaderboard shows Alice and Participant; Bob is not shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the setting cannot be switched on until presenter-app#8032 is deployed to staging"
+    }
+  }
+}

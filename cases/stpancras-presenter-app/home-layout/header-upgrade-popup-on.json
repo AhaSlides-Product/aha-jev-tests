@@ -1,0 +1,78 @@
+{
+  "name": "header-upgrade-popup-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. The case creates nothing; its mark is JEVT-8264-MC1. If a promo dialog opens by itself, close it first. Then click the 'Upgrade' button in the top header. An upgrade dialog opens; do not click anything inside it. Then check that the dialog's backdrop covers the left sidebar, so the sidebar cannot be clicked.",
+  "meta": {
+    "area": "home layout",
+    "short_name": "header upgrade popup on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8264,
+    "sha": "2e84f144cc3bba7ac91b3367a40e81a25f5c24f2",
+    "case_id": "MC-1",
+    "mark": "JEVT-8264-MC1",
+    "priority": "critical",
+    "feature": "Home layout (sidebar and header stacking)",
+    "title": "Header Upgrade popup on Home dims the sidebar and blocks clicks on it",
+    "purpose": "Guards against the sidebar staying clickable above the header Upgrade dialog.",
+    "expected": "The popup backdrop covers the sidebar, header and page content; the sidebar item does not react to a click",
+    "history": [
+      {
+        "pr": 8264,
+        "sha": "2e84f144cc3bba7ac91b3367a40e81a25f5c24f2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Home layout (sidebar and header stacking)",
+      "title": "Header Upgrade popup on Home dims the sidebar and blocks clicks on it",
+      "preconditions": "A Free-plan presenter account on staging, signed in, with a presentation list showing on Home (https://staging.ahaslides.com/home)",
+      "guards": "src/components-v2/common/main-header/MainHeader.vue: the popups sit inside MountingPortal mount-to=body so the backdrop is above the sidebar",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "real stacking order of the backdrop against the fixed sidebar in a browser",
+      "steps": [
+        {
+          "action": "On the Home page, look at the left sidebar and the top header",
+          "data": null,
+          "expected": "both are visible and the header has an Upgrade button"
+        },
+        {
+          "action": "Click Upgrade in the header",
+          "data": null,
+          "expected": "an upgrade popup opens with a dark backdrop"
+        },
+        {
+          "action": "Look at the left sidebar",
+          "data": null,
+          "expected": "the sidebar is dimmed by the backdrop like the rest of the page"
+        },
+        {
+          "action": "Click the Home item in the left sidebar",
+          "data": null,
+          "expected": "nothing happens and the popup stays open"
+        }
+      ],
+      "expected": "The popup backdrop covers the sidebar, header and page content; the sidebar item does not react to a click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan account with the header Upgrade button; the QA account is Pro and the agent Free login is revoked."
+  }
+}
