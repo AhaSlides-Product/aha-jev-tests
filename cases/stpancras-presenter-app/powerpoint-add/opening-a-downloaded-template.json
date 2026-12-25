@@ -1,0 +1,66 @@
+{
+  "name": "opening-a-downloaded-template",
+  "meta": {
+    "area": "powerpoint add",
+    "short_name": "opening a downloaded template",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8265,
+    "sha": "51f45a64988e00741d0aa61a421c2d7e7e9b7020",
+    "case_id": "MC-1",
+    "mark": "JEVT-8265-MC1",
+    "priority": "critical",
+    "feature": "PowerPoint add-in template preview",
+    "title": "Opening a downloaded template while signed out shows that slide read-only with the Preview bar instead of the Welcome to AhaSlides sign-in",
+    "purpose": "Guards against downloaded template frames asking PowerPoint users to sign in first.",
+    "expected": "Each bound AhaSlides frame shows its own slide read-only with the Preview bar and a Make my own copy button, and no sign-in screen appears",
+    "history": [
+      {
+        "pr": 8265,
+        "sha": "51f45a64988e00741d0aa61a421c2d7e7e9b7020",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "requires the real PowerPoint add-in host, which the E2E runner and PR sandbox cannot drive",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "PowerPoint add-in template preview",
+      "title": "Opening a downloaded template while signed out shows that slide read-only with the Preview bar instead of the Welcome to AhaSlides sign-in",
+      "preconditions": "PowerPoint desktop (or PowerPoint for the web) on a Microsoft account, with the AhaSlides add-in loaded from the PR sandbox build https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8265/ . Open a .pptx downloaded from a published free AhaSlides template deck (slides already bound to the deck), and make sure the add-in is signed out (no AhaSlides session; use a fresh Office profile or click Sign out in the add-in). Turn the flag on by adding ?unleashOverride=PWRP-78-ppt-template-signed-out-preview:on to the add-in URL in the add-in manifest/sandbox, or by enabling it in Unleash for the target environment. The stpancras-general-api endpoint GET /api/templates/addin-preview/:presentationId must be deployed to the same environment.",
+      "guards": "src/features/ppt-template-preview/model/open-template-preview.js: signed-out frame with a readable slide binding and a 200 from addin-preview routes to /ppt-addin/template-preview/:shareCode",
+      "risk_kind": "main-path",
+      "flag": "PWRP-78-ppt-template-signed-out-preview",
+      "beyond_unit": "real PowerPoint host reading the slide binding, and the add-in frame rendering the slide at the content-frame size",
+      "steps": [
+        {
+          "action": "In PowerPoint, open the downloaded template .pptx and select slide 2 that holds an AhaSlides slide",
+          "data": null,
+          "expected": "the AhaSlides add-in frame loads on that slide"
+        },
+        {
+          "action": "Watch the add-in frame until it stops loading",
+          "data": null,
+          "expected": "the frame shows the slide content read-only with a bar reading Preview. Sign in or make your own copy to run it live, and the Welcome to AhaSlides sign-in screen is not shown"
+        },
+        {
+          "action": "Select slide 3 that holds a different AhaSlides slide",
+          "data": null,
+          "expected": "that frame shows slide 3's own question and options, not slide 2's"
+        },
+        {
+          "action": "Click an option inside the preview",
+          "data": null,
+          "expected": "nothing is submitted and no live session starts"
+        }
+      ],
+      "expected": "Each bound AhaSlides frame shows its own slide read-only with the Preview bar and a Make my own copy button, and no sign-in screen appears",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "requires the real PowerPoint add-in host, which the E2E runner and PR sandbox cannot drive"
+    }
+  }
+}

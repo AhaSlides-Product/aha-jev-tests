@@ -1,0 +1,57 @@
+{
+  "name": "turning-names-back-on",
+  "meta": {
+    "area": "audience leaderboard",
+    "short_name": "turning names back on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1510,
+    "sha": "f98b6f9dd1fb53afb33e39cccdc43c438baae474",
+    "case_id": "MC-2",
+    "mark": "JEVT-1510-MC2",
+    "priority": "normal",
+    "feature": "Audience leaderboard",
+    "title": "Turning names back on mid-session shows the other player's name on a phone that loaded with names hidden",
+    "purpose": "Guards against names staying hidden on an open leaderboard after the host turns them back on.",
+    "expected": "Alice's open leaderboard shows Alice and Bob without a page reload",
+    "history": [
+      {
+        "pr": 1510,
+        "sha": "f98b6f9dd1fb53afb33e39cccdc43c438baae474",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "the setting cannot be switched on until presenter-app#8032 is deployed to staging and sends the setting in presentation-update",
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Audience leaderboard",
+      "title": "Turning names back on mid-session shows the other player's name on a phone that loaded with names hidden",
+      "preconditions": "A presenter account on staging running a build with presenter-app#8032 that sends hostOnlyParticipantNames in presentation-update. A presentation with a Pick Answer quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, with Participant names hidden from other participants on. Two audience browsers joined at audience.staging.ahaslide.com as Alice and Bob, both answered, and both are on the Leaderboard slide and not reloaded.",
+      "steps": [
+        {
+          "action": "In Alice's browser, read the other player's row",
+          "data": null,
+          "expected": "the row reads Participant"
+        },
+        {
+          "action": "In the presenter's Presentation settings window, click the Participant names hidden from other participants switch and save",
+          "data": "off",
+          "expected": "the switch is off"
+        },
+        {
+          "action": "In Alice's browser, without reloading, read the other player's row",
+          "data": null,
+          "expected": "the row reads Bob"
+        }
+      ],
+      "expected": "Alice's open leaderboard shows Alice and Bob without a page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "the setting cannot be switched on until presenter-app#8032 is deployed to staging and sends the setting in presentation-update"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "opening-a-deck-straight",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment,AHA-50008-end-of-session-drawer:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'Poll' with the question 'JEVT-8235-MC1 colour' and options 'Red' and 'Blue'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8235-MC1 retake' and pressing Enter. Open 'Settings', the tab 'Review and retake' (it may read 'Review and play again'), and make sure the retake switch ('Allow retakes after the session' or similar) is on; close the settings. Click 'Preview' in the editor (not 'Present'). Wait 10 seconds on the last slide without clicking anything, then click the button that shares the retake link. Then check that a dialog with the retake link opens and no error message is shown.",
+  "meta": {
+    "area": "automatic retake",
+    "short_name": "opening a deck straight",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8235,
+    "sha": "d15d162839aa97d1795127110b69dc61a998c60f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8235-MC1",
+    "priority": "critical",
+    "feature": "Automatic retake link request after 80% of the slides",
+    "title": "Opening a deck straight into Preview and reaching the last slide still creates the retake link, so the audience sees Replay",
+    "purpose": "Guards against the retake link being lost when a deck opens straight into Preview.",
+    "expected": "a share request answered 409 no_live_session is followed by one answered 200 with a replayUrl, and the Share retake link dialog opens without an error toast",
+    "history": [
+      {
+        "pr": 8235,
+        "sha": "d15d162839aa97d1795127110b69dc61a998c60f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Automatic retake link request after 80% of the slides",
+      "title": "Opening a deck straight into Preview and reaching the last slide still creates the retake link, so the audience sees Replay",
+      "preconditions": "A Pro presenter account on staging with a new presentation of one Poll slide titled \"Favourite colour\" (options Red, Blue) and Retake switched on in the presentation settings (Review and retake tab). Open the editor with ?unleashOverride=AHA-49118-replay:treatment appended to the URL.",
+      "guards": "src/components-v2/presentation-editor/middle/ReplayShareButton.vue: retryAutoShareLater() after a no_live_session refusal of the automatic share",
+      "risk_kind": "main-path",
+      "flag": "AHA-49118-replay",
+      "beyond_unit": "the real server refusing with 409 before the start of the show is saved, then accepting the retry",
+      "steps": [
+        {
+          "action": "In the presenter editor, click Preview",
+          "data": null,
+          "expected": "the presenting page opens on the Poll slide Favourite colour"
+        },
+        {
+          "action": "Open browser devtools Network and filter the list on replay",
+          "data": "replay",
+          "expected": null
+        },
+        {
+          "action": "Stay on the last slide for 10 seconds without clicking anything",
+          "data": null,
+          "expected": "the Network list shows one share request answered 409 with code no_live_session, then a later request answered 200 with a replayUrl within 8 seconds of the first"
+        },
+        {
+          "action": "Click the Share retake link button on the slide",
+          "data": null,
+          "expected": "the retake link dialog opens showing the replayUrl and no error toast appears"
+        }
+      ],
+      "expected": "a share request answered 409 no_live_session is followed by one answered 200 with a replayUrl, and the Share retake link dialog opens without an error toast",
+      "evidence": [
+        "network",
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "On a default new deck the retake link button sits in the side feedback panel, so the button the case clicks on the slide does not appear; the case needs rewriting for the panel."
+  },
+  "max_actions": 45
+}

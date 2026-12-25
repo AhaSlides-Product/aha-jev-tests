@@ -1,0 +1,75 @@
+{
+  "name": "opening-the-casting-link",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Poll' with the question 'JEVT-8299-MC1 colour' and the options 'Red' and 'Blue'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8299-MC1 one' and pressing Enter. Open 'Share', copy the casting link and write it down. Return to the home page and delete the presentation 'JEVT-8299-MC1 one' from its card menu, confirming the deletion. Open the copied casting link in the same tab. Then check that the page shows a not found message and not a blank screen.",
+  "meta": {
+    "area": "casting screen",
+    "short_name": "opening the casting link",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8299,
+    "sha": "a42e63520147116de75dad2f8c5fe9f796587f7b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8299-MC1",
+    "priority": "critical",
+    "feature": "Casting screen / embed link",
+    "title": "Opening the casting link of a deleted presentation shows not found instead of a broken screen",
+    "purpose": "Guards against a broken blank screen when the casting link of a deleted presentation is opened.",
+    "expected": "A not-found state is shown and the console has no uncaught TypeError",
+    "history": [
+      {
+        "pr": 8299,
+        "sha": "a42e63520147116de75dad2f8c5fe9f796587f7b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Casting screen / embed link",
+      "title": "Opening the casting link of a deleted presentation shows not found instead of a broken screen",
+      "preconditions": "A presenter account on staging (or the PR sandbox). In the editor create a presentation with one Poll slide, open Share and copy the embed link (/casting/<id>/<shareCode>). Then delete the presentation from the home page.",
+      "guards": "src/vuex/modules/casting-screen/index.js: the non-object body check in getPresentationDetailsByShareCodeAction",
+      "risk_kind": "logic",
+      "flag": null,
+      "needs_human": false,
+      "beyond_unit": "the real general-api 200-with-false answer for a deleted deck and the page state it produces in a browser",
+      "steps": [
+        {
+          "action": "Open the copied casting link in a new private browser window",
+          "data": null,
+          "expected": "the page starts loading the casting screen"
+        },
+        {
+          "action": "Wait for the page to finish loading",
+          "data": null,
+          "expected": "the not-found state shows, not a blank or half-loaded screen"
+        },
+        {
+          "action": "Open the browser console and network tab",
+          "data": null,
+          "expected": "the share-code request returns 200 and the console shows no uncaught TypeError"
+        }
+      ],
+      "expected": "A not-found state is shown and the console has no uncaught TypeError",
+      "evidence": [
+        "screenshot",
+        "console",
+        "network"
+      ],
+      "needs_human_reason": null
+    },
+    "skip_reason": "The driver could not open the Home card menu to delete the deck (stuck at the Delete step on staging), so the deleted-link state is never reached. Not verified, no product fault shown."
+  }
+}

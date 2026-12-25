@@ -1,0 +1,69 @@
+{
+  "name": "closing-the-header-upgrade",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. The case creates nothing; its mark is JEVT-8264-MC2. If a promo dialog opens by itself, close it first. Click the 'Upgrade' button in the top header, close the dialog with the X button at its top right, then click the header 'Upgrade' button again. Then check that the upgrade dialog is open again after being closed once.",
+  "meta": {
+    "area": "header upgrade",
+    "short_name": "closing the header upgrade",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8264,
+    "sha": "2e84f144cc3bba7ac91b3367a40e81a25f5c24f2",
+    "case_id": "MC-2",
+    "mark": "JEVT-8264-MC2",
+    "priority": "normal",
+    "feature": "Header upgrade popups",
+    "title": "Closing the header Upgrade popup removes it and re-opening shows it again",
+    "purpose": "Guards against the Upgrade dialog leaving a backdrop behind or failing to reopen.",
+    "expected": "After closing, no backdrop remains and the sidebar is clickable; the second open shows the same popup",
+    "history": [
+      {
+        "pr": 8264,
+        "sha": "2e84f144cc3bba7ac91b3367a40e81a25f5c24f2",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Header upgrade popups",
+      "title": "Closing the header Upgrade popup removes it and re-opening shows it again",
+      "preconditions": "A Free-plan presenter account on staging, signed in, on https://staging.ahaslides.com/home",
+      "steps": [
+        {
+          "action": "On the Home page, click Upgrade in the header",
+          "data": null,
+          "expected": "the upgrade popup opens"
+        },
+        {
+          "action": "Click the close (X) button at the popup's top right",
+          "data": null,
+          "expected": "the popup and backdrop disappear"
+        },
+        {
+          "action": "Click Upgrade in the header again",
+          "data": null,
+          "expected": "the popup opens again with its backdrop"
+        }
+      ],
+      "expected": "After closing, no backdrop remains and the sidebar is clickable; the second open shows the same popup",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Free-plan account with the header Upgrade button; the QA account is Pro and the agent Free login is revoked."
+  }
+}
