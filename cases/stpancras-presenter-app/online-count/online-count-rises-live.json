@@ -1,0 +1,122 @@
+{
+  "name": "online-count-rises-live",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 2500,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', rename it to 'JEVT-8323-MC1 count' and give its first slide the type 'Heading'. Click 'Present' and wait for the join code. In the audience tab join the presentation (type 'Jev tester' if a name is asked). Return to the presenter without reloading it. Then check that the participant count on the presenting screen reads 1.",
+  "meta": {
+    "area": "online count",
+    "short_name": "online count rises live",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8323,
+    "sha": "9876d06934e3955345896375e0168ec1117da29a",
+    "case_id": "MC-1",
+    "mark": "JEVT-8323-MC1",
+    "priority": "critical",
+    "feature": "Online count in editor and presenting window",
+    "title": "Online count rises live in the editor and presenting window",
+    "purpose": "Guards against the presenter screen not counting a participant who joins until the page is reloaded.",
+    "expected": "Count follows participants joining and leaving in both windows with no page reload",
+    "history": [
+      {
+        "pr": 8323,
+        "sha": "9876d06934e3955345896375e0168ec1117da29a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Online count in editor and presenting window",
+      "title": "Online count rises live in the editor and presenting window",
+      "preconditions": "Flag live-topics-over-mqtt is on in Unleash (the staging tier is on at 100%, no unleashOverride param needed); a presentation with a joinable slide; a second browser as audience",
+      "guards": "src/widgets/presenter-rooms/model/presentation-live-topics.js: subscribeOnlineCount hands each count on presenter/online to the page listener",
+      "risk_kind": "state",
+      "flag": "live-topics-over-mqtt",
+      "beyond_unit": "the real MQTT broker delivery of the count from general-api to the editor and presenting windows, which the mocked unit spec cannot see",
+      "steps": [
+        {
+          "action": "Open the presentation in the editor",
+          "data": null,
+          "expected": "online count shows 0"
+        },
+        {
+          "action": "Open the join link as an audience member in another browser",
+          "data": null,
+          "expected": "editor count goes to 1 without a reload"
+        },
+        {
+          "action": "Click Present, then join with a second audience member",
+          "data": null,
+          "expected": "presenting window count goes to 2"
+        },
+        {
+          "action": "Close one audience tab",
+          "data": null,
+          "expected": "count drops by 1"
+        }
+      ],
+      "expected": "Count follows participants joining and leaving in both windows with no page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "assert": "const e=document.querySelector('.count-answer'); return !!e && e.innerText.replace(/\\D/g,'')==='1';",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The page reacts to the click"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The name can be edited"
+    },
+    {
+      "do": "Type 'JEVT-8323-MC1 count' into the presentation name box and press Enter",
+      "expect": "The header shows 'JEVT-8323-MC1 count'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'Choose a slide'",
+      "expect": "The slide-type picker is open, or the slide already has a type"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The first slide is a Heading slide"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "A join code is shown"
+    },
+    {
+      "do": "Type 'Jev tester' in the name field if a name is asked and click the join button",
+      "expect": "The audience tab is open on the presentation",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    },
+    {
+      "expect": "The participant count on the presenting screen reads 1"
+    }
+  ]
+}

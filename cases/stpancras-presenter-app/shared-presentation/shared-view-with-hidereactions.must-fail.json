@@ -1,0 +1,84 @@
+{
+  "name": "shared-view-with-hidereactions.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Create a presentation named 'JEVT-8340-MC1 shared' with a Heading slide whose heading is 'JEVT-8340-MC1 heading'. Open 'Share', then the menu item that shares the slides as a view link. Open that link, check the footer shows the participant count, then open it again with ?hideReactions=true. Then check that the footer of the shared page with ?hideReactions=true still shows the participant count.",
+  "meta": {
+    "area": "shared presentation",
+    "short_name": "shared view with hidereactions",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8340,
+    "sha": "4f32c2e1e3282534d521222a59526ff1bdc130a1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8340-MC1",
+    "priority": "normal",
+    "feature": "Shared presentation view",
+    "title": "Shared view with hideReactions=true hides the reactions pill and counts; without it they show",
+    "purpose": "Guards the hideReactions parameter that lets an embedded shared deck hide reaction and participant counts.",
+    "expected": "With the param the shared view footer has no reaction, vote-count or participant-count elements; without it, and in presenting mode, they show",
+    "history": [
+      {
+        "pr": 8340,
+        "sha": "4f32c2e1e3282534d521222a59526ff1bdc130a1",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return location.search.includes('hideReactions=true') && location.pathname.startsWith('/share/') && document.body.innerText.includes('JEVT-8340-MC1 heading') && !!document.querySelector('.count-answer');",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker open"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'Choose a slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The first slide is a Heading slide"
+    },
+    {
+      "do": "Type 'JEVT-8340-MC1 heading' into the heading field",
+      "expect": "The slide shows 'JEVT-8340-MC1 heading'"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The name can be edited"
+    },
+    {
+      "do": "Type 'JEVT-8340-MC1 shared' into the presentation name box and press Enter",
+      "expect": "The header shows 'JEVT-8340-MC1 shared'"
+    },
+    {
+      "do": "Click 'Share' in the editor header",
+      "expect": "The share menu is open"
+    },
+    {
+      "do": "Click the menu item that shares the slides as a view link",
+      "expect": "A window with a view link is shown"
+    },
+    {
+      "expect": "A window with a view link is shown, or the shared page is opening",
+      "assert": "const i=document.querySelector('[data-testid=editor-share-view-link-modal-input]'); const v=i&&(i.value||(i.querySelector('input')||{}).value); if (v) { location.assign(new URL(v).pathname); return false; } return location.pathname.startsWith('/share/') && document.body.innerText.includes('JEVT-8340-MC1 heading') && !!document.querySelector('.count-answer');"
+    },
+    {
+      "expect": "The shared page shows the slide",
+      "assert": "if (!location.search.includes('hideReactions=true')) { location.assign(location.pathname + '?hideReactions=true'); return false; } return location.pathname.startsWith('/share/') && document.body.innerText.includes('JEVT-8340-MC1 heading');"
+    },
+    {
+      "expect": "The shared page footer still shows the participant count"
+    }
+  ]
+}

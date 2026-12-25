@@ -1,0 +1,240 @@
+{
+  "name": "drawer-opens-after-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-50067-before-you-go-drawer:treatment",
+  "load_ms": 6000,
+  "settle_ms": 2000,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation' and rename it to 'JEVT-8229-MC2 drawer'. Build the deck: at least five 'Heading' slides, then a last 'Pick Answer' quiz slide with the question '2+2?' and the options 4 (first) and 3 (second), with the first option, 4, marked correct (leave any further empty option as it is; do not remove it). Click the first slide in the slide list, click 'Present' and wait for the join code. In the audience tab join with the name 'Alice' if asked. Back on the presenter, press the right arrow until the quiz slide shows, start the question, answer 4 and submit in the audience tab, and end the question on the presenter so the result shows. Then check that the feedback drawer has opened on the presenter screen.",
+  "meta": {
+    "area": "presenter end",
+    "short_name": "drawer opens after the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8229,
+    "sha": "08831c9666ee16173a670bd5ed7ff606fcb10611",
+    "case_id": "MC-2",
+    "mark": "JEVT-8229-MC2",
+    "priority": "critical",
+    "feature": "Presenter end-of-session drawer",
+    "title": "Drawer opens after the result on a last-slide native quiz with automatic reveal",
+    "purpose": "Guards against the end-of-session feedback drawer never opening when the deck ends on a quiz.",
+    "expected": "A last-slide native quiz opens the drawer after the result (before this PR it never opened) and never during the running question.",
+    "history": [
+      {
+        "pr": 8229,
+        "sha": "08831c9666ee16173a670bd5ed7ff606fcb10611",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "title": "Drawer opens after the result on a last-slide native quiz with automatic reveal",
+      "preconditions": "Presenter account on staging, flag AHA-50067-before-you-go-drawer on (100% outside the EU; or open the presenter URL with ?unleashOverride=AHA-50067-before-you-go-drawer:treatment). In the editor create a deck of 6 slides: 5 Content slides, then a last Quiz (Select answer) slide \"2+2?\" with options 3 and 4 (4 correct). Manual reveal of correct answers is turned off in deck settings. One audience browser joins at audience.staging.ahaslide.com with the access code, name \"Alice\".",
+      "guards": "src/components-v2/presentation-editor/middle/SlideWrapper.vue: isDrawerAutoOpenMoment now lets a last-slide pickAnswer quiz auto-open after RESULT_SCREEN",
+      "beyond_unit": "the real quiz status transitions on a live session before the drawer opens",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present and press Next until the quiz slide \"2+2?\" shows",
+          "data": null,
+          "expected": "the drawer is closed"
+        },
+        {
+          "action": "On the presenter, start the question",
+          "data": null,
+          "expected": "the drawer stays closed"
+        },
+        {
+          "action": "On the audience browser as Alice, tap option 4 and Submit",
+          "data": "4",
+          "expected": "drawer still closed"
+        },
+        {
+          "action": "On the presenter, end the question to show the result",
+          "data": null,
+          "expected": "the drawer opens within a few seconds"
+        }
+      ],
+      "expected": "A last-slide native quiz opens the drawer after the result (before this PR it never opened) and never during the running question.",
+      "priority": "critical",
+      "feature": "Presenter end-of-session drawer",
+      "risk_kind": "logic",
+      "flag": "AHA-50067-before-you-go-drawer",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not run end to end yet: the driver stalls on the next-slide arrow during the live quiz run; the hand-written steps are kept for a later attempt."
+  },
+  "max_actions": 60,
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "assert": "const t=document.querySelector('[data-testid=editor-middle-feedback-panel-collapsed-button]'); return !!t && t.classList.contains('is-open');",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The name can be edited"
+    },
+    {
+      "do": "Type 'JEVT-8229-MC2 drawer' into the presentation name box and press Enter",
+      "expect": "The header shows 'JEVT-8229-MC2 drawer'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'Choose a slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Heading'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "If 'Pick Answer' is not listed, click the 'See all' button",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the slide type 'Pick Answer'",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Type '2+2?' into the question text field",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Type '4' into the first option field",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Type '3' into the second option field",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "If no option is marked as correct, click the correct-answer checkbox of the first option",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the first slide in the slide list",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click 'Present'",
+      "expect": "A join code is shown"
+    },
+    {
+      "do": "Type 'Alice' into the name field if a name is asked",
+      "expect": "The page reacts to the action, or was already in that state",
+      "tab": "audience",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    },
+    {
+      "do": "If a 'Join now' or 'Join the game!' button is shown, click it",
+      "expect": "The page reacts to the action, or was already in that state",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the next-slide arrow button in the presenting control bar",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the next-slide arrow button in the presenting control bar",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the next-slide arrow button in the presenting control bar",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the next-slide arrow button in the presenting control bar",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "Click the next-slide arrow button in the presenting control bar",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "If a button that starts the question is shown, click it",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "If a 'Before you go' sheet is open, click its 'Close' button",
+      "expect": "The page reacts to the action, or was already in that state",
+      "tab": "audience"
+    },
+    {
+      "do": "Click the quiz answer option labelled '4' (not a star rating)",
+      "expect": "The page reacts to the action, or was already in that state",
+      "tab": "audience"
+    },
+    {
+      "do": "If a 'Submit' button is shown, click it",
+      "expect": "The page reacts to the action, or was already in that state",
+      "tab": "audience"
+    },
+    {
+      "do": "If the question is still running, click the button that ends it or shows the results",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "do": "If a 'Show answers' button is shown, click it",
+      "expect": "The page reacts to the action, or was already in that state"
+    },
+    {
+      "expect": "The feedback drawer is open on the presenter screen"
+    }
+  ]
+}

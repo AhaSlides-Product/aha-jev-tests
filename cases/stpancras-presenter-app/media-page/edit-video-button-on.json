@@ -1,0 +1,73 @@
+{
+  "name": "edit-video-button-on",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with at least one ready video in Media whose job carries a project_id (create one with the AI assistant; needs the MSTR-737 backend deployed). Open the presenter app with ?unleashOverride=MSTR-737-video-editor:enabled appended to the URL. Start every presentation title you create with 'JEVT-8335-MC1'. Steps: 1. On the presenter app, open the Media page from the left menu. 2. Hover the pencil icon next to Download on a ready video card. 3. Click the pencil icon. Then check that a new tab opens at /video-editor?project_id=<that card's project id> and the Media tab stays open.",
+  "meta": {
+    "area": "media page",
+    "short_name": "edit video button on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8335,
+    "sha": "008a537076a46701a6749d13e99e925d9cd468ac",
+    "case_id": "MC-1",
+    "mark": "JEVT-8335-MC1",
+    "priority": "normal",
+    "feature": "Media page cards",
+    "title": "Edit video button on a ready video card opens the video editor in a new tab when the flag is on",
+    "purpose": "Kept for a human check: Edit video button on a ready video card opens the video editor in a new tab when the flag is on",
+    "expected": "a new tab opens at /video-editor?project_id=<that card's project id> and the Media tab stays open",
+    "history": [
+      {
+        "pr": 8335,
+        "sha": "008a537076a46701a6749d13e99e925d9cd468ac",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Media page cards",
+      "title": "Edit video button on a ready video card opens the video editor in a new tab when the flag is on",
+      "preconditions": "A Pro presenter account on staging with at least one ready video in Media whose job carries a project_id (create one with the AI assistant; needs the MSTR-737 backend deployed). Open the presenter app with ?unleashOverride=MSTR-737-video-editor:enabled appended to the URL.",
+      "guards": "src/pages/media/ui/MediaPage.vue: editVideo opens videoEditorUrl in a new tab",
+      "risk_kind": "main-path",
+      "flag": "MSTR-737-video-editor",
+      "beyond_unit": "the real new-tab navigation with the flag resolved in the session and a backend project_id",
+      "steps": [
+        {
+          "action": "On the presenter app, open the Media page from the left menu",
+          "data": null,
+          "expected": "the video cards are listed"
+        },
+        {
+          "action": "Hover the pencil icon next to Download on a ready video card",
+          "data": null,
+          "expected": "a tooltip reads Edit video"
+        },
+        {
+          "action": "Click the pencil icon",
+          "data": null,
+          "expected": "a new browser tab opens at the AI app URL ending /video-editor?project_id=<that card's project id>"
+        }
+      ],
+      "expected": "a new tab opens at /video-editor?project_id=<that card's project id> and the Media tab stays open",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a ready AI video with a project id in Media."
+  }
+}

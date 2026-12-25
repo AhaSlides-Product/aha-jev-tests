@@ -1,0 +1,82 @@
+{
+  "name": "second-present-run-does",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with a deck of 2+ Pick answer slides and a long timer; three phones (A, B and C) able to join. Start every presentation title you create with 'JEVT-8327-MC1'. Steps: 1. Present the deck; phone A alone answers slides 1 and 2. 2. Stop presenting without resetting results, close phone A, then Present again. 3. Phones B and C join; go to slide 2; only phone B answers. Then check that phone C can still answer slide 2 until the timer ends or it answers; the question does not end early for phone C.",
+  "meta": {
+    "area": "everyone has",
+    "short_name": "second present run does",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8327,
+    "sha": "072fe662810e359b63f7847f2fc4a996d371942b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8327-MC1",
+    "priority": "critical",
+    "feature": "Everyone-has-answered counting",
+    "title": "Second Present run does not end later quiz questions early",
+    "purpose": "Kept for a human check: Second Present run does not end later quiz questions early",
+    "expected": "Phone C can still answer slide 2 until the timer ends or it answers; the question does not end early for phone C.",
+    "history": [
+      {
+        "pr": 8327,
+        "sha": "072fe662810e359b63f7847f2fc4a996d371942b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Everyone-has-answered counting",
+      "title": "Second Present run does not end later quiz questions early",
+      "preconditions": "Presenter account with a deck of 2+ Pick answer slides and a long timer; three phones (A, B and C) able to join.",
+      "guards": "src/vuex/actions/everyoneAnswer.js: the answered key of every native quiz slide is reset at Present start, not only the on-screen slide",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "The unit tests use a fake store; only a live liveproxy counting key and real phones show whether the stale answer still ends the question.",
+      "steps": [
+        {
+          "action": "Present the deck; phone A alone answers slides 1 and 2",
+          "data": null,
+          "expected": "Both answers are accepted"
+        },
+        {
+          "action": "Stop presenting without resetting results, close phone A, then Present again",
+          "data": null,
+          "expected": "Presentation starts on slide 1"
+        },
+        {
+          "action": "Phones B and C join; go to slide 2; only phone B answers",
+          "data": null,
+          "expected": "Phone C's answer screen stays open with time left on the timer"
+        }
+      ],
+      "expected": "Phone C can still answer slide 2 until the timer ends or it answers; the question does not end early for phone C.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs three separate phones over two Present runs; the driver shares one browser profile."
+  }
+}
