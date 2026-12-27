@@ -1,0 +1,78 @@
+{
+  "name": "notes-typed-in-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account with a presentation of 2 slides. Open the sandbox URL of this PR in two browser windows with ?unleashOverride=AHA-41303-editor-note-sync:treatment (flag is development only). Start every presentation title you create with 'JEVT-8358-MC1'. Steps: 1. Window A, editor, slide 1, Notes panel: type the text (Ask the room). 2. Window B, same presentation on slide 1: wait 3 seconds and look at the Notes panel. 3. Window A: clear the notes text. 4. Window B: look at the Notes panel. Then check that window B shows exactly the text typed in A, and an empty panel after A clears it; after reloading B, slide 1 notes match A.",
+  "meta": {
+    "area": "notes shown",
+    "short_name": "notes typed in the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8358,
+    "sha": "1c789fd3451d3c85f6d2afa3de1a97745e7eaf3c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8358-MC1",
+    "priority": "critical",
+    "feature": "Notes shown to the presenter on another screen",
+    "title": "Notes typed in the editor reach another open screen on the new topic",
+    "purpose": "Guards against speaker notes typed in one window not reaching another open window.",
+    "expected": "Window B shows exactly the text typed in A, and an empty panel after A clears it; after reloading B, slide 1 notes match A",
+    "history": [
+      {
+        "pr": 8358,
+        "sha": "1c789fd3451d3c85f6d2afa3de1a97745e7eaf3c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Notes shown to the presenter on another screen",
+      "title": "Notes typed in the editor reach another open screen on the new topic",
+      "preconditions": "Pro account with a presentation of 2 slides. Open the sandbox URL of this PR in two browser windows with ?unleashOverride=AHA-41303-editor-note-sync:treatment (flag is development only)",
+      "guards": "src/components/presentations/SlideNotes.vue: the notes write and subscribe key under presentation/<id>/presenter/from-presenter/notes/<slide id>",
+      "risk_kind": "state",
+      "flag": "AHA-41303-editor-note-sync",
+      "beyond_unit": "Unit specs mock the broker; only two live windows show the message arriving on the new topic",
+      "steps": [
+        {
+          "action": "Window A, editor, slide 1, Notes panel: type the text",
+          "data": "Ask the room",
+          "expected": "The text stays in the panel"
+        },
+        {
+          "action": "Window B, same presentation on slide 1: wait 3 seconds and look at the Notes panel",
+          "data": null,
+          "expected": "The Notes panel shows Ask the room"
+        },
+        {
+          "action": "Window A: clear the notes text",
+          "data": null,
+          "expected": "The Notes panel in A is empty"
+        },
+        {
+          "action": "Window B: look at the Notes panel",
+          "data": null,
+          "expected": "The Notes panel in B is empty"
+        }
+      ],
+      "expected": "Window B shows exactly the text typed in A, and an empty panel after A clears it; after reloading B, slide 1 notes match A",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs two signed-in presenter windows on one deck; the driver signs in only its main tab."
+  }
+}

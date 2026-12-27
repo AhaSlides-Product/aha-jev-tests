@@ -1,0 +1,39 @@
+{
+  "name": "uploading-a-custom-font.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging, signed in. Open https://presenter.staging.ahaslide.com/?unleashOverride=PRE-413-http-client:on once, then reload the page without the parameter so the stored toggle is on. A small valid font file (for example a 100 KB .ttf) on the tester's machine. Start every presentation title you create with 'JEVT-8339-MC1'. Steps: 1. On the presenter presentation list, click a presentation to open the editor. 2. In the right panel, open the Font dropdown. 3. Click Upload font. 4. Choose the font file in the dialog (a 100 KB .ttf file). Then check that TODO: write an expectation that contradicts \"the uploaded font name appears in the Font dropdown, the upload request returns 200 and the console shows no error\".",
+  "meta": {
+    "area": "custom font",
+    "short_name": "uploading a custom font",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8339,
+    "sha": "5373ce25b9b8a7978e02df018388575acdd79509",
+    "case_id": "MC-1",
+    "mark": "JEVT-8339-MC1",
+    "priority": "critical",
+    "feature": "Custom font upload",
+    "title": "Uploading a custom font with the flag on shows upload progress and adds the font to the Font dropdown",
+    "purpose": "Guards against custom font upload breaking on the new in-app HTTP client.",
+    "expected": "the uploaded font name appears in the Font dropdown, the upload request returns 200 and the console shows no error",
+    "history": [
+      {
+        "pr": 8339,
+        "sha": "5373ce25b9b8a7978e02df018388575acdd79509",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Every run would leave another uploaded font on the shared QA account, and there is no teardown for it."
+  }
+}

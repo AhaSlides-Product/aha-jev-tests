@@ -1,0 +1,39 @@
+{
+  "name": "notes-typed-in-the.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account with a presentation of 2 slides. Open the sandbox URL of this PR in two browser windows with ?unleashOverride=AHA-41303-editor-note-sync:treatment (flag is development only). Start every presentation title you create with 'JEVT-8358-MC1'. Steps: 1. Window A, editor, slide 1, Notes panel: type the text (Ask the room). 2. Window B, same presentation on slide 1: wait 3 seconds and look at the Notes panel. 3. Window A: clear the notes text. 4. Window B: look at the Notes panel. Then check that TODO: write an expectation that contradicts \"Window B shows exactly the text typed in A, and an empty panel after A clears it; after reloading B, slide 1 notes match A\".",
+  "meta": {
+    "area": "notes shown",
+    "short_name": "notes typed in the",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8358,
+    "sha": "1c789fd3451d3c85f6d2afa3de1a97745e7eaf3c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8358-MC1",
+    "priority": "critical",
+    "feature": "Notes shown to the presenter on another screen",
+    "title": "Notes typed in the editor reach another open screen on the new topic",
+    "purpose": "Guards against speaker notes typed in one window not reaching another open window.",
+    "expected": "Window B shows exactly the text typed in A, and an empty panel after A clears it; after reloading B, slide 1 notes match A",
+    "history": [
+      {
+        "pr": 8358,
+        "sha": "1c789fd3451d3c85f6d2afa3de1a97745e7eaf3c",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs two signed-in presenter windows on one deck; the driver signs in only its main tab."
+  }
+}

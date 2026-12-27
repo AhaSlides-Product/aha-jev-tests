@@ -1,0 +1,98 @@
+{
+  "name": "picking-an-open-ended",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. Open the presenter editor with ?unleashOverride=AHA-41804-casting-sync:on appended to the URL. Create a presentation with one Open Ended slide titled \"Where do you work?\". In the editor header open the setting \"Ask participants for info before they join\" and tick Name and Email as fields to collect. Click Share slides, open the embed section and click Copy embed link, then paste the link into a second browser window (the casting screen) opened with the same ?unleashOverride=AHA-41804-casting-sync:on appended. Click Present on the presenter window. One audience browser joins at audience.staging.ahaslide.com with the access code, enters name \"An\" and email \"an.qa@example.com\", and submits the answer \"Hospital\". Start every presentation title you create with 'JEVT-8357-MC1'. Steps: 1. On the presenter window, in the editor header open Ask participants for info before they join and set Email to hidden (Email: hidden). 2. On the presenter window, click the answer card \"Hospital\" on the Open Ended slide to pick it. 3. Look at the casting screen window. 4. Open the casting screen browser devtools Network tab, WS filter, and inspect the last MQTT message received. 5. On the presenter window, set Email back to shown, then click the answer card \"Hospital\" again to pick it (Email: shown). 6. Look at the casting screen window. Then check that with Email hidden the casting screen shows Hospital and An and never prints an.qa@example.com; with Email shown it prints an.qa@example.com.",
+  "meta": {
+    "area": "casting screen",
+    "short_name": "picking an open ended",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8357,
+    "sha": "e5e2b2d29567924fe82784c95f0723b512b35da3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8357-MC1",
+    "priority": "critical",
+    "feature": "Casting screen sync of a picked Open Ended answer",
+    "title": "Picking an Open Ended answer with the email field hidden shows the answer on the casting screen without the participant's email",
+    "purpose": "Guards against a participant's hidden email showing on the casting screen.",
+    "expected": "With Email hidden the casting screen shows Hospital and An and never prints an.qa@example.com; with Email shown it prints an.qa@example.com",
+    "history": [
+      {
+        "pr": 8357,
+        "sha": "e5e2b2d29567924fe82784c95f0723b512b35da3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Casting screen sync of a picked Open Ended answer",
+      "title": "Picking an Open Ended answer with the email field hidden shows the answer on the casting screen without the participant's email",
+      "preconditions": "A Pro presenter account on staging. Open the presenter editor with ?unleashOverride=AHA-41804-casting-sync:on appended to the URL. Create a presentation with one Open Ended slide titled \"Where do you work?\". In the editor header open the setting \"Ask participants for info before they join\" and tick Name and Email as fields to collect. Click Share slides, open the embed section and click Copy embed link, then paste the link into a second browser window (the casting screen) opened with the same ?unleashOverride=AHA-41804-casting-sync:on appended. Click Present on the presenter window. One audience browser joins at audience.staging.ahaslide.com with the access code, enters name \"An\" and email \"an.qa@example.com\", and submits the answer \"Hospital\".",
+      "guards": "src/components/presentations/contents/OpenEndedContent.vue: pickAnswer broadcasts withShownFieldsOnly(item, getShownFields(selectedParticipantFields))",
+      "risk_kind": "data",
+      "flag": "AHA-41804-casting-sync",
+      "beyond_unit": "delivery through the real MQTT broker to a second browser window and what that window prints",
+      "steps": [
+        {
+          "action": "On the presenter window, in the editor header open Ask participants for info before they join and set Email to hidden",
+          "data": "Email: hidden",
+          "expected": "the Email field shows as hidden in the setting"
+        },
+        {
+          "action": "On the presenter window, click the answer card \"Hospital\" on the Open Ended slide to pick it",
+          "data": null,
+          "expected": "the picked answer card opens on the presenter window"
+        },
+        {
+          "action": "Look at the casting screen window",
+          "data": null,
+          "expected": "the casting screen shows the picked answer \"Hospital\" with the name An and the text an.qa@example.com is not present anywhere on the page"
+        },
+        {
+          "action": "Open the casting screen browser devtools Network tab, WS filter, and inspect the last MQTT message received",
+          "data": null,
+          "expected": "the message payload does not contain an.qa@example.com"
+        },
+        {
+          "action": "On the presenter window, set Email back to shown, then click the answer card \"Hospital\" again to pick it",
+          "data": "Email: shown",
+          "expected": "the picked answer card opens on the presenter window"
+        },
+        {
+          "action": "Look at the casting screen window",
+          "data": null,
+          "expected": "the casting screen prints an.qa@example.com under the name An"
+        }
+      ],
+      "expected": "With Email hidden the casting screen shows Hospital and An and never prints an.qa@example.com; with Email shown it prints an.qa@example.com",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Not automated this run: the casting screen link is only copied to the clipboard, and no way to read it back has been tried."
+  }
+}
