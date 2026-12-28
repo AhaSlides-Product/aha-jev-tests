@@ -1,0 +1,83 @@
+{
+  "name": "logout-survives-reload",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-vue-cookie:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point (this case creates nothing; its mark is 'JEVT-8378-MC1'): the presenter home page, already signed in; the address turns the flag 'PRE-413-vue-cookie' on, so reload the page once first so the stored toggle applies. Check the home page still shows 'New presentation' after the reload, so the sign-in cookie survived. Then open the profile menu at the top right and click 'Log out'. The login page opens. Reload the page once more. Then check that after the reload the login page with its 'Log in' button is still shown and 'New presentation' is not.",
+  "meta": {
+    "area": "sign in",
+    "short_name": "logout survives reload",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8378,
+    "sha": "141481302946c7e81e5f70197c0f3ec207e7b035",
+    "case_id": "MC-1",
+    "mark": "JEVT-8378-MC1",
+    "priority": "critical",
+    "feature": "Sign-in and sign-out (auth token cookie)",
+    "title": "With the flag on, signing in keeps the user signed in after a reload and signing out clears the token cookie",
+    "purpose": "Guards the in-repo cookie jar: the auth cookie must survive a reload, and Log out must clear it so a reload stays logged out.",
+    "expected": "Signed in after reload with the auth token cookie present, then on the login page with no auth token cookie",
+    "history": [
+      {
+        "pr": 8378,
+        "sha": "141481302946c7e81e5f70197c0f3ec207e7b035",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Sign-in and sign-out (auth token cookie)",
+      "title": "With the flag on, signing in keeps the user signed in after a reload and signing out clears the token cookie",
+      "preconditions": "A presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8378/ (an existing QA account, credentials from the team vault). Open the sandbox URL with ?unleashOverride=PRE-413-vue-cookie:on appended, then reload once so the stored toggle takes effect.",
+      "guards": "src/services/cookie.js: cookieStore = isCookieJarStoredOn() ? cookieJar : VueCookie, used by setValue, getValue and deleteTokenValue for the auth token cookie",
+      "risk_kind": "main-path",
+      "flag": "PRE-413-vue-cookie",
+      "beyond_unit": "a real browser writing, reloading and clearing the Secure SameSite=None auth cookie on the sandbox domain",
+      "steps": [
+        {
+          "action": "On the sandbox login page, enter the QA account email and password and click Log in",
+          "data": "QA account from the team vault",
+          "expected": "the home page opens showing the signed-in user"
+        },
+        {
+          "action": "Open browser devtools Application > Cookies and find the auth token cookie",
+          "data": null,
+          "expected": "the cookie exists with Path / and Secure ticked"
+        },
+        {
+          "action": "Reload the page",
+          "data": null,
+          "expected": "the home page still shows the signed-in user"
+        },
+        {
+          "action": "Open the profile menu and click Log out",
+          "data": null,
+          "expected": "the login page opens"
+        },
+        {
+          "action": "Open devtools Application > Cookies again",
+          "data": null,
+          "expected": "the auth token cookie is no longer listed"
+        }
+      ],
+      "expected": "Signed in after reload with the auth token cookie present, then on the login page with no auth token cookie",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt Also unverified: Log out may revoke the shared QA session other parallel runs use; flag PRE-413-vue-cookie was not yet created in Unleash when the PR merged (override works regardless)."
+  }
+}

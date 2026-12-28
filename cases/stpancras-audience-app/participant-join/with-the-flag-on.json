@@ -1,0 +1,88 @@
+{
+  "name": "with-the-flag-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Poll' with the question 'JEVT-1616-MC1 slide A' and the options 'Red' and 'Blue'. Click 'New slide' and add a second 'Poll' slide with the question 'JEVT-1616-MC1 slide B' and the options 'Cat' and 'Dog'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1616-MC1 one' and pressing Enter. Click the first slide in the left slide list, then click 'Present'; if a 'Who leads this presentation?' dialog opens, click 'Start presenting'. Wait for the join code. In the presenter tab click the next arrow once so the presenter shows 'JEVT-1616-MC1 slide B'. Only then, in the audience tab join the presentation (if the join page asks for a name, type 'Jev tester' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; once joined do not repeat the step). Then check that the audience tab shows the question 'JEVT-1616-MC1 slide B' and not 'JEVT-1616-MC1 slide A'.",
+  "meta": {
+    "area": "participant join",
+    "short_name": "with the flag on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1616,
+    "sha": "c35d671b167408999868a212f9bfd28ad704c803",
+    "case_id": "MC-1",
+    "mark": "JEVT-1616-MC1",
+    "priority": "critical",
+    "feature": "Participant join and loading screen (presenter-paced)",
+    "title": "With the flag on, a participant joining a presenter-paced deck sees the presenter's current slide in the deck language as soon as the loading screen lifts",
+    "purpose": "Guards that a participant who joins a presenter-paced deck after the presenter moved on sees the presenter's current slide, never the first one.",
+    "expected": "The participant's first visible slide is Slide B (never Slide A), the screen language is Vietnamese with no raw translation keys, and no loading screen remains",
+    "history": [
+      {
+        "pr": 1616,
+        "sha": "c35d671b167408999868a212f9bfd28ad704c803",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Participant join and loading screen (presenter-paced)",
+      "title": "With the flag on, a participant joining a presenter-paced deck sees the presenter's current slide in the deck language as soon as the loading screen lifts",
+      "preconditions": "Presenter account on staging with a presenter-paced deck of 2 Poll slides: \"Slide A\" then \"Slide B\", language Vietnamese, Presenting mode started from the editor. Participant opens the audience sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1616/ in a fresh incognito window, with the flag AUAP-77-show-slide-without-wait switched on in Unleash (Unleash targeting used: enabled for all users in the dev environment the sandbox reads), then types the presentation access code",
+      "guards": "src/views/Presentation.vue: liftLoadingOnceReady lifts isLoading only after the language, group and live-slide requests settle",
+      "risk_kind": "main-path",
+      "flag": "AUAP-77-show-slide-without-wait",
+      "beyond_unit": "Real general-api /activeSlide read, real lazy language chunk and real KV sync in a browser, which the jest mocks replace",
+      "steps": [
+        {
+          "action": "On the presenter screen in Presenting mode press Next once",
+          "data": null,
+          "expected": "The presenter screen shows Slide B"
+        },
+        {
+          "action": "In a fresh incognito window open https://audience.dev.ahaslide.com/sandbox/audience/pr-1616/, enter the presentation access code and click Join",
+          "data": "the access code shown on the presenter screen",
+          "expected": "The loading screen is replaced by a slide"
+        },
+        {
+          "action": "Read the slide title in the participant window",
+          "data": null,
+          "expected": "The title reads Slide B, not Slide A"
+        },
+        {
+          "action": "Read the label of the submit button on the participant screen",
+          "data": null,
+          "expected": "The label is Vietnamese text, not a raw key such as audience.submit"
+        }
+      ],
+      "expected": "The participant's first visible slide is Slide B (never Slide A), the screen language is Vietnamese with no raw translation keys, and no loading screen remains",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt."
+  },
+  "max_actions": 60
+}

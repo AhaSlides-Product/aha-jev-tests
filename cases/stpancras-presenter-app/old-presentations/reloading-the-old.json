@@ -1,0 +1,68 @@
+{
+  "name": "reloading-the-old",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-419-my-files-list-redirect:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'PRE-419-my-files-list-redirect' to treatment). The case creates nothing; its mark is JEVT-8363-MC1. Open the address https://presenter.dev.ahaslide.com/apps/presentations?onboarding=quiz as a full page load. Then check that the address is now /apps/addons/aha-workspace/presentations with the query onboarding=quiz kept.",
+  "meta": {
+    "area": "old presentations",
+    "short_name": "reloading the old",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8363,
+    "sha": "09bd31cebbd4331bee2aef4ff7a8f499fca342ea",
+    "case_id": "MC-1",
+    "mark": "JEVT-8363-MC1",
+    "priority": "critical",
+    "feature": "Old Presentations route redirect",
+    "title": "Reloading the old Presentations page lands on the workspace list",
+    "purpose": "Guards a full page load of the old Presentations page landing on the workspace list, with its query kept and no old page left in history.",
+    "expected": "The workspace Presentations list is shown, the query is kept and the old page is not in history",
+    "history": [
+      {
+        "pr": 8363,
+        "sha": "09bd31cebbd4331bee2aef4ff7a8f499fca342ea",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Old Presentations route redirect",
+      "title": "Reloading the old Presentations page lands on the workspace list",
+      "preconditions": "Signed in on staging with an account in the My Files menu treatment; open any page with ?unleashOverride=PRE-419-my-files-list-redirect:treatment first so the override is stored",
+      "guards": "src/features/my-files-presentations-redirect/model/routeGuard.js: redirect only when the flag, My Files gate and workspace manifest are all present",
+      "risk_kind": "logic",
+      "flag": "PRE-419-my-files-list-redirect",
+      "beyond_unit": "Flag resolution after a real full page load and real browser history",
+      "steps": [
+        {
+          "action": "Browser address bar: open /apps/presentations?onboarding=quiz as a full page load",
+          "data": null,
+          "expected": "URL becomes /apps/addons/aha-workspace/presentations?onboarding=quiz"
+        },
+        {
+          "action": "Click the browser Back button",
+          "data": null,
+          "expected": "The browser leaves AhaSlides and does not return to /apps/presentations"
+        }
+      ],
+      "expected": "The workspace Presentations list is shown, the query is kept and the old page is not in history",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; the browser-Back half of the case (old page not in history) is also outside a goal step (run on 28 Dec 2026: auth 'ahaslides-staging-qa-manual' login failed: HTTP 400)"
+  }
+}

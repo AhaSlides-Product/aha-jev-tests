@@ -1,0 +1,73 @@
+{
+  "name": "team-analytics-tab-loads",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page signed in as a team owner. The case creates nothing; its mark is JEVT-8396-MC1. Open the team page from the left sidebar, click the 'Analytics' tab and wait 10 seconds. Then check that the chart area does not show the text 'Please sign in to AhaSlides to see this report'.",
+  "meta": {
+    "area": "team analytics",
+    "short_name": "team analytics tab loads",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8396,
+    "sha": "7ac2fc55c23b7e8307b91827f056fc4184b87f68",
+    "case_id": "MC-1",
+    "mark": "JEVT-8396-MC1",
+    "priority": "normal",
+    "feature": "Team Analytics tab (chart iframe)",
+    "title": "Team Analytics tab loads staging data",
+    "purpose": "Guards the team Analytics tab showing charts on staging instead of the sign-in message, because its chart server shares the session cookie domain.",
+    "expected": "The iframe shows charts or an empty-data state, never the text Please sign in to AhaSlides to see this report, and its request goes to the dev01 chart host rather than extapigw-canary.us01.ahaslides.com.",
+    "history": [
+      {
+        "pr": 8396,
+        "sha": "7ac2fc55c23b7e8307b91827f056fc4184b87f68",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Team Analytics tab (chart iframe)",
+      "title": "Team Analytics tab loads staging data",
+      "preconditions": "Staging or the PR sandbox build, signed in as a team owner on a team with at least one presentation. Use a QA account that can pass login (the shared staging account returns Invalid captcha).",
+      "guards": ".env.staging: VUE_APP_STREAMLIT_URL must point at the dev01 chart server so the session cookie on .ahaslide.com reaches it",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "Whether the browser sends the session cookie to the chart server host and the iframe renders signed-in content; no unit test can see a cross-domain cookie.",
+      "steps": [
+        {
+          "action": "Open the team page from the left menu on staging",
+          "data": null,
+          "expected": "The team page loads"
+        },
+        {
+          "action": "Click the Analytics tab",
+          "data": null,
+          "expected": "A chart iframe appears below the tab bar"
+        },
+        {
+          "action": "Watch the iframe for 10 seconds",
+          "data": null,
+          "expected": "No sign-in message is shown"
+        }
+      ],
+      "expected": "The iframe shows charts or an empty-data state, never the text Please sign in to AhaSlides to see this report, and its request goes to the dev01 chart host rather than extapigw-canary.us01.ahaslides.com.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; also needs a team owner login with a team, which no driver login provides; the PR itself says the signed-in view was never seen on staging"
+  }
+}

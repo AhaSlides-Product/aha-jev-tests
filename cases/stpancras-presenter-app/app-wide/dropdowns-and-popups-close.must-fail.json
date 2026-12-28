@@ -1,0 +1,39 @@
+{
+  "name": "dropdowns-and-popups-close.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-click-outside:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address turns the flag 'PRE-413-click-outside' on, so reload the page once first so the stored toggle applies. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8383-MC1 menus' and pressing Enter. Give the first slide the type 'Heading'. Click the 'More' menu button in the editor header so its list opens, then click an empty area of the editor outside that menu. Click 'New slide' in the editor so the slide-type picker opens, then click an empty area of the editor outside the picker. Then check that the slide-type picker is still open after the click outside it.",
+  "meta": {
+    "area": "app wide",
+    "short_name": "dropdowns and popups close",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8383,
+    "sha": "61b918424c37ea486bfedeb971878383a6aa145f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8383-MC1",
+    "priority": "critical",
+    "feature": "App-wide dropdowns, popups and menus",
+    "title": "Dropdowns and popups close on an outside click with the flag on",
+    "purpose": "Guards the local click-outside directive: menus and popups must close on a click outside them, so none stays stuck open.",
+    "expected": "Each menu closes only on an outside click, never on a click inside it",
+    "history": [
+      {
+        "pr": 8383,
+        "sha": "61b918424c37ea486bfedeb971878383a6aa145f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

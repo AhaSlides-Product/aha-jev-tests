@@ -1,0 +1,49 @@
+{
+  "name": "resetting-a-presented-idea.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation: click its name 'My new presentation' in the editor header, type 'JEVT-8375-MC1 board' into the name box and press Enter. Give its first slide the type 'Idea Board' with the question 'JEVT-8375-MC1 ideas'. If the join line on the slide reads 'Para participar' (the presentation is in Portuguese), click 'Settings' in the right column, click 'Presentation language', choose 'English' and close the settings. Click 'Present' and wait for the join code. In the audience tab join the presentation (if the join page asks for a name, type 'Alice' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; once joined do not repeat the step; the page may be in another language). In the audience tab type 'Longer lunch break' as an idea and submit it. In the presenter tab wait until the idea 'Longer lunch break' shows on the board. Then reset the results while still presenting: open the presenter toolbar's more-options menu if needed, choose 'Reset results' and confirm in the dialog (button 'Reset' or 'Reset results'). Then check that the presenter tab still shows the idea 'Longer lunch break' on the Idea Board after the reset.",
+  "meta": {
+    "area": "reset results",
+    "short_name": "resetting a presented idea",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8375,
+    "sha": "ee1be310f29a6e49179da9544a3dc4ab30ec7b37",
+    "case_id": "MC-1",
+    "mark": "JEVT-8375-MC1",
+    "priority": "critical",
+    "feature": "Reset results on a presented plugin slide",
+    "title": "Resetting a presented Idea Board empties the presenting window",
+    "purpose": "Guards that Reset results on a presented Idea Board empties the presenting window instead of leaving the preloaded frame's old ideas on screen.",
+    "expected": "The presenting window shows the empty Idea Board with no idea cards, and the audience view is empty too without a refresh",
+    "history": [
+      {
+        "pr": 8375,
+        "sha": "ee1be310f29a6e49179da9544a3dc4ab30ec7b37",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt."
+  },
+  "max_actions": 55
+}

@@ -1,0 +1,88 @@
+{
+  "name": "reopening-the-presentation",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Poll' with the question 'JEVT-1630-MC1 colour' and the options 'Red' and 'Blue'. Click 'New slide' and add a second 'Poll' slide with the question 'JEVT-1630-MC1 pet' and the options 'Cat' and 'Dog'. Open 'Settings', click the tab 'Who takes the lead' and select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons. Then click the tab 'Review and retake' (it may read 'Review and play again') and, if the switch 'Let participants review the slides' is off, click it. Close the settings. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1630-MC1 one' and pressing Enter. Click 'Present'; if a 'Who leads this presentation?' dialog opens, click 'Start presenting'. Wait for the join code. In the audience tab join the presentation (if the join page asks for a name, type 'Jev tester' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; once joined do not repeat the step). In the audience tab choose 'Red', click 'Submit', then click 'Next'. Choose 'Cat', click 'Submit', then click 'Finish' so that the result screen opens. Then reload the audience page. Then check that the audience tab shows the first slide with the question 'JEVT-1630-MC1 colour' and the result screen is not shown.",
+  "meta": {
+    "area": "replay of",
+    "short_name": "reopening the presentation",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1630,
+    "sha": "53b0aeabe9c9073bc75bcf3a4e98b0402159bb30",
+    "case_id": "MC-1",
+    "mark": "JEVT-1630-MC1",
+    "priority": "critical",
+    "feature": "Replay of a finished try",
+    "title": "Reopening the presentation after finishing a try starts a new try on slide 1",
+    "purpose": "Guards that reopening the audience link after finishing a self-paced try starts a new try on slide 1 instead of showing the finished try's result.",
+    "expected": "Slide 1 \"Colour?\" shows with no option selected and the result slide is not shown",
+    "history": [
+      {
+        "pr": 1630,
+        "sha": "53b0aeabe9c9073bc75bcf3a4e98b0402159bb30",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Replay of a finished try",
+      "title": "Reopening the presentation after finishing a try starts a new try on slide 1",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with two Poll slides (\"Colour?\" with options Red, Blue; \"Pet?\" with options Cat, Dog), turn on Audience pacing, and turn on the Review and retake setting. Copy the audience link (audience.staging.ahaslide.com/<access code>). Use one fresh browser profile as the learner.",
+      "guards": "src/store/modules/replayable-self-paced.module.js: canContinue is false when RESULT_OPENED_KEY is set, so forgetAttempt runs and a new attempt starts",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the saved try and the result-opened mark in real browser storage across a full page load of the audience app",
+      "steps": [
+        {
+          "action": "In the learner browser open the audience link",
+          "data": null,
+          "expected": "slide 1 \"Colour?\" shows"
+        },
+        {
+          "action": "Tap Red, click Submit, click Next",
+          "data": "Red",
+          "expected": "slide 2 \"Pet?\" shows"
+        },
+        {
+          "action": "Tap Cat, click Submit, click Finish",
+          "data": "Cat",
+          "expected": "the result slide opens"
+        },
+        {
+          "action": "In the same browser open the same audience link again",
+          "data": null,
+          "expected": "slide 1 \"Colour?\" shows with no option selected"
+        }
+      ],
+      "expected": "Slide 1 \"Colour?\" shows with no option selected and the result slide is not shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt."
+  },
+  "max_actions": 70
+}

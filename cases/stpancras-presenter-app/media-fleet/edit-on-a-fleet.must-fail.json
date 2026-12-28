@@ -1,0 +1,39 @@
+{
+  "name": "edit-on-a-fleet.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=MSTR-737-video-editor:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'MSTR-737-video-editor' on). The case creates nothing; its mark is JEVT-8408-MC1. Click 'Media' in the left sidebar and click 'Edit' on the first Fleet video in the list. Wait for the editor to load. Then check that the address stays /apps/media and the video editor did not open.",
+  "meta": {
+    "area": "media fleet",
+    "short_name": "edit on a fleet",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8408,
+    "sha": "0e0b72f33123c12b9007d2b6e9f1df0c499dc369",
+    "case_id": "MC-1",
+    "mark": "JEVT-8408-MC1",
+    "priority": "critical",
+    "feature": "Media > Fleet video Edit",
+    "title": "Edit on a Fleet video in Media opens the new editor inside presenter when the flag is on",
+    "purpose": "Guards Edit on a Fleet video in Media opening the new video editor inside presenter on dev, not the chat-app editor in a new tab.",
+    "expected": "The URL path is /video-editor on presenter.dev, the new editor shows the chosen video, and no chat-app editor tab opened.",
+    "history": [
+      {
+        "pr": 8408,
+        "sha": "0e0b72f33123c12b9007d2b6e9f1df0c499dc369",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; also needs a Fleet video in Media, and the case cannot create one (a Fleet video is produced by the Fleet chat app); the QA manual account's Media library is not known to hold one"
+  }
+}

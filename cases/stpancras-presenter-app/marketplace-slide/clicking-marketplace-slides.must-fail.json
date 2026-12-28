@@ -1,0 +1,39 @@
+{
+  "name": "clicking-marketplace-slides.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-385-frozen-slide-catalogue:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address turns the flag 'PRE-385-frozen-slide-catalogue' on, so reload the page once first so the stored toggle applies. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8364-MC1 slides' and pressing Enter. Give the first slide the type 'Multiple choice' with the question '2+2?'. Add a second slide with 'New slide' of type 'True or false'. In the left slide list click the first slide, change its question text to '3+3?', click the second slide, then click the first slide again. Click 'New slide' in the editor. Then check that the first slide shows the question '2+2?' again and the slide-type picker lists slide types.",
+  "meta": {
+    "area": "marketplace slide",
+    "short_name": "clicking marketplace slides",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8364,
+    "sha": "84c14839e80f7f18dcbfc31398925d844574030d",
+    "case_id": "MC-1",
+    "mark": "JEVT-8364-MC1",
+    "priority": "critical",
+    "feature": "Marketplace slide type catalogue",
+    "title": "Clicking marketplace slides with the frozen catalogue flag on shows each slide's own canvas and settings, and edits stay on their slide",
+    "purpose": "Guards the frozen slide catalogue: switching between slides must keep each slide's own canvas and edits, and the picker must still list slide types.",
+    "expected": "Each slide shows its own canvas and settings, the edited question 3+3? stays on the multiple choice slide after leaving and returning, and the New slide picker lists slide types",
+    "history": [
+      {
+        "pr": 8364,
+        "sha": "84c14839e80f7f18dcbfc31398925d844574030d",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "videos-tab-lists-all",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=FEAT-1254-help-centre-video-list-legacy-rollback:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address keeps the flag 'FEAT-1254-help-centre-video-list-legacy-rollback' off, which is the production default. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8376-MC1 help' and pressing Enter. Click the Help (?) button in the editor header so the Help centre opens, and wait until the tutorial tiles have loaded. Then check that the Help centre lists more than 50 tutorial tiles.",
+  "assert": "if(window!==top) return false; return (async()=>{for(let i=0;i<40;i++){if(document.querySelectorAll('[data-testid=\"editor-header-help-center-video-item\"]').length>50) return true; await new Promise(r=>setTimeout(r,500));} return false;})();",
+  "meta": {
+    "area": "help centre",
+    "short_name": "videos tab lists all",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8376,
+    "sha": "b9f0aa91efa5c1a9d0491adf55be7b9c1889167b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8376-MC1",
+    "priority": "critical",
+    "feature": "Help centre video list",
+    "title": "Videos tab lists the whole playlist",
+    "purpose": "Guards the Help centre video list: every tutorial in the playlist must show, not only the first 50 the old list stopped at.",
+    "expected": "The Videos tab shows all 77 tutorials in playlist order, not only the first 50, and the last one plays.",
+    "history": [
+      {
+        "pr": 8376,
+        "sha": "b9f0aa91efa5c1a9d0491adf55be7b9c1889167b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Help centre video list",
+      "title": "Videos tab lists the whole playlist",
+      "preconditions": "Any account that can open the editor. Set the Unleash override `?unleashOverride=FEAT-1254-help-centre-video-list-legacy-rollback:off` (off is the production default; a missing flag also reads as off). The YouTube playlist has 77 tutorials today.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeaderHelpCenter.vue: loadFullPlayList follows every page token instead of reading the first 50",
+      "risk_kind": "logic",
+      "flag": "FEAT-1254-help-centre-video-list-legacy-rollback",
+      "beyond_unit": "Unit tests mock the YouTube pages; only a real playlist shows the later pages render with pictures and play.",
+      "steps": [
+        {
+          "action": "Open any presentation in the editor, then click the Help (?) button in the editor header",
+          "data": null,
+          "expected": "The Help centre modal opens"
+        },
+        {
+          "action": "Click the Videos tab",
+          "data": null,
+          "expected": "Tutorial tiles appear with a picture and title each"
+        },
+        {
+          "action": "Scroll the tile list to the bottom",
+          "data": null,
+          "expected": "The last tile is reachable after the first 50 and its picture has loaded"
+        },
+        {
+          "action": "Click the last tile",
+          "data": null,
+          "expected": "The video player opens for that tutorial"
+        }
+      ],
+      "expected": "The Videos tab shows all 77 tutorials in playlist order, not only the first 50, and the last one plays.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

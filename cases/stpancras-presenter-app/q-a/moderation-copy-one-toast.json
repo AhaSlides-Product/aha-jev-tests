@@ -1,0 +1,73 @@
+{
+  "name": "moderation-copy-one-toast",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-v-clipboard:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address turns the flag 'PRE-413-v-clipboard' on, so reload the page once first so the stored toggle applies. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8381-MC1 copy' and pressing Enter. Give the first slide the type 'Q&A' (the question and answer slide). In the right-hand settings panel turn on Q&A moderation so the row 'Link for moderators:' appears. Click the copy icon at the end of that row once. Then check that exactly one success toast about the copied link is shown.",
+  "meta": {
+    "area": "q a",
+    "short_name": "moderation copy one toast",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8381,
+    "sha": "3bb5bc923f4ab9576cbea1023a04d8303e6137ff",
+    "case_id": "MC-1",
+    "mark": "JEVT-8381-MC1",
+    "priority": "critical",
+    "feature": "Q&A moderation link copy",
+    "title": "Copy icon on the Q&A moderation link puts the moderation link on the clipboard and shows one success toast",
+    "purpose": "Guards the local copy directive: the moderator link copy icon must confirm a successful copy with one toast, not none or two.",
+    "expected": "The pasted text equals the moderation link shown in the row and exactly one success toast appeared",
+    "history": [
+      {
+        "pr": 8381,
+        "sha": "3bb5bc923f4ab9576cbea1023a04d8303e6137ff",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Q&A moderation link copy",
+      "title": "Copy icon on the Q&A moderation link puts the moderation link on the clipboard and shows one success toast",
+      "preconditions": "A Pro presenter account on staging. In the editor open a presentation that has a Q&A slide, and in Settings turn Q&A moderation on so the moderation link row is shown. A Pro presenter account on staging, signed in. Open the page with ?unleashOverride=PRE-413-v-clipboard:on appended to the URL (flag PRE-413-v-clipboard), then reload once so the stored toggle is read at boot. Use Chrome with clipboard-read granted for the site.",
+      "guards": "src/shared/lib/clipboard/directive.js: the click handler shows success only when copyText resolves true, so the moderation link copy toasts once",
+      "risk_kind": "main-path",
+      "flag": "PRE-413-v-clipboard",
+      "beyond_unit": "the real browser Clipboard API with the flag resolved in a live session",
+      "steps": [
+        {
+          "action": "On the presenter editor, select the Q&A slide and find the moderation link row in the right panel",
+          "data": null,
+          "expected": "the moderation link and a copy icon with the tooltip Copy are visible"
+        },
+        {
+          "action": "Click the copy icon (data-testid editor-side-right-qna-moderation-copy-button)",
+          "data": null,
+          "expected": "one success toast appears"
+        },
+        {
+          "action": "Open a new browser tab, click the address bar and paste with Ctrl+V",
+          "data": null,
+          "expected": "the pasted text equals the moderation link shown in the row"
+        }
+      ],
+      "expected": "The pasted text equals the moderation link shown in the row and exactly one success toast appeared",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

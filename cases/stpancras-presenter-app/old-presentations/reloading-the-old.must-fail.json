@@ -1,0 +1,39 @@
+{
+  "name": "reloading-the-old.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-419-my-files-list-redirect:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'PRE-419-my-files-list-redirect' to treatment). The case creates nothing; its mark is JEVT-8363-MC1. Open the address https://presenter.dev.ahaslide.com/apps/presentations?onboarding=quiz as a full page load. Then check that the address stays /apps/presentations?onboarding=quiz and the workspace list is not shown.",
+  "meta": {
+    "area": "old presentations",
+    "short_name": "reloading the old",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8363,
+    "sha": "09bd31cebbd4331bee2aef4ff7a8f499fca342ea",
+    "case_id": "MC-1",
+    "mark": "JEVT-8363-MC1",
+    "priority": "critical",
+    "feature": "Old Presentations route redirect",
+    "title": "Reloading the old Presentations page lands on the workspace list",
+    "purpose": "Guards a full page load of the old Presentations page landing on the workspace list, with its query kept and no old page left in history.",
+    "expected": "The workspace Presentations list is shown, the query is kept and the old page is not in history",
+    "history": [
+      {
+        "pr": 8363,
+        "sha": "09bd31cebbd4331bee2aef4ff7a8f499fca342ea",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; the browser-Back half of the case (old page not in history) is also outside a goal step (run on 28 Dec 2026: auth 'ahaslides-staging-qa-manual' login failed: HTTP 400)"
+  }
+}

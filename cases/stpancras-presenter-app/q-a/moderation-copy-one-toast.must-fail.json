@@ -1,0 +1,39 @@
+{
+  "name": "moderation-copy-one-toast.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-v-clipboard:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address turns the flag 'PRE-413-v-clipboard' on, so reload the page once first so the stored toggle applies. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8381-MC1 copy' and pressing Enter. Give the first slide the type 'Q&A' (the question and answer slide). In the right-hand settings panel turn on Q&A moderation so the row 'Link for moderators:' appears. Click the copy icon at the end of that row once. Then check that no toast at all appears and nothing is copied.",
+  "meta": {
+    "area": "q a",
+    "short_name": "moderation copy one toast",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8381,
+    "sha": "3bb5bc923f4ab9576cbea1023a04d8303e6137ff",
+    "case_id": "MC-1",
+    "mark": "JEVT-8381-MC1",
+    "priority": "critical",
+    "feature": "Q&A moderation link copy",
+    "title": "Copy icon on the Q&A moderation link puts the moderation link on the clipboard and shows one success toast",
+    "purpose": "Guards the local copy directive: the moderator link copy icon must confirm a successful copy with one toast, not none or two.",
+    "expected": "The pasted text equals the moderation link shown in the row and exactly one success toast appeared",
+    "history": [
+      {
+        "pr": 8381,
+        "sha": "3bb5bc923f4ab9576cbea1023a04d8303e6137ff",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

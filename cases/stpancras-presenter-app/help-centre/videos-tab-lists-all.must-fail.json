@@ -1,0 +1,40 @@
+{
+  "name": "videos-tab-lists-all.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=FEAT-1254-help-centre-video-list-legacy-rollback:off",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address keeps the flag 'FEAT-1254-help-centre-video-list-legacy-rollback' off, which is the production default. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8376-MC1 help' and pressing Enter. Click the Help (?) button in the editor header so the Help centre opens, and wait until the tutorial tiles have loaded. Then check that the Help centre lists exactly 50 tutorial tiles.",
+  "assert": "if(window!==top) return false; return (async()=>{await new Promise(r=>setTimeout(r,8000)); return document.querySelectorAll('[data-testid=\"editor-header-help-center-video-item\"]').length===50;})();",
+  "meta": {
+    "area": "help centre",
+    "short_name": "videos tab lists all",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8376,
+    "sha": "b9f0aa91efa5c1a9d0491adf55be7b9c1889167b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8376-MC1",
+    "priority": "critical",
+    "feature": "Help centre video list",
+    "title": "Videos tab lists the whole playlist",
+    "purpose": "Guards the Help centre video list: every tutorial in the playlist must show, not only the first 50 the old list stopped at.",
+    "expected": "The Videos tab shows all 77 tutorials in playlist order, not only the first 50, and the last one plays.",
+    "history": [
+      {
+        "pr": 8376,
+        "sha": "b9f0aa91efa5c1a9d0491adf55be7b9c1889167b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

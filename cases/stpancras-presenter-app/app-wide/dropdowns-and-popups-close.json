@@ -1,0 +1,78 @@
+{
+  "name": "dropdowns-and-popups-close",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-413-click-outside:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the presenter home page; the address turns the flag 'PRE-413-click-outside' on, so reload the page once first so the stored toggle applies. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8383-MC1 menus' and pressing Enter. Give the first slide the type 'Heading'. Click the 'More' menu button in the editor header so its list opens, then click an empty area of the editor outside that menu. Click 'New slide' in the editor so the slide-type picker opens, then click an empty area of the editor outside the picker. Then check that the slide-type picker is closed and the Heading slide is still shown in the editor.",
+  "meta": {
+    "area": "app wide",
+    "short_name": "dropdowns and popups close",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8383,
+    "sha": "61b918424c37ea486bfedeb971878383a6aa145f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8383-MC1",
+    "priority": "critical",
+    "feature": "App-wide dropdowns, popups and menus",
+    "title": "Dropdowns and popups close on an outside click with the flag on",
+    "purpose": "Guards the local click-outside directive: menus and popups must close on a click outside them, so none stays stuck open.",
+    "expected": "Each menu closes only on an outside click, never on a click inside it",
+    "history": [
+      {
+        "pr": 8383,
+        "sha": "61b918424c37ea486bfedeb971878383a6aa145f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "App-wide dropdowns, popups and menus",
+      "title": "Dropdowns and popups close on an outside click with the flag on",
+      "preconditions": "Any logged-in presenter account. Open the app once with ?unleashOverride=PRE-413-click-outside:on, then reload so the stored toggle applies",
+      "guards": "src/main.ts: registers the local click-outside directive when isClickOutsideStoredOn() is true",
+      "risk_kind": "logic",
+      "flag": "PRE-413-click-outside",
+      "beyond_unit": "The 20 jest parity cases run in jsdom; they cannot see real mounted popups, focus and the click that opens them in a browser",
+      "steps": [
+        {
+          "action": "My Presentations: open a presentation, then open the editor header More menu",
+          "data": null,
+          "expected": "The menu opens"
+        },
+        {
+          "action": "Click blank space outside the menu",
+          "data": null,
+          "expected": "The menu closes"
+        },
+        {
+          "action": "Editor: click New slide to open the slide-type picker",
+          "data": null,
+          "expected": "The picker opens"
+        },
+        {
+          "action": "Click blank space outside the picker, then click inside it",
+          "data": null,
+          "expected": "Outside click closes it; inside click leaves it open"
+        }
+      ],
+      "expected": "Each menu closes only on an outside click, never on a click inside it",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "back-from-the-editor",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=LAEX-191-team-library:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flag 'LAEX-191-team-library' to treatment) signed in as a Team owner. Every presentation title the case creates starts with 'JEVT-8403-MC1'. Open 'Team files' in the left sidebar and open the folder named 'QA Back'. Click 'Create presentation' inside the folder, rename the new presentation to 'JEVT-8403-MC1', then click the Back arrow in the editor header. Reload the editor page and click the Back arrow again. Then check that both Back clicks open the 'QA Back' Team files folder, not the My files root.",
+  "meta": {
+    "area": "team files",
+    "short_name": "back from the editor",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8403,
+    "sha": "e760448d6894c95d35d2bb4b1a538e2283cb040e",
+    "case_id": "MC-1",
+    "mark": "JEVT-8403-MC1",
+    "priority": "critical",
+    "feature": "Team files folder return",
+    "title": "Back from the editor returns to the Team files folder",
+    "purpose": "Guards the editor Back arrow returning to the Team files folder a presentation was created in, not the My files root.",
+    "expected": "Both Back clicks land in the \"QA Back\" Team files folder, not the My files root. Back from the Team files top level and from a My files folder still returns to where it started",
+    "history": [
+      {
+        "pr": 8403,
+        "sha": "e760448d6894c95d35d2bb4b1a538e2283cb040e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team files folder return",
+      "title": "Back from the editor returns to the Team files folder",
+      "preconditions": "Signed in as a Team owner on staging; Team files on via ?unleashOverride=LAEX-191-team-library:on; a Team with a Team files folder named \"QA Back\"",
+      "guards": "src/shared/lib/workspace-back/workspaceBack.js: MAX_WORKSPACE_PATH_SEGMENTS accepts the 5-segment path team/<id>/files/folders/<id>",
+      "risk_kind": "main-path",
+      "flag": "LAEX-191-team-library",
+      "beyond_unit": "A unit test asserts the route object only; it cannot see the real editor Back click land in the embedded workspace on the right Team files folder, also after an editor reload",
+      "steps": [
+        {
+          "action": "Open Team files, then the folder \"QA Back\"",
+          "data": "folder \"QA Back\"",
+          "expected": "The folder opens and lists its files"
+        },
+        {
+          "action": "Click Create presentation inside the folder",
+          "data": null,
+          "expected": "The presentation editor opens"
+        },
+        {
+          "action": "Click the Back arrow in the editor header",
+          "data": null,
+          "expected": "The workspace opens on the \"QA Back\" Team files folder, not My files"
+        },
+        {
+          "action": "Reload the editor page, then click the Back arrow again",
+          "data": null,
+          "expected": "The workspace again opens on the \"QA Back\" Team files folder"
+        }
+      ],
+      "expected": "Both Back clicks land in the \"QA Back\" Team files folder, not the My files root. Back from the Team files top level and from a My files folder still returns to where it started",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; also needs a Team owner login with a Team files folder named 'QA Back', which no driver login provides (JEV_TEAM_OWNER_* has no auth name in the driver) and the case cannot create one by itself"
+  }
+}

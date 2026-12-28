@@ -1,0 +1,88 @@
+{
+  "name": "a-manual-point-add",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1617-MC2 point' and pressing Enter. Give its first slide the type 'Pick Answer' with the question '2+2?' and the options '3' and '4', and mark '4' as the correct answer. A 'Leaderboard' slide follows it automatically, so do not add another one. Click the first slide in the left slide list, then click 'Present' and wait for the join code. In the audience tab join the presentation: type 'Alice' in the 'Enter your name' field and click the join button ('Join now' or 'Join the game!'); once joined do not repeat the step. In the presenter tab click the 'Start' button that starts the quiz. In the audience tab tap the option '4' and click 'Submit'. In the presenter tab click 'Show answers' only if that button is shown, then press the Right arrow key until the Leaderboard slide shows. In the audience tab wait for the leaderboard to show 'Alice' and read her points. In the presenter tab move the mouse over Alice's row, click 'POINTS', type '5000' in the points field of the popup and click 'Submit'. Then check that the audience tab, without a reload, shows Alice on the leaderboard with a score of at least 5000 points.",
+  "meta": {
+    "area": "audience leaderboard",
+    "short_name": "a manual point add",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1617,
+    "sha": "67cdea2d7410c56faf400f8334dbcff802374676",
+    "case_id": "MC-2",
+    "mark": "JEVT-1617-MC2",
+    "priority": "critical",
+    "feature": "Audience leaderboard slide",
+    "title": "A manual point add by the presenter still updates the audience leaderboard live when the flag is on",
+    "purpose": "Guards that a manual point add by the presenter still reaches the audience leaderboard live, without a reload.",
+    "expected": "The audience leaderboard shows Alice at her quiz points plus 50, without a page reload",
+    "history": [
+      {
+        "pr": 1617,
+        "sha": "67cdea2d7410c56faf400f8334dbcff802374676",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Audience leaderboard slide",
+      "title": "A manual point add by the presenter still updates the audience leaderboard live when the flag is on",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with a Quiz slide \"2+2?\" (options 3 and 4, 4 correct) followed by a Leaderboard slide, then click Present. Open the audience page for the presentation's access code at audience.staging.ahaslide.com with ?unleashOverride=AUAP-77-skip-repeat-slide-draw:treatment appended, and make sure AHA-50318-audience-join-live-slide-sync is also on for the session (?unleashOverride=AHA-50318-audience-join-live-slide-sync:treatment); the deck must use the new leaderboard, not the legacy one. Audience browser A joins as \"Alice\" and answers 4 on the quiz; the presenter presses Next to reach the Leaderboard slide.",
+      "guards": "src/store/modules/nextback/nextback.module.js: live (non-retained) leaderboard messages must still take the forced redraw path",
+      "risk_kind": "logic",
+      "flag": "AUAP-77-skip-repeat-slide-draw",
+      "beyond_unit": "the real presenter-to-audience live publish and the audience board repainting in a browser",
+      "steps": [
+        {
+          "action": "On the audience page of browser A, wait for the Leaderboard slide",
+          "data": null,
+          "expected": "the board lists Alice with her quiz points (note the value, call it P)"
+        },
+        {
+          "action": "On the presenter screen, click the points control next to Alice on the leaderboard",
+          "data": null,
+          "expected": "the manual point dialog opens for Alice"
+        },
+        {
+          "action": "In the manual point dialog, enter the points and confirm",
+          "data": "50",
+          "expected": "the presenter board shows Alice at P + 50"
+        },
+        {
+          "action": "On the audience page of browser A, read Alice's score on the leaderboard",
+          "data": null,
+          "expected": "Alice's score reads P + 50 without reloading the page"
+        }
+      ],
+      "expected": "The audience leaderboard shows Alice at her quiz points plus 50, without a page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Not run: earlier manual-point leaderboard cases also stalled (two-tab flow, about 22 actions), so it may need hand-written steps."
+  },
+  "max_actions": 70
+}

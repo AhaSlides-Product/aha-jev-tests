@@ -1,0 +1,39 @@
+{
+  "name": "flag-on-moves-team.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=LAEX-693-team-menu-position:on,RPRT-737-workspace-menu:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the presenter Home page (the address forces the flags 'LAEX-693-team-menu-position' and 'RPRT-737-workspace-menu' on). The case creates nothing; its mark is JEVT-8398-MC2. If an upgrade or promo dialog opens by itself, close it first. Read the sections of the left sidebar from top to bottom. Then check that the 'Team' group sits below 'Manage' at the bottom of the left sidebar, not under 'My files'.",
+  "meta": {
+    "area": "left menu",
+    "short_name": "flag on moves team",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8398,
+    "sha": "09539720c384bc06f19956e7c7722f31739f13f4",
+    "case_id": "MC-2",
+    "mark": "JEVT-8398-MC2",
+    "priority": "critical",
+    "feature": "Left menu Team group",
+    "title": "Flag on moves Team below My files",
+    "purpose": "Guards the Team group moving directly below My files in the left menu when the flag is on, so it is not left under Reports and Manage.",
+    "expected": "Team is directly under My files; Brand kit stays where it was",
+    "history": [
+      {
+        "pr": 8398,
+        "sha": "09539720c384bc06f19956e7c7722f31739f13f4",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "staging password login is refused with 'Missing tokenRecaptcha' (strict captcha AHA-48372-strict-recaptcha on staging since 27 Dec 2026) and the QA manual account email is not on the qa.ahaslides+...@gmail.com exemption, so the driver cannot sign in; also needs an account that belongs to a team (the Team group shows its team name or 'Create your team' only for such an account), and the QA manual login is not known to have one"
+  }
+}

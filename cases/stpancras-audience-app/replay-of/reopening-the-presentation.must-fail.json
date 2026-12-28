@@ -1,0 +1,49 @@
+{
+  "name": "reopening-the-presentation.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Poll' with the question 'JEVT-1630-MC1 colour' and the options 'Red' and 'Blue'. Click 'New slide' and add a second 'Poll' slide with the question 'JEVT-1630-MC1 pet' and the options 'Cat' and 'Dog'. Open 'Settings', click the tab 'Who takes the lead' and select 'Audience (self-paced)': its radio control has no accessible name, so click the very last unnamed clickable control, the one listed after the two 'More info' buttons. Then click the tab 'Review and retake' (it may read 'Review and play again') and, if the switch 'Let participants review the slides' is off, click it. Close the settings. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1630-MC1 one' and pressing Enter. Click 'Present'; if a 'Who leads this presentation?' dialog opens, click 'Start presenting'. Wait for the join code. In the audience tab join the presentation (if the join page asks for a name, type 'Jev tester' in the 'Enter your name' field and click the join button, 'Join now' or 'Join the game!'; once joined do not repeat the step). In the audience tab choose 'Red', click 'Submit', then click 'Next'. Choose 'Cat', click 'Submit', then click 'Finish' so that the result screen opens. Then reload the audience page. Then check that after the reload the audience tab still shows the result screen and not the question 'JEVT-1630-MC1 colour'.",
+  "meta": {
+    "area": "replay of",
+    "short_name": "reopening the presentation",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1630,
+    "sha": "53b0aeabe9c9073bc75bcf3a4e98b0402159bb30",
+    "case_id": "MC-1",
+    "mark": "JEVT-1630-MC1",
+    "priority": "critical",
+    "feature": "Replay of a finished try",
+    "title": "Reopening the presentation after finishing a try starts a new try on slide 1",
+    "purpose": "Guards that reopening the audience link after finishing a self-paced try starts a new try on slide 1 instead of showing the finished try's result.",
+    "expected": "Slide 1 \"Colour?\" shows with no option selected and the result slide is not shown",
+    "history": [
+      {
+        "pr": 1630,
+        "sha": "53b0aeabe9c9073bc75bcf3a4e98b0402159bb30",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt."
+  },
+  "max_actions": 70
+}
