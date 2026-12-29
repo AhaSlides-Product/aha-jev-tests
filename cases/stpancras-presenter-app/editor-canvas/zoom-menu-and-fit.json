@@ -1,0 +1,73 @@
+{
+  "name": "zoom-menu-and-fit",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, presentation with one Content slide containing a heading and an image, flag release-BOO-1729-editor-zoom-slider ON (?unleashOverride=release-BOO-1729-editor-zoom-slider:true). Start every presentation title you create with 'JEVT-8439-MC1'. Steps: 1. Open the Content slide in the editor. 2. Open the zoom menu and choose 200%. 3. Press Mod + 0 with the pointer on the canvas. Then check that button label always equals the real level; after Fit the canvas has no grey framed viewport or scrollbars and the slide is centred.",
+  "meta": {
+    "area": "editor canvas",
+    "short_name": "zoom menu and Fit",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8439,
+    "sha": "681da51c1cb2f8a07783de0c3e097f8c247d09a5",
+    "case_id": "MC-1",
+    "mark": "JEVT-8439-MC1",
+    "priority": "critical",
+    "feature": "Editor canvas zoom",
+    "title": "Zoom menu changes level and Fit resets it",
+    "purpose": "Guards that the new zoom menu shows the real level and that Fit resets the canvas.",
+    "expected": "Button label always equals the real level; after Fit the canvas has no grey framed viewport or scrollbars and the slide is centred",
+    "history": [
+      {
+        "pr": 8439,
+        "sha": "681da51c1cb2f8a07783de0c3e097f8c247d09a5",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Editor canvas zoom",
+      "title": "Zoom menu changes level and Fit resets it",
+      "preconditions": "Pro account, presentation with one Content slide containing a heading and an image, flag release-BOO-1729-editor-zoom-slider ON (?unleashOverride=release-BOO-1729-editor-zoom-slider:true)",
+      "guards": "src/features/editor-canvas-zoom/model/editorCanvasZoom.js: level clamp and Fit reset",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1729-editor-zoom-slider",
+      "beyond_unit": "real canvas layout, transform commit and label in a browser",
+      "steps": [
+        {
+          "action": "Open the Content slide in the editor",
+          "data": null,
+          "expected": "The toolbar shows a 100% button at its right end"
+        },
+        {
+          "action": "Open the zoom menu and choose 200%",
+          "data": null,
+          "expected": "Canvas zooms smoothly and the button reads 200%"
+        },
+        {
+          "action": "Press Mod + 0 with the pointer on the canvas",
+          "data": null,
+          "expected": "Canvas returns to Fit"
+        }
+      ],
+      "expected": "Button label always equals the real level; after Fit the canvas has no grey framed viewport or scrollbars and the slide is centred",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

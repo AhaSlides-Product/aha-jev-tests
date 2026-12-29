@@ -1,0 +1,39 @@
+{
+  "name": "brand-kit-under-team.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with a team and Brand kit access; open the workspace app with ?unleashOverride=LAEX-693-team-menu-position:on. Start every presentation title you create with 'JEVT-8434-MC1'. Steps: 1. Look at the left menu under the team name. 2. Click Brand kit. 3. Look above the team name for a standalone Brand kit row. Then check that a standalone Brand kit row shows above the team name and there is no child row under it.",
+  "meta": {
+    "area": "workspace menu",
+    "short_name": "brand kit under team",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8434,
+    "sha": "1d3cf56a63fcbaf763a51a47d1d20e13e53c59a1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8434-MC1",
+    "priority": "critical",
+    "feature": "Workspace menu Brand kit row",
+    "title": "Brand kit child row under the team name",
+    "purpose": "Guards that Brand kit shows once, as a child row under the team name, when the menu flag is on.",
+    "expected": "Child row sidebar-workspace-child-team-brand-kit shows once, no standalone Brand kit row, and the Brand kit page opens",
+    "history": [
+      {
+        "pr": 8434,
+        "sha": "1d3cf56a63fcbaf763a51a47d1d20e13e53c59a1",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs a team account"
+  }
+}

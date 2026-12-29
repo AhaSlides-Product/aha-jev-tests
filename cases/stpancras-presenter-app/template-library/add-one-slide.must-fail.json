@@ -1,0 +1,39 @@
+{
+  "name": "add-one-slide.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com), logged in. Open any presentation you own in the editor with at least 2 slides, then append ?unleashOverride=TMPL-440-pick-template-slides:true to the editor URL and reload so the flag is on. Click slide 1 (a non-quiz slide) in the slide strip so it is the active slide. In the right column open the Templates tab so the template library popup shows. Start every presentation title you create with 'JEVT-8371-MC2'. Steps: 1. In the template library popup click any template card to open its preview. 2. Hover the plus icon on slide 2. 3. Click the plus icon on slide 2. 4. Close the popup and look at the editor slide strip. Then check that the popup closes and more than one slide is added to the slide strip.",
+  "meta": {
+    "area": "template library",
+    "short_name": "add one slide",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8371,
+    "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+    "case_id": "MC-2",
+    "mark": "JEVT-8371-MC2",
+    "priority": "normal",
+    "feature": "Template library popup in the editor",
+    "title": "The Add this slide button on one slide row adds just that slide and leaves the popup open",
+    "purpose": "Guards that the per-slide add button adds exactly that slide and keeps the popup open.",
+    "expected": "Exactly one slide, a copy of template slide 2, is added after the previously active slide and the popup stays open until closed",
+    "history": [
+      {
+        "pr": 8371,
+        "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

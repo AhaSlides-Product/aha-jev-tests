@@ -1,0 +1,39 @@
+{
+  "name": "add-two-ticked-slides.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com), logged in. Open any presentation you own in the editor with at least 2 slides, then append ?unleashOverride=TMPL-440-pick-template-slides:true to the editor URL and reload so the flag is on. Click slide 1 (a non-quiz slide) in the slide strip so it is the active slide. In the right column open the Templates tab so the template library popup shows. Start every presentation title you create with 'JEVT-8371-MC1'. Steps: 1. In the template library popup click any template card to open its preview. 2. Note the number of slides in the editor slide strip on the left. 3. Tick the tick box on slide 1 and slide 3 of the preview. 4. Click Add 2 slides. 5. Close the popup and look at the editor slide strip. Then check that every slide of the template is added to the editor slide strip.",
+  "meta": {
+    "area": "template library",
+    "short_name": "add two ticked slides",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8371,
+    "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+    "case_id": "MC-1",
+    "mark": "JEVT-8371-MC1",
+    "priority": "normal",
+    "feature": "Template library popup in the editor",
+    "title": "Ticking two slides in a template preview changes the button to Add 2 slides and adds only those slides to the deck",
+    "purpose": "Guards that only the ticked template slides are added to the deck.",
+    "expected": "Only the two ticked slides are added, in template order, the popup stays open after the add and the main button returns to Get Template",
+    "history": [
+      {
+        "pr": 8371,
+        "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

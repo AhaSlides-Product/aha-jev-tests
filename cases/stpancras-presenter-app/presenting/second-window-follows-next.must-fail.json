@@ -1,0 +1,39 @@
+{
+  "name": "second-window-follows-next.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same deck, no reset. Start every presentation title you create with 'JEVT-8433-MC2'. Steps: 1. In window A and B, open the deck and present from slide 1. 2. In window A, press Next. Then check that the second window still shows slide 1 after the first window moved to slide 2.",
+  "meta": {
+    "area": "presenting",
+    "short_name": "second window follows next",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8433,
+    "sha": "625b89547d9c2831bcd86e8af1fd302b012f3074",
+    "case_id": "MC-2",
+    "mark": "JEVT-8433-MC2",
+    "priority": "normal",
+    "feature": "Presenting, slide navigation between windows",
+    "title": "Moving to a known slide from another window still works",
+    "purpose": "Guards that a second presenting window still follows a move to a known slide.",
+    "expected": "Window B shows slide 2 within 3 seconds",
+    "history": [
+      {
+        "pr": 8433,
+        "sha": "625b89547d9c2831bcd86e8af1fd302b012f3074",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -41,6 +41,11 @@
         "pr": 8359,
         "sha": "8d938d58d0c4db49fb4b4d0107420c20ee452055",
         "case_id": "MC-1"
+      },
+      {
+        "pr": 8420,
+        "sha": "5ca50f01767ceaa551846fa8f0afa094b3891f47",
+        "case_id": "MC-3"
       }
     ],
     "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt."

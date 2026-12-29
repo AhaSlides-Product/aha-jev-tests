@@ -1,0 +1,78 @@
+{
+  "name": "select-all-in-note",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com). Create a new presentation, add a Content slide, and click the heading block and type Alpha, then click the paragraph block and type Beta. Open devtools Elements and confirm the slide note field below the canvas sits inside an aha-counted-textarea element. Start every presentation title you create with 'JEVT-8437-MC1'. Steps: 1. On the presenter editor, click inside the slide note field below the canvas. 2. Type the note text (Note one). 3. Press Ctrl+A (Ctrl+A). 4. Press Backspace (Backspace). Then check that the note field is empty and both blocks, Alpha and Beta, remain on the slide.",
+  "meta": {
+    "area": "slide note",
+    "short_name": "select all in note",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8437,
+    "sha": "b23790a7d2c5a7a7cee8bf89a86b8b28857c1760",
+    "case_id": "MC-1",
+    "mark": "JEVT-8437-MC1",
+    "priority": "critical",
+    "feature": "Slide note keyboard shortcuts",
+    "title": "Ctrl+A then Backspace in the slide note clears the note text and leaves the slide blocks in place",
+    "purpose": "Guards that Ctrl+A and Backspace in the slide note edit only the note and never delete slide blocks.",
+    "expected": "the note field is empty and both blocks, Alpha and Beta, remain on the slide",
+    "history": [
+      {
+        "pr": 8437,
+        "sha": "b23790a7d2c5a7a7cee8bf89a86b8b28857c1760",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide note keyboard shortcuts",
+      "title": "Ctrl+A then Backspace in the slide note clears the note text and leaves the slide blocks in place",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com). Create a new presentation, add a Content slide, and click the heading block and type Alpha, then click the paragraph block and type Beta. Open devtools Elements and confirm the slide note field below the canvas sits inside an aha-counted-textarea element.",
+      "guards": "src/utils/dom.utils.js: getFocusedElement follows open shadow roots so isFocusingOnAnInput is true inside aha-counted-textarea",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "real focus inside the shadow root of the note custom element in a browser",
+      "steps": [
+        {
+          "action": "On the presenter editor, click inside the slide note field below the canvas",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Type the note text",
+          "data": "Note one",
+          "expected": null
+        },
+        {
+          "action": "Press Ctrl+A",
+          "data": "Ctrl+A",
+          "expected": "only the text Note one is highlighted in the note; no block on the canvas shows a selection outline"
+        },
+        {
+          "action": "Press Backspace",
+          "data": "Backspace",
+          "expected": "the note field is empty and the Alpha heading and Beta paragraph are still on the canvas"
+        }
+      ],
+      "expected": "the note field is empty and both blocks, Alpha and Beta, remain on the slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

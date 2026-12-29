@@ -1,0 +1,83 @@
+{
+  "name": "toggle-switches-persist",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Open the presenter editor with ?unleashOverride=PRE-413-toggle-button:on appended to the URL, then reload once (the flag takes effect on the next load). Create a Quiz slide \"2+2?\" with options 3 and 4 (4 correct). Start every presentation title you create with 'JEVT-8384-MC1'. Steps: 1. On the presenter editor, select the Quiz slide and open the right panel Settings tab. 2. Click the Leaderboard switch. 3. Click the Faster answers get more points switch. 4. Click the Partial scoring switch. 5. Reload the editor with the same override and reopen the Settings tab. Then check that after the reload the Leaderboard, Faster answers get more points and Partial scoring switches each show on, with the knob on the right, and the labels are unchanged.",
+  "meta": {
+    "area": "quiz settings",
+    "short_name": "toggle switches persist",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8384,
+    "sha": "adfc4f3e84747d0aac2d0c5ac54ba1fe2009cc6b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8384-MC1",
+    "priority": "normal",
+    "feature": "Quiz settings switches",
+    "title": "Quiz settings switches look and save the same with the flag on",
+    "purpose": "Guards that the local toggle button saves quiz settings the same way as the old library.",
+    "expected": "After the reload the Leaderboard, Faster answers get more points and Partial scoring switches each show on, with the knob on the right, and the labels are unchanged.",
+    "history": [
+      {
+        "pr": 8384,
+        "sha": "adfc4f3e84747d0aac2d0c5ac54ba1fe2009cc6b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Quiz settings switches",
+      "title": "Quiz settings switches look and save the same with the flag on",
+      "preconditions": "Pro presenter account on staging. Open the presenter editor with ?unleashOverride=PRE-413-toggle-button:on appended to the URL, then reload once (the flag takes effect on the next load). Create a Quiz slide \"2+2?\" with options 3 and 4 (4 correct).",
+      "guards": "src/main.ts: flag on registers the local ToggleButton instead of vue-js-toggle-button",
+      "risk_kind": "logic",
+      "flag": "PRE-413-toggle-button",
+      "beyond_unit": "The real editor panel, theme colours and persistence after reload, which the jest parity spec does not render.",
+      "steps": [
+        {
+          "action": "On the presenter editor, select the Quiz slide and open the right panel Settings tab",
+          "data": null,
+          "expected": "The quiz switches are listed"
+        },
+        {
+          "action": "Click the Leaderboard switch",
+          "data": null,
+          "expected": "It slides on and the Leaderboard slide is added"
+        },
+        {
+          "action": "Click the Faster answers get more points switch",
+          "data": null,
+          "expected": "It turns on"
+        },
+        {
+          "action": "Click the Partial scoring switch",
+          "data": null,
+          "expected": "It turns on"
+        },
+        {
+          "action": "Reload the editor with the same override and reopen the Settings tab",
+          "data": null,
+          "expected": "All three switches show on"
+        }
+      ],
+      "expected": "After the reload the Leaderboard, Faster answers get more points and Partial scoring switches each show on, with the knob on the right, and the labels are unchanged.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

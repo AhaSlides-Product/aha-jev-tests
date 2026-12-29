@@ -1,0 +1,83 @@
+{
+  "name": "delete-blocks-after-note",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com). Create a new presentation, add a Content slide, and click the heading block and type Alpha, then click the paragraph block and type Beta. Open devtools Elements and confirm the slide note field below the canvas sits inside an aha-counted-textarea element. Start every presentation title you create with 'JEVT-8437-MC2'. Steps: 1. On the presenter editor, click inside the slide note field below the canvas. 2. Type the note text (Note two). 3. Click the Alpha heading block on the canvas (click on the Alpha block). 4. Press Ctrl+A (Ctrl+A). 5. Press Backspace (Backspace). Then check that the canvas is empty of blocks and the slide note reads exactly Note two.",
+  "meta": {
+    "area": "slide note",
+    "short_name": "delete blocks after note",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8437,
+    "sha": "b23790a7d2c5a7a7cee8bf89a86b8b28857c1760",
+    "case_id": "MC-2",
+    "mark": "JEVT-8437-MC2",
+    "priority": "critical",
+    "feature": "Slide note keyboard shortcuts",
+    "title": "Ctrl+A and Backspace after clicking a block still select and delete the blocks while the note keeps its text",
+    "purpose": "Guards that block shortcuts still work after focus leaves the slide note.",
+    "expected": "the canvas is empty of blocks and the slide note reads exactly Note two",
+    "history": [
+      {
+        "pr": 8437,
+        "sha": "b23790a7d2c5a7a7cee8bf89a86b8b28857c1760",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Slide note keyboard shortcuts",
+      "title": "Ctrl+A and Backspace after clicking a block still select and delete the blocks while the note keeps its text",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com). Create a new presentation, add a Content slide, and click the heading block and type Alpha, then click the paragraph block and type Beta. Open devtools Elements and confirm the slide note field below the canvas sits inside an aha-counted-textarea element.",
+      "guards": "src/components-v2/presentation-editor/freestyle/FreestyleCanvasContent.v2.vue: onSelectBlock calls blurFocusedInput so the note gives up focus",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the Moveable drag library cancelling the press while a real text field holds focus",
+      "steps": [
+        {
+          "action": "On the presenter editor, click inside the slide note field below the canvas",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Type the note text",
+          "data": "Note two",
+          "expected": null
+        },
+        {
+          "action": "Click the Alpha heading block on the canvas",
+          "data": "click on the Alpha block",
+          "expected": "the block shows a selection outline and the note field no longer shows a text cursor"
+        },
+        {
+          "action": "Press Ctrl+A",
+          "data": "Ctrl+A",
+          "expected": "both the Alpha and Beta blocks show a selection outline"
+        },
+        {
+          "action": "Press Backspace",
+          "data": "Backspace",
+          "expected": "both blocks disappear from the canvas, and the slide note still reads exactly Note two"
+        }
+      ],
+      "expected": "the canvas is empty of blocks and the slide note reads exactly Note two",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

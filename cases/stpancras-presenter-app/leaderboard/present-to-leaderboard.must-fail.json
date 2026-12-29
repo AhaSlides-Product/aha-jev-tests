@@ -1,0 +1,48 @@
+{
+  "name": "present-to-leaderboard.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on presenter.staging.ahaslide.com. In the editor create a presentation with a Multiple choice slide \"2+2?\" with options 3 and 4 (4 correct) followed by a Leaderboard slide, and open the presenter URL with ?unleashOverride=AHA-42758-new-leaderboard:on added (the flag is already on in staging, the override makes it explicit). One audience browser joins at the audience tab with the presentation's access code as \"Alice\". Start every presentation title you create with 'JEVT-8419-MC2'. Steps: 1. On the presenter editor, open browser devtools Network, filter by snapshot, then click Present and start the quiz. 2. On Alice's phone tap option 4 and tap Submit (option 4). 3. On the presenter, press Next twice to reach the Leaderboard slide. 4. Look at the presenter screen and at Alice's phone. Then check that the presenter and the phone show an empty board with no participant named Alice.",
+  "meta": {
+    "area": "leaderboard",
+    "short_name": "present to leaderboard",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8419,
+    "sha": "205b3134e8c8eb7421bfa45142ea5ce48eb1c270",
+    "case_id": "MC-2",
+    "mark": "JEVT-8419-MC2",
+    "priority": "critical",
+    "feature": "Leaderboard slide on presenter pages",
+    "title": "Presenting to the Leaderboard slide still saves the snapshot and phones follow it",
+    "purpose": "Guards that presenting to the Leaderboard slide shows the board on the presenter and the phone.",
+    "expected": "One POST to slide/snapshot returns 200 and both the presenter screen and Alice's phone list Alice 1st with the points she earned for option 4.",
+    "history": [
+      {
+        "pr": 8419,
+        "sha": "205b3134e8c8eb7421bfa45142ea5ce48eb1c270",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

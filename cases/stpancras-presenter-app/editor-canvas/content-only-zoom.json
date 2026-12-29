@@ -1,0 +1,73 @@
+{
+  "name": "content-only-zoom",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presentation with a Content slide and a Multiple Choice slide, flag release-BOO-1729-editor-zoom-slider ON (?unleashOverride=release-BOO-1729-editor-zoom-slider:true). Start every presentation title you create with 'JEVT-8439-MC3'. Steps: 1. On the Content slide choose 300% from the zoom menu. 2. Click the Multiple Choice slide in the left column. 3. Press Mod + plus with the pointer on the canvas. Then check that no zoom control on the Multiple Choice slide, canvas is at Fit, the key does not zoom the canvas.",
+  "meta": {
+    "area": "editor canvas",
+    "short_name": "Content only zoom",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8439,
+    "sha": "681da51c1cb2f8a07783de0c3e097f8c247d09a5",
+    "case_id": "MC-3",
+    "mark": "JEVT-8439-MC3",
+    "priority": "critical",
+    "feature": "Editor canvas wiring",
+    "title": "Non-Content slide types have no zoom",
+    "purpose": "Guards that zoom stays limited to classic Content slides.",
+    "expected": "No zoom control on the Multiple Choice slide, canvas is at Fit, the key does not zoom the canvas",
+    "history": [
+      {
+        "pr": 8439,
+        "sha": "681da51c1cb2f8a07783de0c3e097f8c247d09a5",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Editor canvas wiring",
+      "title": "Non-Content slide types have no zoom",
+      "preconditions": "Presentation with a Content slide and a Multiple Choice slide, flag release-BOO-1729-editor-zoom-slider ON (?unleashOverride=release-BOO-1729-editor-zoom-slider:true)",
+      "guards": "src/components/presentations/CanvasAndResizableSlideNotes.vue: any slide type other than classic Content returns to Fit and shows no control",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1729-editor-zoom-slider",
+      "beyond_unit": "slide switching in the live editor",
+      "steps": [
+        {
+          "action": "On the Content slide choose 300% from the zoom menu",
+          "data": null,
+          "expected": "Canvas zooms to 300%"
+        },
+        {
+          "action": "Click the Multiple Choice slide in the left column",
+          "data": null,
+          "expected": "The editor shows the Multiple Choice slide with no zoom control"
+        },
+        {
+          "action": "Press Mod + plus with the pointer on the canvas",
+          "data": null,
+          "expected": "The canvas does not zoom and stays at Fit"
+        }
+      ],
+      "expected": "No zoom control on the Multiple Choice slide, canvas is at Fit, the key does not zoom the canvas",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

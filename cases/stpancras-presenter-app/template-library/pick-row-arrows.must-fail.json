@@ -1,0 +1,39 @@
+{
+  "name": "pick-row-arrows.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8382/). Open the template library at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8382/apps/template-library?unleashOverride=PRE-413-vue-awesome-swiper:on in a fresh tab and reload once so the stored flag is read on load. Start every presentation title you create with 'JEVT-8382-MC1'. Steps: 1. On the template library page, scroll to the AhaSlides Pick row. 2. Click the row's next arrow. 3. Click the row's previous arrow. Then check that the AhaSlides Pick row is empty and its arrows are missing.",
+  "meta": {
+    "area": "template library",
+    "short_name": "pick row arrows",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8382,
+    "sha": "bc0414197677a9a46d4615baabeac859e84cae39",
+    "case_id": "MC-1",
+    "mark": "JEVT-8382-MC1",
+    "priority": "normal",
+    "feature": "Template library carousel",
+    "title": "AhaSlides Pick row on the template library scrolls with the adapter on",
+    "purpose": "Guards that the AhaSlides Pick row still scrolls with the local Swiper adapter.",
+    "expected": "the AhaSlides Pick row renders, moves forward and back with the arrows and logs no console error",
+    "history": [
+      {
+        "pr": 8382,
+        "sha": "bc0414197677a9a46d4615baabeac859e84cae39",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

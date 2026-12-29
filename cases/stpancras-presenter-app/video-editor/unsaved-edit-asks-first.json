@@ -1,0 +1,73 @@
+{
+  "name": "unsaved-edit-asks-first",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-in presenter on the PR sandbox with ?unleashOverride=MSTR-737-video-editor; open the video editor and make an edit the editor reports as not safe to leave. Start every presentation title you create with 'JEVT-8409-MC1'. Steps: 1. Click another item in the left sidebar. 2. Click Stay. 3. Click the sidebar item again, then click Leave. Then check that stay keeps the editor and the edit; Leave goes to the chosen page.",
+  "meta": {
+    "area": "video editor",
+    "short_name": "unsaved edit asks first",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8409,
+    "sha": "ed8cffa0729d85a451d1fbd4b4d82a987f6ee71f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8409-MC1",
+    "priority": "critical",
+    "feature": "Leave check on page change",
+    "title": "Unsaved video edit asks before leaving",
+    "purpose": "Guards that leaving the video editor with unsaved changes asks first and Stay keeps the edit.",
+    "expected": "Stay keeps the editor and the edit; Leave goes to the chosen page",
+    "history": [
+      {
+        "pr": 8409,
+        "sha": "ed8cffa0729d85a451d1fbd4b4d82a987f6ee71f",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Leave check on page change",
+      "title": "Unsaved video edit asks before leaving",
+      "preconditions": "Signed-in presenter on the PR sandbox with ?unleashOverride=MSTR-737-video-editor; open the video editor and make an edit the editor reports as not safe to leave",
+      "guards": "src/features/video-editor-app/model/leaveGuard.js: the not-safe branch must show the dialog instead of leaving",
+      "risk_kind": "logic",
+      "flag": "MSTR-737-video-editor",
+      "beyond_unit": "The real editor iframe answer and the real router exit with the dialog on screen",
+      "steps": [
+        {
+          "action": "Click another item in the left sidebar",
+          "data": null,
+          "expected": "The Leave without saving? dialog shows"
+        },
+        {
+          "action": "Click Stay",
+          "data": null,
+          "expected": "Dialog closes and the video editor stays open"
+        },
+        {
+          "action": "Click the sidebar item again, then click Leave",
+          "data": null,
+          "expected": "The page changes to the chosen item"
+        }
+      ],
+      "expected": "Stay keeps the editor and the edit; Leave goes to the chosen page",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs the video editor and a video project"
+  }
+}

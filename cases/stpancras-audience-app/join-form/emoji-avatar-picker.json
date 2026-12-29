@@ -1,0 +1,83 @@
+{
+  "name": "emoji-avatar-picker",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Pick Answer slide, open Settings and turn on the participants avatar option, then click Present and keep the access code. Open the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1622/ in a second browser with DevTools open. Start every presentation title you create with 'JEVT-1622-MC1'. Steps: 1. In the audience browser open the sandbox URL and enter the access code, with DevTools Network open (access code from the presenter). 2. Click the emoji avatar toggle on the join form. 3. Click the first emoji in the picker. Then check that the picker opens only after the toggle is clicked and the chosen emoji shows in the avatar circle.",
+  "meta": {
+    "area": "join form",
+    "short_name": "emoji avatar picker",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1622,
+    "sha": "87c5d022c90e6fb928d945b103906c5a52b54418",
+    "case_id": "MC-1",
+    "mark": "JEVT-1622-MC1",
+    "priority": "critical",
+    "feature": "Emoji avatar picker",
+    "title": "Opening the emoji picker on the join form loads it and a picked emoji becomes the avatar",
+    "purpose": "Guards that the lazily loaded emoji picker still opens and sets the avatar.",
+    "expected": "the picker opens only after the toggle is clicked and the chosen emoji shows in the avatar circle",
+    "history": [
+      {
+        "pr": 1622,
+        "sha": "87c5d022c90e6fb928d945b103906c5a52b54418",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Emoji avatar picker",
+      "title": "Opening the emoji picker on the join form loads it and a picked emoji becomes the avatar",
+      "preconditions": "A presenter account on staging. In the editor create a presentation with one Pick Answer slide, open Settings and turn on the participants avatar option, then click Present and keep the access code. Open the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1622/ in a second browser with DevTools open.",
+      "guards": "src/shared/ui/emoji-picker/EmojiPicker.vue: the picker is created only after the open prop turns true, and select is re-emitted to the join form",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real emoji-picker chunk request and the picker rendered in a browser",
+      "steps": [
+        {
+          "action": "In the audience browser open the sandbox URL and enter the access code, with DevTools Network open",
+          "data": "access code from the presenter",
+          "expected": "the join form shows the emoji avatar toggle and no emoji-picker chunk is requested yet"
+        },
+        {
+          "action": "Click the emoji avatar toggle on the join form",
+          "data": null,
+          "expected": "the emoji picker opens and the Network tab lists one request for an emoji-picker chunk"
+        },
+        {
+          "action": "Click the first emoji in the picker",
+          "data": null,
+          "expected": "the picker closes and the picked emoji is shown in the avatar circle on the join form"
+        }
+      ],
+      "expected": "the picker opens only after the toggle is clicked and the chosen emoji shows in the avatar circle",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

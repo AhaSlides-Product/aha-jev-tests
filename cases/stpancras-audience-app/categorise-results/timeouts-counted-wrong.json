@@ -1,0 +1,87 @@
+{
+  "name": "timeouts-counted-wrong",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presentation with one Categorise quiz slide that has at least two categories with items and a time limit of 10 seconds, started in presenting mode. Four audience browsers joined on separate names (A, B, C, D). Use the PR sandbox build for the audience app: https://audience.dev.ahaslide.com/sandbox/audience/pr-1635/. Start every presentation title you create with 'JEVT-1635-MC1'. Steps: 1. Audience A: place every item in its correct category and submit. 2. Audience B: place items in wrong categories and submit. 3. Audiences C and D: do not answer and wait for the timer to end. 4. Presenter: open the result screen of the slide. Then check that the presenter's result screen shows 1 correct and 3 incorrect (before the fix it showed 1 and 1).",
+  "meta": {
+    "area": "categorise results",
+    "short_name": "timeouts counted wrong",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1635,
+    "sha": "fb0e0374c4da46065f89c83fdf054c0f2bf93380",
+    "case_id": "MC-1",
+    "mark": "JEVT-1635-MC1",
+    "priority": "critical",
+    "feature": "Presenter result counts for Categorise",
+    "title": "Timed-out participants count as incorrect on the presenter result screen",
+    "purpose": "Guards that participants who run out of time count as incorrect on Categorise quizzes.",
+    "expected": "The presenter's result screen shows 1 correct and 3 incorrect (before the fix it showed 1 and 1)",
+    "history": [
+      {
+        "pr": 1635,
+        "sha": "fb0e0374c4da46065f89c83fdf054c0f2bf93380",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presenter result counts for Categorise",
+      "title": "Timed-out participants count as incorrect on the presenter result screen",
+      "preconditions": "A presentation with one Categorise quiz slide that has at least two categories with items and a time limit of 10 seconds, started in presenting mode. Four audience browsers joined on separate names (A, B, C, D). Use the PR sandbox build for the audience app: https://audience.dev.ahaslide.com/sandbox/audience/pr-1635/",
+      "guards": "src/components/types/PickAnswerContent.vue: slide.slideType === 'categorise' && slide.matchingQuestionOptions adds slideType to the time-up answer, which general-api needs to write the Categorise counters",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "The unit spec asserts the payload only; the real general-api counter write and the presenter result screen are not exercised by it.",
+      "steps": [
+        {
+          "action": "Audience A: place every item in its correct category and submit",
+          "data": null,
+          "expected": "A sees Correct"
+        },
+        {
+          "action": "Audience B: place items in wrong categories and submit",
+          "data": null,
+          "expected": "B sees Incorrect"
+        },
+        {
+          "action": "Audiences C and D: do not answer and wait for the timer to end",
+          "data": null,
+          "expected": "Both see Time's up!"
+        },
+        {
+          "action": "Presenter: open the result screen of the slide",
+          "data": null,
+          "expected": "The correct and incorrect counts are shown"
+        }
+      ],
+      "expected": "The presenter's result screen shows 1 correct and 3 incorrect (before the fix it showed 1 and 1)",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs four audience browsers"
+  }
+}

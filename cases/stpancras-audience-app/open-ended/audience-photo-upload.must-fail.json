@@ -1,0 +1,48 @@
+{
+  "name": "audience-photo-upload.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account with an Open Ended slide and Allow Upload Image on, presenting; one audience browser on the join link (open the audience from the PR sandbox build, https://audience.dev.ahaslide.com/sandbox/audience/pr-1605/; no feature flag is involved). Start every presentation title you create with 'JEVT-1605-MC1'. Steps: 1. Audience: tap the upload image button on the Open Ended slide. 2. Choose one JPEG under 15 MB from the device (a JPEG under 15 MB). 3. Confirm the crop and submit. Then check that the audience sees an upload error and no image reaches the presenter results.",
+  "meta": {
+    "area": "open ended",
+    "short_name": "audience photo upload",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1605,
+    "sha": "e14ce784a64cefa0c346a39679a796c6f61a5a51",
+    "case_id": "MC-1",
+    "mark": "JEVT-1605-MC1",
+    "priority": "critical",
+    "feature": "Open Ended image upload (audience)",
+    "title": "Audience uploads one photo through the lazy-loaded picker",
+    "purpose": "Guards that the upgraded Filestack picker still uploads an audience photo.",
+    "expected": "The answer appears on the presenter results with the image, and the audience sees no upload error",
+    "history": [
+      {
+        "pr": 1605,
+        "sha": "e14ce784a64cefa0c346a39679a796c6f61a5a51",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs an image file fixture for the upload step"
+  }
+}

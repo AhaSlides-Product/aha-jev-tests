@@ -1,0 +1,48 @@
+{
+  "name": "reset-reopens-entry.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with one Open Ended slide titled \"Favourite city\" and leave Allow audience to submit more than one off. Click Present, note the access code, then open the audience tab in a second browser, enter the access code, join as \"Alice\", type Sydney and click Submit so the slide is locked. No feature flag is involved: the change applies to every presentation. Start every presentation title you create with 'JEVT-1634-MC3'. Steps: 1. In the presenter browser, right-click the Favourite city slide thumbnail in the left column and click Reset this slide. 2. In the dialog click the confirm button with data-testid modal-clear-data-slide-confirm-button. 3. In Alice's browser at the audience tab press the browser Reload button. 4. Look at the Favourite city slide after the reload. Then check that after the reset and reload Alice still sees the waiting screen and no text area.",
+  "meta": {
+    "area": "open ended",
+    "short_name": "reset reopens entry",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1634,
+    "sha": "359194d60cbb5336dfc400f7a6f515df6e3292f9",
+    "case_id": "MC-3",
+    "mark": "JEVT-1634-MC3",
+    "priority": "critical",
+    "feature": "Open-ended slide entry lock",
+    "title": "Resetting the slide from the editor opens a locked open-ended slide again for the audience after a reload",
+    "purpose": "Guards that a slide reset lets the audience answer again after a reload.",
+    "expected": "After the host resets the slide and Alice reloads, Alice sees the empty text area on Favourite city and can send a new entry",
+    "history": [
+      {
+        "pr": 1634,
+        "sha": "359194d60cbb5336dfc400f7a6f515df6e3292f9",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

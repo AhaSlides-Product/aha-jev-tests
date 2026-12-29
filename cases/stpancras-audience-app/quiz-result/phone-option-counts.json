@@ -1,0 +1,84 @@
+{
+  "name": "phone-option-counts",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor add a Pick Answer slide \"2+2?\" with options 3 and 4 (4 correct). Present it; two audience browsers join at the audience URL with the access code, names \"Alice\" and \"Bob\". Open devtools Network on Alice's browser, filter quiz-result. Start every presentation title you create with 'JEVT-1639-MC1'. Steps: 1. On Alice's audience browser, tap option 4 and press Submit. 2. On Bob's audience browser, tap option 3 and press Submit. 3. On the presenter, end the question. 4. On Alice's audience browser, devtools Network, open the GET /api/slide/quiz-result request. Then check that alice's phone shows a count of 1 beside option 3 and a count of 1 beside option 4, and the quiz-result request returns 200 with the X-Aha-Participant-Token header present.",
+  "meta": {
+    "area": "quiz result",
+    "short_name": "phone option counts",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1639,
+    "sha": "8af6dc9ea92ac51a941d00c01008f6ded1c0ea39",
+    "case_id": "MC-1",
+    "mark": "JEVT-1639-MC1",
+    "priority": "normal",
+    "feature": "Quiz result screen, option counts on the phone",
+    "title": "Option counts appear on the phone after the quiz ends, and the read carries the participant token",
+    "purpose": "Guards that phones still see quiz option counts when the read carries the participant token.",
+    "expected": "Alice's phone shows a count of 1 beside option 3 and a count of 1 beside option 4, and the quiz-result request returns 200 with the X-Aha-Participant-Token header present",
+    "history": [
+      {
+        "pr": 1639,
+        "sha": "8af6dc9ea92ac51a941d00c01008f6ded1c0ea39",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Quiz result screen, option counts on the phone",
+      "title": "Option counts appear on the phone after the quiz ends, and the read carries the participant token",
+      "preconditions": "A Pro presenter account on staging. In the editor add a Pick Answer slide \"2+2?\" with options 3 and 4 (4 correct). Present it; two audience browsers join at the audience URL with the access code, names \"Alice\" and \"Bob\". Open devtools Network on Alice's browser, filter quiz-result.",
+      "steps": [
+        {
+          "action": "On Alice's audience browser, tap option 4 and press Submit",
+          "data": null,
+          "expected": "A submitted message shows"
+        },
+        {
+          "action": "On Bob's audience browser, tap option 3 and press Submit",
+          "data": null,
+          "expected": "A submitted message shows"
+        },
+        {
+          "action": "On the presenter, end the question",
+          "data": null,
+          "expected": "Alice's phone shows the result screen"
+        },
+        {
+          "action": "On Alice's audience browser, devtools Network, open the GET /api/slide/quiz-result request",
+          "data": null,
+          "expected": "Request headers include X-Aha-Participant-Token and the status is 200"
+        }
+      ],
+      "expected": "Alice's phone shows a count of 1 beside option 3 and a count of 1 beside option 4, and the quiz-result request returns 200 with the X-Aha-Participant-Token header present",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

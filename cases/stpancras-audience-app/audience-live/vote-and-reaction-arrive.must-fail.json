@@ -1,0 +1,48 @@
+{
+  "name": "vote-and-reaction-arrive.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging. Flags `live-topics-over-mqtt` (already on in staging) and `one-mqtt-connection` both switched on in Unleash for the presentation owner (the audience app has no unleashOverride param; the flag was not found in the Unleash project on 2026-12-29, so it must be created and enabled first). A Pro presenter account on staging with a presentation holding one Multiple Choice slide \"2+2?\" with options 3 and 4, plus a Reactions-enabled deck. Open the presenter at presenter.staging.ahaslide.com and start presenting; open the audience app at the audience tab in a second browser with DevTools Network tab filtered to WS. Start every presentation title you create with 'JEVT-1633-MC2'. Steps: 1. On the presenter, open the Multiple Choice slide 2+2? in presenting mode. 2. On the audience browser tap option **4** and press **Submit** (Option 4). 3. Look at the presenter results for option 4. 4. On the audience browser tap the first reaction emoji in the reaction bar. Then check that the presenter shows 0 votes for option 4 after the audience submitted it.",
+  "meta": {
+    "area": "audience live",
+    "short_name": "vote and reaction arrive",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1633,
+    "sha": "2916fa195a727d67dd701eb7cc8ec6edb127b869",
+    "case_id": "MC-2",
+    "mark": "JEVT-1633-MC2",
+    "priority": "critical",
+    "feature": "Audience live connection",
+    "title": "With the flag on, a submitted vote and a reaction still reach the presenter and the audience totals",
+    "purpose": "Guards that votes and reactions still arrive over the single token-checked connection.",
+    "expected": "Option 4 count is 1 on the presenter and the reaction count is the same on audience and presenter",
+    "history": [
+      {
+        "pr": 1633,
+        "sha": "2916fa195a727d67dd701eb7cc8ec6edb127b869",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

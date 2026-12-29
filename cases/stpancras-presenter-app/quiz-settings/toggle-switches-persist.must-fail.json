@@ -1,0 +1,39 @@
+{
+  "name": "toggle-switches-persist.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Open the presenter editor with ?unleashOverride=PRE-413-toggle-button:on appended to the URL, then reload once (the flag takes effect on the next load). Create a Quiz slide \"2+2?\" with options 3 and 4 (4 correct). Start every presentation title you create with 'JEVT-8384-MC1'. Steps: 1. On the presenter editor, select the Quiz slide and open the right panel Settings tab. 2. Click the Leaderboard switch. 3. Click the Faster answers get more points switch. 4. Click the Partial scoring switch. 5. Reload the editor with the same override and reopen the Settings tab. Then check that after the reload the Leaderboard switch shows off although it was turned on.",
+  "meta": {
+    "area": "quiz settings",
+    "short_name": "toggle switches persist",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8384,
+    "sha": "adfc4f3e84747d0aac2d0c5ac54ba1fe2009cc6b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8384-MC1",
+    "priority": "normal",
+    "feature": "Quiz settings switches",
+    "title": "Quiz settings switches look and save the same with the flag on",
+    "purpose": "Guards that the local toggle button saves quiz settings the same way as the old library.",
+    "expected": "After the reload the Leaderboard, Faster answers get more points and Partial scoring switches each show on, with the knob on the right, and the labels are unchanged.",
+    "history": [
+      {
+        "pr": 8384,
+        "sha": "adfc4f3e84747d0aac2d0c5ac54ba1fe2009cc6b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

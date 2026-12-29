@@ -1,0 +1,39 @@
+{
+  "name": "unsaved-edit-asks-first.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Signed-in presenter on the PR sandbox with ?unleashOverride=MSTR-737-video-editor; open the video editor and make an edit the editor reports as not safe to leave. Start every presentation title you create with 'JEVT-8409-MC1'. Steps: 1. Click another item in the left sidebar. 2. Click Stay. 3. Click the sidebar item again, then click Leave. Then check that the chosen sidebar page opens at once with no confirmation dialog.",
+  "meta": {
+    "area": "video editor",
+    "short_name": "unsaved edit asks first",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8409,
+    "sha": "ed8cffa0729d85a451d1fbd4b4d82a987f6ee71f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8409-MC1",
+    "priority": "critical",
+    "feature": "Leave check on page change",
+    "title": "Unsaved video edit asks before leaving",
+    "purpose": "Guards that leaving the video editor with unsaved changes asks first and Stay keeps the edit.",
+    "expected": "Stay keeps the editor and the edit; Leave goes to the chosen page",
+    "history": [
+      {
+        "pr": 8409,
+        "sha": "ed8cffa0729d85a451d1fbd4b4d82a987f6ee71f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs the video editor and a video project"
+  }
+}

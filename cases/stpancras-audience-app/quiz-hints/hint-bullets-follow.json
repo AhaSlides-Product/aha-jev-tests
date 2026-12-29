@@ -1,0 +1,88 @@
+{
+  "name": "hint-bullets-follow",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging. In the editor create a presentation with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct) and 3 hints \"Hint A\", \"Hint B\", \"Hint C\". Start the presentation. On a phone-size browser (375px wide) open the audience tab and join with the access code. Start every presentation title you create with 'JEVT-1638-MC1'. Steps: 1. On the audience phone, open the question screen. 2. On the presenter, click Show hint once. 3. On the presenter, click Show hint twice more. 4. On the audience phone, tap the first bullet. Then check that three bullets are shown, the active bullet follows the visible hint, no scrollbar is visible and the console has no errors.",
+  "meta": {
+    "area": "quiz hints",
+    "short_name": "hint bullets follow",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1638,
+    "sha": "7eec0cc434c3e1e6909b962b681edda0986123f3",
+    "case_id": "MC-1",
+    "mark": "JEVT-1638-MC1",
+    "priority": "critical",
+    "feature": "Quiz hints carousel",
+    "title": "Revealing hints on a quiz moves the carousel to each new hint and the matching bullet turns active",
+    "purpose": "Guards that the scroll-snap hint carousel follows each revealed hint after swiper was removed.",
+    "expected": "three bullets are shown, the active bullet follows the visible hint, no scrollbar is visible and the console has no errors",
+    "history": [
+      {
+        "pr": 1638,
+        "sha": "7eec0cc434c3e1e6909b962b681edda0986123f3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz hints carousel",
+      "title": "Revealing hints on a quiz moves the carousel to each new hint and the matching bullet turns active",
+      "preconditions": "Presenter account on staging. In the editor create a presentation with one Quiz slide \"2+2?\" (options 3 and 4, 4 correct) and 3 hints \"Hint A\", \"Hint B\", \"Hint C\". Start the presentation. On a phone-size browser (375px wide) open audience.staging.ahaslide.com and join with the access code.",
+      "guards": "src/components/pickAnswer/QuestionImageAndHints.vue: bullet state and scroll position follow the revealed hints",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "real scroll-snap layout and scroll position in a browser, which jsdom cannot measure",
+      "steps": [
+        {
+          "action": "On the audience phone, open the question screen",
+          "data": null,
+          "expected": "the question screen shows without hint text and without a console error"
+        },
+        {
+          "action": "On the presenter, click Show hint once",
+          "data": null,
+          "expected": "the audience carousel scrolls to Hint A and the first bullet is active"
+        },
+        {
+          "action": "On the presenter, click Show hint twice more",
+          "data": null,
+          "expected": "the audience carousel scrolls to Hint C and the third bullet is active"
+        },
+        {
+          "action": "On the audience phone, tap the first bullet",
+          "data": null,
+          "expected": "the carousel scrolls back to Hint A and the first bullet is active"
+        }
+      ],
+      "expected": "three bullets are shown, the active bullet follows the visible hint, no scrollbar is visible and the console has no errors",
+      "evidence": [
+        "screenshot",
+        "console"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

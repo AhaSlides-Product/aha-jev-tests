@@ -1,0 +1,48 @@
+{
+  "name": "emoji-avatar-picker.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation with one Pick Answer slide, open Settings and turn on the participants avatar option, then click Present and keep the access code. Open the PR sandbox https://audience.dev.ahaslide.com/sandbox/audience/pr-1622/ in a second browser with DevTools open. Start every presentation title you create with 'JEVT-1622-MC1'. Steps: 1. In the audience browser open the sandbox URL and enter the access code, with DevTools Network open (access code from the presenter). 2. Click the emoji avatar toggle on the join form. 3. Click the first emoji in the picker. Then check that the picker never opens and the avatar circle stays unchanged.",
+  "meta": {
+    "area": "join form",
+    "short_name": "emoji avatar picker",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1622,
+    "sha": "87c5d022c90e6fb928d945b103906c5a52b54418",
+    "case_id": "MC-1",
+    "mark": "JEVT-1622-MC1",
+    "priority": "critical",
+    "feature": "Emoji avatar picker",
+    "title": "Opening the emoji picker on the join form loads it and a picked emoji becomes the avatar",
+    "purpose": "Guards that the lazily loaded emoji picker still opens and sets the avatar.",
+    "expected": "the picker opens only after the toggle is clicked and the chosen emoji shows in the avatar circle",
+    "history": [
+      {
+        "pr": 1622,
+        "sha": "87c5d022c90e6fb928d945b103906c5a52b54418",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

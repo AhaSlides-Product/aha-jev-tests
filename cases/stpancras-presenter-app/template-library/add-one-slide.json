@@ -1,0 +1,78 @@
+{
+  "name": "add-one-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging (presenter.staging.ahaslide.com), logged in. Open any presentation you own in the editor with at least 2 slides, then append ?unleashOverride=TMPL-440-pick-template-slides:true to the editor URL and reload so the flag is on. Click slide 1 (a non-quiz slide) in the slide strip so it is the active slide. In the right column open the Templates tab so the template library popup shows. Start every presentation title you create with 'JEVT-8371-MC2'. Steps: 1. In the template library popup click any template card to open its preview. 2. Hover the plus icon on slide 2. 3. Click the plus icon on slide 2. 4. Close the popup and look at the editor slide strip. Then check that exactly one slide, a copy of template slide 2, is added after the previously active slide and the popup stays open until closed.",
+  "meta": {
+    "area": "template library",
+    "short_name": "add one slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8371,
+    "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+    "case_id": "MC-2",
+    "mark": "JEVT-8371-MC2",
+    "priority": "normal",
+    "feature": "Template library popup in the editor",
+    "title": "The Add this slide button on one slide row adds just that slide and leaves the popup open",
+    "purpose": "Guards that the per-slide add button adds exactly that slide and keeps the popup open.",
+    "expected": "Exactly one slide, a copy of template slide 2, is added after the previously active slide and the popup stays open until closed",
+    "history": [
+      {
+        "pr": 8371,
+        "sha": "0258619f5612aebc60e23a854c88b6a1cd6faa46",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Template library popup in the editor",
+      "title": "The Add this slide button on one slide row adds just that slide and leaves the popup open",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com), logged in. Open any presentation you own in the editor with at least 2 slides, then append ?unleashOverride=TMPL-440-pick-template-slides:true to the editor URL and reload so the flag is on. Click slide 1 (a non-quiz slide) in the slide strip so it is the active slide. In the right column open the Templates tab so the template library popup shows.",
+      "guards": "src/features/pick-template-slides/ui/TemplatePreviewWithSlidePicker.vue: per-slide add calls addSlides with one slide id",
+      "risk_kind": "logic",
+      "flag": "TMPL-440-pick-template-slides",
+      "beyond_unit": "the tooltip, the row layout at the popup's narrowest width and the click not toggling the row",
+      "steps": [
+        {
+          "action": "In the template library popup click any template card to open its preview",
+          "data": null,
+          "expected": "The preview opens and each slide row shows a plus icon button at its right edge"
+        },
+        {
+          "action": "Hover the plus icon on slide 2",
+          "data": null,
+          "expected": "A tooltip reads Add this slide"
+        },
+        {
+          "action": "Click the plus icon on slide 2",
+          "data": null,
+          "expected": "A toast reads Added 1 slide and the popup stays open"
+        },
+        {
+          "action": "Close the popup and look at the editor slide strip",
+          "data": null,
+          "expected": "Exactly one slide was added, a copy of template slide 2, directly after slide 1, the slide that was active before"
+        }
+      ],
+      "expected": "Exactly one slide, a copy of template slide 2, is added after the previously active slide and the popup stays open until closed",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

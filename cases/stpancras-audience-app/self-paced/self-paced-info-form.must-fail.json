@@ -1,0 +1,48 @@
+{
+  "name": "self-paced-info-form.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging with a self-paced deck (audience pacing on) with Collect audience info turned on and Name required. DESY-668-single-loader-handover=on in Unleash development (100%), tested on https://audience.dev.ahaslide.com/sandbox/audience/pr-1541/. Start every presentation title you create with 'JEVT-1541-MC2'. Steps: 1. In a private window open https://audience.dev.ahaslide.com/sandbox/audience/pr-1541/ followed by the deck access code (<access code>). 2. Type a name in the Name field (Alice). 3. Submit the form. Then check that a loader stays on screen and no form is ever shown.",
+  "meta": {
+    "area": "self paced",
+    "short_name": "self paced info form",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1541,
+    "sha": "551264b1f1ceef328c27b6afae691f53dbaf2750",
+    "case_id": "MC-2",
+    "mark": "JEVT-1541-MC2",
+    "priority": "critical",
+    "feature": "Screens that replace the slide",
+    "title": "A self-paced deck collecting audience info shows the form, not an endless loader",
+    "purpose": "Guards that a self-paced deck collecting audience info shows the form, not an endless loader.",
+    "expected": "The form can be filled and submitted, and the first slide shows afterwards",
+    "history": [
+      {
+        "pr": 1541,
+        "sha": "551264b1f1ceef328c27b6afae691f53dbaf2750",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "second-window-follows-next",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Same deck, no reset. Start every presentation title you create with 'JEVT-8433-MC2'. Steps: 1. In window A and B, open the deck and present from slide 1. 2. In window A, press Next. Then check that window B shows slide 2 within 3 seconds.",
+  "meta": {
+    "area": "presenting",
+    "short_name": "second window follows next",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8433,
+    "sha": "625b89547d9c2831bcd86e8af1fd302b012f3074",
+    "case_id": "MC-2",
+    "mark": "JEVT-8433-MC2",
+    "priority": "normal",
+    "feature": "Presenting, slide navigation between windows",
+    "title": "Moving to a known slide from another window still works",
+    "purpose": "Guards that a second presenting window still follows a move to a known slide.",
+    "expected": "Window B shows slide 2 within 3 seconds",
+    "history": [
+      {
+        "pr": 8433,
+        "sha": "625b89547d9c2831bcd86e8af1fd302b012f3074",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Presenting, slide navigation between windows",
+      "title": "Moving to a known slide from another window still works",
+      "preconditions": "Same deck, no reset",
+      "guards": "src/websocket/subscribers/presentation.websocket.subscriber.js: nextSlideHandler still opens a slide whose id the page knows",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Two real windows and the server's message",
+      "steps": [
+        {
+          "action": "In window A and B, open the deck and present from slide 1",
+          "data": null,
+          "expected": "Both on slide 1"
+        },
+        {
+          "action": "In window A, press Next",
+          "data": null,
+          "expected": "A shows slide 2 and B follows to slide 2 within 3 seconds"
+        }
+      ],
+      "expected": "Window B shows slide 2 within 3 seconds",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

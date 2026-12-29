@@ -1,0 +1,73 @@
+{
+  "name": "brand-kit-under-team",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account with a team and Brand kit access; open the workspace app with ?unleashOverride=LAEX-693-team-menu-position:on. Start every presentation title you create with 'JEVT-8434-MC1'. Steps: 1. Look at the left menu under the team name. 2. Click Brand kit. 3. Look above the team name for a standalone Brand kit row. Then check that child row sidebar-workspace-child-team-brand-kit shows once, no standalone Brand kit row, and the Brand kit page opens.",
+  "meta": {
+    "area": "workspace menu",
+    "short_name": "brand kit under team",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8434,
+    "sha": "1d3cf56a63fcbaf763a51a47d1d20e13e53c59a1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8434-MC1",
+    "priority": "critical",
+    "feature": "Workspace menu Brand kit row",
+    "title": "Brand kit child row under the team name",
+    "purpose": "Guards that Brand kit shows once, as a child row under the team name, when the menu flag is on.",
+    "expected": "Child row sidebar-workspace-child-team-brand-kit shows once, no standalone Brand kit row, and the Brand kit page opens",
+    "history": [
+      {
+        "pr": 8434,
+        "sha": "1d3cf56a63fcbaf763a51a47d1d20e13e53c59a1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Workspace menu Brand kit row",
+      "title": "Brand kit child row under the team name",
+      "preconditions": "Presenter account with a team and Brand kit access; open the workspace app with ?unleashOverride=LAEX-693-team-menu-position:on",
+      "guards": "src/features/workspace-menu/ui/WorkspaceSideBar.vue: Brand kit renders as a child row under the team name and the standalone row hides while Team shows",
+      "risk_kind": "state",
+      "flag": "LAEX-693-team-menu-position",
+      "beyond_unit": "real rendering of the workspace menu in a session with the flag resolved on, and navigation to /apps/brand-kit",
+      "steps": [
+        {
+          "action": "Look at the left menu under the team name",
+          "data": null,
+          "expected": "Rows read Team files, Brand kit, Members in that order"
+        },
+        {
+          "action": "Click Brand kit",
+          "data": null,
+          "expected": "URL is /apps/brand-kit and the Brand kit row is highlighted"
+        },
+        {
+          "action": "Look above the team name for a standalone Brand kit row",
+          "data": null,
+          "expected": "No standalone Brand kit row is shown"
+        }
+      ],
+      "expected": "Child row sidebar-workspace-child-team-brand-kit shows once, no standalone Brand kit row, and the Brand kit page opens",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt. Needs a team account"
+  }
+}
