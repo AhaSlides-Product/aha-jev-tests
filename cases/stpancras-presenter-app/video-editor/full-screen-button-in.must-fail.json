@@ -1,0 +1,39 @@
+{
+  "name": "full-screen-button-in.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with an existing video project. Open the video editor at https://presenter.staging.ahaslide.com/apps/addons/aha-video/videos/<projectId>/edit?unleashOverride=MSTR-737-video-editor:on in Chrome. Start every presentation title you create with 'JEVT-8478-MC1'. Steps: 1. On the video editor page, click the Preview button in the editor header. 2. In the overlay controls, look for the Full screen button. 3. Click the Full screen button. 4. Press Esc. Then check that no Full screen button is shown in the Preview overlay and the preview stays in the window.",
+  "meta": {
+    "area": "video editor",
+    "short_name": "full screen button in",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8478,
+    "sha": "3f0dfd390a098c8f680d4130f8590b0246436a94",
+    "case_id": "MC-1",
+    "mark": "JEVT-8478-MC1",
+    "priority": "critical",
+    "feature": "Video editor embedded frame",
+    "title": "Full screen button in the video editor Preview overlay enters full screen",
+    "purpose": "Guards the Full screen button in the video editor Preview overlay.",
+    "expected": "The Full screen button is visible in the Preview overlay and clicking it puts the preview in browser full screen",
+    "history": [
+      {
+        "pr": 8478,
+        "sha": "3f0dfd390a098c8f680d4130f8590b0246436a94",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "a-late-take-over",
+  "meta": {
+    "area": "take over",
+    "short_name": "a late take over",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8484,
+    "sha": "7090426142952bb4bed121fd1c2da06637246229",
+    "case_id": "MC-1",
+    "mark": "JEVT-8484-MC1",
+    "priority": "critical",
+    "feature": "Take over toolbar",
+    "title": "A late take-over answer does not unlock the page after the other editor took the deck back",
+    "purpose": "Guards against a late take-over answer unlocking the editor after the other editor took the deck back.",
+    "expected": "After the answer, A's page shows B as the holder: the editor stays locked and the Take over button is still shown. Before this PR A's page showed A as the holder with the editor unlocked and no button",
+    "history": [
+      {
+        "pr": 8484,
+        "sha": "7090426142952bb4bed121fd1c2da06637246229",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a human: Needs two signed-in accounts and a held-back network answer",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Take over toolbar",
+      "title": "A late take-over answer does not unlock the page after the other editor took the deck back",
+      "preconditions": "Two Pro accounts, user A and user B, each in their own browser profile on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8484/). A owns a presentation with one content slide and has shared it with B as editor. B has taken the presentation over, so A sees the Take over bar. No flag; the change is on for everyone",
+      "guards": "src/utils/takeOverPresentation.js: the answer is dropped when the holder changed to someone else while the request was open",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "Unit tests mock the store and the request; only two real browsers with a held-back answer show the page and the server holder disagree",
+      "steps": [
+        {
+          "action": "In A's browser open the presentation editor",
+          "data": null,
+          "expected": "The Take over button shows"
+        },
+        {
+          "action": "In A's browser open DevTools, Network, add a request-blocking pattern for take-over, then click Take over",
+          "data": null,
+          "expected": "The request stays pending"
+        },
+        {
+          "action": "In B's browser click Take over",
+          "data": null,
+          "expected": "B's editor unlocks"
+        },
+        {
+          "action": "In A's browser remove the blocking pattern and let the held request finish",
+          "data": null,
+          "expected": "The answer arrives"
+        }
+      ],
+      "expected": "After the answer, A's page shows B as the holder: the editor stays locked and the Take over button is still shown. Before this PR A's page showed A as the holder with the editor unlocked and no button",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs two signed-in accounts and a held-back network answer"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

@@ -1,0 +1,48 @@
+{
+  "name": "a-host-page-that.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with three Content slides titled \"Slide A\", \"Slide B\" and \"Slide C\". Open it in Window 1 at presenter.staging.ahaslide.com, click Present, then open the same presentation in Window 2 at the same URL so it is still loading. No flag is involved. Start every presentation title you create with 'JEVT-8471-MC1'. Steps: 1. In Window 1, click Present on the presentation. 2. In Window 2, open the presentation editor URL and, while it is loading, press Next in Window 1 twice. 3. Wait for Window 2 to finish loading. 4. Join as audience in a third browser at audience.staging.ahaslide.com with the access code (name Alice). Then check that window 2 and the audience phone both show Slide A.",
+  "meta": {
+    "area": "slide sync",
+    "short_name": "a host page that",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8471,
+    "sha": "4737767cbfa6fe27169e5317efb026e80580d079",
+    "case_id": "MC-1",
+    "mark": "JEVT-8471-MC1",
+    "priority": "critical",
+    "feature": "Slide sync between host windows",
+    "title": "A host page that opens while another window moves to a newer slide lands on that newer slide",
+    "purpose": "Guards against a host page opened mid-move landing on an older slide.",
+    "expected": "Window 2 and the audience phone both show Slide C",
+    "history": [
+      {
+        "pr": 8471,
+        "sha": "4737767cbfa6fe27169e5317efb026e80580d079",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

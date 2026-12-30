@@ -1,0 +1,92 @@
+{
+  "name": "moving-to-a-slide",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. In the editor create a presentation \"Held slide check\" with slide 1 a Content slide titled \"Welcome\" and slide 2 a Multiple choice slide titled \"Which day?\" with options Monday and Tuesday. Audience phone: a second browser window at audience.staging.ahaslide.com with the presentation's access code, name \"Alice\". Start every presentation title you create with 'JEVT-1657-MC1'. Steps: 1. On the presenter editor of \"Held slide check\", click Present and choose Present from the first slide. 2. On the audience window at audience.staging.ahaslide.com, enter the access code and the name Alice, then join (Alice). 3. In a second presenter browser tab, open \"Held slide check\" in the editor, select slide 2 and change its title (Which month?). 4. Back on the presenting tab, press Next. 5. Look at the audience window. Then check that the audience window shows the title Which month? and not Which day?",
+  "meta": {
+    "area": "audience next",
+    "short_name": "moving to a slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1657,
+    "sha": "2158d704a69499d4757eb60c2ee5499bd31194ed",
+    "case_id": "MC-1",
+    "mark": "JEVT-1657-MC1",
+    "priority": "critical",
+    "feature": "Audience next/back slide loading",
+    "title": "Moving to a slide loaded ahead after the host edited its title shows the new title",
+    "purpose": "Guards against the audience seeing a stale slide title after the host edits it while presenting.",
+    "expected": "the audience window shows the title Which month? and not Which day?",
+    "history": [
+      {
+        "pr": 1657,
+        "sha": "2158d704a69499d4757eb60c2ee5499bd31194ed",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience next/back slide loading",
+      "title": "Moving to a slide loaded ahead after the host edited its title shows the new title",
+      "preconditions": "A presenter account on staging. In the editor create a presentation \"Held slide check\" with slide 1 a Content slide titled \"Welcome\" and slide 2 a Multiple choice slide titled \"Which day?\" with options Monday and Tuesday. Audience phone: a second browser window at audience.staging.ahaslide.com with the presentation's access code, name \"Alice\".",
+      "guards": "src/websocket/subscribers/legacy/slide.websocket.subscriber.js: forgetSlide commit in handleSlideMessages for an edit that arrives from the socket",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "a real host edit reaching a real audience browser through the socket while that slide is held ahead",
+      "steps": [
+        {
+          "action": "On the presenter editor of \"Held slide check\", click Present and choose Present from the first slide",
+          "data": null,
+          "expected": "the presenting screen shows the title Welcome"
+        },
+        {
+          "action": "On the audience window at audience.staging.ahaslide.com, enter the access code and the name Alice, then join",
+          "data": "Alice",
+          "expected": "the audience screen shows the title Welcome"
+        },
+        {
+          "action": "In a second presenter browser tab, open \"Held slide check\" in the editor, select slide 2 and change its title",
+          "data": "Which month?",
+          "expected": "the editor shows the slide 2 title Which month?"
+        },
+        {
+          "action": "Back on the presenting tab, press Next",
+          "data": null,
+          "expected": "the presenting screen shows slide 2"
+        },
+        {
+          "action": "Look at the audience window",
+          "data": null,
+          "expected": "the audience screen shows slide 2 with the title Which month?"
+        }
+      ],
+      "expected": "the audience window shows the title Which month? and not Which day?",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

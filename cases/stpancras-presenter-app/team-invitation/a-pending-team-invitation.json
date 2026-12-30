@@ -1,0 +1,74 @@
+{
+  "name": "a-pending-team-invitation",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Two Free presenter accounts on staging: account A is a team admin (create a team under Settings > Team), account B is a separate account with a verified email. As A, open Settings > Team > Members and invite B's email as Editor. Then log in as B at presenter.staging.ahaslide.com in a new browser profile. The PR build is served at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8443/ and no flag is involved. Start every presentation title you create with 'JEVT-8443-MC1'. Steps: 1. As account B, open the presenter dashboard on the PR sandbox URL. 2. Look for the text 'Verify your email address to see it and answer' anywhere in the bar. 3. Click Decline, then click the confirm button in the dialog. Then check that the bar shows one invitation with Accept and Decline, no Verify now button is rendered, and after Decline the bar is gone.",
+  "meta": {
+    "area": "team invitation",
+    "short_name": "a pending team invitation",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8443,
+    "sha": "55d2a3a476efa75d45a86e9bc8615e15717984e7",
+    "case_id": "MC-1",
+    "mark": "JEVT-8443-MC1",
+    "priority": "critical",
+    "feature": "Team invitation bar",
+    "title": "A pending team invitation still shows Accept and Decline with no email prompt when the server sends no verification field",
+    "purpose": "Guards the team invitation bar after the invitation API started returning a wrapper object.",
+    "expected": "The bar shows one invitation with Accept and Decline, no Verify now button is rendered, and after Decline the bar is gone",
+    "history": [
+      {
+        "pr": 8443,
+        "sha": "55d2a3a476efa75d45a86e9bc8615e15717984e7",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Team invitation bar",
+      "title": "A pending team invitation still shows Accept and Decline with no email prompt when the server sends no verification field",
+      "preconditions": "Two Free presenter accounts on staging: account A is a team admin (create a team under Settings > Team), account B is a separate account with a verified email. As A, open Settings > Team > Members and invite B's email as Editor. Then log in as B at presenter.staging.ahaslide.com in a new browser profile. The PR build is served at https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8443/ and no flag is involved.",
+      "guards": "src/api/invitation.js: getGlobalInvitationNotifications now returns { invitations, emailVerificationRequired } instead of the bare invitations array",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the real invitation list response from general-api shaping the bar in a logged-in session",
+      "steps": [
+        {
+          "action": "As account B, open the presenter dashboard on the PR sandbox URL",
+          "data": null,
+          "expected": "the invitation bar at the top shows a message naming account A's team with Accept and Decline buttons"
+        },
+        {
+          "action": "Look for the text 'Verify your email address to see it and answer' anywhere in the bar",
+          "data": null,
+          "expected": "that text and the Verify now button are not on the page"
+        },
+        {
+          "action": "Click Decline, then click the confirm button in the dialog",
+          "data": null,
+          "expected": "the dialog closes and the invitation bar disappears"
+        }
+      ],
+      "expected": "The bar shows one invitation with Accept and Decline, no Verify now button is rendered, and after Decline the bar is gone",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

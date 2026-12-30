@@ -1,0 +1,48 @@
+{
+  "name": "a-move-made-in.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Pro presenter account on staging (https://staging.ahaslides.com). Create a deck with 3 Word Cloud slides titled 'Slide A', 'Slide B', 'Slide C'. Two browser windows signed in as the same account, window 1 and window 2, plus a phone-sized audience browser joined at audience.staging.ahaslide.com with the presentation's access code. No flag involved (the PR has none). Start every presentation title you create with 'JEVT-8450-MC1'. Steps: 1. In window 1 open the deck in the editor, click the Present dropdown, choose Present from the first slide. 2. In window 1 press Stop presenting to return to the editor. 3. In window 2 open the same deck URL and, before its slide bar finishes loading, press Next in the presenting controls twice to reach Slide C (Throttle window 1's network to Slow 3G in DevTools before reloading it in the next step so window 1 loads late). 4. In window 1 reload the deck URL with Slow 3G throttling on and wait for the editor to finish loading. 5. On the audience browser read the slide title shown. Then check that the audience screen jumps back to Slide A after window 1 finishes loading.",
+  "meta": {
+    "area": "slide sync",
+    "short_name": "a move made in",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8450,
+    "sha": "8221ec442728b00da81f60a724dc6b4d47af0246",
+    "case_id": "MC-1",
+    "mark": "JEVT-8450-MC1",
+    "priority": "critical",
+    "feature": "Slide sync to phones when the editor opens",
+    "title": "A move made in another window while the editor is still loading stays on the new slide on the audience screen",
+    "purpose": "Guards against the editor load moving the audience screen back to an older slide.",
+    "expected": "After window 1 finishes loading, the audience screen still shows Slide C and does not jump back to Slide A.",
+    "history": [
+      {
+        "pr": 8450,
+        "sha": "8221ec442728b00da81f60a724dc6b4d47af0246",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

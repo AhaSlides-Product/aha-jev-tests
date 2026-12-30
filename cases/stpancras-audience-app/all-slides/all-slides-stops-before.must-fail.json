@@ -1,0 +1,48 @@
+{
+  "name": "all-slides-stops-before.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with slide 1 a Content slide titled \"Intro\", slide 2 a Pick Answer quiz \"2+2?\" with options 3 and 4 (4 correct), slide 3 a Content slide titled \"End\", and turn on Let participants review the slides. One audience phone joins at audience.staging.ahaslide.com with the access code. The flag RPRT-1069-my-answers-reveal-gate is enabled for everyone on staging; to force it append ?unleashOverride=RPRT-1069-my-answers-reveal-gate:treatment to the audience URL. Start every presentation title you create with 'JEVT-1660-MC1'. Steps: 1. On the presenter, click Present, press Next to slide 2 and click Start on the quiz. 2. On the audience phone, open the Review tab and tap All Slides. 3. Tap the Next arrow in All Slides. 4. On the presenter, click Reveal answer. 5. On the audience phone, tap the Next arrow in All Slides. Then check that the audience phone reaches slide 2 in All Slides before the host reveals the answer, with slide 2 showing the question and no correct answer.",
+  "meta": {
+    "area": "all slides",
+    "short_name": "all slides stops before",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1660,
+    "sha": "a4a3b80d5455a2df5d984959a1ddf707e7698656",
+    "case_id": "MC-1",
+    "mark": "JEVT-1660-MC1",
+    "priority": "critical",
+    "feature": "All Slides in the audience Review tab",
+    "title": "All Slides stops before the live quiz and reaches it only after the host reveals the answer",
+    "purpose": "Guards against All Slides showing a live quiz question before the host reveals its answer.",
+    "expected": "Before the reveal the last reachable slide is slide 1 Intro with Next disabled; after the reveal Next reaches slide 2 and its correct answer 4 is visible",
+    "history": [
+      {
+        "pr": 1660,
+        "sha": "a4a3b80d5455a2df5d984959a1ddf707e7698656",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

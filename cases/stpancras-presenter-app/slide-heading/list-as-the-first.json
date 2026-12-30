@@ -1,0 +1,69 @@
+{
+  "name": "list-as-the-first",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Any presenter account on the PR sandbox, a new blank presentation, hard reload with the browser cache disabled so the editor script loads slowly. Start every presentation title you create with 'JEVT-8479-MC1'. Steps: 1. Open the new presentation and, before the editor finishes loading, pick List as the first slide. 2. Look at the heading on the canvas. 3. Type the text into the canvas heading and reload the page (Grocery List). Then check that the canvas heading is filled, typed text is saved and shown after reload.",
+  "meta": {
+    "area": "slide heading",
+    "short_name": "list as the first",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8479,
+    "sha": "49d0a52a05d91823bee4bbcbba5a91c21dcc1e7b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8479-MC1",
+    "priority": "normal",
+    "feature": "Slide heading editor on the canvas",
+    "title": "List as the first slide of a blank presentation keeps its heading",
+    "purpose": "Guards against a List slide in a blank presentation losing its heading when the editor mounts twice.",
+    "expected": "The canvas heading is filled, typed text is saved and shown after reload",
+    "history": [
+      {
+        "pr": 8479,
+        "sha": "49d0a52a05d91823bee4bbcbba5a91c21dcc1e7b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Slide heading editor on the canvas",
+      "title": "List as the first slide of a blank presentation keeps its heading",
+      "preconditions": "Any presenter account on the PR sandbox, a new blank presentation, hard reload with the browser cache disabled so the editor script loads slowly",
+      "steps": [
+        {
+          "action": "Open the new presentation and, before the editor finishes loading, pick List as the first slide",
+          "data": null,
+          "expected": "The slide is created"
+        },
+        {
+          "action": "Look at the heading on the canvas",
+          "data": null,
+          "expected": "It shows the slide title"
+        },
+        {
+          "action": "Type the text into the canvas heading and reload the page",
+          "data": "Grocery List",
+          "expected": "The text is still shown after reload"
+        }
+      ],
+      "expected": "The canvas heading is filled, typed text is saved and shown after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

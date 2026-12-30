@@ -1,0 +1,39 @@
+{
+  "name": "signed-out-viewer-sees.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presentation with a Spinner Wheel slide holding entries Alpha, Beta, Gamma in that order, with a share link; no signed-in session in the browser. Start every presentation title you create with 'JEVT-8495-MC1'. Steps: 1. Open the share link in a private window. 2. Go to the Spinner Wheel slide. Then check that the wheel lists placeholder entries instead of Alpha, Beta and Gamma.",
+  "meta": {
+    "area": "shared presentation",
+    "short_name": "signed out viewer sees",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8495,
+    "sha": "890564a96fc25096b28edf59b26047de2247e343",
+    "case_id": "MC-1",
+    "mark": "JEVT-8495-MC1",
+    "priority": "critical",
+    "feature": "Shared presentation page",
+    "title": "Signed-out viewer sees the host's wheel entries on a shared page",
+    "purpose": "Guards against a signed-out viewer seeing placeholder entries instead of the host's wheel entries.",
+    "expected": "The wheel lists Alpha, Beta, Gamma in the host's order, and no placeholder entries",
+    "history": [
+      {
+        "pr": 8495,
+        "sha": "890564a96fc25096b28edf59b26047de2247e343",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

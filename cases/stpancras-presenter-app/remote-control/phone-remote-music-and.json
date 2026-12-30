@@ -1,0 +1,78 @@
+{
+  "name": "phone-remote-music-and",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Pro presenter account on staging with a presentation holding one Content slide titled \"Remote check\". Open it in the editor at app.staging.ahaslide.com in Chrome browser 1, click the Remote Control button in the editor header, and open the copied remote link in Chrome browser 2 (or a phone) on the staging remote app. Open browser 1 devtools Network tab. Start every presentation title you create with 'JEVT-8482-MC1'. Steps: 1. In browser 2 on the remote page, switch the background music switch off. 2. In browser 2 on the remote page, switch the background music switch on. 3. In browser 2 on the remote page, switch the sound effects switch off. 4. In browser 2 on the remote page, switch the sound effects switch on. Then check that each switch press saves false then true; no request carries null for isEnableMusic, isEnableSoundEffects or isEnableQuizMusic.",
+  "meta": {
+    "area": "remote control",
+    "short_name": "phone remote music and",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8482,
+    "sha": "5627ec489e4ac8240d522cfc9d9fff96ab140813",
+    "case_id": "MC-1",
+    "mark": "JEVT-8482-MC1",
+    "priority": "critical",
+    "feature": "Remote control",
+    "title": "Phone remote music and sound switches save false then true, never null",
+    "purpose": "Guards against the phone remote saving null for its music and sound switches.",
+    "expected": "Each switch press saves false then true; no request carries null for isEnableMusic, isEnableSoundEffects or isEnableQuizMusic",
+    "history": [
+      {
+        "pr": 8482,
+        "sha": "5627ec489e4ac8240d522cfc9d9fff96ab140813",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Remote control",
+      "title": "Phone remote music and sound switches save false then true, never null",
+      "preconditions": "A Pro presenter account on staging with a presentation holding one Content slide titled \"Remote check\". Open it in the editor at app.staging.ahaslide.com in Chrome browser 1, click the Remote Control button in the editor header, and open the copied remote link in Chrome browser 2 (or a phone) on the staging remote app. Open browser 1 devtools Network tab.",
+      "guards": "src/vuex/modules/presentation/remote-control-link.module.js: the music and sound actions pass the remote's true/false value to audio/toggleMusicAction and audio/toggleSoundEffectAction instead of null",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real remote app sending the value over the live connection and the saved presentation settings read back from the server",
+      "steps": [
+        {
+          "action": "In browser 2 on the remote page, switch the background music switch off",
+          "data": null,
+          "expected": "the save request in browser 1 carries isEnableMusic false"
+        },
+        {
+          "action": "In browser 2 on the remote page, switch the background music switch on",
+          "data": null,
+          "expected": "the next save request in browser 1 carries isEnableMusic true"
+        },
+        {
+          "action": "In browser 2 on the remote page, switch the sound effects switch off",
+          "data": null,
+          "expected": "the save request in browser 1 carries isEnableSoundEffects false"
+        },
+        {
+          "action": "In browser 2 on the remote page, switch the sound effects switch on",
+          "data": null,
+          "expected": "the save request in browser 1 carries isEnableSoundEffects true"
+        }
+      ],
+      "expected": "Each switch press saves false then true; no request carries null for isEnableMusic, isEnableSoundEffects or isEnableQuizMusic",
+      "evidence": [
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "with-the-media-tab",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account with the My files menu on staging. Open the presenter sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8474/ with ?unleashOverride=AHA-46433-my-files-menu:treatment,VIED-11-media-tab:on,MSTR-737-video-editor:on,VICC-7-media-page:off appended to the URL, signed in to Home. Start every presentation title you create with 'JEVT-8474-MC1'. Steps: 1. On the presenter Home page, click My files in the left sidebar to expand it. 2. Count the Media rows under My files. 3. Click Media under My files. 4. Look at the sidebar highlight. Then check that one Media row opens a URL containing aha-workspace and ending in /media; Media is highlighted and the My files header is not.",
+  "meta": {
+    "area": "my files",
+    "short_name": "with the media tab",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8474,
+    "sha": "a3e4302ea10cf71251d4ceec29a03378d4ca1e68",
+    "case_id": "MC-1",
+    "mark": "JEVT-8474-MC1",
+    "priority": "critical",
+    "feature": "My files sidebar Media entry",
+    "title": "With the media tab flag on, the My files Media row opens the workspace Media tab and takes the highlight",
+    "purpose": "Guards the My files Media row opening the workspace Media tab and taking the sidebar highlight.",
+    "expected": "one Media row opens a URL containing aha-workspace and ending in /media; Media is highlighted and the My files header is not",
+    "history": [
+      {
+        "pr": 8474,
+        "sha": "a3e4302ea10cf71251d4ceec29a03378d4ca1e68",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My files sidebar Media entry",
+      "title": "With the media tab flag on, the My files Media row opens the workspace Media tab and takes the highlight",
+      "preconditions": "A presenter account with the My files menu on staging. Open the presenter sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8474/ with ?unleashOverride=AHA-46433-my-files-menu:treatment,VIED-11-media-tab:on,MSTR-737-video-editor:on,VICC-7-media-page:off appended to the URL, signed in to Home.",
+      "guards": "src/components-v2/common/sidebar/SideBar.vue: the canUseMediaTab branch of the Media router-link and the includeMedia split in isMyFilesHeaderActive",
+      "risk_kind": "logic",
+      "flag": "VIED-11-media-tab",
+      "beyond_unit": "the real workspace iframe route change and sidebar highlight in a browser with the flags resolved in the session",
+      "steps": [
+        {
+          "action": "On the presenter Home page, click My files in the left sidebar to expand it",
+          "data": null,
+          "expected": "the My files group lists a Media row"
+        },
+        {
+          "action": "Count the Media rows under My files",
+          "data": null,
+          "expected": "exactly one Media row (data-testid sidebar-my-files-media-link) is present"
+        },
+        {
+          "action": "Click Media under My files",
+          "data": null,
+          "expected": "the page URL path contains aha-workspace and ends with /media"
+        },
+        {
+          "action": "Look at the sidebar highlight",
+          "data": null,
+          "expected": "the Media row carries the active class sidebar__item--active and the My files header row does not"
+        }
+      ],
+      "expected": "one Media row opens a URL containing aha-workspace and ending in /media; Media is highlighted and the My files header is not",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

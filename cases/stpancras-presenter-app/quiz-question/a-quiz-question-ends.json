@@ -1,0 +1,87 @@
+{
+  "name": "a-quiz-question-ends",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A presenter account on staging. Open the presenter editor URL with ?unleashOverride=end-on-time-in-hidden-tab:on appended (the flag is off by default). In the editor create a presentation with one Pick Answer slide \"2+2?\" with options 3 and 4 (4 correct), time limit 20 seconds. One audience browser joins at audience.staging.ahaslide.com with the presentation's access code as \"Alice\" and does not answer. Start every presentation title you create with 'JEVT-8496-MC1'. Steps: 1. On the presenter editor, click Present, then Start quiz. 2. Open a new browser tab with Ctrl+T so the presenter tab is hidden. 3. Wait 25 seconds without touching the presenter tab, watching Alice's phone (25 seconds). 4. Switch back to the presenter tab. Then check that alice's phone shows Time's up! by 22 seconds after the question starts, and the presenter shows one result.",
+  "meta": {
+    "area": "quiz question",
+    "short_name": "a quiz question ends",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8496,
+    "sha": "329c5e19b7efacc31e8d693dcb4522022f083e71",
+    "case_id": "MC-1",
+    "mark": "JEVT-8496-MC1",
+    "priority": "critical",
+    "feature": "Quiz question end (time limit)",
+    "title": "A quiz question ends on time, and phones show the result, while the host's tab is hidden",
+    "purpose": "Guards against a quiz question running past its time limit while the host tab is hidden.",
+    "expected": "Alice's phone shows Time's up! by 22 seconds after the question starts, and the presenter shows one result",
+    "history": [
+      {
+        "pr": 8496,
+        "sha": "329c5e19b7efacc31e8d693dcb4522022f083e71",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz question end (time limit)",
+      "title": "A quiz question ends on time, and phones show the result, while the host's tab is hidden",
+      "preconditions": "A presenter account on staging. Open the presenter editor URL with ?unleashOverride=end-on-time-in-hidden-tab:on appended (the flag is off by default). In the editor create a presentation with one Pick Answer slide \"2+2?\" with options 3 and 4 (4 correct), time limit 20 seconds. One audience browser joins at audience.staging.ahaslide.com with the presentation's access code as \"Alice\" and does not answer.",
+      "guards": "src/components/presentations/contents/QuizSlideContent.vue: timeoutEndQuestion ends the question at its time limit when animation frames are stopped",
+      "risk_kind": "main-path",
+      "flag": "end-on-time-in-hidden-tab",
+      "beyond_unit": "a real hidden browser tab throttling animation frames, and the phone screen over the real socket",
+      "steps": [
+        {
+          "action": "On the presenter editor, click Present, then Start quiz",
+          "data": null,
+          "expected": "the question shows with a 20 second countdown"
+        },
+        {
+          "action": "Open a new browser tab with Ctrl+T so the presenter tab is hidden",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "Wait 25 seconds without touching the presenter tab, watching Alice's phone",
+          "data": "25 seconds",
+          "expected": "Alice's phone shows Time's up! within 2 seconds of the 20 second limit"
+        },
+        {
+          "action": "Switch back to the presenter tab",
+          "data": null,
+          "expected": "the question shows as ended and the results show once, not twice"
+        }
+      ],
+      "expected": "Alice's phone shows Time's up! by 22 seconds after the question starts, and the presenter shows one result",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

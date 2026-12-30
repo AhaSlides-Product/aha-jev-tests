@@ -1,0 +1,57 @@
+{
+  "name": "refused-results-read-keeps",
+  "meta": {
+    "area": "results reads",
+    "short_name": "refused results read keeps",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8428,
+    "sha": "c3336d5ee153edfa9a494d65be90aebb265111ad",
+    "case_id": "MC-1",
+    "mark": "JEVT-8428-MC1",
+    "priority": "critical",
+    "feature": "Results reads",
+    "title": "Refused results read keeps the session",
+    "purpose": "Guards against a refused results read signing the presenter out.",
+    "expected": "No logged-out dialog and no sign-out after 7 seconds; other requests still show the dialog when the session really ended",
+    "history": [
+      {
+        "pr": 8428,
+        "sha": "c3336d5ee153edfa9a494d65be90aebb265111ad",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a human: needs a 401 on a results read, which no fixture account can produce today",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Results reads",
+      "title": "Refused results read keeps the session",
+      "preconditions": "Sandbox build of this PR; a presenter signed in on a presentation they have no access to (or a general-api build that refuses results reads)",
+      "guards": "src/services/ahaInterceptor.js: keepSessionOn401 skips the logged-out dialog for results reads",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "A unit test cannot see the real dialog and sign-out timer in a browser; the PR says it is not browser-tested",
+      "steps": [
+        {
+          "action": "Open the results of an open-ended slide while the read is refused with 401",
+          "data": null,
+          "expected": "The slide handles it as a failed read"
+        },
+        {
+          "action": "Wait 10 seconds",
+          "data": null,
+          "expected": "No logged-out dialog and no sign-out"
+        }
+      ],
+      "expected": "No logged-out dialog and no sign-out after 7 seconds; other requests still show the dialog when the session really ended",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "needs a 401 on a results read, which no fixture account can produce today"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

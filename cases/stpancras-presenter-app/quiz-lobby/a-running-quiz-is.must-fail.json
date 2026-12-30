@@ -1,0 +1,39 @@
+{
+  "name": "a-running-quiz-is.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging (app.staging.ahaslides.com). In the editor create a presentation with a Word Cloud as slide 1 and a Pick Answer slide \"2+2?\" (options 3 and 4, 4 correct) as slide 2. Start every presentation title you create with 'JEVT-8494-MC1'. Steps: 1. In the presenter editor click Present, then press Next to reach slide 2. 2. Click Start quiz on the lobby. 3. In a second browser tab open the same presentation's editor URL. 4. In the first tab look at the slide. Then check that the first tab shows the quiz lobby and no longer shows the question 2+2?.",
+  "meta": {
+    "area": "quiz lobby",
+    "short_name": "a running quiz is",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8494,
+    "sha": "9faa737f39f3ab6c26b77a1776919832f2364eba",
+    "case_id": "MC-1",
+    "mark": "JEVT-8494-MC1",
+    "priority": "critical",
+    "feature": "Quiz lobby written on load or reload is not treated as a move",
+    "title": "A running quiz is not reset to its lobby when a second host window opens",
+    "purpose": "Guards against a running quiz being reset to its lobby when a second host window opens.",
+    "expected": "the first tab still shows the question \"2+2?\" and does not show the quiz lobby",
+    "history": [
+      {
+        "pr": 8494,
+        "sha": "9faa737f39f3ab6c26b77a1776919832f2364eba",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

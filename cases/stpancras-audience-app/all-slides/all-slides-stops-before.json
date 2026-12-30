@@ -1,0 +1,92 @@
+{
+  "name": "all-slides-stops-before",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: A Pro presenter account on staging. In the editor create a presentation with slide 1 a Content slide titled \"Intro\", slide 2 a Pick Answer quiz \"2+2?\" with options 3 and 4 (4 correct), slide 3 a Content slide titled \"End\", and turn on Let participants review the slides. One audience phone joins at audience.staging.ahaslide.com with the access code. The flag RPRT-1069-my-answers-reveal-gate is enabled for everyone on staging; to force it append ?unleashOverride=RPRT-1069-my-answers-reveal-gate:treatment to the audience URL. Start every presentation title you create with 'JEVT-1660-MC1'. Steps: 1. On the presenter, click Present, press Next to slide 2 and click Start on the quiz. 2. On the audience phone, open the Review tab and tap All Slides. 3. Tap the Next arrow in All Slides. 4. On the presenter, click Reveal answer. 5. On the audience phone, tap the Next arrow in All Slides. Then check that before the reveal the last reachable slide is slide 1 Intro with Next disabled; after the reveal Next reaches slide 2 and its correct answer 4 is visible.",
+  "meta": {
+    "area": "all slides",
+    "short_name": "all slides stops before",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1660,
+    "sha": "a4a3b80d5455a2df5d984959a1ddf707e7698656",
+    "case_id": "MC-1",
+    "mark": "JEVT-1660-MC1",
+    "priority": "critical",
+    "feature": "All Slides in the audience Review tab",
+    "title": "All Slides stops before the live quiz and reaches it only after the host reveals the answer",
+    "purpose": "Guards against All Slides showing a live quiz question before the host reveals its answer.",
+    "expected": "Before the reveal the last reachable slide is slide 1 Intro with Next disabled; after the reveal Next reaches slide 2 and its correct answer 4 is visible",
+    "history": [
+      {
+        "pr": 1660,
+        "sha": "a4a3b80d5455a2df5d984959a1ddf707e7698656",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "All Slides in the audience Review tab",
+      "title": "All Slides stops before the live quiz and reaches it only after the host reveals the answer",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with slide 1 a Content slide titled \"Intro\", slide 2 a Pick Answer quiz \"2+2?\" with options 3 and 4 (4 correct), slide 3 a Content slide titled \"End\", and turn on Let participants review the slides. One audience phone joins at audience.staging.ahaslide.com with the access code. The flag RPRT-1069-my-answers-reveal-gate is enabled for everyone on staging; to force it append ?unleashOverride=RPRT-1069-my-answers-reveal-gate:treatment to the audience URL.",
+      "guards": "src/widgets/lookback/ui/LookbackSharingView.vue: openSlideIndexes ends before the slide returned by liveHiddenSlideIdFor",
+      "risk_kind": "state",
+      "flag": "RPRT-1069-my-answers-reveal-gate",
+      "beyond_unit": "the real host and audience browsers with the live quiz state arriving over the websocket",
+      "steps": [
+        {
+          "action": "On the presenter, click Present, press Next to slide 2 and click Start on the quiz",
+          "data": null,
+          "expected": "the quiz question 2+2? shows on the audience phone"
+        },
+        {
+          "action": "On the audience phone, open the Review tab and tap All Slides",
+          "data": null,
+          "expected": "slide 1 Intro is shown"
+        },
+        {
+          "action": "Tap the Next arrow in All Slides",
+          "data": null,
+          "expected": "the Next arrow is disabled and slide 2 is not shown"
+        },
+        {
+          "action": "On the presenter, click Reveal answer",
+          "data": null,
+          "expected": "the audience phone shows the quiz result"
+        },
+        {
+          "action": "On the audience phone, tap the Next arrow in All Slides",
+          "data": null,
+          "expected": "slide 2 2+2? is shown with option 4 marked correct"
+        }
+      ],
+      "expected": "Before the reveal the last reachable slide is slide 1 Intro with Next disabled; after the reveal Next reaches slide 2 and its correct answer 4 is visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

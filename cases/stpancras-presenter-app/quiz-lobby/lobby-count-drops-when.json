@@ -1,0 +1,57 @@
+{
+  "name": "lobby-count-drops-when",
+  "meta": {
+    "area": "quiz lobby",
+    "short_name": "lobby count drops when",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8486,
+    "sha": "0ac1c889375e1c1cef16dc6c207f1dee4dc7d816",
+    "case_id": "MC-1",
+    "mark": "JEVT-8486-MC1",
+    "priority": "normal",
+    "feature": "Quiz lobby players ready count",
+    "title": "Lobby count drops when 10 of 65 participants leave",
+    "purpose": "Guards the quiz lobby count dropping when many participants leave a large session.",
+    "expected": "Lobby shows 55 players ready, not 65, with 55 online",
+    "history": [
+      {
+        "pr": 8486,
+        "sha": "0ac1c889375e1c1cef16dc6c207f1dee4dc7d816",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a human: Needs 65 simultaneous participant connections, which the E2E suite and fleet browser cannot open",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Quiz lobby players ready count",
+      "title": "Lobby count drops when 10 of 65 participants leave",
+      "preconditions": "Any presenter account on the PR sandbox https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8486/; a quiz slide with 65 participant connections (script or device farm). No flag.",
+      "guards": "src/websocket/subscribers/user-online.websocket.subscriber.js: the quiz lobby recount runs on every leave, not only below 60 online",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "Real MQTT and socket.io leave events from 65 live connections and the throttled redraw; the unit test only stubs the recount call.",
+      "steps": [
+        {
+          "action": "Present the quiz and stay on the lobby screen, then join 65 participants",
+          "data": "65 participants",
+          "expected": "Lobby shows 65 players ready"
+        },
+        {
+          "action": "Disconnect 10 participants at once",
+          "data": "10 of 65",
+          "expected": "Lobby shows 55 players ready within about 1 s"
+        }
+      ],
+      "expected": "Lobby shows 55 players ready, not 65, with 55 online",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs 65 simultaneous participant connections, which the E2E suite and fleet browser cannot open"
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

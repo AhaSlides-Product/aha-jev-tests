@@ -1,0 +1,67 @@
+{
+  "name": "a-slide-first-opened",
+  "meta": {
+    "area": "slide show",
+    "short_name": "a slide first opened",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8463,
+    "sha": "6dbc5ff67bc8a1054bc2e9fd06171b7f648f4ba6",
+    "case_id": "MC-1",
+    "mark": "JEVT-8463-MC1",
+    "priority": "critical",
+    "feature": "Slide show own slide after template copy",
+    "title": "A slide first opened by Present shows its own slide, not the deck's active slide",
+    "purpose": "Guards against a slide first opened by Present showing the deck's active slide instead of its own.",
+    "expected": "Each slide first opened by Present shows its own AhaSlides content (slide 2 shows slide 2, slide 3 shows slide 3), never the deck's active slide.",
+    "history": [
+      {
+        "pr": 8463,
+        "sha": "6dbc5ff67bc8a1054bc2e9fd06171b7f648f4ba6",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a human: Needs desktop PowerPoint, which no browser or sandbox can drive",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Slide show own slide after template copy",
+      "title": "A slide first opened by Present shows its own slide, not the deck's active slide",
+      "preconditions": "Desktop PowerPoint (Windows or Mac) with the AhaSlides add-in loaded from the PR add-in sandbox https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-8463/ with the override ?unleashOverride=PWRP-82-ppt-template-copy:on,PWRP-77-ppt-template-own-copy:on appended to the add-in URL. A staging presenter account signed in inside the add-in. A .pptx made from a template with a share code, holding at least 3 template slides that have never been opened in the add-in.",
+      "guards": "src/shared/lib/frame-binding/frame-binding.js: expectNewFrameBinding restarts the wait when a frame moves to its copy, so the deck load does not fall back to the server's active slide",
+      "risk_kind": "state",
+      "flag": "PWRP-82-ppt-template-copy",
+      "beyond_unit": "The real PowerPoint slide show moving a frame from the template slide to its copy without a page load; unit specs fake the office service.",
+      "steps": [
+        {
+          "action": "In desktop PowerPoint, open the .pptx and select slide 2 in the thumbnail panel without opening the AhaSlides pane",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "On the ribbon choose Slide Show, then From Current Slide",
+          "data": null,
+          "expected": "The slide show starts on slide 2 and the AhaSlides content for slide 2 loads"
+        },
+        {
+          "action": "Wait for the copy to be made in the show, then watch the slide content",
+          "data": null,
+          "expected": "The slide shows the content of slide 2 (its own), not the content of the deck's active slide"
+        },
+        {
+          "action": "Press Esc to leave the show, then repeat from slide 3",
+          "data": null,
+          "expected": "Slide 3 shows its own content, not slide 2's or the deck's active slide"
+        }
+      ],
+      "expected": "Each slide first opened by Present shows its own AhaSlides content (slide 2 shows slide 2, slide 3 shows slide 3), never the deck's active slide.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs desktop PowerPoint, which no browser or sandbox can drive."
+    }
+  },
+  "auth": "ahaslides-staging-qa-manual"
+}

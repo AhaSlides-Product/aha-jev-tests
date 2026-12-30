@@ -1,0 +1,78 @@
+{
+  "name": "a-failed-collaborator-list",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A presenter account on staging with a saved presentation. Open the presenter editor URL for it with ?unleashOverride=GENR-64-collaborator-list-error-notice:treatment appended. In browser devtools Network, prepare a block rule for requests whose URL contains \"collaborators\" but only enable it at step 3. Start every presentation title you create with 'JEVT-8457-MC1'. Steps: 1. Editor header > Share > Invite to edit tab. 2. Type a second test account email in the people field and press Enter (a second test account email). 3. In devtools Network, block the collaborators URL pattern (collaborators). 4. Click Invite. Then check that A toast reads \"Couldn't load collaborators. Please try again.\" and the success toast for the invite still appears; the invited tag is cleared.",
+  "meta": {
+    "area": "invite to",
+    "short_name": "a failed collaborator list",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8457,
+    "sha": "580e466ec2efcdac53e22d55f15fbf5c08004db3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8457-MC1",
+    "priority": "normal",
+    "feature": "Invite to edit (presentation)",
+    "title": "A failed collaborator list read after an invite shows an error toast and the invite still shows as saved",
+    "purpose": "Guards against a failed collaborator list read hiding that the invite was saved.",
+    "expected": "A toast reads \"Couldn't load collaborators. Please try again.\" and the success toast for the invite still appears; the invited tag is cleared.",
+    "history": [
+      {
+        "pr": 8457,
+        "sha": "580e466ec2efcdac53e22d55f15fbf5c08004db3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Invite to edit (presentation)",
+      "title": "A failed collaborator list read after an invite shows an error toast and the invite still shows as saved",
+      "preconditions": "A presenter account on staging with a saved presentation. Open the presenter editor URL for it with ?unleashOverride=GENR-64-collaborator-list-error-notice:treatment appended. In browser devtools Network, prepare a block rule for requests whose URL contains \"collaborators\" but only enable it at step 3.",
+      "guards": "src/pages/presentation-editor/ui/collaboration/legacy/ShareToEdit.vue: readCollaborators catch branch, reached through getCollaboratorList after the invite is saved",
+      "risk_kind": "state",
+      "flag": "GENR-64-collaborator-list-error-notice",
+      "beyond_unit": "the real collaborators request failing in a browser with the flag resolved in the session",
+      "steps": [
+        {
+          "action": "Editor header > Share > Invite to edit tab",
+          "data": null,
+          "expected": "The modal opens"
+        },
+        {
+          "action": "Type a second test account email in the people field and press Enter",
+          "data": "a second test account email",
+          "expected": "The email becomes a tag"
+        },
+        {
+          "action": "In devtools Network, block the collaborators URL pattern",
+          "data": "collaborators",
+          "expected": "The block rule is active"
+        },
+        {
+          "action": "Click Invite",
+          "data": null,
+          "expected": "The invite is saved and the tag is cleared"
+        }
+      ],
+      "expected": "A toast reads \"Couldn't load collaborators. Please try again.\" and the success toast for the invite still appears; the invited tag is cleared.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

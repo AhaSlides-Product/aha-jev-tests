@@ -1,0 +1,68 @@
+{
+  "name": "reset-a-quiz-just",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro account, deck with one Pick Answer quiz slide, one phone joined; use the PR sandbox. Start every presentation title you create with 'JEVT-8472-MC1'. Steps: 1. Present the deck and press Start. 2. About 3 s after Start, reset the slide result from the host menu. Then check that host page and phone both stay in the lobby; the question does not appear later and the Start button is present.",
+  "meta": {
+    "area": "quiz question",
+    "short_name": "reset a quiz just",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8472,
+    "sha": "d3df4111633b9547899df38babad3f5aa0b2314c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8472-MC1",
+    "priority": "critical",
+    "feature": "Quiz question start (host to phones)",
+    "title": "Reset a quiz just after its question starts",
+    "purpose": "Guards against a late question start pulling a reset quiz out of its lobby.",
+    "expected": "Host page and phone both stay in the lobby; the question does not appear later and the Start button is present",
+    "history": [
+      {
+        "pr": 8472,
+        "sha": "d3df4111633b9547899df38babad3f5aa0b2314c",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz question start (host to phones)",
+      "title": "Reset a quiz just after its question starts",
+      "preconditions": "Pro account, deck with one Pick Answer quiz slide, one phone joined; use the PR sandbox",
+      "guards": "src/api/slide.js: a question start that is no longer the latest message is not sent",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "The real timing between the server time reply, the reset message and the phone display",
+      "steps": [
+        {
+          "action": "Present the deck and press Start",
+          "data": null,
+          "expected": "The question counts down"
+        },
+        {
+          "action": "About 3 s after Start, reset the slide result from the host menu",
+          "data": null,
+          "expected": "The quiz lobby shows on the host page and the phone"
+        }
+      ],
+      "expected": "Host page and phone both stay in the lobby; the question does not appear later and the Start button is present",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

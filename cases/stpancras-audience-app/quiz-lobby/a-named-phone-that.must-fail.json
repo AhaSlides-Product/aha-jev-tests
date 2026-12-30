@@ -1,0 +1,48 @@
+{
+  "name": "a-named-phone-that.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter on the sandbox or staging with a quiz deck in its lobby; one phone joined with the name Ann. No flag: the change is unflagged. Start every presentation title you create with 'JEVT-1658-MC1'. Steps: 1. Present the quiz and open the audience link on a phone, enter Ann, tap join (Ann). 2. Turn the phone network off until Ann disappears from the lobby, then back on. 3. Wait up to 10 s on the presenter lobby. Then check that ann is not listed again and players ready stays below the full count.",
+  "meta": {
+    "area": "quiz lobby",
+    "short_name": "a named phone that",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1658,
+    "sha": "8e15e8c65e9aeec4d332c5da82cb4abfd81bbdbc",
+    "case_id": "MC-1",
+    "mark": "JEVT-1658-MC1",
+    "priority": "critical",
+    "feature": "Quiz lobby after a reconnect",
+    "title": "A named phone that drops in the quiz lobby reappears",
+    "purpose": "Guards against a named phone staying missing from the quiz lobby after its network drops and returns.",
+    "expected": "Ann is listed again and players ready returns to the full count without reloading the phone",
+    "history": [
+      {
+        "pr": 1658,
+        "sha": "8e15e8c65e9aeec4d332c5da82cb4abfd81bbdbc",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}

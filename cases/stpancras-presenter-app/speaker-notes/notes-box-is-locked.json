@@ -1,0 +1,78 @@
+{
+  "name": "notes-box-is-locked",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8480/) with a deck open in the editor. Start every presentation title you create with 'JEVT-8480-MC1'. Steps: 1. Click New slide in the slide list. 2. Click the speaker notes box and try to type (lost?). 3. Pick any slide type. 4. Type in the notes box and wait 1 second (kept). Then check that the notes box is disabled until a type is picked; after that kept is saved and is still there after a page reload.",
+  "meta": {
+    "area": "speaker notes",
+    "short_name": "notes box is locked",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8480,
+    "sha": "e781871e42158e382d91f04b4cde224bef5ae8a2",
+    "case_id": "MC-1",
+    "mark": "JEVT-8480-MC1",
+    "priority": "critical",
+    "feature": "Speaker notes box",
+    "title": "Notes box is locked on a new slide without a type",
+    "purpose": "Guards against typing into the notes box of a slide that has no type yet.",
+    "expected": "The notes box is disabled until a type is picked; after that kept is saved and is still there after a page reload",
+    "history": [
+      {
+        "pr": 8480,
+        "sha": "e781871e42158e382d91f04b4cde224bef5ae8a2",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Speaker notes box",
+      "title": "Notes box is locked on a new slide without a type",
+      "preconditions": "Presenter account on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8480/) with a deck open in the editor",
+      "guards": "src/components/presentations/SlideNotes.vue: isDisableNote is true while slideActive has neither an id nor a type",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "A real new slide before the server assigns an id and the real refused save and warning toast",
+      "steps": [
+        {
+          "action": "Click New slide in the slide list",
+          "data": null,
+          "expected": "A new slide appears with the type picker and no type"
+        },
+        {
+          "action": "Click the speaker notes box and try to type",
+          "data": "lost?",
+          "expected": "Nothing is typed, the box is disabled"
+        },
+        {
+          "action": "Pick any slide type",
+          "data": null,
+          "expected": "The notes box becomes enabled"
+        },
+        {
+          "action": "Type in the notes box and wait 1 second",
+          "data": "kept",
+          "expected": "No Something happened warning appears"
+        }
+      ],
+      "expected": "The notes box is disabled until a type is picked; after that kept is saved and is still there after a page reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Staging password login refused: strict captcha on since 27 Dec 2026 and the QA manual account is not exempt"
+  }
+}
