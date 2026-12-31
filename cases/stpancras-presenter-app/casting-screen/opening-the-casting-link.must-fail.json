@@ -1,0 +1,39 @@
+{
+  "name": "opening-the-casting-link.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Poll' with the question 'JEVT-8299-MC1 colour' and the options 'Red' and 'Blue'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8299-MC1 one' and pressing Enter. Open 'Share', copy the casting link and write it down. Return to the home page and delete the presentation 'JEVT-8299-MC1 one' from its card menu, confirming the deletion. Open the copied casting link in the same tab. Then check that the page shows the Poll slide with the options Red and Blue.",
+  "meta": {
+    "area": "casting screen",
+    "short_name": "opening the casting link",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8299,
+    "sha": "a42e63520147116de75dad2f8c5fe9f796587f7b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8299-MC1",
+    "priority": "critical",
+    "feature": "Casting screen / embed link",
+    "title": "Opening the casting link of a deleted presentation shows not found instead of a broken screen",
+    "purpose": "Guards against a broken blank screen when the casting link of a deleted presentation is opened.",
+    "expected": "A not-found state is shown and the console has no uncaught TypeError",
+    "history": [
+      {
+        "pr": 8299,
+        "sha": "a42e63520147116de75dad2f8c5fe9f796587f7b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "The driver could not open the Home card menu to delete the deck (stuck at the Delete step on staging), so the deleted-link state is never reached. Not verified, no product fault shown."
+  }
+}

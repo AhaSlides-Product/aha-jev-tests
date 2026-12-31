@@ -1,0 +1,39 @@
+{
+  "name": "pressing-present-over-the.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Free presenter account (non-EU) on staging, not shown the BOO-1602 popup on page load. Create a presentation with 6 Multiple choice quiz slides plus an Open Ended slide with a time limit set. Open the editor URL with ?mabIdea=free-limit-popup appended (preview param, non-prod builds only). No Unleash flag involved. Start every presentation title you create with 'JEVT-8193-MC1'. Steps: 1. On the presenter editor of the 6-quiz-slide presentation, click Present in the editor header. 2. Read the reason rows listed in the popup. 3. Look at the body and footer of the Present check popup. 4. Look at the slide list and the settings panel. 5. Close the popup with its close button. Then check that TODO: write an expectation that contradicts \"The popup lists the quiz limit row only, presenting mode was not entered and no paid feature is unlocked\".",
+  "meta": {
+    "area": "present press",
+    "short_name": "pressing present over the",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8193,
+    "sha": "f4ed9f923fe494b48829892d68e0ac3190ff50cc",
+    "case_id": "MC-1",
+    "mark": "JEVT-8193-MC1",
+    "priority": "critical",
+    "feature": "Present press in the editor",
+    "title": "Pressing Present over the quiz cap opens the Present check popup with limit rows only and stays in the editor",
+    "purpose": "Kept for a human check: Pressing Present over the quiz cap opens the Present check popup with limit rows only and stays in the editor",
+    "expected": "The popup lists the quiz limit row only, presenting mode was not entered and no paid feature is unlocked",
+    "history": [
+      {
+        "pr": 8193,
+        "sha": "f4ed9f923fe494b48829892d68e0ac3190ff50cc",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a Free-plan account over the quiz cap; the QA account is Pro and the agent Free login is revoked."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "guest-opens-an-ai",
+  "url": "https://presenter.dev.ahaslide.com/guest/create-from-ai?aiPrompt=quiz%20about%20space&deepLinkSource=landing&unleashOverride=release-BOO-1756-guest-ai-quiz:on",
+  "load_ms": 40000,
+  "settle_ms": 2000,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start signed out on the guest AI quiz link; do not sign in. Wait until the editor of the new presentation is open (it can take a while). Start every presentation title you create with 'JEVT-8321-MC1'; you do not need to create or rename any. Click 'Present' in the editor header once. Then check that the sign-up page opened, carrying a redirect back to the presentation.",
+  "steps": [
+    {
+      "expect": "The AI has finished building the quiz and the 'Present' button is enabled",
+      "assert": "return /Finished \\d+ steps/.test(document.body.innerText);"
+    },
+    {
+      "do": "Click 'Present' in the editor header",
+      "expect": "The sign-up page opens"
+    },
+    {
+      "expect": "The sign-up page opened, carrying a redirect back to the presentation"
+    }
+  ],
+  "meta": {
+    "area": "sign up",
+    "short_name": "guest opens an ai",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8321,
+    "sha": "05f85b20f9203a506ac6762144275384c137cf2b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8321-MC1",
+    "priority": "critical",
+    "feature": "Sign-up on Present and Preview (guest)",
+    "title": "Guest opens an AI quiz without sign-up, and Present sends them to Register then back to the same presentation",
+    "purpose": "Guards the guest funnel: a signed-out AI quiz must send Present to sign-up and bring the person back to the same presentation.",
+    "expected": "The person lands back on the same presentation id they started from, signed up and without the guest banner.",
+    "history": [
+      {
+        "pr": 8321,
+        "sha": "05f85b20f9203a506ac6762144275384c137cf2b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Sign-up on Present and Preview (guest)",
+      "title": "Guest opens an AI quiz without sign-up, and Present sends them to Register then back to the same presentation",
+      "preconditions": "Signed-out browser (private window, no cookies) on the staging presenter app. Flag release-BOO-1756-guest-ai-quiz on via ?unleashOverride=release-BOO-1756-guest-ai-quiz:on on every URL below.",
+      "guards": "src/components-v2/presentation-editor/editor-header/EditorHeader.vue: guest marker set by /guest/create-from-ai sends Present to Register with redirect=/presentation/<id>",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1756-guest-ai-quiz",
+      "beyond_unit": "Real reCAPTCHA guest creation, the guest cookie and RegisterV3 converting the guest row in place across the redirect cannot be seen by the unit specs.",
+      "steps": [
+        {
+          "action": "Open /guest/create-from-ai?aiPrompt=quiz%20about%20space&deepLinkSource=landing&unleashOverride=release-BOO-1756-guest-ai-quiz:on in the signed-out browser",
+          "data": null,
+          "expected": "The editor opens on a new presentation at /presentation/<id>, no sign-in page"
+        },
+        {
+          "action": "Look at the top banner of the editor",
+          "data": null,
+          "expected": "One banner with a Sign up button and the text Sign up for free to use this with your audience"
+        },
+        {
+          "action": "Click Present in the editor header",
+          "data": null,
+          "expected": "Register opens with source=quiz-creator, content=guest-ai-present and redirect=/presentation/<id> in the URL"
+        },
+        {
+          "action": "Sign up on the Register page and complete it",
+          "data": "a new email address",
+          "expected": "The browser returns to /presentation/<id>, the same presentation id as step 1, with no guest banner"
+        }
+      ],
+      "expected": "The person lands back on the same presentation id they started from, signed up and without the guest banner.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "max_actions": 20,
+  "assert": "const u=new URL(location.href); return /regist|sign-?up/i.test(u.pathname) && /\\/presentation\\/\\w+/.test(u.searchParams.get('redirect')||'');"
+}

@@ -1,0 +1,71 @@
+{
+  "name": "flag-on-groups-list",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/report/learner-groups?unleashOverride=AHA-50505-learner-group-report:treatment",
+  "load_ms": 10000,
+  "settle_ms": 1500,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the learner groups report address while signed in; the flag AHA-50505-learner-group-report is forced on by the address. Create nothing (mark JEVT-8342-MC1). Do not click any menu; wait for the report to load. Then check that the address is still the learner groups report and the report frame is shown.",
+  "steps": [
+    {
+      "expect": "The learner groups report has loaded, showing the 'Learner groups' report content"
+    },
+    {
+      "expect": "The address is still the learner groups report and the report frame is shown"
+    }
+  ],
+  "meta": {
+    "area": "learner group",
+    "short_name": "flag on groups list",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8342,
+    "sha": "29756308a751f24fe37d953d00f65a90217eb65e",
+    "case_id": "MC-1",
+    "mark": "JEVT-8342-MC1",
+    "priority": "normal",
+    "feature": "Learner group report routes",
+    "title": "Flag on: groups list opens",
+    "purpose": "Guards against the learner group report address redirecting away or rendering nothing when its flag is on.",
+    "expected": "Page renders the report iframe wrapper, no redirect",
+    "history": [
+      {
+        "pr": 8342,
+        "sha": "29756308a751f24fe37d953d00f65a90217eb65e",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Learner group report routes",
+      "title": "Flag on: groups list opens",
+      "preconditions": "Staging account; add ?unleashOverride=AHA-50505-learner-group-report:treatment to the page URL",
+      "guards": "src/router.js: requireLearnerGroupReportFlag passes when flag is on",
+      "risk_kind": "logic",
+      "flag": "AHA-50505-learner-group-report",
+      "beyond_unit": "A unit test mocks the flag store and the iframe; only a live account shows the flag arm and the real wrapper render",
+      "steps": [
+        {
+          "action": "Open /apps/report/learner-groups while signed in",
+          "data": null,
+          "expected": "Report iframe wrapper renders without redirect"
+        }
+      ],
+      "expected": "Page renders the report iframe wrapper, no redirect",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "return location.pathname.replace(/\\/$/,'')==='/apps/report/learner-groups' && !!document.querySelector('[data-testid=report-iframe-zoid-container] iframe');"
+}

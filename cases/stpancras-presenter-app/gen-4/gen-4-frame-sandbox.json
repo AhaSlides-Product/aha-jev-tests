@@ -1,0 +1,90 @@
+{
+  "name": "gen-4-frame-sandbox",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give the first slide the type 'Ranking' with the question 'JEVT-8246-MC2 rank'. Rename the presentation by clicking its name in the editor header, typing 'JEVT-8246-MC2 sandbox' and pressing Enter. Then check that the slide frame on the canvas has a sandbox that allows scripts but not popups or downloads.",
+  "meta": {
+    "area": "gen 4",
+    "short_name": "gen 4 frame sandbox",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8246,
+    "sha": "7c2725cc1ab96c04133119f8db8a7e2e620937e4",
+    "case_id": "MC-2",
+    "mark": "JEVT-8246-MC2",
+    "priority": "normal",
+    "feature": "Gen 4, developer and legacy plugin frames",
+    "title": "Gen 4 frame sandbox is unchanged",
+    "purpose": "Guards against the Gen 4 slide frame sandbox being widened with popups or downloads.",
+    "expected": "The canvas frame sandbox has allow-scripts (with allow-same-origin only over zoid) and no allow-popups or allow-downloads",
+    "history": [
+      {
+        "pr": 8246,
+        "sha": "7c2725cc1ab96c04133119f8db8a7e2e620937e4",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Gen 4, developer and legacy plugin frames",
+      "title": "Gen 4 frame sandbox is unchanged",
+      "preconditions": "Same sandbox; a deck with a Ranking (Gen 4) slide",
+      "steps": [
+        {
+          "action": "Open the deck in the editor and select the Ranking slide",
+          "data": null,
+          "expected": "The canvas renders"
+        },
+        {
+          "action": "In DevTools read the sandbox attribute of the canvas iframe",
+          "data": null,
+          "expected": "The value is shown"
+        }
+      ],
+      "expected": "Value is exactly allow-scripts allow-same-origin, with no allow-popups or allow-downloads",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "const f=[...document.querySelectorAll('iframe[src*=\"presenter.html\"]')].filter(e=>e.getBoundingClientRect().height>0);return f.length>0&&f.every(e=>{const s=(e.getAttribute('sandbox')||'').split(' ');return s.includes('allow-scripts')&&!s.includes('allow-popups')&&!s.includes('allow-downloads')});",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens, possibly with the slide-type picker already open"
+    },
+    {
+      "do": "Click the slide type 'Ranking' for the first slide, opening the slide-type picker first if it is not already open",
+      "expect": "The editor shows a Ranking slide with a question field"
+    },
+    {
+      "do": "Type 'JEVT-8246-MC2 rank' in the question field",
+      "expect": "The question shows 'JEVT-8246-MC2 rank'"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes editable"
+    },
+    {
+      "do": "Type 'JEVT-8246-MC2 sandbox' and press Enter",
+      "expect": "The editor header shows the name 'JEVT-8246-MC2 sandbox'"
+    },
+    {
+      "expect": "The Ranking slide is shown on the canvas"
+    }
+  ],
+  "max_actions": 45
+}

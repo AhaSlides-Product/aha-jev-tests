@@ -1,0 +1,47 @@
+{
+  "name": "flag-on-groups-list.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/report/learner-groups?unleashOverride=AHA-50505-learner-group-report:treatment",
+  "load_ms": 10000,
+  "settle_ms": 1500,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the learner groups report address while signed in; the flag AHA-50505-learner-group-report is forced on by the address. Create nothing (mark JEVT-8342-MC1). Do not click any menu; wait for the report to load. Then check that the address was redirected to the session report route.",
+  "steps": [
+    {
+      "expect": "The learner groups report has loaded, showing the 'Learner groups' report content"
+    },
+    {
+      "expect": "The address was redirected to the session report route"
+    }
+  ],
+  "meta": {
+    "area": "learner group",
+    "short_name": "flag on groups list",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8342,
+    "sha": "29756308a751f24fe37d953d00f65a90217eb65e",
+    "case_id": "MC-1",
+    "mark": "JEVT-8342-MC1",
+    "priority": "normal",
+    "feature": "Learner group report routes",
+    "title": "Flag on: groups list opens",
+    "purpose": "Guards against the learner group report address redirecting away or rendering nothing when its flag is on.",
+    "expected": "Page renders the report iframe wrapper, no redirect",
+    "history": [
+      {
+        "pr": 8342,
+        "sha": "29756308a751f24fe37d953d00f65a90217eb65e",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "return location.pathname.replace(/\\/$/,'')==='/apps/report/session';"
+}

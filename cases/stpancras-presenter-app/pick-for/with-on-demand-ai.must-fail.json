@@ -1,0 +1,39 @@
+{
+  "name": "with-on-demand-ai.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on presenter.staging.ahaslide.com, a presentation with one blank slide. In Account settings > AI preferences > AI & smart features, switch On-demand AI off. Open the editor URL with ?unleashOverride=MSTR-719-master-agent-ai-off-support-only:on. Start every presentation title you create with 'JEVT-8314-MC1'. Steps: 1. On the editor canvas of the blank slide, hover the Pick for me button. 2. Click the Pick for me button. 3. In the left navigation click the assistant launcher. Then check that TODO: write an expectation that contradicts \"Pick for me is inert with the turned-off tooltip, and the panel still opens from the launcher\".",
+  "meta": {
+    "area": "pick for",
+    "short_name": "with on demand ai",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8314,
+    "sha": "ff9c7a5727a61f961ab81cb4deda1eebfb2cfe54",
+    "case_id": "MC-1",
+    "mark": "JEVT-8314-MC1",
+    "priority": "critical",
+    "feature": "Pick for me (blank slide and slide-type search)",
+    "title": "With On-demand AI off, clicking Pick for me on a blank slide does nothing and shows the turned-off tooltip",
+    "purpose": "Kept for a human check: With On-demand AI off, clicking Pick for me on a blank slide does nothing and shows the turned-off tooltip",
+    "expected": "Pick for me is inert with the turned-off tooltip, and the panel still opens from the launcher",
+    "history": [
+      {
+        "pr": 8314,
+        "sha": "ff9c7a5727a61f961ab81cb4deda1eebfb2cfe54",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs On-demand AI switched off on the shared QA account, with no teardown to switch it back on."
+  }
+}

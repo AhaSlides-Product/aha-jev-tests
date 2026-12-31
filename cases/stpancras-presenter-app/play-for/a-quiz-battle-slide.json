@@ -1,0 +1,92 @@
+{
+  "name": "a-quiz-battle-slide",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Staging, a Pro presenter account, flag ESRO-472-escape-room-leaderboard-slide on in Unleash (PR adds no override param). A deck with a Quiz Battle slide made before Play for points existed (no scored saved) and a Quiz Battle slide with Play for points switched off, followed by a Leaderboard slide. Start every presentation title you create with 'JEVT-8239-MC1'. Steps: 1. In the presenter app open the prepared deck and click Present. 2. On the audience app join with the code (name Lily). 3. Start, then answer the first Quiz Battle slide correctly as Lily. 4. Answer the second Quiz Battle slide (Play for points off) correctly as Lily. 5. Advance to the Leaderboard slide. Then check that lily's Leaderboard total equals the points of the slide with no saved Play for points value; the slide with Play for points off adds nothing.",
+  "meta": {
+    "area": "play for",
+    "short_name": "a quiz battle slide",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8239,
+    "sha": "795caa2fdcc15eff4204c95527ae0c20f9371036",
+    "case_id": "MC-1",
+    "mark": "JEVT-8239-MC1",
+    "priority": "critical",
+    "feature": "Play for points on plugin types with the switch",
+    "title": "A Quiz Battle slide with no saved Play for points value adds its points to the Leaderboard slide",
+    "purpose": "Guards against the Play for points setting being ignored for Quiz Battle scores.",
+    "expected": "Lily's Leaderboard total equals the points of the slide with no saved Play for points value; the slide with Play for points off adds nothing.",
+    "history": [
+      {
+        "pr": 8239,
+        "sha": "795caa2fdcc15eff4204c95527ae0c20f9371036",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Play for points on plugin types with the switch",
+      "title": "A Quiz Battle slide with no saved Play for points value adds its points to the Leaderboard slide",
+      "preconditions": "Staging, a Pro presenter account, flag ESRO-472-escape-room-leaderboard-slide on in Unleash (PR adds no override param). A deck with a Quiz Battle slide made before Play for points existed (no scored saved) and a Quiz Battle slide with Play for points switched off, followed by a Leaderboard slide.",
+      "guards": "src/features/leaderboard-scoring-opt-in/model/leaderboardScoringOptIn.js: opted-in slide counts unless scored === false",
+      "risk_kind": "logic",
+      "flag": "ESRO-472-escape-room-leaderboard-slide",
+      "beyond_unit": "Unit tests stub slideConfigByType and the config rows; only a real deck shows the saved attribute rows and the live type setting together.",
+      "steps": [
+        {
+          "action": "In the presenter app open the prepared deck and click Present",
+          "data": null,
+          "expected": "The lobby opens with a join code"
+        },
+        {
+          "action": "On the audience app join with the code",
+          "data": "name Lily",
+          "expected": "Lily appears in the lobby"
+        },
+        {
+          "action": "Start, then answer the first Quiz Battle slide correctly as Lily",
+          "data": null,
+          "expected": "Lily earns points on that slide"
+        },
+        {
+          "action": "Answer the second Quiz Battle slide (Play for points off) correctly as Lily",
+          "data": null,
+          "expected": "Lily earns no points on that slide"
+        },
+        {
+          "action": "Advance to the Leaderboard slide",
+          "data": null,
+          "expected": "Lily shows only the points of the first slide"
+        }
+      ],
+      "expected": "Lily's Leaderboard total equals the points of the slide with no saved Play for points value; the slide with Play for points off adds nothing.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a played Quiz Battle plugin game, which the driver cannot complete."
+  }
+}

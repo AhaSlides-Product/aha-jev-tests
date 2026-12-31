@@ -1,0 +1,61 @@
+{
+  "name": "with-add-on-sync",
+  "meta": {
+    "area": "google slides",
+    "short_name": "with add on sync",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8248,
+    "sha": "cd33a470d79c8ef8cc012771f68863e8cb3a2e0b",
+    "case_id": "MC-3",
+    "mark": "JEVT-8248-MC3",
+    "priority": "critical",
+    "feature": "Google Slides add-on AI assistant hand-off",
+    "title": "With add-on sync off, Ask AhaSlides AI opens the editor straight away with no warning sheet and the editor shows no link notice",
+    "purpose": "Guards against the synced add-on showing a needless warning before opening the editor.",
+    "expected": "The editor opens in one new tab with the assistant panel open, with no warning sheet beforehand and no link notice in the editor",
+    "history": [
+      {
+        "pr": 8248,
+        "sha": "cd33a470d79c8ef8cc012771f68863e8cb3a2e0b",
+        "case_id": "MC-3"
+      }
+    ],
+    "skip_reason": "runs only inside the Google Slides Apps Script sidebar, which needs a Google sign-in the automation cannot drive",
+    "source_case": {
+      "id": "MC-3",
+      "priority": "critical",
+      "feature": "Google Slides add-on AI assistant hand-off",
+      "title": "With add-on sync off, Ask AhaSlides AI opens the editor straight away with no warning sheet and the editor shows no link notice",
+      "preconditions": "A signed-in AhaSlides account on dev. Flag ZOIN-42-google-slides-ai-assistant-handoff on and flag AHA-29230-google-slide-add-on-sync off in Unleash development, plus the bridge and AIChatbot flags for the test user. Open https://docs.google.com/presentation/d/1I5HF0jMOOr_uBi7XAtxJzxJ7v9Mtd0RodHYgMds5Uaw/edit and open the AhaSlides add-on sidebar.",
+      "guards": "src/features/google-slides-ai-handoff/model/handoff.js: the warnsOfSyncRemoval=false early return in openGoogleSlidesAssistantHandoff, and the canUseGoogleSlideAddonSync check in GoogleSlidesLinkNotice isShown",
+      "risk_kind": "state",
+      "flag": "AHA-29230-google-slide-add-on-sync",
+      "beyond_unit": "the real Apps Script sidebar frame, window.open pop-up handling and the resolved add-on sync flag for the signed-in user",
+      "steps": [
+        {
+          "action": "In the add-on sidebar, click Ask AhaSlides AI",
+          "data": null,
+          "expected": "no sheet shows and one new tab opens at presenter.dev.ahaslide.com/presentation/<id> with query openAssistant=1 and linkedTo=google-slides"
+        },
+        {
+          "action": "In the new tab, look at the top of the editor",
+          "data": null,
+          "expected": "the Google Slides link notice is not shown"
+        },
+        {
+          "action": "In the new tab, look at the right side of the editor",
+          "data": null,
+          "expected": "the AI assistant panel is open"
+        }
+      ],
+      "expected": "The editor opens in one new tab with the assistant panel open, with no warning sheet beforehand and no link notice in the editor",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "runs only inside the Google Slides Apps Script sidebar, which needs a Google sign-in the automation cannot drive"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "my-answers-hides-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "ahaslides\\.com/\\s*([A-Z0-9]{4,6})\\b"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation': the editor opens, sometimes with the slide-type picker already open. Give its first slide the type 'Word Cloud' with the question 'JEVT-1564-MC4 word'. Add a second slide of type 'Heading', then click the first slide again. Rename the presentation by clicking its name in the editor header, typing 'JEVT-1564-MC4 one' and pressing Enter. Click 'Present' (if a 'Who leads this presentation?' dialog opens, click 'Start presenting'). Wait for the join code. In the audience tab join the presentation (the join page may be in Vietnamese and sometimes asks for a name: then type 'Jev tester' in the 'Enter your name' field and click the join button; once joined do not repeat the step). In the audience tab submit the word 'apple', then open the menu or 'Review' button and open 'My Answers'. Then on the presenter tab press the Next arrow once, and go back to the audience tab without reloading it. Then check that the audience's My Answers list now shows the card with the question 'JEVT-1564-MC4 word'.",
+  "meta": {
+    "area": "review my",
+    "short_name": "my answers hides the",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1564,
+    "sha": "4cb91aca58f4a26ec925123384e71365a76955d1",
+    "case_id": "MC-4",
+    "mark": "JEVT-1564-MC4",
+    "priority": "critical",
+    "feature": "Review > My Answers embed",
+    "title": "My Answers hides the host's current non-quiz slide until the host moves on",
+    "purpose": "Guards against My Answers never showing a slide again after the host moves on.",
+    "expected": "The Word Cloud card is hidden while the host is on it, then shown with no page reload once the host moves to the next slide",
+    "history": [
+      {
+        "pr": 1564,
+        "sha": "4cb91aca58f4a26ec925123384e71365a76955d1",
+        "case_id": "MC-4"
+      }
+    ],
+    "source_case": {
+      "id": "MC-4",
+      "priority": "critical",
+      "feature": "Review > My Answers embed",
+      "title": "My Answers hides the host's current non-quiz slide until the host moves on",
+      "preconditions": "Presenter account on staging; deck with one Word Cloud slide and a second slide; Unleash flag RPRT-1069-my-answers-reveal-gate on in Unleash for audience-app and aha-report; audience phone joins at the audience URL with the access code",
+      "guards": "src/entities/quiz-reveal/model/quizRevealMemory.js: hiddenSlideIds now returns the host's current slide of any type until it is revealed or the host leaves it",
+      "risk_kind": "state",
+      "flag": "RPRT-1069-my-answers-reveal-gate",
+      "beyond_unit": "host slide navigation reaching the audience store and the My Answers iframe in a live session",
+      "steps": [
+        {
+          "action": "On the presenter, start presenting and advance to the Word Cloud slide",
+          "data": null,
+          "expected": null
+        },
+        {
+          "action": "On the audience phone, submit a word, then open Review and tap My Answers",
+          "data": "one word",
+          "expected": "the Word Cloud card is not shown while the host is on that slide"
+        },
+        {
+          "action": "On the presenter, press Next",
+          "data": null,
+          "expected": "the audience My Answers card shows the Word Cloud slide without a page reload"
+        }
+      ],
+      "expected": "The Word Cloud card is hidden while the host is on it, then shown with no page reload once the host moves to the next slide",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The side menu on the audience page stayed open over Review slides during the run, so the My Answers list could not be reached or judged. Not verified, and no product fault shown."
+  },
+  "max_actions": 45
+}

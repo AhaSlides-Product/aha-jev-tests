@@ -1,0 +1,68 @@
+{
+  "name": "share-slides-link-is.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', rename the presentation to 'JEVT-8245-MC1 share' and give its first slide the type 'Heading'. In the editor header click 'Share', then click the menu item that shares the slides as a view link. Then check that the link in the window starts with /view/.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The presentation editor opens with a new untitled presentation"
+    },
+    {
+      "do": "Click the presentation title in the editor header",
+      "expect": "The presentation title becomes an editable text field"
+    },
+    {
+      "do": "Replace the presentation title with 'JEVT-8245-MC1 share' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-8245-MC1 share'"
+    },
+    {
+      "do": "Click the slide type 'Heading' for the first slide",
+      "expect": "The first slide is a 'Heading' slide and is shown in the editor"
+    },
+    {
+      "do": "Click 'Share' in the editor header",
+      "expect": "A share menu opens with an item that shares the slides as a view link"
+    },
+    {
+      "do": "Click the menu item that shares the slides as a view link",
+      "expect": "A window opens with a view link to the slides"
+    },
+    {
+      "expect": "The link in the window starts with /view/"
+    }
+  ],
+  "meta": {
+    "area": "share slides",
+    "short_name": "share slides link is",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8245,
+    "sha": "360420380b10e8c4b7b96e6e7848cac37c9c496c",
+    "case_id": "MC-1",
+    "mark": "JEVT-8245-MC1",
+    "priority": "normal",
+    "feature": "Share slides view link (editor Share menu / modal)",
+    "title": "Share slides link is the /share/ link again",
+    "purpose": "Guards against Share slides handing out the reverted guest-deck /view/ link, which no longer opens a deck.",
+    "expected": "Modal text reads 'Anyone with this link can view your slides and participant responses.'; the link path starts with /share/, not /view/; the pasted link shows the slides; /view/<code> no longer opens a deck page",
+    "history": [
+      {
+        "pr": 8245,
+        "sha": "360420380b10e8c4b7b96e6e7848cac37c9c496c",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "const i=document.querySelector('[data-testid=editor-share-view-link-modal-input]'); const v=i&&(i.value||(i.querySelector('input')||{}).value); return !!v && new URL(v).pathname.startsWith('/view/') && document.body.innerText.includes('Anyone with this link can view your slides and participant responses.');"
+}

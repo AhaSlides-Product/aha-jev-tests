@@ -1,0 +1,39 @@
+{
+  "name": "partner-offer-sign-up.must-fail",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Staging with ?unleashOverride=LAEX-489-sales-trial-link (flag is off by default); a partner trial link token from the back office; signed-out browser. Start every presentation title you create with 'JEVT-8269-MC1'. Steps: 1. Open /trial/<partner token>?unleashOverride=LAEX-489-sales-trial-link signed out. 2. Click 'Sign up to start' and register a new account (fresh email). 3. Wait for the landing page to finish. Then check that TODO: write an expectation that contradicts \"New account lands back on the link and gets its own Pro trial\".",
+  "meta": {
+    "area": "partner trial",
+    "short_name": "partner offer sign up",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8269,
+    "sha": "34f8ded8af3b546e55d136e7322614075b0be7a0",
+    "case_id": "MC-1",
+    "mark": "JEVT-8269-MC1",
+    "priority": "critical",
+    "feature": "Partner trial landing (signed out)",
+    "title": "Partner offer, sign up to start, trial begins on return",
+    "purpose": "Kept for a human check: Partner offer, sign up to start, trial begins on return",
+    "expected": "New account lands back on the link and gets its own Pro trial",
+    "history": [
+      {
+        "pr": 8269,
+        "sha": "34f8ded8af3b546e55d136e7322614075b0be7a0",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a partner trial link token from the back office."
+  }
+}

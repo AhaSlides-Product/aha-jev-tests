@@ -1,0 +1,48 @@
+{
+  "name": "clicking-media-under-my.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=VICC-7-media-page:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the flag pinned on by the start URL. In the left menu under My files click 'Media'. Start every presentation title you create with 'JEVT-8310-MC1'. Then check that the page heading reads 'Slide gallery' and the page shows a button labelled 'Upload a lesson video'.",
+  "steps": [
+    {
+      "do": "Click 'Media'",
+      "expect": "The Media page opens with the heading 'Media'"
+    },
+    {
+      "expect": "The page heading reads 'Slide gallery' and the page shows a button labelled 'Upload a lesson video'"
+    }
+  ],
+  "meta": {
+    "area": "media page",
+    "short_name": "clicking media under my",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8310,
+    "sha": "b07df6ab06d0279d9c4050d38a8f183088004fa6",
+    "case_id": "MC-1",
+    "mark": "JEVT-8310-MC1",
+    "priority": "critical",
+    "feature": "Media page in the left menu",
+    "title": "Clicking Media under My files opens /apps/media and shows the No media yet empty state with a Make a video with the assistant button",
+    "purpose": "Guards against the Media row missing from the left menu or opening a broken page when the media page flag is on.",
+    "expected": "/apps/media loads with the heading Media, the empty state No media yet, a Make a video with the assistant button and no upload control",
+    "history": [
+      {
+        "pr": 8310,
+        "sha": "b07df6ab06d0279d9c4050d38a8f183088004fa6",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "assert": "if(window!==top)return false;const t=document.body.innerText;return /(^|\\n)Slide gallery\\n/.test(t)&&/Upload a lesson video/.test(t);"
+}

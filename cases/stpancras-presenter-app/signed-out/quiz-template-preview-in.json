@@ -1,0 +1,66 @@
+{
+  "name": "quiz-template-preview-in",
+  "meta": {
+    "area": "signed out",
+    "short_name": "quiz template preview in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8267,
+    "sha": "f7cbd8ecdfe6cb9624af94f7019c4e17c40e27a2",
+    "case_id": "MC-1",
+    "mark": "JEVT-8267-MC1",
+    "priority": "normal",
+    "feature": "Signed-out template preview in the PowerPoint add-in",
+    "title": "Quiz template preview in PowerPoint for the web shows the bar, no answer ticks and no join bar",
+    "purpose": "Guards against the template preview showing answers or a join bar.",
+    "expected": "The preview bar is visible and clickable, the quiz shows no answer ticks or crosses, no join bar appears at any point, and \"Make my own copy\" opens sign-in",
+    "history": [
+      {
+        "pr": 8267,
+        "sha": "f7cbd8ecdfe6cb9624af94f7019c4e17c40e27a2",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs a real PowerPoint for the web session with the add-in sideloaded; the Jev browser cannot host it",
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Signed-out template preview in the PowerPoint add-in",
+      "title": "Quiz template preview in PowerPoint for the web shows the bar, no answer ticks and no join bar",
+      "preconditions": "Open the PR add-in sandbox https://presenter.dev.ahaslide.com/sandbox/ppt-addin/pr-8267/ inside PowerPoint for the web (sideload the add-in manifest), signed out of AhaSlides, with the flag on by adding ?unleashOverride=PWRP-78-ppt-template-signed-out-preview:treatment to the add-in sandbox URL; pick a template that has a quiz (Pick Answer) slide",
+      "guards": "src/features/ppt-template-preview/ui/PptTemplatePreview.vue: .presenting-mode override so the bar stays above the slide; model/load-preview-slide.js: showCorrectOption and addCorrectOption kept off; model/preview-body.js: hideInstructionBar and hideIntroBarDocument on",
+      "risk_kind": "logic",
+      "flag": "PWRP-78-ppt-template-signed-out-preview",
+      "beyond_unit": "The bar being visible and clickable above the slide is scoped CSS winning over a global !important rule, which jsdom never applies; it only shows in a real PowerPoint for the web frame",
+      "steps": [
+        {
+          "action": "In PowerPoint for the web, open the add-in task pane and click the quiz template's slide in the template list",
+          "data": null,
+          "expected": "The preview opens with the slide in the area above a bar that starts with \"Preview\""
+        },
+        {
+          "action": "Look at the quiz slide's answer options",
+          "data": null,
+          "expected": "No green ticks or red crosses on any option"
+        },
+        {
+          "action": "Move the pointer to the top edge of the slide",
+          "data": null,
+          "expected": "No \"To join, go to\" bar slides in"
+        },
+        {
+          "action": "Click \"Make my own copy\" in the bar below the slide",
+          "data": null,
+          "expected": "The click registers and the AhaSlides sign-in screen opens"
+        }
+      ],
+      "expected": "The preview bar is visible and clickable, the quiz shows no answer ticks or crosses, no join bar appears at any point, and \"Make my own copy\" opens sign-in",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": true,
+      "needs_human_reason": "Needs a real PowerPoint for the web session with the add-in sideloaded; the Jev browser cannot host it"
+    }
+  }
+}

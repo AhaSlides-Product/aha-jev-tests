@@ -1,0 +1,78 @@
+{
+  "name": "adding-a-question-on",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 8000,
+  "settle_ms": 2000,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', rename the presentation to 'JEVT-8324-MC1 points' and give its first slide the type 'Audio Quiz'. In the settings panel set the Points field of the first question to 300 and wait until it is saved. On the slide canvas click 'Add question'. Then reload the page and open the Audio Quiz slide again. Then check that the Points field of the first question still reads 300.",
+  "meta": {
+    "area": "audio quiz",
+    "short_name": "adding a question on",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8324,
+    "sha": "9917b7f060bd381e190014f881840604b4946715",
+    "case_id": "MC-1",
+    "mark": "JEVT-8324-MC1",
+    "priority": "critical",
+    "feature": "Audio Quiz scoring on add question",
+    "title": "Adding a question on the canvas keeps the saved Audio Quiz points at 300",
+    "purpose": "Guards against adding a question to a plugin slide wiping the points already saved on it.",
+    "expected": "After adding a question the first question Points reads 300 before and after reload",
+    "history": [
+      {
+        "pr": 8324,
+        "sha": "9917b7f060bd381e190014f881840604b4946715",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audio Quiz scoring on add question",
+      "title": "Adding a question on the canvas keeps the saved Audio Quiz points at 300",
+      "preconditions": "A Pro presenter account on staging (presenter.staging.ahaslide.com). In the editor create a presentation with one Audio Quiz slide from the slide type picker and in its settings panel set Points to 300 for the first question, then save.",
+      "guards": "src/components/presentations/contents/SlidePluginIframeEmbed.vue: onSlideAttributesChanged calls every registered listener, not only the last",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "the real Audio Quiz plugin frame registering two listeners and saving settings back through the host",
+      "steps": [
+        {
+          "action": "In the presenter editor, click the Audio Quiz slide in the left slide list",
+          "data": null,
+          "expected": "the settings panel shows Points 300 on the first question"
+        },
+        {
+          "action": "On the canvas click Add question",
+          "data": null,
+          "expected": "a second question appears below the first"
+        },
+        {
+          "action": "In the settings panel read the Points field of the first question",
+          "data": null,
+          "expected": "Points reads 300, not 100"
+        },
+        {
+          "action": "Reload the editor page and open the Audio Quiz slide again",
+          "data": null,
+          "expected": "the first question Points still reads 300"
+        }
+      ],
+      "expected": "After adding a question the first question Points reads 300 before and after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false
+    },
+    "skip_reason": "Questions can only be added after an MP3 is uploaded to the slide; the driver cannot upload a file."
+  },
+  "max_actions": 40
+}

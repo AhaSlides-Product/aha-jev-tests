@@ -1,0 +1,87 @@
+{
+  "name": "multi-question-plugin-as",
+  "auth": "ahaslides-staging",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Self-paced deck whose last slide is an Audio Quiz with 2 questions, opened as a Retake (retake=1 and a replayTicket in the URL, AHA-49118-replay on). Add ?unleashOverride=AHA-50311-retake-end-strip:treatment to the audience page URL to put the end strip on. Start every presentation title you create with 'JEVT-1603-MC1'. Steps: 1. Open the Retake link in the audience page (?unleashOverride=AHA-50311-retake-end-strip:treatment). 2. Click Next on every slide until the last slide (Audio Quiz) shows question 1. 3. Click an answer on question 1. 4. Click an answer on question 2, then click the Finish button in the bottom bar. Then check that the result opens only after Finish and counts both answers.",
+  "meta": {
+    "area": "retake last",
+    "short_name": "multi question plugin as",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1603,
+    "sha": "109b54adde4f97bcdc0c6b883bb0885957ae52e3",
+    "case_id": "MC-1",
+    "mark": "JEVT-1603-MC1",
+    "priority": "critical",
+    "feature": "Retake last-slide auto-finish",
+    "title": "Multi-question plugin as last slide stays open",
+    "purpose": "Kept for a human check: Multi-question plugin as last slide stays open",
+    "expected": "The result opens only after Finish and counts both answers",
+    "history": [
+      {
+        "pr": 1603,
+        "sha": "109b54adde4f97bcdc0c6b883bb0885957ae52e3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Retake last-slide auto-finish",
+      "title": "Multi-question plugin as last slide stays open",
+      "preconditions": "Self-paced deck whose last slide is an Audio Quiz with 2 questions, opened as a Retake (retake=1 and a replayTicket in the URL, AHA-49118-replay on). Add ?unleashOverride=AHA-50311-retake-end-strip:treatment to the audience page URL to put the end strip on",
+      "guards": "src/widgets/replay/ui/RetakeFinishCard.vue: isWaitingForLastAnswer must be false for a scored plugin that is not a single-question quiz",
+      "risk_kind": "logic",
+      "flag": "AHA-50311-retake-end-strip",
+      "beyond_unit": "The real plugin iframe sends one result per question; the unit test fakes the store",
+      "steps": [
+        {
+          "action": "Open the Retake link in the audience page",
+          "data": "?unleashOverride=AHA-50311-retake-end-strip:treatment",
+          "expected": "The first slide shows"
+        },
+        {
+          "action": "Click Next on every slide until the last slide (Audio Quiz) shows question 1",
+          "data": null,
+          "expected": "Question 1 shows"
+        },
+        {
+          "action": "Click an answer on question 1",
+          "data": null,
+          "expected": "Question 2 shows and the leaderboard does not replace the slide after 2.5 seconds"
+        },
+        {
+          "action": "Click an answer on question 2, then click the Finish button in the bottom bar",
+          "data": null,
+          "expected": "The result slide shows the total of both answers"
+        }
+      ],
+      "expected": "The result opens only after Finish and counts both answers",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs a Retake link with a replay ticket from a finished Audio Quiz session."
+  }
+}

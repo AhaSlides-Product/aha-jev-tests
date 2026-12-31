@@ -1,0 +1,39 @@
+{
+  "name": "theme-change-reaches-a.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Presenter account on staging or the PR sandbox; a presentation open on two screens (editor and presenting or remote). Start every presentation title you create with 'JEVT-8354-MC1'. Steps: 1. Open the presentation on screen A and screen B. 2. On screen A apply a different Official theme. 3. Watch screen B without reloading. Then check that TODO: write an expectation that contradicts \"Screen B switches to the new theme with no reload\".",
+  "meta": {
+    "area": "live theme",
+    "short_name": "theme change reaches a",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8354,
+    "sha": "c5a0646549838f43baf4304bedc5e983068c10e4",
+    "case_id": "MC-1",
+    "mark": "JEVT-8354-MC1",
+    "priority": "normal",
+    "feature": "Live theme change",
+    "title": "Theme change reaches a second screen live",
+    "purpose": "Guards against a theme change not reaching a second open screen until it is reloaded.",
+    "expected": "Screen B switches to the new theme with no reload",
+    "history": [
+      {
+        "pr": 8354,
+        "sha": "c5a0646549838f43baf4304bedc5e983068c10e4",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs two signed-in presenter windows on one deck; the driver signs in only its main tab."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "clicking-the-primary-button",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=release-BOO-1757-promo-click-hides-card:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the promo-click flag pinned on by the start URL. Find a regular promo card on Home; if no promo card is shown, say so. Click the card's primary button (if it opens another page or tab, return to the home page). Reload the Home page. Start every presentation title you create with 'JEVT-8318-MC1'. Then check that the promo card you clicked is not shown on the Home page after the reload.",
+  "meta": {
+    "area": "home promo",
+    "short_name": "clicking the primary button",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8318,
+    "sha": "1448f520282175193c41b89d34e461cd83a83cb3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8318-MC1",
+    "priority": "normal",
+    "feature": "Home promo card",
+    "title": "Clicking the primary button on a Home promo card hides the card at once and it stays hidden after reload when the flag is on",
+    "purpose": "Guards against a Home promo card staying on screen after its primary button is clicked.",
+    "expected": "The card is gone right after the click and after a reload. With the flag off the card stays until the next reload and the close icon is the only permanent dismiss",
+    "history": [
+      {
+        "pr": 8318,
+        "sha": "1448f520282175193c41b89d34e461cd83a83cb3",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Home promo card",
+      "title": "Clicking the primary button on a Home promo card hides the card at once and it stays hidden after reload when the flag is on",
+      "preconditions": "Free presenter account on presenter.staging.ahaslide.com with the Home launchpad (flag DABM-117-new-home-and-screening on) and a live regular promo card. The flag release-BOO-1757-promo-click-hides-card must exist and be on for this account: create it in Unleash first, or open the Home URL with ?unleashOverride=release-BOO-1757-promo-click-hides-card:on",
+      "guards": "src/pages/home/ext_home/launchpad-shelves/HomePromotedCard.vue: onCtaClick emits dismiss-forever only when the flag is on",
+      "risk_kind": "logic",
+      "flag": "release-BOO-1757-promo-click-hides-card",
+      "beyond_unit": "A unit test mocks the flag gate and the store; only a real Home page shows the card disappearing and staying hidden after reload through the saved dismissed store.",
+      "steps": [
+        {
+          "action": "On the Home page of presenter.staging.ahaslide.com, find the regular promo card",
+          "data": null,
+          "expected": "The card shows a primary button"
+        },
+        {
+          "action": "Click the card's primary button",
+          "data": null,
+          "expected": "The card's link opens and the card disappears from Home at once"
+        },
+        {
+          "action": "Reload the Home page",
+          "data": null,
+          "expected": "The same card does not show again"
+        }
+      ],
+      "expected": "The card is gone right after the click and after a reload. With the flag off the card stays until the next reload and the close icon is the only permanent dismiss",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "The QA manual account is Pro and shows no promo card on Home, so the click flow cannot run; a Free account with a live promo card is needed."
+  }
+}

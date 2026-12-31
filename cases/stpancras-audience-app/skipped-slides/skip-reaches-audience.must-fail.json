@@ -1,0 +1,39 @@
+{
+  "name": "skip-reaches-audience.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Present three slides A, B and C with the presenter leading, join with an audience phone, skip slide B from a second signed-in editor tab, move forward, and check that the phone shows slide C without a reload.",
+  "meta": {
+    "area": "skipped slides",
+    "short_name": "skip reaches audience",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1612,
+    "sha": "5466279bffbf9d7eddaa1b9d5370699f9cc33565",
+    "case_id": "MC-1",
+    "mark": "JEVT-1612-MC1",
+    "priority": "critical",
+    "feature": "Skipped slides for audience",
+    "title": "Skipping a slide while presenting hides it from a connected audience phone at once",
+    "purpose": "Guards against a skipped slide not reaching a connected audience phone until it reloads.",
+    "expected": "Audience never shows slide B, and unskipping B then moving back shows B again",
+    "history": [
+      {
+        "pr": 1612,
+        "sha": "5466279bffbf9d7eddaa1b9d5370699f9cc33565",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Needs the presenter to skip a slide while still presenting, from a second signed-in editor tab; the driver signs in only its main tab. Audience-paced mode cannot stand in: the audience app follows live skip changes only when the presenter leads."
+  }
+}

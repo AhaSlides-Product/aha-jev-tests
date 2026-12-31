@@ -1,0 +1,83 @@
+{
+  "name": "skip-reaches-audience",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Present three slides A, B and C with the presenter leading, join with an audience phone, skip slide B from a second signed-in editor tab, move forward, and check that the phone shows slide C without a reload.",
+  "meta": {
+    "area": "skipped slides",
+    "short_name": "skip reaches audience",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-audience-app",
+    "pr": 1612,
+    "sha": "5466279bffbf9d7eddaa1b9d5370699f9cc33565",
+    "case_id": "MC-1",
+    "mark": "JEVT-1612-MC1",
+    "priority": "critical",
+    "feature": "Skipped slides for audience",
+    "title": "Skipping a slide while presenting hides it from a connected audience phone at once",
+    "purpose": "Guards against a skipped slide not reaching a connected audience phone until it reloads.",
+    "expected": "Audience never shows slide B, and unskipping B then moving back shows B again",
+    "history": [
+      {
+        "pr": 1612,
+        "sha": "5466279bffbf9d7eddaa1b9d5370699f9cc33565",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Skipped slides for audience",
+      "title": "Skipping a slide while presenting hides it from a connected audience phone at once",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with three Multiple Choice slides titled \"A\", \"B\" and \"C\", then start presenting. One audience browser joins at the audience site with the presentation's access code, name \"Alice\". Audience pacing off.",
+      "guards": "src/store/actions/slides.js: live slide attribute change read from the new topic name",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "A real broker with a participant token must deliver the new topic name to a live phone; unit specs only mock the client",
+      "steps": [
+        {
+          "action": "Presenter: in the editor open a second tab on the same presentation",
+          "data": null,
+          "expected": "Editor shows slides A, B, C"
+        },
+        {
+          "action": "Presenter: right-click slide B in the left column and choose Skip slide",
+          "data": null,
+          "expected": "Slide B shows the skipped label"
+        },
+        {
+          "action": "Audience: stay on slide A and wait 5 seconds",
+          "data": null,
+          "expected": "Page stays connected, no error"
+        },
+        {
+          "action": "Presenter: move forward from slide A",
+          "data": null,
+          "expected": "Presenter lands on slide C, not B"
+        },
+        {
+          "action": "Audience: watch the screen",
+          "data": null,
+          "expected": "Audience shows slide C, not B"
+        }
+      ],
+      "expected": "Audience never shows slide B, and unskipping B then moving back shows B again",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Needs the presenter to skip a slide while still presenting, from a second signed-in editor tab; the driver signs in only its main tab. Audience-paced mode cannot stand in: the audience app follows live skip changes only when the presenter leads."
+  }
+}

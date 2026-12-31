@@ -1,0 +1,88 @@
+{
+  "name": "clicking-media-under-my",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=VICC-7-media-page:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page with the flag pinned on by the start URL. In the left menu under My files click 'Media'. Start every presentation title you create with 'JEVT-8310-MC1'. Then check that the page URL ends with /apps/media, the page heading reads 'Media' and the page shows a button labelled 'Make a video with the assistant'.",
+  "steps": [
+    {
+      "do": "Click 'Media'",
+      "expect": "The Media page opens with the heading 'Media'"
+    },
+    {
+      "expect": "The page URL ends with /apps/media, the page heading reads 'Media' and the page shows a button labelled 'Make a video with the assistant'"
+    }
+  ],
+  "meta": {
+    "area": "media page",
+    "short_name": "clicking media under my",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8310,
+    "sha": "b07df6ab06d0279d9c4050d38a8f183088004fa6",
+    "case_id": "MC-1",
+    "mark": "JEVT-8310-MC1",
+    "priority": "critical",
+    "feature": "Media page in the left menu",
+    "title": "Clicking Media under My files opens /apps/media and shows the No media yet empty state with a Make a video with the assistant button",
+    "purpose": "Guards against the Media row missing from the left menu or opening a broken page when the media page flag is on.",
+    "expected": "/apps/media loads with the heading Media, the empty state No media yet, a Make a video with the assistant button and no upload control",
+    "history": [
+      {
+        "pr": 8310,
+        "sha": "b07df6ab06d0279d9c4050d38a8f183088004fa6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Media page in the left menu",
+      "title": "Clicking Media under My files opens /apps/media and shows the No media yet empty state with a Make a video with the assistant button",
+      "preconditions": "A signed-in presenter account on staging that has never made an assistant video or image and has no lesson video uploads. Open the presenter app at https://presenter.staging.ahaslide.com/?unleashOverride=VICC-7-media-page:on (the flag is already on for everyone on staging; the override pins it for this browser).",
+      "guards": "src/router.js: lazy /apps/media route guarded by requireFlagGetter(canUseMediaPage); src/components-v2/common/sidebar/SideBar.vue: Media row after Collections",
+      "risk_kind": "main-path",
+      "flag": "VICC-7-media-page",
+      "beyond_unit": "the flag resolved in a real session, the real route guard and the real media jobs list request",
+      "steps": [
+        {
+          "action": "On the presenter home page, look at the left menu under My files",
+          "data": null,
+          "expected": "a Media row is listed after Collections"
+        },
+        {
+          "action": "Click the Media row in the left menu",
+          "data": null,
+          "expected": "the browser URL path becomes /apps/media and the page heading reads Media"
+        },
+        {
+          "action": "Read the page body",
+          "data": null,
+          "expected": "the empty state shows the title No media yet and a button labelled Make a video with the assistant, and no upload button is on the page"
+        },
+        {
+          "action": "Open browser devtools Network and reload the page",
+          "data": "filter by 'media'",
+          "expected": "the jobs list request returns 200 and the page does not show the warning alert Could not load your media"
+        }
+      ],
+      "expected": "/apps/media loads with the heading Media, the empty state No media yet, a Make a video with the assistant button and no upload control",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "assert": "if(window!==top)return false;const t=document.body.innerText;return location.pathname.endsWith('/apps/media')&&/(^|\\n)Media\\n/.test(t)&&/No media yet/.test(t)&&/Make a video with the assistant/.test(t);"
+}
