@@ -1,0 +1,73 @@
+{
+  "name": "canvas-hints-next-back",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', set the first slide to a 'Pick Answer' quiz (question 'JEVT-8575-MC3 Q' with options 3 and 4) and rename the presentation to 'JEVT-8575-MC3 hints'. In the right-hand panel turn on the hint toggle 'Add hints to aid players' and add two hints 'Think small' and 'Count on fingers'. Select the slide so the canvas hints area shows 'Think small', click its Next button, then click its Back button. Then check that after Back the canvas shows the hint 'Think small' and both the Back and Next buttons are visible.",
+  "meta": {
+    "area": "editor canvas",
+    "short_name": "canvas hints next back",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8575,
+    "sha": "0c1a6e8fca1c6b0671466bcce5397f8e65cdb084",
+    "case_id": "MC-3",
+    "mark": "JEVT-8575-MC3",
+    "priority": "normal",
+    "feature": "Editor canvas hints",
+    "title": "Canvas hints Next and Back buttons switch between two hints",
+    "purpose": "Guards against the canvas hints Next and Back buttons disappearing or not switching hints after the move to the #pagination slot.",
+    "expected": "Next shows \"Count on fingers\", Back returns to \"Think small\", and both buttons stay visible",
+    "history": [
+      {
+        "pr": 8575,
+        "sha": "0c1a6e8fca1c6b0671466bcce5397f8e65cdb084",
+        "case_id": "MC-3"
+      }
+    ],
+    "source_case": {
+      "id": "MC-3",
+      "priority": "normal",
+      "feature": "Editor canvas hints",
+      "title": "Canvas hints Next and Back buttons switch between two hints",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Quiz slide titled \"2+2?\" with options 3 and 4 (4 correct). In the right-hand panel click the hint toggle Add hints to aid players and add two hints titled \"Think small\" and \"Count on fingers\".",
+      "guards": "src/components-v2/presentation-editor/middle/hints/CanvasHints.vue: pagination slot holding the Back and Next buttons",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "swiper navigation by real clicks in the editor canvas",
+      "steps": [
+        {
+          "action": "In the editor, select the Quiz slide and look at the canvas hints area",
+          "data": null,
+          "expected": "the hint \"Think small\" shows with the Back and Next buttons visible"
+        },
+        {
+          "action": "Click the Next button in the canvas hints area",
+          "data": null,
+          "expected": "the hint \"Count on fingers\" shows"
+        },
+        {
+          "action": "Click the Back button in the canvas hints area",
+          "data": null,
+          "expected": "the hint \"Think small\" shows"
+        }
+      ],
+      "expected": "Next shows \"Count on fingers\", Back returns to \"Think small\", and both buttons stay visible",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1 failed: Jev could not reach the Add hints toggle in the right panel; needs hand-written steps"
+  }
+}

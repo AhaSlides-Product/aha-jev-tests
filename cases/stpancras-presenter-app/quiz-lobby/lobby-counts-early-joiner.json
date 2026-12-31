@@ -1,0 +1,82 @@
+{
+  "name": "lobby-counts-early-joiner",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PLCO-171-lobby-player-recount:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page with the flag forced on. Click 'New presentation', set the first slide to 'Poll' (question 'JEVT-8598-MC1 P' with two options), add a second slide of type 'Pick Answer' (question 'JEVT-8598-MC1 Q' with options 3 and 4), rename the presentation to 'JEVT-8598-MC1 lobby' and set it to self-paced if the presenting options offer it. Click 'Present' (a 'Who leads this presentation?' dialog may open: then click 'Start presenting'). In the audience tab join with the name 'Jev tester' while the presenter is on the poll slide. In the presenter tab press the Next arrow so the Pick Answer lobby shows. Then check that the presenter lobby shows '1' player ready and does not show 'Waiting for players to join'.",
+  "meta": {
+    "area": "quiz lobby",
+    "short_name": "lobby counts early joiner",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8598,
+    "sha": "a07b53ab190a1cdc95caf48cdb901af7bfbd2eb1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8598-MC1",
+    "priority": "critical",
+    "feature": "Quiz lobby player count",
+    "title": "Lobby counts a player who joined on an earlier slide (flag on)",
+    "purpose": "Guards against the quiz lobby showing 0 players when a player joined on an earlier slide (flag PLCO-171-lobby-player-recount on).",
+    "expected": "Lobby shows 1 players ready and no Waiting for players to join text under the player's name",
+    "history": [
+      {
+        "pr": 8598,
+        "sha": "a07b53ab190a1cdc95caf48cdb901af7bfbd2eb1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz lobby player count",
+      "title": "Lobby counts a player who joined on an earlier slide (flag on)",
+      "preconditions": "Pro presenter account; self-paced deck with a poll slide, then a Pick Answer quiz slide; open the presenter with ?unleashOverride=PLCO-171-lobby-player-recount:true",
+      "guards": "src/features/quiz-lobby-recount/model/quizLobbyRecount.mixin.js: isQuizLobbyScreen turning true recounts online participants via _getAudienceOnlineJoinQuiz",
+      "risk_kind": "logic",
+      "flag": "PLCO-171-lobby-player-recount",
+      "beyond_unit": "A real audience join over the realtime channel on an earlier slide, and the lobby text a user actually sees; the unit test stubs the store and the participants",
+      "steps": [
+        {
+          "action": "Presenter: present the deck from slide 1",
+          "data": null,
+          "expected": "Presenting starts"
+        },
+        {
+          "action": "Phone: open the join page and join with a name on the poll slide",
+          "data": "any name",
+          "expected": "Name shows as joined"
+        },
+        {
+          "action": "Presenter: go to the Pick Answer slide",
+          "data": null,
+          "expected": "Quiz lobby shows"
+        }
+      ],
+      "expected": "Lobby shows 1 players ready and no Waiting for players to join text under the player's name",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1 failed: Self-paced and the audience Join steps did not complete; needs hand-written steps"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "cancel-reminder-buttons",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-plan",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "This case creates nothing (its mark is JEVT-8607-MC2). Open the My Plan page (the start page). Click 'Cancel subscription': a reminder modal opens with Close and Continue buttons. Click 'Close'. Then click 'Cancel subscription' again and click 'Continue' (never confirm a final cancellation, stop at the next modal). Then check that the reminder modal with Close and Continue is gone and a different cancel-subscription modal is on screen.",
+  "steps": [
+    {
+      "do": "Click 'Cancel subscription'",
+      "expect": "A reminder modal opens with Close and Continue buttons"
+    },
+    {
+      "do": "Click 'Close'",
+      "expect": "The reminder modal is closed and the My plan page is shown"
+    },
+    {
+      "do": "Click 'Cancel subscription'",
+      "expect": "The reminder modal opens again with Close and Continue buttons"
+    },
+    {
+      "do": "Click 'Continue'",
+      "expect": "A different cancel-subscription modal opens"
+    },
+    {
+      "expect": "The reminder modal with Close and Continue is gone and a different cancel-subscription modal is on screen"
+    }
+  ],
+  "meta": {
+    "area": "cancel subscription",
+    "short_name": "cancel reminder buttons",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8607,
+    "sha": "c9886f4699babd1a0da1280f448d9fcd7d2060e1",
+    "case_id": "MC-2",
+    "mark": "JEVT-8607-MC2",
+    "priority": "normal",
+    "feature": "Cancel subscription flow",
+    "title": "Clicking Cancel subscription then Continue moves from the reminder modal to the next step and Close dismisses it",
+    "purpose": "Guards against the Close and Continue buttons of the cancel-subscription reminder modal breaking after their swap to the design system button.",
+    "expected": "Close removes the reminder modal and leaves the My Plan page visible; Continue replaces it with the next cancel-subscription modal",
+    "history": [
+      {
+        "pr": 8607,
+        "sha": "c9886f4699babd1a0da1280f448d9fcd7d2060e1",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Cancel subscription flow",
+      "title": "Clicking Cancel subscription then Continue moves from the reminder modal to the next step and Close dismisses it",
+      "preconditions": "An Essential or Pro monthly presenter account with a next billing date on staging, signed in at app.staging.ahaslide.com in a desktop browser at 1280 px wide.",
+      "guards": "src/components-v2/my-plan/cancel-subscription/ModalRemind.vue: Close and Continue aha-button click handlers",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "real click events through the design-system button element inside the modal",
+      "steps": [
+        {
+          "action": "Open https://app.staging.ahaslide.com/apps/user-plan in the browser",
+          "data": null,
+          "expected": "the My Plan page shows the current plan name"
+        },
+        {
+          "action": "Click Cancel subscription",
+          "data": null,
+          "expected": "a reminder modal opens with Close and Continue buttons"
+        },
+        {
+          "action": "Click Close",
+          "data": null,
+          "expected": "the reminder modal disappears and the My Plan page stays on screen"
+        },
+        {
+          "action": "Click Cancel subscription again, then click Continue",
+          "data": null,
+          "expected": "the reminder modal is replaced by the next cancel-subscription modal"
+        }
+      ],
+      "expected": "Close removes the reminder modal and leaves the My Plan page visible; Continue replaces it with the next cancel-subscription modal",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

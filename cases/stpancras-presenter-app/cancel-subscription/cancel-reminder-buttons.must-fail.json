@@ -1,0 +1,59 @@
+{
+  "name": "cancel-reminder-buttons.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/user-plan",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "This case creates nothing (its mark is JEVT-8607-MC2). Open the My Plan page (the start page). Click 'Cancel subscription': a reminder modal opens with Close and Continue buttons. Click 'Close'. Then click 'Cancel subscription' again and click 'Continue' (never confirm a final cancellation, stop at the next modal). Then check that the reminder modal with Close and Continue is still on screen and no other cancel-subscription modal is shown.",
+  "steps": [
+    {
+      "do": "Click 'Cancel subscription'",
+      "expect": "A reminder modal opens with Close and Continue buttons"
+    },
+    {
+      "do": "Click 'Close'",
+      "expect": "The reminder modal is closed and the My plan page is shown"
+    },
+    {
+      "do": "Click 'Cancel subscription'",
+      "expect": "The reminder modal opens again with Close and Continue buttons"
+    },
+    {
+      "do": "Click 'Continue'",
+      "expect": "A different cancel-subscription modal opens"
+    },
+    {
+      "expect": "The reminder modal with Close and Continue is still on screen and no other cancel-subscription modal is shown"
+    }
+  ],
+  "meta": {
+    "area": "cancel subscription",
+    "short_name": "cancel reminder buttons",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8607,
+    "sha": "c9886f4699babd1a0da1280f448d9fcd7d2060e1",
+    "case_id": "MC-2",
+    "mark": "JEVT-8607-MC2",
+    "priority": "normal",
+    "feature": "Cancel subscription flow",
+    "title": "Clicking Cancel subscription then Continue moves from the reminder modal to the next step and Close dismisses it",
+    "purpose": "Guards against the Close and Continue buttons of the cancel-subscription reminder modal breaking after their swap to the design system button.",
+    "expected": "Close removes the reminder modal and leaves the My Plan page visible; Continue replaces it with the next cancel-subscription modal",
+    "history": [
+      {
+        "pr": 8607,
+        "sha": "c9886f4699babd1a0da1280f448d9fcd7d2060e1",
+        "case_id": "MC-2"
+      }
+    ]
+  }
+}

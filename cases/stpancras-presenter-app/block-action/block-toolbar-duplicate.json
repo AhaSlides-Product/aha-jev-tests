@@ -1,0 +1,78 @@
+{
+  "name": "block-toolbar-duplicate",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Heading' with the title 'JEVT-8548-MC1 H', and rename the presentation to 'JEVT-8548-MC1 bar'. Click the heading text box on the canvas, hover its action toolbar, click 'Duplicate', then click outside the box. Then check that the canvas now holds two text boxes that read 'JEVT-8548-MC1 H' and that no toolbar label shows a raw translation key such as 'editor.'.",
+  "meta": {
+    "area": "block action",
+    "short_name": "block toolbar duplicate",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8548,
+    "sha": "70d658ac01b3729ab12536889fa40b993dc84da1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8548-MC1",
+    "priority": "normal",
+    "feature": "Block action toolbar on a text/image box",
+    "title": "Block toolbar keeps its labels and acts on a selected text box",
+    "purpose": "Guards against the text block toolbar losing its labels or Duplicate action when it is created from component options on Vue 3.",
+    "expected": "Tooltips and Improve writing options show in the chosen language, not raw keys; Duplicate adds exactly one box",
+    "history": [
+      {
+        "pr": 8548,
+        "sha": "70d658ac01b3729ab12536889fa40b993dc84da1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Block action toolbar on a text/image box",
+      "title": "Block toolbar keeps its labels and acts on a selected text box",
+      "preconditions": "Pro account, a presentation with a Heading slide, editor open in a non-English language. Design-system toolbar is on when flag BOO-1210-new-design-system-2026 is on in Unleash; test both arms.",
+      "guards": "src/components-v2/presentation-editor/freestyle/MoveableBlockEditor.v3.vue: toolbar is created from the component options so it keeps i18n and store",
+      "risk_kind": "state",
+      "flag": "BOO-1210-new-design-system-2026",
+      "beyond_unit": "real translated tooltips and a live canvas selection in a browser",
+      "steps": [
+        {
+          "action": "Click the heading text box on the canvas",
+          "data": null,
+          "expected": "The box is selected"
+        },
+        {
+          "action": "Hover the action toolbar at the top-left corner of the box",
+          "data": null,
+          "expected": "Buttons show tooltips in the chosen language"
+        },
+        {
+          "action": "Click Duplicate",
+          "data": null,
+          "expected": "A second text box appears"
+        },
+        {
+          "action": "Click outside the box",
+          "data": null,
+          "expected": "The toolbar disappears"
+        }
+      ],
+      "expected": "Tooltips and Improve writing options show in the chosen language, not raw keys; Duplicate adds exactly one box",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1 failed: Jev could not hover the block toolbar (picked the wrong element); needs hand-written steps"
+  }
+}

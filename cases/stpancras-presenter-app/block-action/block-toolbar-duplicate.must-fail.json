@@ -1,0 +1,39 @@
+{
+  "name": "block-toolbar-duplicate.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Heading' with the title 'JEVT-8548-MC1 H', and rename the presentation to 'JEVT-8548-MC1 bar'. Click the heading text box on the canvas, hover its action toolbar, click 'Duplicate', then click outside the box. Then check that the canvas holds exactly one text box that reads 'JEVT-8548-MC1 H'.",
+  "meta": {
+    "area": "block action",
+    "short_name": "block toolbar duplicate",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8548,
+    "sha": "70d658ac01b3729ab12536889fa40b993dc84da1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8548-MC1",
+    "priority": "normal",
+    "feature": "Block action toolbar on a text/image box",
+    "title": "Block toolbar keeps its labels and acts on a selected text box",
+    "purpose": "Guards against the text block toolbar losing its labels or Duplicate action when it is created from component options on Vue 3.",
+    "expected": "Tooltips and Improve writing options show in the chosen language, not raw keys; Duplicate adds exactly one box",
+    "history": [
+      {
+        "pr": 8548,
+        "sha": "70d658ac01b3729ab12536889fa40b993dc84da1",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Run 1 failed: Jev could not hover the block toolbar (picked the wrong element); needs hand-written steps"
+  }
+}
