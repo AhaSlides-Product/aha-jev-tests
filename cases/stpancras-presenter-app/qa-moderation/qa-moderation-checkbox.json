@@ -1,0 +1,69 @@
+{
+  "name": "qa-moderation-checkbox",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Q&A' and rename the presentation to 'JEVT-8525-MC2 qa'. In the editor header click 'Settings' and tick 'Q&A moderation' (if it is already ticked leave it ticked), close the settings, then open the Q&A settings in the right panel. Then check that the Q&A moderation checkbox in the right panel is ticked.",
+  "meta": {
+    "area": "qa moderation",
+    "short_name": "qa moderation checkbox",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8525,
+    "sha": "cfa18b50b8a471a4a1c3553c17c2c1dcba749823",
+    "case_id": "MC-2",
+    "mark": "JEVT-8525-MC2",
+    "priority": "normal",
+    "feature": "Q&A moderation",
+    "title": "Q&A moderation checkbox in the editor header settings and right panel turns moderation on",
+    "purpose": "Guards against the Q&A moderation checkboxes of the editor header settings and the right panel breaking after the factories return named constructors.",
+    "expected": "Both checkboxes show ticked and the console has no Vue error",
+    "history": [
+      {
+        "pr": 8525,
+        "sha": "cfa18b50b8a471a4a1c3553c17c2c1dcba749823",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Q&A moderation",
+      "title": "Q&A moderation checkbox in the editor header settings and right panel turns moderation on",
+      "preconditions": "A presenter account on staging with a presentation that has a Q&A slide; in the editor open the header Settings",
+      "steps": [
+        {
+          "action": "In the presenter editor click the header Settings",
+          "data": null,
+          "expected": "the settings panel opens"
+        },
+        {
+          "action": "Tick Q&A moderation",
+          "data": null,
+          "expected": "the box shows ticked"
+        },
+        {
+          "action": "Open the right panel Q&A settings",
+          "data": null,
+          "expected": "the same box shows ticked"
+        }
+      ],
+      "expected": "Both checkboxes show ticked and the console has no Vue error",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "Run 1 failed: Jev could not open Settings in the editor header; needs hand-written steps"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "files-menu-rename.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Start on the home page. Click 'New presentation', give the first slide the type 'Heading' with the title 'JEVT-8531-MC1 H' and rename the presentation to 'JEVT-8531-MC1 files' by clicking its name in the editor header, typing the name and pressing Enter. Click the Files button (menu icon beside the presentation name): a menu with Rename opens. Click 'Rename', type 'JEVT-8531-MC1 renamed' and press Enter. Then check that the editor header still shows the presentation name 'JEVT-8531-MC1 files'.",
+  "meta": {
+    "area": "editor header",
+    "short_name": "files menu rename",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8531,
+    "sha": "65d5fbfe3c58a82aee8639063eab5ff0890ff23f",
+    "case_id": "MC-1",
+    "mark": "JEVT-8531-MC1",
+    "priority": "critical",
+    "feature": "Editor header presentation name and Files menu",
+    "title": "Clicking the Files button in the editor header opens the menu and Rename saves a new presentation name",
+    "purpose": "Guards against the Files button of the editor header not opening its menu, or Rename not saving, after the move to the #trigger slot.",
+    "expected": "The Files button opens the menu on one click and Rename saves the name Slot check renamed in the editor header",
+    "history": [
+      {
+        "pr": 8531,
+        "sha": "65d5fbfe3c58a82aee8639063eab5ff0890ff23f",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Run 1 failed: the rename Enter step left the old name; needs hand-written steps and a stable name assert"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "rejoin-from-presentation-tab.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Start on the home page. Click 'New presentation', set the first slide to 'Pick Answer' (question 'JEVT-1662-MC1 Q' with options 3 and 4) and rename the presentation to 'JEVT-1662-MC1 rejoin'. Click 'Present' (a 'Who leads this presentation?' dialog may open: then click 'Start presenting'). In the audience tab join the presentation with the name 'Jev tester', then open the audience home page https://audience.dev.ahaslide.com/ in the same tab, open the menu, tap 'My account', then tap the 'Presentation' tab in the menu. Then check that the audience tab shows the account page and no question.",
+  "meta": {
+    "area": "return to",
+    "short_name": "rejoin from presentation tab",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-audience-app",
+    "pr": 1662,
+    "sha": "f4411008b0cb69c02801c73d4c94ab54990e849b",
+    "case_id": "MC-1",
+    "mark": "JEVT-1662-MC1",
+    "priority": "critical",
+    "feature": "Return to a presentation from the home page",
+    "title": "Tapping the Presentation tab after My account from the home page rejoins the presentation and the answer sends",
+    "purpose": "Guards against the audience Presentation tab opening an empty page after My account was opened from the home page.",
+    "expected": "the address ends with the access code, the presenter results show 1 response for option 4, and no error toast appears",
+    "history": [
+      {
+        "pr": 1662,
+        "sha": "f4411008b0cb69c02801c73d4c94ab54990e849b",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Run 1 failed: the audience tab did not join (stuck at Join) and Present did not start; needs hand-written steps"
+  }
+}
