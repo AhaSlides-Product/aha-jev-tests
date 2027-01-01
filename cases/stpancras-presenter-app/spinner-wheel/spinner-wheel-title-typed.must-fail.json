@@ -1,0 +1,101 @@
+{
+  "name": "spinner-wheel-title-typed.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8750-MC2 wheel' and add two Spinner Wheel slides. Set the heading of slide 1 to 'Wheel A' and the heading of slide 2 to 'Wheel B'. Select slide 1, replace its heading with 'Wheel A edited' and at once click slide 2 in the left column. Wait 3 seconds, reload the page and select slide 1. Then check that slide 2 heading is 'Wheel A edited'.",
+  "steps": [
+    {
+      "do": "Click the 'New presentation' button",
+      "expect": "The presentation editor opens with a new presentation, or a menu for choosing how to create one is shown"
+    },
+    {
+      "do": "If a menu or dialog for choosing how to create the presentation is shown, click the option to start from a blank presentation",
+      "expect": "The editor of a new presentation is open, with a choice of slide types or a first slide"
+    },
+    {
+      "do": "Click the presentation title in the editor header and replace it with 'JEVT-8750-MC2 wheel', then press Enter",
+      "expect": "The presentation title in the header reads 'JEVT-8750-MC2 wheel'"
+    },
+    {
+      "do": "Click the 'New slide' button if the list of slide types is not already open",
+      "expect": "The list of slide types is shown, including 'Spinner Wheel'"
+    },
+    {
+      "do": "Click the 'Spinner Wheel' slide type",
+      "expect": "A Spinner Wheel slide is added and selected, with its heading field shown in the editor"
+    },
+    {
+      "do": "If an empty slide that is not a Spinner Wheel stands before it in the left column, delete that slide",
+      "expect": "The left column shows one slide only, the Spinner Wheel slide, as slide 1"
+    },
+    {
+      "do": "Replace the heading of slide 1 with 'Wheel A'",
+      "expect": "The heading of slide 1 reads 'Wheel A' in the slide preview"
+    },
+    {
+      "do": "Click the 'New slide' button",
+      "expect": "The list of slide types is shown, including 'Spinner Wheel'"
+    },
+    {
+      "do": "Click the 'Spinner Wheel' slide type",
+      "expect": "A second Spinner Wheel slide is added as slide 2 and is selected"
+    },
+    {
+      "do": "Replace the heading of slide 2 with 'Wheel B'",
+      "expect": "The heading of slide 2 reads 'Wheel B' in the slide preview and in its thumbnail"
+    },
+    {
+      "do": "Click the slide 1 thumbnail in the left column",
+      "expect": "Slide 1 is selected and its heading field reads 'Wheel A'"
+    },
+    {
+      "do": "Replace the heading of slide 1 with 'Wheel A edited' and at once click the slide 2 thumbnail in the left column",
+      "expect": "Slide 2 is selected and its heading reads 'Wheel B'"
+    },
+    {
+      "do": "Wait 3 seconds, then reload the page",
+      "expect": "The editor loads again with the presentation 'JEVT-8750-MC2 wheel' and two slides in the left column"
+    },
+    {
+      "do": "Click the slide 1 thumbnail in the left column",
+      "expect": "Slide 1 is selected and its heading field is shown"
+    },
+    {
+      "expect": "slide 2 heading is 'Wheel A edited'"
+    }
+  ],
+  "meta": {
+    "area": "spinner wheel",
+    "short_name": "spinner wheel title typed",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8750,
+    "sha": "68eb3c8a425eb27507de9102f0a5182d32e0bfcd",
+    "case_id": "MC-2",
+    "mark": "JEVT-8750-MC2",
+    "priority": "normal",
+    "feature": "Spinner Wheel title",
+    "title": "Spinner Wheel title typed during a save stays on its own slide",
+    "purpose": "Guards that a Spinner Wheel title typed just before switching slides is saved on its own slide.",
+    "expected": "Slide 1 heading is Wheel A edited and slide 2 heading is Wheel B after the reload",
+    "history": [
+      {
+        "pr": 8750,
+        "sha": "68eb3c8a425eb27507de9102f0a5182d32e0bfcd",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "Flaky under Jev: the setup steps (rename, delete the empty slide, pick a thumbnail) failed in about half the runs."
+  },
+  "max_actions": 25
+}

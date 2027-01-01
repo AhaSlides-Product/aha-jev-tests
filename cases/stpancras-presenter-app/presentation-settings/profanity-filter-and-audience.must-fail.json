@@ -1,0 +1,99 @@
+{
+  "name": "profanity-filter-and-audience.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8765-MC3 profanity' and add a Poll slide. Open the Settings tab in the right panel. If the 'Profanity filter' checkbox is not ticked click it to tick it, then reload the page and open the Settings tab again. Now click the 'Profanity filter' checkbox once to untick it, wait, reload the page and open the Settings tab again. Then check that the 'Profanity filter' checkbox is ticked.",
+  "steps": [
+    {
+      "do": "Click the 'New presentation' button",
+      "expect": "The presentation editor opens with a new presentation, or a menu or dialog for creating a new presentation is shown"
+    },
+    {
+      "do": "If the editor is not open yet, click the option to start a blank presentation",
+      "expect": "The presentation editor is open with a new presentation"
+    },
+    {
+      "do": "Click the presentation title at the top of the editor",
+      "expect": "The presentation title is editable"
+    },
+    {
+      "do": "Replace the presentation title with 'JEVT-8765-MC3 profanity' and press Enter",
+      "expect": "The presentation title shows 'JEVT-8765-MC3 profanity'"
+    },
+    {
+      "do": "Click the 'New slide' button",
+      "expect": "A list of slide types is shown, including Poll"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "A Poll slide is added and selected, and its editing panel is shown on the right"
+    },
+    {
+      "do": "Click the 'Settings' tab in the right panel",
+      "expect": "The Settings tab is open and shows the 'Profanity filter' checkbox"
+    },
+    {
+      "do": "If the 'Profanity filter' checkbox is not ticked, click it to tick it",
+      "expect": "The 'Profanity filter' checkbox is ticked and the change is saved"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor loads again with the presentation 'JEVT-8765-MC3 profanity' and its Poll slide"
+    },
+    {
+      "do": "Click the 'Settings' tab in the right panel of the Poll slide",
+      "expect": "The Settings tab is open and the 'Profanity filter' checkbox is ticked"
+    },
+    {
+      "do": "Click the 'Profanity filter' checkbox once to untick it",
+      "expect": "The 'Profanity filter' checkbox is not ticked"
+    },
+    {
+      "expect": "After waiting a few seconds, the change is saved and the 'Profanity filter' checkbox is still not ticked"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor loads again with the presentation 'JEVT-8765-MC3 profanity' and its Poll slide"
+    },
+    {
+      "do": "Click the 'Settings' tab in the right panel of the Poll slide",
+      "expect": "The Settings tab is open and shows the 'Profanity filter' checkbox"
+    },
+    {
+      "expect": "the 'Profanity filter' checkbox is ticked"
+    }
+  ],
+  "meta": {
+    "area": "presentation settings",
+    "short_name": "profanity filter and audience",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8765,
+    "sha": "1c7001ef54581e88a317ee83080a6be358ad6530",
+    "case_id": "MC-3",
+    "mark": "JEVT-8765-MC3",
+    "priority": "critical",
+    "feature": "Presentation settings panel toggles",
+    "title": "Profanity filter and Audience review slides toggles save their new value, not the previous one",
+    "purpose": "Guards that a Settings checkbox saves the value just chosen, not the previous one.",
+    "expected": "each tick or untick saves the value just chosen; after each reload the checkbox shows that value.",
+    "history": [
+      {
+        "pr": 8765,
+        "sha": "1c7001ef54581e88a317ee83080a6be358ad6530",
+        "case_id": "MC-3"
+      }
+    ]
+  },
+  "max_actions": 25
+}

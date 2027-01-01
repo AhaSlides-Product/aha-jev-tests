@@ -1,0 +1,75 @@
+{
+  "name": "a-failed-setting-save.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=PRE-438-failed-save-alert:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a presentation named 'JEVT-8713-MC1 save' with an Open Ended slide, block the slide update request, then switch 'Allow submitting more than once' in the right panel. Then check that the editor header says the change was saved and shows no failure warning.",
+  "meta": {
+    "area": "setting saves",
+    "short_name": "a failed setting save",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8713,
+    "sha": "4ae66411d7f5cda903a84bfb4b9daa5541661d8e",
+    "case_id": "MC-1",
+    "mark": "JEVT-8713-MC1",
+    "priority": "critical",
+    "feature": "Setting saves (slide settings)",
+    "title": "A failed setting save shows the failed-save alert instead of \"saved\"",
+    "purpose": "Guards that a setting that fails to save warns the user instead of reading as saved.",
+    "expected": "A failed setting save shows the failed-save alert with undo and redo greyed out; a successful save shows the saved tick.",
+    "history": [
+      {
+        "pr": 8713,
+        "sha": "4ae66411d7f5cda903a84bfb4b9daa5541661d8e",
+        "case_id": "MC-1"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-8713-MC1 save' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-8713-MC1 save'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Open Ended' slide type",
+      "expect": "The editor shows a Open Ended slide"
+    },
+    {
+      "assert": "if(!window.__jevBlock){window.__jevBlock=1;const o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...r){return o.call(this,m,(/slide/i.test(String(u))&&/put|post|patch/i.test(m))?'https://blocked.invalid/':u,...r);};const f=window.fetch;window.fetch=function(i,n){const u=(i&&i.url)||i;const m=(n&&n.method)||(i&&i.method)||'GET';return (/slide/i.test(String(u))&&/put|post|patch/i.test(m))?Promise.reject(new TypeError('blocked')):f.call(this,i,n);};}return true;",
+      "expect": "The Open Ended settings are shown in the right panel"
+    },
+    {
+      "do": "Click the 'Allow submitting more than once' switch in the right panel",
+      "expect": "The switch has changed"
+    },
+    {
+      "do": "Wait 3 seconds without clicking anything else",
+      "expect": "The editor is still shown"
+    },
+    {
+      "expect": "the editor header says the change was saved and shows no failure warning"
+    }
+  ]
+}

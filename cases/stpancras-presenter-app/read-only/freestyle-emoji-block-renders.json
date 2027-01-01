@@ -1,0 +1,69 @@
+{
+  "name": "freestyle-emoji-block-renders",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8675-MC1 emoji' and add a Freestyle slide, add an emoji block to it and wait for it to save. Open the share window, open the share slides link (the address contains /share/) and look at the slide. Then check that the read-only page shows the emoji block with its emoji, not a blank area.",
+  "meta": {
+    "area": "read only",
+    "short_name": "freestyle emoji block renders",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8675,
+    "sha": "c6047a044afd0fa99f789d48b53ed318e29652f8",
+    "case_id": "MC-1",
+    "mark": "JEVT-8675-MC1",
+    "priority": "critical",
+    "feature": "Read-only page, freestyle emoji block",
+    "title": "Freestyle emoji block renders on the read-only page",
+    "purpose": "Guards that a freestyle emoji block is drawn on the read-only page.",
+    "expected": "The emoji block shows its emoji and is not blank; the browser console has no \"getOS is not a function\" error.",
+    "history": [
+      {
+        "pr": 8675,
+        "sha": "c6047a044afd0fa99f789d48b53ed318e29652f8",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Read-only page, freestyle emoji block",
+      "title": "Freestyle emoji block renders on the read-only page",
+      "preconditions": "Presenter account with a deck that has a freestyle slide containing an emoji block; open the slide through the shared read-only link on the PR sandbox (https://presenter.dev.ahaslide.com/sandbox/presenter/pr-8675/). No flag.",
+      "guards": "src/stubs/utils.stub.js: getOS must exist so EmojiEditor.vue does not throw at module load in the read-only build",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "The unit spec only proves the module loads; it cannot see the emoji actually painted in the read-only bundle.",
+      "steps": [
+        {
+          "action": "Open the shared read-only link for the freestyle slide",
+          "data": null,
+          "expected": "The page loads"
+        },
+        {
+          "action": "Look at the freestyle emoji block",
+          "data": null,
+          "expected": "The emoji is visible and the console shows no getOS error"
+        }
+      ],
+      "expected": "The emoji block shows its emoji and is not blank; the browser console has no \"getOS is not a function\" error.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the Jev planner returned an invalid plan and no hand-written steps exist for adding a Freestyle emoji block"
+  },
+  "max_actions": 25
+}

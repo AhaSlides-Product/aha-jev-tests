@@ -1,0 +1,126 @@
+{
+  "name": "save-in-presentation-info",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation and name it 'JEVT-8624-MC1 start'. Click the menu button (three lines) just left of the presentation name in the editor header, then click 'Presentation info'. Type 'JEVT-8624-MC1 info words' in the 'Description' field, click 'Save', wait 3 seconds and reload the page. Open the same menu again and click 'Presentation info'. Then check that the Description field in the Presentation info window contains 'JEVT-8624-MC1 info words'.",
+  "steps": [
+    {
+      "do": "Click the 'New presentation' button",
+      "expect": "The presentation editor opens with a new presentation, or a dialog with options for creating a new presentation appears"
+    },
+    {
+      "do": "If a dialog with options for creating a presentation is shown, click the option to start a blank presentation",
+      "expect": "The presentation editor is open with a new presentation and its name is shown in the editor header"
+    },
+    {
+      "do": "Click the presentation name in the editor header",
+      "expect": "The presentation name becomes an editable text field"
+    },
+    {
+      "do": "Replace the presentation name with 'JEVT-8624-MC1 start' and press Enter",
+      "expect": "The editor header shows the presentation name 'JEVT-8624-MC1 start'"
+    },
+    {
+      "do": "Click the menu button (three lines) just left of the presentation name in the editor header",
+      "expect": "A menu opens that includes the item 'Presentation info'"
+    },
+    {
+      "do": "Click 'Presentation info' in the menu",
+      "expect": "The Presentation info window opens with a 'Description' field"
+    },
+    {
+      "do": "Type 'JEVT-8624-MC1 info words' in the 'Description' field",
+      "expect": "The 'Description' field contains 'JEVT-8624-MC1 info words'"
+    },
+    {
+      "do": "Click 'Save' in the Presentation info window",
+      "expect": "The description is saved without an error message"
+    },
+    {
+      "do": "Wait 3 seconds and reload the page",
+      "expect": "The editor loads again with the presentation name 'JEVT-8624-MC1 start' in the header"
+    },
+    {
+      "do": "Click the menu button (three lines) just left of the presentation name in the editor header",
+      "expect": "A menu opens that includes the item 'Presentation info'"
+    },
+    {
+      "do": "Click 'Presentation info' in the menu",
+      "expect": "The Presentation info window opens with a 'Description' field"
+    },
+    {
+      "expect": "The Description field in the Presentation info window contains 'JEVT-8624-MC1 info words'"
+    }
+  ],
+  "meta": {
+    "area": "presentation info",
+    "short_name": "save in presentation info",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8624,
+    "sha": "fca93eea6a56d0ecd50a19f74641260301374e86",
+    "case_id": "MC-1",
+    "mark": "JEVT-8624-MC1",
+    "priority": "critical",
+    "feature": "Presentation info modal",
+    "title": "Save in Presentation info writes the new name and description",
+    "purpose": "Guards that Save in Presentation info still writes the new name after its swap to the design system button.",
+    "expected": "After Save and a reload the presentation is named PRE-443 info check, and the modal closed after one click on Save.",
+    "history": [
+      {
+        "pr": 8624,
+        "sha": "fca93eea6a56d0ecd50a19f74641260301374e86",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Presentation info modal",
+      "title": "Save in Presentation info writes the new name and description",
+      "preconditions": "Signed in as any presenter on staging with one saved presentation open in the editor, with the design-system editor header. No flag override needed; PRE-443 buttons are not behind a flag.",
+      "guards": "src/components-v2/presentation-editor/editor-header/PresentationInfoModal.vue: handleSave runs only while isSaving is false, and the Save button is now an aha-button with :loading and :disabled bound to isSaving",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "a real design-system button click reaching the save request and the value surviving a page reload, which a stubbed button cannot show",
+      "steps": [
+        {
+          "action": "In the editor header, click the presentation name menu, then click Presentation info",
+          "data": null,
+          "expected": "The Presentation info modal opens with Cancel and Save buttons"
+        },
+        {
+          "action": "In the Name field of the modal, replace the text",
+          "data": "PRE-443 info check",
+          "expected": "The Name field shows PRE-443 info check"
+        },
+        {
+          "action": "Click Save",
+          "data": null,
+          "expected": "Save shows a spinner while the request runs, then the modal closes"
+        },
+        {
+          "action": "Reload the editor page",
+          "data": null,
+          "expected": "The presentation title in the editor header reads PRE-443 info check"
+        }
+      ],
+      "expected": "After Save and a reload the presentation is named PRE-443 info check, and the modal closed after one click on Save.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "list-slide-subheading-and.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8674-MC1 list' and add a List slide (bullet points content slide). In the right panel type 'Warm colours' in the 'Subheading' field, then type 'Red' in the 'Bullet 1' field, then click the empty editor background outside the canvas and wait 3 seconds. Then check that the canvas shows an empty subheading and no list item 'Red'.",
+  "steps": [
+    {
+      "do": "Click the 'New presentation' button",
+      "expect": "The presentation editor opens with a new presentation, or a menu to create a new one is shown"
+    },
+    {
+      "do": "Click the presentation title at the top of the editor and replace it with 'JEVT-8674-MC1 list', then press Enter",
+      "expect": "The presentation title shows 'JEVT-8674-MC1 list'"
+    },
+    {
+      "do": "Click the 'New slide' button",
+      "expect": "The slide type picker is shown with the available slide types"
+    },
+    {
+      "do": "Click the 'List' slide type (bullet points content slide)",
+      "expect": "A List slide is added and selected, and the right panel shows the 'Subheading' and 'Bullet 1' fields"
+    },
+    {
+      "do": "Type 'Warm colours' in the 'Subheading' field in the right panel",
+      "expect": "The 'Subheading' field contains 'Warm colours'"
+    },
+    {
+      "do": "Type 'Red' in the 'Bullet 1' field in the right panel",
+      "expect": "The 'Bullet 1' field contains 'Red'"
+    },
+    {
+      "do": "Click the empty editor background outside the canvas and wait 3 seconds",
+      "expect": "The fields are no longer focused and the List slide is still shown on the canvas"
+    },
+    {
+      "expect": "The canvas shows an empty subheading and no list item 'Red'"
+    }
+  ],
+  "meta": {
+    "area": "list slide",
+    "short_name": "list slide subheading and",
+    "status": "ready",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8674,
+    "sha": "dc526e3266b9d7c003106e3cd79db2f737b43613",
+    "case_id": "MC-1",
+    "mark": "JEVT-8674-MC1",
+    "priority": "critical",
+    "feature": "List slide content (subheading and items)",
+    "title": "List slide subheading and first item show their typed text in the editor canvas",
+    "purpose": "Guards that text typed into a List slide stays visible on the editor canvas.",
+    "expected": "the canvas shows the subheading Warm colours and the list item Red, neither is empty",
+    "history": [
+      {
+        "pr": 8674,
+        "sha": "dc526e3266b9d7c003106e3cd79db2f737b43613",
+        "case_id": "MC-1"
+      }
+    ]
+  }
+}

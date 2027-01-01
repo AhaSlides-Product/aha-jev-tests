@@ -1,0 +1,85 @@
+{
+  "name": "formatted-slide-title-renders.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8709-MC1 readonly' and add a Multiple Choice (Pick Answer) slide with the heading 'Sunrise jev title'. Wait 5 seconds for it to save. Open the share window with the 'Share' button, find the share slides link and open that link (the address contains /share/). Then check that the read-only page shows the text '<p>' next to the title.",
+  "meta": {
+    "area": "read only",
+    "short_name": "formatted slide title renders",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8709,
+    "sha": "c8633e41454f7df4fa5c4408917c54dd706a75bd",
+    "case_id": "MC-1",
+    "mark": "JEVT-8709-MC1",
+    "priority": "critical",
+    "feature": "Read-only slide page",
+    "title": "Formatted slide title renders the same on the read-only page",
+    "purpose": "Guards that a slide title shows as plain formatted text, with no raw tags, on the read-only share page.",
+    "expected": "Title on the read-only page matches the editor: colour, bold, link and formula all present, and no raw tags show as text.",
+    "history": [
+      {
+        "pr": 8709,
+        "sha": "c8633e41454f7df4fa5c4408917c54dd706a75bd",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "Jev cannot reliably reach the title on the read-only share page: the run stops while the share page loads or before the second slide is shown."
+  },
+  "max_actions": 25,
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open"
+    },
+    {
+      "do": "Click the presentation name in the editor header, replace it with 'JEVT-8709-MC1 readonly' and press Enter",
+      "expect": "The header shows the new name"
+    },
+    {
+      "do": "Click 'New slide' and click 'Pick Answer' in the Quiz group",
+      "expect": "A Pick Answer slide is shown"
+    },
+    {
+      "do": "Type 'Sunrise jev title' into the 'Your question' box in the right panel",
+      "expect": "The slide title shows 'Sunrise jev title'"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor shows the question 'Sunrise jev title' on the slide"
+    },
+    {
+      "do": "Click the share icon button in the editor header",
+      "expect": "A menu with 'Share slides view-link' is open"
+    },
+    {
+      "do": "Click 'Share slides view-link'",
+      "expect": "The menu reacts"
+    },
+    {
+      "assert": "const i=[...document.querySelectorAll('input')].find(x=>x.value.includes('/share/'));if(!i)return false;location.href=i.value;return true;",
+      "expect": "The share page opens"
+    },
+    {
+      "do": "Click the right arrow '>' next to the slide number at the bottom left",
+      "expect": "The slide number shows 2"
+    },
+    {
+      "assert": "return document.body.innerText.includes('Sunrise jev title');",
+      "expect": "The slide title 'Sunrise jev title' is shown"
+    },
+    {
+      "expect": "the read-only page shows the text '<p>' next to the title"
+    }
+  ]
+}
