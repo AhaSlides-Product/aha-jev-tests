@@ -1,0 +1,113 @@
+{
+  "name": "add-option-on-a",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8646-MC1 poll' and add a Poll (Multiple Choice) slide. In the right panel click the 'Add' button under the options once, type 'Jev option extra' in the new empty option input and click outside it. Wait 3 seconds and reload the page. After the reload click the last slide in the left column so the slide you added the option to is selected. Then check that the poll options include 'Jev option extra'.",
+  "steps": [
+    {
+      "do": "Click the 'New presentation' button",
+      "expect": "A new presentation opens in the editor, or a dialog to start a new presentation is shown"
+    },
+    {
+      "do": "Click the presentation title at the top of the editor and replace it with 'JEVT-8646-MC1 poll', then press Enter",
+      "expect": "The presentation title shows 'JEVT-8646-MC1 poll'"
+    },
+    {
+      "do": "Click the 'New slide' button",
+      "expect": "A list of slide types is shown, including Poll"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "A Poll (Multiple Choice) slide is added as the last slide in the left column and is selected, and the right panel shows its options"
+    },
+    {
+      "do": "Click the 'Add' button under the options in the right panel",
+      "expect": "A new empty option input appears at the end of the options list"
+    },
+    {
+      "do": "Type 'Jev option extra' in the new empty option input",
+      "expect": "The new option input shows 'Jev option extra'"
+    },
+    {
+      "do": "Click an empty area outside the option input",
+      "expect": "The option input is no longer focused and the options still include 'Jev option extra'"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The editor loads again with the presentation 'JEVT-8646-MC1 poll'"
+    },
+    {
+      "do": "Click the last slide in the left column",
+      "expect": "The Poll slide is selected and the right panel shows its options"
+    },
+    {
+      "expect": "The poll options include 'Jev option extra'"
+    }
+  ],
+  "meta": {
+    "area": "poll add",
+    "short_name": "add option on a",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8646,
+    "sha": "f5113f049d9c04d48928ad3b009209a93abc72c1",
+    "case_id": "MC-1",
+    "mark": "JEVT-8646-MC1",
+    "priority": "critical",
+    "feature": "Poll Add option",
+    "title": "Add option on a poll, new design arm",
+    "purpose": "Guards that the design system Add option button still adds a poll option that persists.",
+    "expected": "3 options after the click, Option C persisted after reload",
+    "history": [
+      {
+        "pr": 8646,
+        "sha": "f5113f049d9c04d48928ad3b009209a93abc72c1",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Poll Add option",
+      "title": "Add option on a poll, new design arm",
+      "preconditions": "Staff account not in the automation exclusion segment; editor opened with ?unleashOverride=BOO-1210-new-design-system-2026:treatment",
+      "guards": "src/components-v2/presentation-editor/side-right/SlideOptionsInputV2.vue: v-if isAddSlideOptionButtonVisible && isRightPanelDesignSystemOn renders aha-button whose @click emits addOption",
+      "risk_kind": "logic",
+      "flag": "BOO-1210-new-design-system-2026",
+      "beyond_unit": "the real aha-button custom element forwarding a click to the Vue handler in a real browser and the option persisting after reload",
+      "steps": [
+        {
+          "action": "Right panel: create a Multiple Choice slide",
+          "data": null,
+          "expected": "2 option inputs show"
+        },
+        {
+          "action": "Click Add under the options",
+          "data": null,
+          "expected": "a third empty option input appears"
+        },
+        {
+          "action": "Type in the third input and click outside, then reload",
+          "data": "Option C",
+          "expected": "Option C is still the third option"
+        }
+      ],
+      "expected": "3 options after the click, Option C persisted after reload",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

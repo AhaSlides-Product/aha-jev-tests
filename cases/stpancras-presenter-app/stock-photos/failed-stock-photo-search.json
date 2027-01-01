@@ -1,0 +1,109 @@
+{
+  "name": "failed-stock-photo-search",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a presentation named 'JEVT-8623-MC1 stock' with a Poll slide, block the stock photo search, then open the image upload window and its 'Stock Photos' tab and wait. Then check that the Stock Photos tab shows 'No results found' and no loading spinner or grey placeholder tiles.",
+  "meta": {
+    "area": "stock photos",
+    "short_name": "failed stock photo search",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8623,
+    "sha": "df83f45e70befd50dc6c207051ac0376090c273a",
+    "case_id": "MC-1",
+    "mark": "JEVT-8623-MC1",
+    "priority": "normal",
+    "feature": "Stock Photos tab, failed search",
+    "title": "Failed stock photo search ends the spinner",
+    "purpose": "Guards that a failed stock photo search ends the spinner and tells the user.",
+    "expected": "The error toast shows and the loading state has ended: no spinner and no grey tiles, and the search box accepts typing.",
+    "history": [
+      {
+        "pr": 8623,
+        "sha": "df83f45e70befd50dc6c207051ac0376090c273a",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Stock Photos tab, failed search",
+      "title": "Failed stock photo search ends the spinner",
+      "preconditions": "Any QA presenter account on the PR sandbox. Open DevTools > Network and add a request block for the Unsplash search request.",
+      "guards": null,
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "The unit test mocks the HTTP call; only a browser shows the spinner and placeholder tiles actually disappear in the old and design system dialogs.",
+      "steps": [
+        {
+          "action": "Editor, any slide with an image, click the image upload control",
+          "data": null,
+          "expected": "The upload dialog opens"
+        },
+        {
+          "action": "Click the Stock Photos tab with the Unsplash request blocked",
+          "data": null,
+          "expected": "Toast 'Search images failed. Please try again.' shows"
+        },
+        {
+          "action": "Wait 9 seconds on the Stock Photos tab",
+          "data": null,
+          "expected": "No spinner and no grey placeholder tiles remain, and the search box accepts typing"
+        }
+      ],
+      "expected": "The error toast shows and the loading state has ended: no spinner and no grey tiles, and the search box accepts typing.",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor is open, with or without the slide-type picker"
+    },
+    {
+      "do": "Click the presentation name 'My new presentation' in the editor header",
+      "expect": "A box to edit the presentation name is shown"
+    },
+    {
+      "do": "Type 'JEVT-8623-MC1 stock' into the presentation name box and press Enter",
+      "expect": "The header shows the name 'JEVT-8623-MC1 stock'"
+    },
+    {
+      "do": "If the slide-type picker is not open, click 'New slide'",
+      "expect": "The slide-type picker is open"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "The editor shows a Poll slide"
+    },
+    {
+      "assert": "if(!window.__jevBlock){window.__jevBlock=1;const o=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...r){return o.call(this,m,(/unsplash|stock/i.test(String(u)))?'https://blocked.invalid/':u,...r);};const f=window.fetch;window.fetch=function(i,n){const u=(i&&i.url)||i;const m=(n&&n.method)||(i&&i.method)||'GET';return (/unsplash|stock/i.test(String(u)))?Promise.reject(new TypeError('blocked')):f.call(this,i,n);};}return true;",
+      "expect": "The Poll slide editor is shown"
+    },
+    {
+      "do": "Click the control in the right panel or on the canvas that adds an image to the slide",
+      "expect": "An image picker window is open"
+    },
+    {
+      "do": "Click the 'Stock Photos' tab",
+      "expect": "The Stock Photos tab is selected"
+    },
+    {
+      "expect": "the Stock Photos tab shows 'No results found' and no loading spinner or grey placeholder tiles"
+    }
+  ]
+}

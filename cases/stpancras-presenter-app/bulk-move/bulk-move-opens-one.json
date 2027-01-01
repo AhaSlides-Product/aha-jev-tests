@@ -1,0 +1,126 @@
+{
+  "name": "bulk-move-opens-one",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation and name it 'JEVT-8756-MC1 first', go back to My presentations, create a second new presentation named 'JEVT-8756-MC1 second' and go back again. In the presentation list tick the checkboxes of 'JEVT-8756-MC1 first' and 'JEVT-8756-MC1 second', click 'Move to' in the bar, then close the Move window with its cross button once. Then check that no Move window is open and the two presentations are still ticked.",
+  "meta": {
+    "area": "bulk move",
+    "short_name": "bulk move opens one",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8756,
+    "sha": "94db7d9adfab29e2b9f4eed5a7827639bd97fa6b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8756-MC1",
+    "priority": "normal",
+    "feature": "Bulk move of selected presentations",
+    "title": "Bulk Move opens one window",
+    "purpose": "Guards that bulk Move opens a single Move window, so closing it once leaves none behind.",
+    "expected": "Exactly one Move window at any time; it closes after the move; both decks are in the folder",
+    "history": [
+      {
+        "pr": 8756,
+        "sha": "94db7d9adfab29e2b9f4eed5a7827639bd97fa6b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "normal",
+      "feature": "Bulk move of selected presentations",
+      "title": "Bulk Move opens one window",
+      "preconditions": "Presenter account on the list with Move enabled; at least 2 presentations and 1 extra folder",
+      "guards": "src/pages/presentation-library/ui/BulkAction.vue: the button sets the Vuex modal flag directly",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Real folder tree load and the actual move request across two selected decks",
+      "steps": [
+        {
+          "action": "Presentations list: tick 2 presentations",
+          "data": null,
+          "expected": "Selection bar shows"
+        },
+        {
+          "action": "Click Move to on the bar",
+          "data": null,
+          "expected": "One Move window opens"
+        },
+        {
+          "action": "Pick the folder and click Move",
+          "data": null,
+          "expected": "Both presentations move"
+        }
+      ],
+      "expected": "Exactly one Move window at any time; it closes after the move; both decks are in the folder",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  },
+  "max_actions": 25,
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens"
+    },
+    {
+      "do": "Click the presentation name in the editor header, replace it with 'JEVT-8756-MC1 first' and press Enter",
+      "expect": "The header shows 'JEVT-8756-MC1 first'"
+    },
+    {
+      "do": "Click the back arrow at the top left of the editor",
+      "expect": "The editor is closed"
+    },
+    {
+      "do": "Click 'Presentations' in the left sidebar",
+      "expect": "The My presentations list shows 'JEVT-8756-MC1 first'"
+    },
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor opens"
+    },
+    {
+      "do": "Click the presentation name in the editor header, replace it with 'JEVT-8756-MC1 second' and press Enter",
+      "expect": "The header shows 'JEVT-8756-MC1 second'"
+    },
+    {
+      "do": "Click the back arrow at the top left of the editor",
+      "expect": "The editor is closed"
+    },
+    {
+      "do": "Click 'Presentations' in the left sidebar",
+      "expect": "The My presentations list shows 'JEVT-8756-MC1 second'"
+    },
+    {
+      "do": "Tick the checkbox of the first row named 'JEVT-8756-MC1 first'",
+      "expect": "One row is selected"
+    },
+    {
+      "do": "Tick the checkbox of the first row named 'JEVT-8756-MC1 second'",
+      "expect": "Two rows are selected"
+    },
+    {
+      "do": "Click 'Move to' in the selection bar",
+      "expect": "A window titled 'Move 2 items to' is open"
+    },
+    {
+      "do": "Click the cross button of the Move window once",
+      "expect": "The page is shown"
+    },
+    {
+      "expect": "no Move window is open and the two presentations are still ticked"
+    }
+  ]
+}

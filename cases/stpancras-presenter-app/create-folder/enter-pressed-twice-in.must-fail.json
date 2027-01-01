@@ -1,0 +1,64 @@
+{
+  "name": "enter-pressed-twice-in.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Click 'New folder', type 'JEVT-8735-MC2 twice' in the name field and press Enter twice quickly, then wait. Then check that two folders called 'JEVT-8735-MC2 twice' are in the list.",
+  "meta": {
+    "area": "create folder",
+    "short_name": "enter pressed twice in",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8735,
+    "sha": "0b9b1fd8413aa02df59f47299b7994dc15c70a41",
+    "case_id": "MC-2",
+    "mark": "JEVT-8735-MC2",
+    "priority": "normal",
+    "feature": "Create folder",
+    "title": "Enter pressed twice in Create folder sends one create request",
+    "purpose": "Guards that pressing Enter twice in Create folder makes one folder, not two.",
+    "expected": "One create request was sent and one folder \"Double Enter QA\" exists in the list",
+    "history": [
+      {
+        "pr": 8735,
+        "sha": "0b9b1fd8413aa02df59f47299b7994dc15c70a41",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "counts folders by name on the shared QA account, which leftovers from earlier runs break; the account also lands on the My files page, not the classic window PR 8735 changed"
+  },
+  "assert": "const n=[...document.querySelectorAll('body *')].filter(e=>!e.children.length&&e.textContent.trim()==='JEVT-8735-MC2 twice').length;return n===2;",
+  "steps": [
+    {
+      "do": "Click 'New folder'",
+      "expect": "A window to name a new folder is open"
+    },
+    {
+      "do": "Type 'JEVT-8735-MC2 twice' into the folder name field",
+      "expect": "The name field holds 'JEVT-8735-MC2 twice'"
+    },
+    {
+      "key": [
+        "Enter",
+        "Enter"
+      ],
+      "expect": "The new folder window is closing or closed"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The presentation list is shown, possibly with a loading spinner"
+    },
+    {
+      "expect": "two folders called 'JEVT-8735-MC2 twice' are in the list"
+    }
+  ]
+}

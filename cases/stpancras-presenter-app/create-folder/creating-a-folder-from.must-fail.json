@@ -1,0 +1,40 @@
+{
+  "name": "creating-a-folder-from.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8724-MC2 deck' and go back to My presentations. Open the three-dot menu of the row 'JEVT-8724-MC2 deck' and click 'Move'. In the Move window click the 'New folder' button, type 'JEVT-8724-MC2 stacked' in the name field and click 'Create'. Then check that the Move window is closed.",
+  "meta": {
+    "area": "create folder",
+    "short_name": "creating a folder from",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8724,
+    "sha": "2244f6ad8b4408b0810404b0ef94a181d6866c5b",
+    "case_id": "MC-2",
+    "mark": "JEVT-8724-MC2",
+    "priority": "critical",
+    "feature": "Create folder",
+    "title": "Creating a folder from inside Move presentation closes only the Create folder window and lists the new folder",
+    "purpose": "Guards that creating a folder from inside the Move window closes only the Create folder window and lists the new folder.",
+    "expected": "the Create folder window closes alone and the Move presentation folder list shows Stacked QA",
+    "history": [
+      {
+        "pr": 8724,
+        "sha": "2244f6ad8b4408b0810404b0ef94a181d6866c5b",
+        "case_id": "MC-2"
+      }
+    ],
+    "skip_reason": "the expected result contradicts the code: creating a folder from Move moves the deck into it and closes both windows, before and after PR 8724"
+  },
+  "max_actions": 25
+}

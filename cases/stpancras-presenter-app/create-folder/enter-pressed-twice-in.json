@@ -1,0 +1,108 @@
+{
+  "name": "enter-pressed-twice-in",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Click 'New folder', type 'JEVT-8735-MC2 twice' in the name field and press Enter twice quickly, then wait. Then check that exactly one folder called 'JEVT-8735-MC2 twice' is in the list.",
+  "meta": {
+    "area": "create folder",
+    "short_name": "enter pressed twice in",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8735,
+    "sha": "0b9b1fd8413aa02df59f47299b7994dc15c70a41",
+    "case_id": "MC-2",
+    "mark": "JEVT-8735-MC2",
+    "priority": "normal",
+    "feature": "Create folder",
+    "title": "Enter pressed twice in Create folder sends one create request",
+    "purpose": "Guards that pressing Enter twice in Create folder makes one folder, not two.",
+    "expected": "One create request was sent and one folder \"Double Enter QA\" exists in the list",
+    "history": [
+      {
+        "pr": 8735,
+        "sha": "0b9b1fd8413aa02df59f47299b7994dc15c70a41",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "normal",
+      "feature": "Create folder",
+      "title": "Enter pressed twice in Create folder sends one create request",
+      "preconditions": "A Pro presenter account on staging, Chrome DevTools Network tab with Slow 3G throttling",
+      "guards": "src/components-v2/modals/CreateNewFolder.vue: handleCreateNewFolder ignores a call while isCreatingFolder is true",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "Enter in the field submits the form without the button, in a real browser",
+      "steps": [
+        {
+          "action": "On the presenter app at staging, open My presentations",
+          "data": null,
+          "expected": "The list shows"
+        },
+        {
+          "action": "Click New folder",
+          "data": null,
+          "expected": "The Create folder window opens"
+        },
+        {
+          "action": "Type the folder name in the name field",
+          "data": "Double Enter QA",
+          "expected": "The Create folder button is enabled"
+        },
+        {
+          "action": "Press Enter twice quickly",
+          "data": null,
+          "expected": "The window shows loading"
+        },
+        {
+          "action": "In DevTools Network, filter for folder and count the create requests",
+          "data": "folder",
+          "expected": "One request is listed"
+        }
+      ],
+      "expected": "One create request was sent and one folder \"Double Enter QA\" exists in the list",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "counts folders by name on the shared QA account, which leftovers from earlier runs break; the account also lands on the My files page, not the classic window PR 8735 changed"
+  },
+  "assert": "const n=[...document.querySelectorAll('body *')].filter(e=>!e.children.length&&e.textContent.trim()==='JEVT-8735-MC2 twice').length;return n===1;",
+  "steps": [
+    {
+      "do": "Click 'New folder'",
+      "expect": "A window to name a new folder is open"
+    },
+    {
+      "do": "Type 'JEVT-8735-MC2 twice' into the folder name field",
+      "expect": "The name field holds 'JEVT-8735-MC2 twice'"
+    },
+    {
+      "key": [
+        "Enter",
+        "Enter"
+      ],
+      "expect": "The new folder window is closing or closed"
+    },
+    {
+      "do": "Reload the page",
+      "expect": "The presentation list is shown, possibly with a loading spinner"
+    },
+    {
+      "expect": "exactly one folder called 'JEVT-8735-MC2 twice' is in the list"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "name": "switching-who-takes-the",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Create a new presentation, name it 'JEVT-8765-MC1 pacing' and add a Poll slide. Click 'Settings' in the right-hand rail, then click 'Who takes the lead' in the Settings window, click the 'Audience (self-paced)' radio and close the window. Wait 3 seconds, reload the editor page, then open 'Settings' and 'Who takes the lead' again. Then check that the 'Audience (self-paced)' radio is selected.",
+  "steps": [
+    {
+      "do": "Click 'New presentation'",
+      "expect": "The editor of a new presentation opens, or a menu with a choice to start a blank presentation is shown"
+    },
+    {
+      "do": "If a menu or template window is shown instead of the editor, click the option to start a blank presentation",
+      "expect": "The editor of a new, untitled presentation is open"
+    },
+    {
+      "do": "Click the presentation title at the top of the editor",
+      "expect": "The presentation title is an editable field"
+    },
+    {
+      "do": "Replace the title with 'JEVT-8765-MC1 pacing' and press Enter",
+      "expect": "The presentation title shows 'JEVT-8765-MC1 pacing'"
+    },
+    {
+      "do": "Click 'New slide'",
+      "expect": "A list of slide types is shown, including 'Poll'"
+    },
+    {
+      "do": "Click the 'Poll' slide type",
+      "expect": "A Poll slide is added to the presentation and shown in the editor"
+    },
+    {
+      "do": "Click 'Settings' in the right-hand rail",
+      "expect": "The Settings window opens and lists 'Who takes the lead'"
+    },
+    {
+      "do": "Click 'Who takes the lead' in the Settings window",
+      "expect": "The 'Who takes the lead' options are shown, including the 'Audience (self-paced)' radio"
+    },
+    {
+      "do": "Click the 'Audience (self-paced)' radio",
+      "expect": "The 'Audience (self-paced)' radio is selected"
+    },
+    {
+      "do": "Close the Settings window",
+      "expect": "The Settings window is closed and the editor is shown"
+    },
+    {
+      "do": "Wait 3 seconds, then reload the editor page",
+      "expect": "The editor loads again with the presentation 'JEVT-8765-MC1 pacing' and its Poll slide"
+    },
+    {
+      "do": "Click 'Settings' in the right-hand rail",
+      "expect": "The Settings window opens and lists 'Who takes the lead'"
+    },
+    {
+      "do": "Click 'Who takes the lead' in the Settings window",
+      "expect": "The 'Who takes the lead' options are shown, including the 'Audience (self-paced)' radio"
+    },
+    {
+      "expect": "the 'Audience (self-paced)' radio is selected"
+    }
+  ],
+  "meta": {
+    "area": "audience pacing",
+    "short_name": "switching who takes the",
+    "status": "ready",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8765,
+    "sha": "1c7001ef54581e88a317ee83080a6be358ad6530",
+    "case_id": "MC-1",
+    "mark": "JEVT-8765-MC1",
+    "priority": "critical",
+    "feature": "Audience pacing (Who takes the lead)",
+    "title": "Switching Who takes the lead to Audience (self-paced) saves audience pacing on the presentation",
+    "purpose": "Guards that choosing audience pacing saves the value just picked, not the previous one.",
+    "expected": "audiencePacing saves as true after choosing Audience (self-paced) and back to false after choosing Presenter, each surviving a reload; neither radio stays blank or saves an object value.",
+    "history": [
+      {
+        "pr": 8765,
+        "sha": "1c7001ef54581e88a317ee83080a6be358ad6530",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Audience pacing (Who takes the lead)",
+      "title": "Switching Who takes the lead to Audience (self-paced) saves audience pacing on the presentation",
+      "preconditions": "Pro account on staging, a presentation with 2 quiz slides created in the editor, audience pacing currently Presenter (the default).",
+      "guards": "src/components-v2/modals/AudiencePacing.vue: the @change handler now assigns audiencePacing from $event before onChangeAudiencePacing()",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "the real radio element the presenter renders (unit spec mounts the kit control) and the saved value after a reload",
+      "steps": [
+        {
+          "action": "Editor header, open the Who takes the lead modal",
+          "data": null,
+          "expected": "Presenter radio is selected"
+        },
+        {
+          "action": "Click the Audience (self-paced) radio",
+          "data": null,
+          "expected": "Audience (self-paced) radio is selected and Presenter radio is not"
+        },
+        {
+          "action": "Close the modal, reload the editor page and reopen the Who takes the lead modal",
+          "data": null,
+          "expected": "Audience (self-paced) radio is still selected"
+        },
+        {
+          "action": "Click the Presenter radio",
+          "data": null,
+          "expected": "Presenter radio is selected; reload and reopen confirms Presenter is saved"
+        }
+      ],
+      "expected": "audiencePacing saves as true after choosing Audience (self-paced) and back to false after choosing Presenter, each surviving a reload; neither radio stays blank or saves an object value.",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    }
+  }
+}

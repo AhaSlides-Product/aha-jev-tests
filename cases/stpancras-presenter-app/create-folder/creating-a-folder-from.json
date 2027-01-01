@@ -1,0 +1,84 @@
+{
+  "name": "creating-a-folder-from",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Create a new presentation, name it 'JEVT-8724-MC2 deck' and go back to My presentations. Open the three-dot menu of the row 'JEVT-8724-MC2 deck' and click 'Move'. In the Move window click the 'New folder' button, type 'JEVT-8724-MC2 stacked' in the name field and click 'Create'. Then check that the Move window is still open and its folder list shows 'JEVT-8724-MC2 stacked', with no Create folder window above it.",
+  "meta": {
+    "area": "create folder",
+    "short_name": "creating a folder from",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8724,
+    "sha": "2244f6ad8b4408b0810404b0ef94a181d6866c5b",
+    "case_id": "MC-2",
+    "mark": "JEVT-8724-MC2",
+    "priority": "critical",
+    "feature": "Create folder",
+    "title": "Creating a folder from inside Move presentation closes only the Create folder window and lists the new folder",
+    "purpose": "Guards that creating a folder from inside the Move window closes only the Create folder window and lists the new folder.",
+    "expected": "the Create folder window closes alone and the Move presentation folder list shows Stacked QA",
+    "history": [
+      {
+        "pr": 8724,
+        "sha": "2244f6ad8b4408b0810404b0ef94a181d6866c5b",
+        "case_id": "MC-2"
+      }
+    ],
+    "source_case": {
+      "id": "MC-2",
+      "priority": "critical",
+      "feature": "Create folder",
+      "title": "Creating a folder from inside Move presentation closes only the Create folder window and lists the new folder",
+      "preconditions": "A Pro presenter account on staging (PRO_EMAIL), on the classic presentation list (not the My files workspace), with one presentation named \"Stack Deck\" in My presentations and no folder named \"Stacked QA\".",
+      "guards": "src/components-v2/modals/CreateNewFolder.vue: Create folder opens on top of Move presentation and must close alone",
+      "risk_kind": "state",
+      "flag": null,
+      "beyond_unit": "real stacking and closing of two design system windows in one browser",
+      "steps": [
+        {
+          "action": "On the presenter presentation list, open the kebab menu of the row \"Stack Deck\" and click Move",
+          "data": null,
+          "expected": "the Move presentation window opens"
+        },
+        {
+          "action": "Click the New folder button in the Move presentation window footer",
+          "data": null,
+          "expected": "the Create folder window opens on top of the Move presentation window"
+        },
+        {
+          "action": "Type the folder name in the name field",
+          "data": "Stacked QA",
+          "expected": "the Create button becomes enabled"
+        },
+        {
+          "action": "Click the Create button",
+          "data": null,
+          "expected": "the Create folder window closes and the Move presentation window stays open"
+        },
+        {
+          "action": "In the Move presentation window, look at the folder list",
+          "data": null,
+          "expected": "a folder named Stacked QA is listed"
+        }
+      ],
+      "expected": "the Create folder window closes alone and the Move presentation folder list shows Stacked QA",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the expected result contradicts the code: creating a folder from Move moves the deck into it and closes both windows, before and after PR 8724"
+  },
+  "max_actions": 25
+}
