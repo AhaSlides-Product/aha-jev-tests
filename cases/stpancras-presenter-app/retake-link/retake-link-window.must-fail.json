@@ -1,0 +1,39 @@
+{
+  "name": "retake-link-window.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=AHA-49118-replay:treatment",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Create a presentation with one Word Cloud slide and open it with ?unleashOverride=AHA-49118-replay:treatment. Open Settings > Other settings > Review and retake and switch Retake on. Start every presentation title you create with 'JEVT-8788-MC1'. Steps: 1. Click 'Present'. 2. On the presenting screen click 'Share retake link'. 3. Click the window's close button labelled 'Close'. 4. Click 'Share retake link' again. Then check that the window heading reads 'Invite your team' and no link containing /replay/ is shown.",
+  "meta": {
+    "area": "retake link",
+    "short_name": "retake link window",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8788,
+    "sha": "c68193c00e9699108a4cf6eaf6d0e2305f8faae8",
+    "case_id": "MC-1",
+    "mark": "JEVT-8788-MC1",
+    "priority": "critical",
+    "feature": "Retake link window (last slide, presenting)",
+    "title": "Retake link window opens on the last slide with heading, QR, link and a working close button",
+    "purpose": "Guards that the Share retake link window opens with its link and closes.",
+    "expected": "the window heading reads 'Share the retake link' with a QR image and a link containing /replay/, and it opens a second time after being closed",
+    "history": [
+      {
+        "pr": 8788,
+        "sha": "c68193c00e9699108a4cf6eaf6d0e2305f8faae8",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the driver stalls opening Review and retake under Other settings (stuck at step 6)"
+  }
+}

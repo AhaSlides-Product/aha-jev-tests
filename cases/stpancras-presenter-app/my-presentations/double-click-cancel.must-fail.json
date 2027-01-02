@@ -1,0 +1,39 @@
+{
+  "name": "double-click-cancel.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging with at least one presentation. Start every presentation title you create with 'JEVT-8846-MC1'. Steps: 1. Open 'My presentations' from the left menu. 2. Click 'New folder'. 3. Double click 'Cancel' in the window. Then check that the presentation editor opened for a presentation and the My presentations list is gone.",
+  "meta": {
+    "area": "my presentations",
+    "short_name": "double click cancel",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8846,
+    "sha": "469742b673ee8362da3e5702d747e03909196968",
+    "case_id": "MC-1",
+    "mark": "JEVT-8846-MC1",
+    "priority": "critical",
+    "feature": "My presentations: New folder window",
+    "title": "Double click on Cancel in New folder closes the window and does not open the presentation row behind it",
+    "purpose": "Guards that a double click on Cancel in the New folder window does not open the presentation row behind it.",
+    "expected": "the page is still My presentations, no presentation editor opened and no folder was created",
+    "history": [
+      {
+        "pr": 8846,
+        "sha": "469742b673ee8362da3e5702d747e03909196968",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the New folder window does not open from the Presentations page under the driver (stuck at step 2)"
+  }
+}

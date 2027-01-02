@@ -1,0 +1,89 @@
+{
+  "name": "cold-load-text",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: A Free or Pro presenter account on staging. In the editor create a presentation with one Content slide, type the heading \"Cold load heading\" and the body \"Cold load body\", and wait for the thumbnail to show both. Open the presentation editor URL in Chrome with DevTools open, Network tab > Disable cache ticked and throttling set to Slow 4G. Start every presentation title you create with 'JEVT-8848-MC1'. Steps: 1. Hard reload the editor page (Ctrl+Shift+R) on the Content slide. 2. As soon as the boxes appear, click inside the heading box on the canvas. 3. Type \" edited\" at the end of the heading, then click an empty area of the canvas ( edited). 4. Click inside the body box on the canvas. 5. Type \" edited\" at the end of the body, then click an empty area of the canvas ( edited). 6. Reload the page normally. Then check that on each of 5 cold loads both boxes show their saved text on first paint and the edited text still shows after the final reload.",
+  "meta": {
+    "area": "content slide",
+    "short_name": "cold load text",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8848,
+    "sha": "f492a1c10e7f9b819c78600c0bc7b88cd13bafb9",
+    "case_id": "MC-1",
+    "mark": "JEVT-8848-MC1",
+    "priority": "critical",
+    "feature": "Content slide rich-text boxes (heading, body, description)",
+    "title": "Content slide heading and body boxes show their saved text and save new typing after a cold reload",
+    "purpose": "Guards that heading and body text boxes keep their text after a cold reload.",
+    "expected": "On each of 5 cold loads both boxes show their saved text on first paint and the edited text still shows after the final reload",
+    "history": [
+      {
+        "pr": 8848,
+        "sha": "f492a1c10e7f9b819c78600c0bc7b88cd13bafb9",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Content slide rich-text boxes (heading, body, description)",
+      "title": "Content slide heading and body boxes show their saved text and save new typing after a cold reload",
+      "preconditions": "A Free or Pro presenter account on staging. In the editor create a presentation with one Content slide, type the heading \"Cold load heading\" and the body \"Cold load body\", and wait for the thumbnail to show both. Open the presentation editor URL in Chrome with DevTools open, Network tab > Disable cache ticked and throttling set to Slow 4G.",
+      "guards": "src/shared/lib/tinymce-editor/index.js: beforeDestroy repoints the removed box's queued init, so the remounted box gets its own editor",
+      "risk_kind": "data",
+      "flag": null,
+      "beyond_unit": "a real browser loading tinymce.min.js slowly while the canvas unmounts and remounts during load, then the save request reaching the server",
+      "steps": [
+        {
+          "action": "Hard reload the editor page (Ctrl+Shift+R) on the Content slide",
+          "data": null,
+          "expected": "the slide canvas loads and the thumbnail shows \"Cold load heading\" and \"Cold load body\""
+        },
+        {
+          "action": "As soon as the boxes appear, click inside the heading box on the canvas",
+          "data": null,
+          "expected": "the heading box shows \"Cold load heading\", not an empty box"
+        },
+        {
+          "action": "Type \" edited\" at the end of the heading, then click an empty area of the canvas",
+          "data": " edited",
+          "expected": "a PATCH to the slide request returns 200 and the thumbnail shows \"Cold load heading edited\""
+        },
+        {
+          "action": "Click inside the body box on the canvas",
+          "data": null,
+          "expected": "the body box shows \"Cold load body\", not an empty box"
+        },
+        {
+          "action": "Type \" edited\" at the end of the body, then click an empty area of the canvas",
+          "data": " edited",
+          "expected": "a PATCH to the slide request returns 200 and the thumbnail shows \"Cold load body edited\""
+        },
+        {
+          "action": "Reload the page normally",
+          "data": null,
+          "expected": "the heading reads \"Cold load heading edited\" and the body reads \"Cold load body edited\""
+        }
+      ],
+      "expected": "On each of 5 cold loads both boxes show their saved text on first paint and the edited text still shows after the final reload",
+      "evidence": [
+        "screenshot",
+        "network"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs DevTools cache-disable and Slow 4G throttling over 5 cold loads; the driver cannot set network conditions"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "sort-select-keyboard.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Any account with 3 or more presentations, staging, My presentations list at 1440 px. No flag covers this change. Start every presentation title you create with 'JEVT-8723-MC1'. Steps: 1. Tab to Sort by and press Enter. 2. Type the letter A (A). 3. Press Enter. 4. Open the list again and press Escape. Then check that TODO: write an expectation that contradicts \"One PUT /api/users/update-settings is sent at the pick and none at Escape; picking the current sort again sends none\".",
+  "meta": {
+    "area": "my presentations",
+    "short_name": "sort select keyboard",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8723,
+    "sha": "4f09a261772ab54da549dc646f82cf0f2ec39c04",
+    "case_id": "MC-1",
+    "mark": "JEVT-8723-MC1",
+    "priority": "critical",
+    "feature": "My presentations sort",
+    "title": "Sort select opens and picks by keyboard",
+    "purpose": "Guards that the Sort by select stores a pick by keyboard and saves only when it changes.",
+    "expected": "One PUT /api/users/update-settings is sent at the pick and none at Escape; picking the current sort again sends none",
+    "history": [
+      {
+        "pr": 8723,
+        "sha": "4f09a261772ab54da549dc646f82cf0f2ec39c04",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the check is the count of update-settings requests, which the page does not show; the driver cannot read network calls"
+  }
+}

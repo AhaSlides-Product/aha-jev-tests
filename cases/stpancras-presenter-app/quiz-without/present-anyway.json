@@ -1,0 +1,68 @@
+{
+  "name": "present-anyway",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Create a presentation with one Multiple choice quiz slide titled '2+2?' with options 3 and 4 (4 correct) and no leaderboard slide. Start every presentation title you create with 'JEVT-8796-MC1'. Steps: 1. Click 'Present' on the editor top bar. 2. In the window that asks about the missing leaderboard, click 'Present anyway'. Then check that the window closes and the presenting view shows the question 2+2?.",
+  "meta": {
+    "area": "quiz without",
+    "short_name": "present anyway",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8796,
+    "sha": "a4f2b436d6cf274530596efbed27a37f656bc87b",
+    "case_id": "MC-1",
+    "mark": "JEVT-8796-MC1",
+    "priority": "critical",
+    "feature": "Quiz without leaderboard window",
+    "title": "Clicking Present anyway on the no-leaderboard warning starts presenting",
+    "purpose": "Guards that Present anyway on the no-leaderboard warning starts presenting.",
+    "expected": "the window closes and the presenting view shows the question 2+2?",
+    "history": [
+      {
+        "pr": 8796,
+        "sha": "a4f2b436d6cf274530596efbed27a37f656bc87b",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Quiz without leaderboard window",
+      "title": "Clicking Present anyway on the no-leaderboard warning starts presenting",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Multiple choice quiz slide titled \"2+2?\" (options 3 and 4, 4 correct) and no leaderboard slide.",
+      "guards": "src/components-v2/modals/EditorHeaderPresentingNoLeaderboard.vue: Present anyway emits hideModalAndMaybePresent from the design system footer button",
+      "risk_kind": "main-path",
+      "flag": null,
+      "beyond_unit": "the design system window rendering and its footer button click in a real browser",
+      "steps": [
+        {
+          "action": "On the presenter editor top bar, click Present",
+          "data": null,
+          "expected": "the window titled The Quiz will not have a winner! opens with Add leaderboard and Present anyway buttons"
+        },
+        {
+          "action": "In the window, click Present anyway",
+          "data": null,
+          "expected": "the window closes and the presenting view showing the question 2+2? opens"
+        }
+      ],
+      "expected": "The window closes and the presenting view showing the question 2+2? is shown",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the driver cannot mark option 4 correct in the quiz builder (step 8 ends with the checkbox mislabelled), so the no-leaderboard warning was not reached"
+  }
+}

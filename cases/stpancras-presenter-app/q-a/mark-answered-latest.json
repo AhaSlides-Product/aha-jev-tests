@@ -1,0 +1,82 @@
+{
+  "name": "mark-answered-latest",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "capture": {
+    "join": "Join at: ahaslides\\.com/\\s*(\\w+)"
+  },
+  "tabs": {
+    "audience": {
+      "who": "an audience member on a phone, not logged in; it opens on the join page of the presentation once the presentation is being presented",
+      "open": "https://audience.dev.ahaslide.com/{join}"
+    }
+  },
+  "goal": "Starting point: Presenter account on staging with a Q&A slide, Q&A moderation off. Present it. Join as audience (presentation code from the presenting screen) and submit nine questions, \"Question 1\" to \"Question 9\", in order. Start every presentation title you create with 'JEVT-8845-MC1'. Steps: 1. Presenter: open the Q&A window while presenting. 2. Click Mark as answered on the Latest question card. 3. Reload the presenter page and reopen the Q&A window. Then check that under the Answered tab: exactly \"Question 9\". \"Question 8\" is still open, and the Latest question card shows \"Question 8\".",
+  "meta": {
+    "area": "q a",
+    "short_name": "mark answered latest",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8845,
+    "sha": "7133fa71ebb15cde71e3e56441881e67c811c1f6",
+    "case_id": "MC-1",
+    "mark": "JEVT-8845-MC1",
+    "priority": "critical",
+    "feature": "Q&A host window - Mark as answered on the Latest question card",
+    "title": "Mark as answered on the Latest question card saves that question",
+    "purpose": "Guards that Mark as answered on the Latest question card saves that question.",
+    "expected": "Under the Answered tab: exactly \"Question 9\". \"Question 8\" is still open, and the Latest question card shows \"Question 8\".",
+    "history": [
+      {
+        "pr": 8845,
+        "sha": "7133fa71ebb15cde71e3e56441881e67c811c1f6",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Q&A host window - Mark as answered on the Latest question card",
+      "title": "Mark as answered on the Latest question card saves that question",
+      "preconditions": "Presenter account on staging with a Q&A slide, Q&A moderation off. Present it. Join as audience (presentation code from the presenting screen) and submit nine questions, \"Question 1\" to \"Question 9\", in order.",
+      "guards": "src/components/presentations/QaSession.vue: answerLastestQuestion() builds the saved payload before updateDataQuestionAnswer() moves lastQuestion on",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "the unit test mocks the store and the request; this checks the real backend keeps the answered flag on the pressed question across a reload",
+      "steps": [
+        {
+          "action": "Presenter: open the Q&A window while presenting",
+          "data": null,
+          "expected": "The Latest question card shows \"Question 9\""
+        },
+        {
+          "action": "Click Mark as answered on the Latest question card",
+          "data": null,
+          "expected": "The card moves on to \"Question 8\""
+        },
+        {
+          "action": "Reload the presenter page and reopen the Q&A window",
+          "data": null,
+          "expected": "Lists have reloaded from the server"
+        }
+      ],
+      "expected": "Under the Answered tab: exactly \"Question 9\". \"Question 8\" is still open, and the Latest question card shows \"Question 8\".",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "needs nine audience questions submitted live, over the driver 25-action cap"
+  }
+}
