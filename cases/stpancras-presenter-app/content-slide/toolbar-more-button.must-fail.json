@@ -1,0 +1,39 @@
+{
+  "name": "toolbar-more-button.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Create a presentation with one Content slide and a text block containing 'Hello world'. Start every presentation title you create with 'JEVT-8863-MC1'. Steps: 1. Click into the Hello world text block and select the word Hello. 2. Look at the right end of the text toolbar. 3. Click 'More...'. Then check that the text toolbar shows no 'More...' button and no second row of buttons opens.",
+  "meta": {
+    "area": "content slide",
+    "short_name": "toolbar more button",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8863,
+    "sha": "a0c00baea730563a2d7de616292597dd761bd0ef",
+    "case_id": "MC-1",
+    "mark": "JEVT-8863-MC1",
+    "priority": "critical",
+    "feature": "Content slide text toolbar (More... overflow)",
+    "title": "At 1280 px wide the text toolbar shows More... and a button inside it still formats the selection",
+    "purpose": "Guards that the text toolbar shows a working More... button when its buttons do not fit.",
+    "expected": "the text toolbar shows a 'More...' button and clicking it opens a second row of text formatting buttons",
+    "history": [
+      {
+        "pr": 8863,
+        "sha": "a0c00baea730563a2d7de616292597dd761bd0ef",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the driver cannot double-click to select the word Hello in the text block (stuck at step 5) and the viewport width is not settable"
+  }
+}

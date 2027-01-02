@@ -1,0 +1,39 @@
+{
+  "name": "apply-to-other-slides.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home?unleashOverride=BOO-1210-new-design-system-2026:on",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging, switch BOO-1210-new-design-system-2026 on with ?unleashOverride=BOO-1210-new-design-system-2026:on. Create a presentation with 2 Heading slides. Start every presentation title you create with 'JEVT-8835-MC1'. Steps: 1. Select slide 1 and open the Customize panel on the right. 2. Click 'Apply to other slides'. 3. Click 'Cancel'. 4. Click 'Apply to other slides' again, then click 'OK'. Then check that the window stays open after clicking 'OK' and the slide list is hidden.",
+  "meta": {
+    "area": "apply to",
+    "short_name": "apply to other slides",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8835,
+    "sha": "3eb4705c4b288d14a4bfc8076ee0afa48834400a",
+    "case_id": "MC-1",
+    "mark": "JEVT-8835-MC1",
+    "priority": "critical",
+    "feature": "Apply to other slides",
+    "title": "Apply to other slides opens the new window and applies on OK",
+    "purpose": "Guards that the Apply to other slides window opens, cancels cleanly and applies on OK.",
+    "expected": "the window opens on each click of 'Apply to other slides', 'Cancel' closes it and 'OK' closes it, leaving the editor with the slide list visible",
+    "history": [
+      {
+        "pr": 8835,
+        "sha": "3eb4705c4b288d14a4bfc8076ee0afa48834400a",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the driver stalls selecting the Customize panel in the editor (stuck at step 9 in the run of 2 Jan 2027); the window itself was never reached"
+  }
+}

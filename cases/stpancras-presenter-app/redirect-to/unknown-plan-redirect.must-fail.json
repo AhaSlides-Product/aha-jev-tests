@@ -1,0 +1,40 @@
+{
+  "name": "unknown-plan-redirect.must-fail",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/upgrade/plus",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: the run opens https://presenter.dev.ahaslide.com/apps/upgrade/plus, an upgrade link with no matching plan, as a logged-in account; wait for it to finish loading. Start every presentation title you create with 'JEVT-8834-MC1' (this case creates none). Then check that the address path stays /apps/upgrade/plus and the page is blank under the header.",
+  "meta": {
+    "area": "redirect to",
+    "short_name": "unknown plan redirect",
+    "status": "skipped",
+    "kind": "must-fail",
+    "repo": "stpancras-presenter-app",
+    "pr": 8834,
+    "sha": "2d5eaa2733e7f98288bcc6b596eec391a74d3af3",
+    "case_id": "MC-1",
+    "mark": "JEVT-8834-MC1",
+    "priority": "normal",
+    "feature": "Redirect to the pricing page",
+    "title": "Unknown plan link redirects to pricing",
+    "purpose": "Guards that an upgrade link with no matching plan lands on the pricing page, not a blank page.",
+    "expected": "the address path ends with /pricing/ and the page shows plan cards",
+    "history": [
+      {
+        "pr": 8834,
+        "sha": "2d5eaa2733e7f98288bcc6b596eec391a74d3af3",
+        "case_id": "MC-1"
+      }
+    ],
+    "skip_reason": "the driver crashes on the redirect (frame.evaluate: Cannot read properties of null (reading shadowRoot) in the page snapshot) while /apps/upgrade/plus navigates to /pricing/, on 2 Jan 2027 runs; a driver bug, not a product result"
+  },
+  "assert": "return location.pathname === '/apps/upgrade/plus'"
+}

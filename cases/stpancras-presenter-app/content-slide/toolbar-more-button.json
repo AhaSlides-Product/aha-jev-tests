@@ -1,0 +1,78 @@
+{
+  "name": "toolbar-more-button",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging. Create a presentation with one Content slide and a text block containing 'Hello world'. Start every presentation title you create with 'JEVT-8863-MC1'. Steps: 1. Click into the Hello world text block and select the word Hello. 2. Look at the right end of the text toolbar. 3. Click 'More...'. Then check that the text toolbar shows a 'More...' button and clicking it opens a second row of text formatting buttons.",
+  "meta": {
+    "area": "content slide",
+    "short_name": "toolbar more button",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8863,
+    "sha": "a0c00baea730563a2d7de616292597dd761bd0ef",
+    "case_id": "MC-1",
+    "mark": "JEVT-8863-MC1",
+    "priority": "critical",
+    "feature": "Content slide text toolbar (More... overflow)",
+    "title": "At 1280 px wide the text toolbar shows More... and a button inside it still formats the selection",
+    "purpose": "Guards that the text toolbar shows a working More... button when its buttons do not fit.",
+    "expected": "the text toolbar shows a 'More...' button and clicking it opens a second row of text formatting buttons",
+    "history": [
+      {
+        "pr": 8863,
+        "sha": "a0c00baea730563a2d7de616292597dd761bd0ef",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "Content slide text toolbar (More... overflow)",
+      "title": "At 1280 px wide the text toolbar shows More... and a button inside it still formats the selection",
+      "preconditions": "A Pro presenter account on staging. In the editor create a presentation with one Content slide and add a Text block containing the words \"Hello world\". Open the editor with the browser window set to 1280 px wide; no flag override is needed because the change applies to every user.",
+      "guards": "src/widgets/content-slide-toolbar/ui/ContentSlideToolbar.vue: ResizeObserver re-fires ResizeWindow on the focused TinyMCE editor when the toolbar becomes visible or changes width",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "real TinyMCE overflow measurement in a 1280 px browser window",
+      "steps": [
+        {
+          "action": "On the presenter editor, click into the Hello world text block and select the word Hello",
+          "data": "Hello",
+          "expected": "the text toolbar appears above the slide"
+        },
+        {
+          "action": "Look at the right end of the text toolbar",
+          "data": null,
+          "expected": "a More... button is visible and no empty gap is left in the row"
+        },
+        {
+          "action": "Click More...",
+          "data": null,
+          "expected": "a second row of text buttons opens"
+        },
+        {
+          "action": "Click the Bullet list button in the second row",
+          "data": null,
+          "expected": "the second row closes and the selected line becomes a bulleted list"
+        }
+      ],
+      "expected": "At 1280 px the text toolbar shows a More... button, the button inside it applies a bulleted list and the second row closes after the click",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the driver cannot double-click to select the word Hello in the text block (stuck at step 5) and the viewport width is not settable"
+  }
+}

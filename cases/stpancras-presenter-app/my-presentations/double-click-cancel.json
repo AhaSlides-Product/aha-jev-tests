@@ -1,0 +1,73 @@
+{
+  "name": "double-click-cancel",
+  "auth": "ahaslides-staging-qa-manual",
+  "url": "https://presenter.dev.ahaslide.com/apps/home",
+  "load_ms": 6000,
+  "settle_ms": 800,
+  "dismiss": [
+    "Got it",
+    {
+      "name": "modal-close-button",
+      "url": "/apps/home"
+    }
+  ],
+  "goal": "Starting point: Pro presenter account on staging with at least one presentation. Start every presentation title you create with 'JEVT-8846-MC1'. Steps: 1. Open 'My presentations' from the left menu. 2. Click 'New folder'. 3. Double click 'Cancel' in the window. Then check that the page is still My presentations, no presentation editor opened and no folder was created.",
+  "meta": {
+    "area": "my presentations",
+    "short_name": "double click cancel",
+    "status": "skipped",
+    "kind": "case",
+    "repo": "stpancras-presenter-app",
+    "pr": 8846,
+    "sha": "469742b673ee8362da3e5702d747e03909196968",
+    "case_id": "MC-1",
+    "mark": "JEVT-8846-MC1",
+    "priority": "critical",
+    "feature": "My presentations: New folder window",
+    "title": "Double click on Cancel in New folder closes the window and does not open the presentation row behind it",
+    "purpose": "Guards that a double click on Cancel in the New folder window does not open the presentation row behind it.",
+    "expected": "the page is still My presentations, no presentation editor opened and no folder was created",
+    "history": [
+      {
+        "pr": 8846,
+        "sha": "469742b673ee8362da3e5702d747e03909196968",
+        "case_id": "MC-1"
+      }
+    ],
+    "source_case": {
+      "id": "MC-1",
+      "priority": "critical",
+      "feature": "My presentations: New folder window",
+      "title": "Double click on Cancel in New folder closes the window and does not open the presentation row behind it",
+      "preconditions": "A Pro presenter account on staging with at least one presentation; the row is visible on My presentations at the point where the New folder window's Cancel button sits (use a narrow browser window if needed)",
+      "guards": "src/shared/lib/design-system-modal/absorbClicksAfterClose.js: mouse events with detail 2 or more after the window has closed are stopped",
+      "risk_kind": "logic",
+      "flag": null,
+      "beyond_unit": "A real browser double click decides the click count and where the second click lands; a unit test only dispatches synthetic events",
+      "steps": [
+        {
+          "action": "Open My presentations from the left menu",
+          "data": null,
+          "expected": "The presentation list shows"
+        },
+        {
+          "action": "Click the New folder button",
+          "data": null,
+          "expected": "The New folder window opens"
+        },
+        {
+          "action": "Double click the Cancel button quickly",
+          "data": null,
+          "expected": "The window closes"
+        }
+      ],
+      "expected": "The page stays on My presentations; no presentation opens and nothing is created",
+      "evidence": [
+        "screenshot"
+      ],
+      "needs_human": false,
+      "needs_human_reason": null
+    },
+    "skip_reason": "the New folder window does not open from the Presentations page under the driver (stuck at step 2)"
+  }
+}
